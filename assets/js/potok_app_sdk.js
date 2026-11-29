@@ -216,10 +216,16 @@ const publishParams = ({publishAt, publishAs} = {}) =>
 
 // Calls whose answer depends on the viewer, who can take as long as they
 // like, or on a file on its way: they wait without a timeout.
-const WAITING_METHODS = new Set(["pick_emoji", "upload_file", "upload_image", "upload_media"])
+const WAITING_METHODS = new Set([
+  "pick_emoji",
+  "upload_file",
+  "upload_image",
+  "upload_media",
+  "upload_document",
+])
 
 // Calls that carry a file (`uploadFile`).
-const FILE_METHODS = new Set(["upload_file", "upload_image", "upload_media"])
+const FILE_METHODS = new Set(["upload_file", "upload_image", "upload_media", "upload_document"])
 
 // `file` goes along with the call.
 const call = (method, params = {}, {waits = WAITING_METHODS.has(method), file = null, onProgress = null} = {}) =>
@@ -820,6 +826,12 @@ const potok = {
   // big as any file. Resolves with `file.url`, as `uploadImage` does.
   uploadMedia: (file, options = {}) =>
     call("upload_media", {}, {file, onProgress: options.onProgress}),
+
+  // A document of the app itself, for its editors: a PDF, a text of Word or
+  // LibreOffice, a presentation, up to 20 MB. Resolves with `file.url`, an
+  // address anyone who sees the app can open, which downloads it.
+  uploadDocument: (file, options = {}) =>
+    call("upload_document", {}, {file, onProgress: options.onProgress}),
 
   // Calls `listener` with each change in the app's collections the viewer may
   // see: `{event, collection, value?, id?, revision?}`, where `event` is

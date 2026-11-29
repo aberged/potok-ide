@@ -282,6 +282,55 @@ defmodule PotokIdeWeb.GroupLive.AppCollectionsTest do
     assert %{ok: false, error: "not_found"} = call(reader, "file_url", %{id: file_id})
   end
 
+  test "an editor sends a document of the app, whose address downloads it", ctx do
+    {:ok, _config} = AppData.save_config(ctx.owner, ctx.group, nil, %{"rules" => %{}}, 0)
+
+    owner = open_app(ctx.owner_account, ctx.group)
+    assert %{ok: true, files: %{"public" => public_id}} = call(owner, "ensure_file_groups")
+
+    assert %{ok: true, ref: ref} =
+             call(owner, "prepare_upload", %{
+               document: true,
+               name: "Zapisnik.pdf",
+               size: 8,
+               type: "application/pdf"
+             })
+
+    owner
+    |> file_input("#group-app-upload-form", :app_file, [
+      %{name: "Zapisnik.pdf", content: "%PDF-1.4", type: "application/pdf"}
+    ])
+    |> render_upload("Zapisnik.pdf")
+
+    assert_push_event owner, "app_upload_done", %{
+      ref: ^ref,
+      ok: true,
+      file: %{file: file_id, url: "http" <> _ = url}
+    }
+
+    assert Repo.get!(ValueAttachment, file_id).group_id == public_id
+    assert url =~ "/pictures/"
+
+    # Not a document, or not an editor: nothing goes.
+    assert %{ok: false, error: "invalid_files"} =
+             call(owner, "prepare_upload", %{
+               document: true,
+               name: "strana.html",
+               size: 8,
+               type: "text/html"
+             })
+
+    member = open_app(ctx.member_account, ctx.group)
+
+    assert %{ok: false} =
+             call(member, "prepare_upload", %{
+               document: true,
+               name: "Zapisnik.pdf",
+               size: 8,
+               type: "application/pdf"
+             })
+  end
+
   test "a file the app did not announce is refused", ctx do
     {:ok, _config} =
       AppData.save_config(

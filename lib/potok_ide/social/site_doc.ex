@@ -30,7 +30,8 @@ defmodule PotokIde.Social.SiteDoc do
     "table" => %{"header" => true, "rows" => []},
     "columns" => %{"columns" => []},
     "callout" => %{"text" => ""},
-    "cover" => %{"src" => "", "alt" => "", "text" => ""}
+    "cover" => %{"src" => "", "alt" => "", "text" => ""},
+    "files" => %{"items" => []}
   }
 
   @doc """
@@ -189,6 +190,15 @@ defmodule PotokIde.Social.SiteDoc do
     end
   end
 
+  # Documents to download (`items`: `url`, `label`, `name`, `size`, `kind`),
+  # as potok-sajt's `fileLink`.
+  defp block_html(%{"type" => "files", "items" => items}) do
+    case items |> Enum.map(&file_link/1) |> Enum.reject(&(&1 == "")) do
+      [] -> ""
+      links -> ~s(<ul data-potok-block="files">#{Enum.join(links)}</ul>)
+    end
+  end
+
   defp wrap(tag, text) do
     case String.trim(text) do
       "" -> ""
@@ -222,6 +232,56 @@ defmodule PotokIde.Social.SiteDoc do
 
   defp web?(url),
     do: is_binary(url) and Regex.match?(~r/^(https?:\/\/|mailto:)/i, String.trim(url))
+
+  defp file_link(item) do
+    url = String.trim(item["url"] || "")
+
+    label =
+      case String.trim(item["label"] || "") do
+        "" -> file_label(item["name"] || "")
+        label -> label
+      end
+      |> String.trim()
+
+    if Regex.match?(~r/^https?:\/\//i, url) and label != "" do
+      about =
+        [String.upcase(String.trim(item["kind"] || "")), size_text(item["size"])]
+        |> Enum.reject(&(&1 == ""))
+        |> Enum.join(" · ")
+
+      small = if about == "", do: "", else: " <small>#{escape(about)}</small>"
+      ~s(<li><a href="#{attr(url)}">#{escape(label)}</a>#{small}</li>)
+    else
+      ""
+    end
+  end
+
+  @doc """
+  The words a document's link shows when its editor gave none: the file's
+  name without its extension (potok-sajt `fileLabel`).
+  """
+  def file_label(name) when is_binary(name),
+    do: name |> String.trim() |> String.replace(~r/\.[a-z0-9]{1,8}$/i, "")
+
+  @doc "The kind of a file by its name: \"PDF\", \"DOCX\"; empty without an extension (potok-sajt `fileKind`)."
+  def file_kind(name) when is_binary(name) do
+    case Regex.run(~r/\.([a-z0-9]{1,8})$/i, String.trim(name)) do
+      [_all, extension] -> String.upcase(extension)
+      nil -> ""
+    end
+  end
+
+  @doc "A file's size as a reader takes it in: \"120 KB\", \"2,4 MB\" (potok-sajt `sizeText`)."
+  def size_text(bytes) when is_number(bytes) and bytes > 0 do
+    if bytes < 1024 * 1024 do
+      "#{max(1, round(bytes / 1024))} KB"
+    else
+      tenths = round(bytes * 10 / (1024 * 1024))
+      "#{div(tenths, 10)},#{rem(tenths, 10)} MB"
+    end
+  end
+
+  def size_text(_bytes), do: ""
 
   @doc "The words of the blocks, for a card (potok-sajt `blocksText`)."
   def text(blocks) when is_list(blocks) do

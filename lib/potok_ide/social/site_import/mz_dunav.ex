@@ -21,11 +21,25 @@ defmodule PotokIde.Social.SiteImport.MzDunav do
   and `remove/1` with the group's id takes the sections it made away again.
   """
 
+  import Ecto.Query
+
   require Logger
 
-  alias PotokIde.Repo
-  alias PotokIde.Social.{AppData, AppFiles, Group, Profile, SiteBuilder, SiteImport}
+  alias PotokIde.{Repo, Social}
+
+  alias PotokIde.Social.{
+    AppData,
+    AppFiles,
+    Group,
+    Profile,
+    SiteBuilder,
+    SiteDoc,
+    SiteImport,
+    ValueAttachment
+  }
+
   alias PotokIde.Social.SiteImport.{Html, WordPress}
+  alias PotokIdeWeb.PostTemplates.Picture
 
   @base "https://mzdunav.rs/"
   @title "MZ Dunav"
@@ -133,6 +147,105 @@ defmodule PotokIde.Social.SiteImport.MzDunav do
     end
   end
 
+  @doc """
+  Turns the list of minutes on the page Dokumenti of the site `site_id`
+  (what an import wrote before the block of documents: links to the copies
+  in Potok) into a block of documents, with each file's name, size and kind,
+  as the page's author; then brings the site's app to Potok's newest build,
+  which knows that block. On a release:
+
+      bin/potok_ide rpc 'IO.inspect(PotokIde.Social.SiteImport.MzDunav.upgrade_documents(<id>))'
+
+  `{:ok, %{page: id, documents: count, app: :refreshed | :up_to_date}}`, or
+  `{:error, reason}`: `:not_found`, `:not_a_site`, `:no_page`, `:no_list`
+  (the page holds no such list, as after an earlier upgrade).
+  """
+  def upgrade_documents(site_id) when is_integer(site_id) do
+    with %Group{preset: :site} = site <- Repo.get(Group, site_id) || {:error, :not_found},
+         {:ok, page} <- documents_page(site),
+         {:ok, marker} <- marker(page),
+         {:ok, blocks, count} <- documents_from_list(marker["blocks"] || []),
+         author = Repo.get!(Profile, page.creator_id),
+         {:ok, page} <-
+           SiteBuilder.rewrite(author, page, "page", marker["excerpt"] || "", blocks),
+         {:ok, app} <- refresh(author, site) do
+      {:ok, %{page: page.id, documents: count, app: app}}
+    else
+      %Group{} -> {:error, :not_a_site}
+      {:error, reason} -> {:error, reason}
+    end
+  end
+
+  defp documents_page(site) do
+    ids =
+      case AppData.get_config(site, nil) do
+        %{data: %{"sections" => sections}} ->
+          for %{"kind" => "pages", "id" => id} <- sections, do: id
+
+        _none ->
+          []
+      end
+
+    case Repo.one(
+           from(g in Group,
+             where: g.parent_id in ^ids and g.name == "Dokumenti",
+             order_by: g.id,
+             limit: 1
+           )
+         ) do
+      nil -> {:error, :no_page}
+      page -> {:ok, page}
+    end
+  end
+
+  defp marker(%Group{description: description}) do
+    with [_all, json] <- Regex.run(~r/^<!--potok-site (\{.*?\})-->/s, description || ""),
+         {:ok, marker} <- Jason.decode(json) do
+      {:ok, marker}
+    else
+      _other -> {:error, :no_list}
+    end
+  end
+
+  # A list whose every item links to a document kept in Potok becomes a block
+  # of documents; the other blocks stay as they are.
+  defp documents_from_list(blocks) do
+    {blocks, count} =
+      Enum.map_reduce(blocks, 0, fn
+        %{"type" => "list", "items" => [_ | _] = items} = block, count ->
+          files = Enum.map(items, &file_from_link/1)
+
+          if Enum.all?(files),
+            do: {%{"type" => "files", "items" => files}, count + length(files)},
+            else: {block, count}
+
+        block, count ->
+          {block, count}
+      end)
+
+    if count > 0, do: {:ok, blocks, count}, else: {:error, :no_list}
+  end
+
+  defp file_from_link(item) do
+    with [_all, href, label] <- Regex.run(~r/^\s*<a href="([^"]*)">(.*?)<\/a>\s*$/s, item),
+         href = Html.text(href),
+         "/pictures/" <> token <- URI.parse(href).path || "",
+         {:ok, id} <- Picture.verify(token),
+         %ValueAttachment{} = file <- Repo.get(ValueAttachment, id) do
+      file_item(href, Html.text(label), file.filename, file.byte_size)
+    else
+      _other -> nil
+    end
+  end
+
+  defp refresh(editor, site) do
+    case Social.refresh_app(editor, site) do
+      {:ok, _refreshed} -> {:ok, :refreshed}
+      {:error, :up_to_date} -> {:ok, :up_to_date}
+      {:error, reason} -> {:error, {:refresh, reason}}
+    end
+  end
+
   # ---------
   # Making it
   # ---------
@@ -176,7 +289,7 @@ defmodule PotokIde.Social.SiteImport.MzDunav do
              copies,
              downloaded
            ),
-         {:ok, pages} <- write_pages(profile, sections.pages, home, copies),
+         {:ok, pages} <- write_pages(profile, sections.pages, home, copies, downloaded),
          urls = %{
            logo: logo && copies[Html.full_size(logo)],
            hero: hero && copies[Html.full_size(hero)]
@@ -363,13 +476,13 @@ defmodule PotokIde.Social.SiteImport.MzDunav do
   # Pages
   # ---------
 
-  defp write_pages(profile, section, home, copies) do
+  defp write_pages(profile, section, home, copies, downloaded) do
     resolve = SiteImport.resolver(copies, %{}, nil)
 
     pages =
       [
         about: {"O nama", about_blocks(home)},
-        documents: {"Dokumenti", documents_blocks(home)},
+        documents: {"Dokumenti", documents_blocks(home, copies, downloaded)},
         contact: {"Kontakt", contact_blocks(home)}
       ]
       |> Enum.reject(fn {_key, {_name, blocks}} -> blocks == [] end)
@@ -417,21 +530,41 @@ defmodule PotokIde.Social.SiteImport.MzDunav do
     if about == [] and activities == [], do: [], else: about ++ gallery ++ activities
   end
 
-  defp documents_blocks(%{documents: []}), do: []
+  defp documents_blocks(%{documents: []}, _copies, _downloaded), do: []
 
-  defp documents_blocks(%{documents: documents}) do
+  # Their minutes as a block of documents, each by its copy in Potok; one that
+  # did not come keeps their address, as a link of the block.
+  defp documents_blocks(%{documents: documents}, copies, downloaded) do
     items =
       Enum.map(documents, fn {label, url} ->
-        ~s(<a href="#{attr(url)}">#{escape(label)}</a>)
+        file = Html.full_size(url)
+
+        case {copies[file], downloaded[file]} do
+          {address, %{path: path, name: name}} when is_binary(address) ->
+            file_item(address, label, name, File.stat!(path).size)
+
+          _not_copied ->
+            name = url |> URI.parse() |> Map.get(:path, "") |> to_string() |> Path.basename()
+            file_item(url, label, URI.decode(name), 0)
+        end
       end)
 
-    # A heading of its own, as the page also stands on the home page, where
-    # the page's name is not shown.
-    [
-      %{"type" => "heading", "level" => 2, "text" => "Zapisnici sa zborova"},
-      %{"type" => "list", "ordered" => false, "items" => items}
-    ]
+    [heading_of_documents(), %{"type" => "files", "items" => items}]
   end
+
+  # A heading of its own, as the page also stands on the home page, where the
+  # page's name is not shown.
+  defp heading_of_documents,
+    do: %{"type" => "heading", "level" => 2, "text" => "Zapisnici sa zborova"}
+
+  defp file_item(url, label, name, size),
+    do: %{
+      "url" => url,
+      "label" => label,
+      "name" => name,
+      "size" => size,
+      "kind" => SiteDoc.file_kind(name)
+    }
 
   defp contact_blocks(%{contact: nil}), do: []
 
@@ -645,6 +778,4 @@ defmodule PotokIde.Social.SiteImport.MzDunav do
     |> String.replace("<", "&lt;")
     |> String.replace(">", "&gt;")
   end
-
-  defp attr(text), do: text |> escape() |> String.replace("\"", "&quot;")
 end

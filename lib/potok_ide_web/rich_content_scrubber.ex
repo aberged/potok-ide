@@ -133,6 +133,8 @@ defmodule PotokIdeWeb.RichContentScrubber do
     "right"
   ])
 
+  Meta.allow_tag_with_this_attribute_values("ul", "data-potok-block", ["files"])
+
   Meta.allow_tag_with_these_attributes("abbr", ["title"])
   Meta.allow_tag_with_these_attributes("details", ["open"])
   Meta.allow_tag_with_these_attributes("td", ["colspan", "rowspan"])
@@ -191,14 +193,16 @@ defmodule PotokIdeWeb.RichContentScrubber do
   @doc """
   The kinds of block `data-potok-block` may say, by tag: a button or a row
   of them, columns, a picture with words over it (`cover`), a box that
-  stands out (`callout`), and how wide a block stands (`wide`, `full`) or
-  which side a picture floats to (`left`, `right`).
+  stands out (`callout`), how wide a block stands (`wide`, `full`) or
+  which side a picture floats to (`left`, `right`), and a list of documents
+  to download (`files`).
   """
   def blocks do
     %{
       "div" => ~w(button buttons columns column cover callout wide full left right),
       "p" => ~w(button callout wide full),
-      "figure" => ~w(cover wide full left right)
+      "figure" => ~w(cover wide full left right),
+      "ul" => ~w(files)
     }
   end
 end

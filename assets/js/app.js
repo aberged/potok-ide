@@ -963,6 +963,7 @@ const APP_FRAME_METHODS = new Set([
   "upload_file",
   "upload_image",
   "upload_media",
+  "upload_document",
   "map_config",
   "list_places",
   "list_places_at",
@@ -992,7 +993,28 @@ const PERSONAL_MAX_BYTES = 16384
 const PERSONAL_KEY = /^[A-Za-z0-9_.:-]{1,64}$/
 
 // Calls that carry a file of the frame's, sent through the page's upload.
-const APP_FRAME_UPLOADS = new Set(["upload_file", "upload_image", "upload_media"])
+const APP_FRAME_UPLOADS = new Set(["upload_file", "upload_image", "upload_media", "upload_document"])
+
+// The types of a document an app keeps (`ValueAttachment.document_types/0`),
+// by extension. Browsers name some of them as they like (an empty type for
+// .odt, `text/rtf`), and the type the page announces is the one kept, so it
+// is settled here, before the file goes.
+const DOCUMENT_TYPES = {
+  pdf: "application/pdf",
+  doc: "application/msword",
+  docx: "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+  odt: "application/vnd.oasis.opendocument.text",
+  rtf: "application/rtf",
+  ppt: "application/vnd.ms-powerpoint",
+  pptx: "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+  odp: "application/vnd.oasis.opendocument.presentation",
+}
+
+const documentType = file => {
+  if (Object.values(DOCUMENT_TYPES).includes(file.type)) return file.type
+  const extension = (file.name || "").split(".").pop().toLowerCase()
+  return DOCUMENT_TYPES[extension] || file.type
+}
 
 // A link into an app: `?at=<group id>` on the group's page. It stays in the
 // browser, as the page has nothing to do with it and an app moves on it often.
@@ -1424,7 +1446,7 @@ const GroupAppFrame = {
     // nothing into memory. The metadata go before the size is announced, which
     // the upload must match.
     const own = new File([file], file.name || "file", {
-      type: file.type,
+      type: method === "upload_document" ? documentType(file) : file.type,
       lastModified: file.lastModified,
     })
     const named = await stripForUpload(own)
@@ -1437,6 +1459,7 @@ const GroupAppFrame = {
           ...(params || {}),
           image: method === "upload_image",
           media: method === "upload_media",
+          document: method === "upload_document",
           name: named.name || "file",
           size: named.size,
           type: named.type || "",

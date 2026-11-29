@@ -127,6 +127,65 @@ defmodule PotokIde.Social.SiteDocTest do
              ~s(<meta name="description" content="Mesna zajednica Topolik okuplja komšije iz šest ulica između kanala i pruge. Savet bira zbor građana, a sednice saveta su javne i svako može da dođe. U Potoku imamo razgovor zbora, mapu prijava i…"><p>#{text}</p>)
   end
 
+  # What potok-sajt's `encodeDoc` wrote for a list of documents (2026-11-29).
+  test "writes a list of documents as the Sajt app writes it" do
+    blocks = [
+      %{"type" => "heading", "level" => 2, "text" => "Zapisnici sa zborova"},
+      %{
+        "type" => "files",
+        "items" => [
+          %{
+            "url" => "https://potok.example/pictures/a.b",
+            "label" => "Zapisnik sa X zbora 22-feb-2026",
+            "name" => "Zapisnik-Zbor-MZ-Dunav-22.02.2026.pdf",
+            "size" => 125_716,
+            "kind" => "PDF"
+          },
+          %{
+            "url" => "https://potok.example/pictures/c.d",
+            "label" => "",
+            "name" => "Записник-I-збора.pdf",
+            "size" => 2_516_582,
+            "kind" => "PDF"
+          },
+          %{
+            "url" => "https://potok.example/pictures/e.f",
+            "label" => ~s(Plan & "rokovi"),
+            "name" => "plan.docx",
+            "size" => 300,
+            "kind" => "docx"
+          },
+          %{
+            "url" => "javascript:alert(1)",
+            "label" => "X",
+            "name" => "x.pdf",
+            "size" => 1,
+            "kind" => "PDF"
+          }
+        ]
+      }
+    ]
+
+    {marker, rest} = split(SiteDoc.encode("page", "", blocks))
+
+    assert rest ==
+             ~s(<h2>Zapisnici sa zborova</h2>\n<ul data-potok-block="files"><li><a href="https://potok.example/pictures/a.b">Zapisnik sa X zbora 22-feb-2026</a> <small>PDF · 123 KB</small></li><li><a href="https://potok.example/pictures/c.d">Записник-I-збора</a> <small>PDF · 2,4 MB</small></li><li><a href="https://potok.example/pictures/e.f">Plan &amp; "rokovi"</a> <small>DOCX · 1 KB</small></li></ul>)
+
+    # The unsafe address is left out of the HTML, so the hash is the app's
+    # for its three documents.
+    assert marker["hash"] == SiteDoc.hash(rest)
+    assert SiteDoc.hash(rest) == "8e2eee6f"
+  end
+
+  test "names a document's size and kind as the app does" do
+    assert SiteDoc.size_text(0) == ""
+    assert SiteDoc.size_text(300) == "1 KB"
+    assert SiteDoc.size_text(1_047_552) == "1023 KB"
+    assert SiteDoc.size_text(1_048_576) == "1,0 MB"
+    assert SiteDoc.file_kind("Записник I збора.pdf") == "PDF"
+    assert SiteDoc.file_label("Zapisnik VI zbor.docx") == "Zapisnik VI zbor"
+  end
+
   test "hash/1 ignores line endings and outer spaces" do
     assert SiteDoc.hash("<p>a</p>\n<p>b</p>") == SiteDoc.hash("  <p>a</p>\r\n<p>b</p>\n")
   end

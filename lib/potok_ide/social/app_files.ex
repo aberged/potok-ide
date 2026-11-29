@@ -232,9 +232,9 @@ defmodule PotokIde.Social.AppFiles do
   As `prepare_image/4`, for a document of the app itself (a PDF, a text of
   Word or LibreOffice, a presentation: `ValueAttachment.document_types/0`) up
   to #{div(@max_document_bytes, 1024 * 1024)} MB. Kept like a picture, and its
-  signed address downloads it (`PostTemplates.Picture`). For now only what
-  Potok imports sends one (`SiteImport`); the App API takes pictures and
-  videos.
+  signed address downloads it (`PostTemplates.Picture`). The App API's
+  `uploadDocument` sends one (a site's documents), and so does what Potok
+  imports (`SiteImport`).
   """
   def prepare_document(%Profile{} = profile, %Group{} = group, alt, file) do
     if file.type in ValueAttachment.document_types(),

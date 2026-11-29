@@ -311,11 +311,22 @@ defmodule PotokIde.Social.SiteImport.MzDunavTest do
 
     assert [
              %{"type" => "heading", "text" => "Zapisnici sa zborova"},
-             %{"type" => "list", "items" => [docx, pdf]}
+             %{"type" => "files", "items" => [docx, pdf]}
            ] = blocks(pages["Dokumenti"])
 
-    assert docx =~ "/pictures/" and docx =~ ">Zapisnik sa II zbora</a>"
-    assert pdf =~ "/pictures/" and pdf =~ ">Zapisnik sa I zbora</a>"
+    assert %{
+             "label" => "Zapisnik sa II zbora",
+             "name" => "Zapisnik-II-zbor.docx",
+             "kind" => "DOCX"
+           } =
+             docx
+
+    assert %{"label" => "Zapisnik sa I zbora", "name" => "Записник-I-збора.pdf", "kind" => "PDF"} =
+             pdf
+
+    assert docx["url"] =~ "/pictures/" and pdf["url"] =~ "/pictures/"
+    assert docx["size"] > 0 and pdf["size"] > 0
+    assert pages["Dokumenti"].description =~ ~s(<ul data-potok-block="files"><li><a href=")
 
     contact = blocks(pages["Kontakt"])
     words = Enum.map_join(contact, " ", &(&1["text"] || ""))
@@ -381,6 +392,37 @@ defmodule PotokIde.Social.SiteImport.MzDunavTest do
              {:error, {:wordpress, "posts", 500}}
 
     assert Repo.get!(Group, untouched.id).preset == :page
+  end
+
+  test "upgrade_documents/1 turns the list of an earlier import into a block of documents", ctx do
+    {_report, site, _config, section} = import!(ctx)
+    page = Enum.find(children(section.("Stranice")), &(&1.name == "Dokumenti"))
+    [heading, %{"items" => files}] = blocks(page)
+
+    # The page as the first import wrote it: a list of links to the copies.
+    links =
+      Enum.map(files, fn file ->
+        ~s(<a href="#{file["url"]}">#{String.replace(file["label"], "&", "&amp;")}</a>)
+      end)
+
+    {:ok, _page} =
+      PotokIde.Social.SiteBuilder.rewrite(ctx.profile, page, "page", "", [
+        heading,
+        %{"type" => "list", "ordered" => false, "items" => links}
+      ])
+
+    assert {:ok, %{page: page_id, documents: 2, app: :up_to_date}} =
+             MzDunav.upgrade_documents(site.id)
+
+    upgraded = Repo.get!(Group, page_id)
+    assert [%{"type" => "heading"}, %{"type" => "files", "items" => again}] = blocks(upgraded)
+
+    assert Enum.map(again, &Map.take(&1, ~w(url label name size kind))) ==
+             Enum.map(files, &Map.take(&1, ~w(url label name size kind)))
+
+    assert MzDunav.upgrade_documents(site.id) == {:error, :no_list}
+    assert MzDunav.upgrade_documents(-1) == {:error, :not_found}
+    assert MzDunav.upgrade_documents(Social.get_root_group!().id) == {:error, :not_a_site}
   end
 
   test "remove/1 takes the sections away, and it can be imported again", ctx do

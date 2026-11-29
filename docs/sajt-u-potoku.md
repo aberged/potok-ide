@@ -69,7 +69,7 @@ Sajt se javlja pri učitavanju svake svoje stranice, a SDK mu odgovara istim por
 - `id` je broj koji sajt sam dodeljuje; odgovor ga vraća. Zakasneli odgovor stiže stranici koja je tada u okviru, pa brojevi ne treba da kreću od 1 na svakoj stranici.
 - Poziv koji nije na listi dobija `{ok: false, error: "not_listed"}` i ne stiže do stranice. Poziv na koji stranica ne odgovori za 10 sekundi dobija `{ok: false, error: "timeout"}`.
 - Sve ostale greške su iste kao za aplikaciju (`forbidden`, `not_a_member`, `rate_limited`…): server proverava svaki poziv, ko god da ga šalje.
-- `upload_file` i `upload_image` nose fajl kao `file` uz `params`, a napredak stiže kao `{potok: 1, event: "upload_progress", id, progress}`.
+- `upload_file`, `upload_image`, `upload_media` i `upload_document` nose fajl kao `file` uz `params`, a napredak stiže kao `{potok: 1, event: "upload_progress", id, progress}`.
 
 `*_personal` su lična memorija: ono što sajt čuva samo za tog čitaoca, isto na svakom uređaju, recimo beleške ili urađene zadatke. Ne vidi je niko drugi, ni urednici grupe, a čitalac je vidi i briše u podešavanjima naloga. Ključ ima od 1 do 64 slova, cifara i znakova `_ . : -`, vrednost je bilo šta što JSON drži, do 16 KB, a jedan sajt čuva najviše 100 ključeva po osobi. Gost bez naloga dobija iste pozive, ali mu se memorija čuva samo u pregledaču.
 

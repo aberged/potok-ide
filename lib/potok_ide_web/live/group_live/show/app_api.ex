@@ -841,6 +841,7 @@ defmodule PotokIdeWeb.GroupLive.Show.AppApi do
         cond do
           params["image"] == true -> AppFiles.prepare_image(profile, group, alt, file)
           params["media"] == true -> AppFiles.prepare_media(profile, group, alt, file)
+          params["document"] == true -> AppFiles.prepare_document(profile, group, alt, file)
           true -> prepare_value_upload(profile, group, alt, params, file)
         end
 

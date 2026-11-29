@@ -345,6 +345,7 @@ defmodule PotokIdeWeb.HelpGuides do
       {"uploadFile", "upload_file"},
       {"uploadImage", "upload_image"},
       {"uploadMedia", "upload_media"},
+      {"uploadDocument", "upload_document"},
       {"ensureFileGroups", "ensure_file_groups"},
       {"fileUrl", "file_url"},
       {"getDescription", "get_description"},
