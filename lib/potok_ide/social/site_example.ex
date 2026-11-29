@@ -10,11 +10,12 @@ defmodule PotokIde.Social.SiteExample do
   (`SiteExample.Pictures`), and the site says so on a page of its own and in
   its footer.
 
-  Everything goes the way the app goes: sections made for editors only,
-  articles written as its block editor writes them (`SiteDoc`), pictures in
-  the app's public file group behind signed addresses, its config public. So
-  the app opens the site as if its editors had made it, and they go on from
-  there. Nobody comments: the example makes no people.
+  Everything goes the way the app goes (`SiteBuilder`): sections made for
+  editors only, articles written as its block editor writes them
+  (`SiteDoc`), pictures in the app's public file group behind signed
+  addresses, its config public. So the app opens the site as if its editors
+  had made it, and they go on from there. Nobody comments: the example makes
+  no people.
 
   A profile of an account makes the site and is its admin. On a release:
 
@@ -27,20 +28,9 @@ defmodule PotokIde.Social.SiteExample do
 
   require Logger
 
-  alias PotokIde.{Accounts, History, Repo, Social, Storage}
-
-  alias PotokIde.Social.{
-    AppData,
-    AppFiles,
-    AreaImport,
-    Group,
-    Profile,
-    ScheduledPublications,
-    SiteDoc
-  }
-
+  alias PotokIde.{Repo, Social}
+  alias PotokIde.Social.{AppFiles, Group, Profile, SiteBuilder}
   alias PotokIde.Social.SiteExample.Pictures
-  alias PotokIdeWeb.PostTemplates.Picture
 
   @name "Glas Potoka"
   @zone "Europe/Belgrade"
@@ -63,7 +53,7 @@ defmodule PotokIde.Social.SiteExample do
   is taken as it is.
   """
   def create(email, username \\ nil, opts \\ []) do
-    with {:ok, profile} <- profile(email, username),
+    with {:ok, profile} <- SiteBuilder.profile(email, username),
          root = Social.get_root_group!(),
          :ok <- not_made(profile, root) do
       dir =
@@ -108,47 +98,13 @@ defmodule PotokIde.Social.SiteExample do
         {:error, :not_found}
 
       %Group{preset: :site} = site ->
-        owner = Repo.get!(Profile, site.creator_id)
-
-        {deleted, kept} =
-          site
-          |> subtree()
-          |> Enum.reduce({0, 0}, fn group, {deleted, kept} ->
-            case Social.delete_group(owner, group) do
-              {:ok, _group} -> {deleted + 1, kept}
-              {:error, _reason} -> {deleted, kept + 1}
-            end
-          end)
-
+        {deleted, kept} = SiteBuilder.delete_tree(Repo.get!(Profile, site.creator_id), site)
         {:ok, deleted, kept}
 
       %Group{} ->
         {:error, :not_a_site}
     end
   end
-
-  # The group and every group below it, the deepest first.
-  defp subtree(%Group{} = group) do
-    Stream.unfold([group.id], fn
-      [] -> nil
-      ids -> {ids, Repo.all(from(g in Group, where: g.parent_id in ^ids, select: g.id))}
-    end)
-    |> Enum.to_list()
-    |> Enum.reverse()
-    |> Enum.flat_map(fn ids ->
-      Repo.all(from(g in Group, where: g.id in ^ids, order_by: g.id))
-    end)
-  end
-
-  defp profile(email, nil) do
-    case Accounts.get_account_by_email(email) do
-      nil -> {:error, :no_account}
-      %{current_profile_id: nil} -> {:error, :no_profile}
-      %{current_profile_id: id} -> {:ok, Repo.get!(Profile, id)}
-    end
-  end
-
-  defp profile(email, username), do: AreaImport.profile(email, username, false)
 
   defp not_made(%Profile{id: profile_id}, %Group{id: root_id}) do
     made? =
@@ -189,13 +145,25 @@ defmodule PotokIde.Social.SiteExample do
              "inherits_members" => false
            }),
          {:ok, site} <- Social.update_group(profile, site, %{"description_for_guests" => true}),
-         {:ok, sections} <- sections(profile, site),
-         {:ok, first} <- save_config(profile, site, config(site, sections, %{}, %{}), nil),
+         {:ok, sections} <-
+           SiteBuilder.sections(profile, site,
+             pages: "Stranice",
+             news: "Vesti",
+             culture: "Kultura",
+             sport: "Sport"
+           ),
+         {:ok, first} <-
+           SiteBuilder.save_config(profile, site, config(site, sections, %{}, %{}), nil),
          {:ok, _files} <- AppFiles.ensure_groups(profile, site, nil),
          {:ok, urls} <- upload_all(profile, site, pictures),
          {:ok, items} <- write_all(profile, sections, pictures, urls),
          {:ok, _config} <-
-           save_config(profile, site, config(site, sections, items, urls), first.lock_version) do
+           SiteBuilder.save_config(
+             profile,
+             site,
+             config(site, sections, items, urls),
+             first.lock_version
+           ) do
       {:ok,
        %{
          site: site.id,
@@ -206,142 +174,46 @@ defmodule PotokIde.Social.SiteExample do
     end
   end
 
-  defp sections(profile, site) do
-    Enum.reduce_while(
-      [pages: "Stranice", news: "Vesti", culture: "Kultura", sport: "Sport"],
-      {:ok, %{}},
-      fn {key, name}, {:ok, sections} ->
-        case Social.create_editors_only_group(profile, site, %{
-               "name" => name,
-               "is_public" => true,
-               "inherits_members" => true,
-               "description_for_guests" => true
-             }) do
-          {:ok, section} -> {:cont, {:ok, Map.put(sections, key, section)}}
-          {:error, reason} -> {:halt, {:error, {:section, name, reason}}}
-        end
-      end
-    )
-  end
-
-  defp save_config(profile, site, config, revision) do
-    case AppData.save_config(profile, site, nil, config, revision) do
-      {:ok, saved} -> {:ok, saved}
-      {:error, reason} -> {:error, {:config, reason}}
-    end
-  end
-
-  # A picture as the app's `uploadImage` keeps it: a file of the app's public
-  # file group, with an address anyone who sees the site opens.
+  # The pictures as the app's `uploadImage` keeps them.
   defp upload_all(profile, site, pictures) do
     Enum.reduce_while(@uploaded, {:ok, %{}}, fn name, {:ok, urls} ->
-      case upload(profile, site, Map.fetch!(pictures, name)) do
+      case SiteBuilder.upload_image(profile, site, Map.fetch!(pictures, name)) do
         {:ok, url} -> {:cont, {:ok, Map.put(urls, name, url)}}
         {:error, reason} -> {:halt, {:error, {:upload, name, reason}}}
       end
     end)
   end
 
-  defp upload(profile, site, path) do
-    name = Path.basename(path)
-    size = File.stat!(path).size
-
-    with {:ok, upload} <-
-           AppFiles.prepare_image(profile, site, nil, %{
-             name: name,
-             size: size,
-             type: "image/jpeg"
-           }),
-         key = Storage.new_key(upload.file_group_id),
-         :ok <- Storage.put_file(key, path),
-         {:ok, attachment} <-
-           History.signed([actor: profile], fn ->
-             AppFiles.store(profile, upload, %{
-               storage_key: key,
-               filename: name,
-               content_type: "image/jpeg",
-               byte_size: size
-             })
-           end) do
-      {:ok, Picture.address(attachment)}
-    end
-  end
-
+  # An article or a page: published at `item.at`, a draft its editors share
+  # (`:draft`), or a draft that opens by itself on the next Saturday
+  # (`:scheduled`), as the app makes them.
   defp write_all(profile, sections, pictures, urls) do
     sections
     |> items(urls)
     |> Enum.reduce_while({:ok, %{}}, fn item, {:ok, written} ->
-      case write(profile, item, pictures) do
+      item = %{
+        item
+        | at: if(item.at == :scheduled, do: {:scheduled, next_saturday()}, else: item.at)
+      }
+
+      item = Map.update(item, :cover, nil, &Map.fetch!(pictures, &1))
+
+      case SiteBuilder.write(profile, item) do
         {:ok, group} -> {:cont, {:ok, Map.put(written, item.key, group)}}
         {:error, reason} -> {:halt, {:error, {:item, item.name, reason}}}
       end
     end)
   end
 
-  # An article or a page: published at `item.at`, a draft its editors share
-  # (`:draft`), or a draft that opens by itself (`:scheduled`), as the app
-  # makes them.
-  defp write(profile, item, pictures) do
-    published? = match?(%DateTime{}, item.at)
-
-    attrs =
-      %{
-        "name" => item.name,
-        "description" => SiteDoc.encode(item.kind, item.excerpt, item.blocks),
-        "description_format" => :html,
-        "inherits_members" => true,
-        "description_for_guests" => true,
-        "is_public" => published?,
-        "inherit_role_keys" => if(published?, do: [], else: ["admin"])
-      }
-      |> then(fn attrs ->
-        case item[:cover] do
-          nil -> attrs
-          cover -> Map.put(attrs, "group_picture_url", data_url(Map.fetch!(pictures, cover)))
-        end
-      end)
-
-    with {:ok, group} <- Social.create_group(profile, item.parent, attrs) do
-      case item.at do
-        %DateTime{} = at -> backdate(profile, group, at)
-        :scheduled -> schedule(profile, group)
-        :draft -> {:ok, group}
-      end
-    end
-  end
-
-  # Written and published then, as an editor of the app would have done.
-  defp backdate(profile, group, at) do
-    History.signed([actor: profile], fn ->
-      {1, _} =
-        Repo.update_all(from(g in Group, where: g.id == ^group.id),
-          set: [published_at: at, inserted_at: at, updated_at: at]
-        )
-
-      {:ok, %{group | published_at: at, inserted_at: at, updated_at: at}}
-    end)
-  end
-
-  defp schedule(profile, group) do
+  defp next_saturday do
     days = rem(6 - Date.day_of_week(today()) + 7, 7)
     days = if days == 0, do: 7, else: days
 
-    at =
-      today()
-      |> Date.add(days)
-      |> DateTime.new!(~T[10:00:00], @zone)
-      |> DateTime.shift_zone!("Etc/UTC")
-
-    with {:ok, _scheduled} <-
-           ScheduledPublications.schedule(profile, group, at, %{
-             is_public: true,
-             inherits_members: true
-           }) do
-      {:ok, group}
-    end
+    today()
+    |> Date.add(days)
+    |> DateTime.new!(~T[10:00:00], @zone)
+    |> DateTime.shift_zone!("Etc/UTC")
   end
-
-  defp data_url(path), do: "data:image/jpeg;base64," <> Base.encode64(File.read!(path))
 
   defp ago(days, hour, minute) do
     today()
