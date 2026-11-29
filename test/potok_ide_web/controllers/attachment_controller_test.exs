@@ -32,6 +32,8 @@ defmodule PotokIdeWeb.AttachmentControllerTest do
 
     %{
       owner_account: owner_account,
+      owner: owner,
+      group: group,
       outsider_account: outsider_account,
       document: document,
       image: image,
@@ -194,8 +196,23 @@ defmodule PotokIdeWeb.AttachmentControllerTest do
       assert conn |> get(~p"/pictures/#{image.id}") |> response(404)
     end
 
-    test "is no way to any other file", %{conn: conn, document: document} do
+    test "is no way to any other file", %{conn: conn, document: document, audio: audio} do
       assert conn |> get(path(document)) |> response(404)
+      assert conn |> get(path(audio)) |> response(404)
+    end
+
+    test "downloads a document an app keeps", %{conn: conn, owner: owner, group: group} do
+      {:ok, %Value{attachments: [pdf]}} =
+        Social.create_value(owner, group, %{"content" => "minutes"}, [
+          stored_file!(group, "Zapisnik.pdf", "application/pdf", "%PDF-1.4")
+        ])
+
+      conn = get(conn, path(pdf))
+
+      assert response(conn, 200) == "%PDF-1.4"
+      assert [disposition] = get_resp_header(conn, "content-disposition")
+      assert disposition =~ ~s(attachment; filename="Zapisnik.pdf")
+      assert get_resp_header(conn, "x-content-type-options") == ["nosniff"]
     end
 
     test "opens a video too, in parts as a player asks", %{conn: conn, video: video} do

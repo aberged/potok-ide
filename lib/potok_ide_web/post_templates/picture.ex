@@ -9,6 +9,9 @@ defmodule PotokIdeWeb.PostTemplates.Picture do
   or video (the path stays `/pictures/`).
   It keeps working until the message with the file is deleted.
 
+  A document an app keeps (`AppFiles.prepare_document/4`, a site's minutes)
+  has such an address too, and it is downloaded, never shown in place.
+
   The signature comes from `secret_key_base`, so changing that key breaks every
   address stored in a description.
   """

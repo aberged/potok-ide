@@ -133,6 +133,13 @@ defmodule PotokIde.Social.ValueAttachment do
 
   def kinds, do: @kinds
 
+  @doc """
+  The types of a document (`kind/1` gives `:document`) that are never text:
+  PDF, texts of Word or LibreOffice, presentations. An app keeps them among
+  its own files (`AppFiles.prepare_document/4`), and they are only downloaded.
+  """
+  def document_types, do: @document_types
+
   @doc "The kind a client names (`\"image\"`), nil for any other text."
   def parse_kind(param) when is_binary(param),
     do: Enum.find(@kinds, &(Atom.to_string(&1) == param))

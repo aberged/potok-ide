@@ -40,6 +40,7 @@ defmodule PotokIde.Social.AppFiles do
   @image_types ~w(image/png image/jpeg image/gif image/webp image/avif)
   @video_types ~w(video/mp4 video/webm video/quicktime)
   @max_image_bytes 10 * 1024 * 1024
+  @max_document_bytes 20 * 1024 * 1024
   @max_app_bytes 1024 * 1024 * 1024
   @outsider_uploads_per_hour 20
   @unclaimed_for_seconds 24 * 60 * 60
@@ -225,6 +226,20 @@ defmodule PotokIde.Social.AppFiles do
     if file.type in @video_types,
       do: prepare_kept(profile, group, alt, file, Storage.max_file_size()),
       else: prepare_image(profile, group, alt, file)
+  end
+
+  @doc """
+  As `prepare_image/4`, for a document of the app itself (a PDF, a text of
+  Word or LibreOffice, a presentation: `ValueAttachment.document_types/0`) up
+  to #{div(@max_document_bytes, 1024 * 1024)} MB. Kept like a picture, and its
+  signed address downloads it (`PostTemplates.Picture`). For now only what
+  Potok imports sends one (`SiteImport`); the App API takes pictures and
+  videos.
+  """
+  def prepare_document(%Profile{} = profile, %Group{} = group, alt, file) do
+    if file.type in ValueAttachment.document_types(),
+      do: prepare_kept(profile, group, alt, file, @max_document_bytes),
+      else: {:error, :invalid_files}
   end
 
   defp prepare_kept(profile, group, alt, file, max_bytes) do

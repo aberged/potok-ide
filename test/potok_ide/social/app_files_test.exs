@@ -279,4 +279,37 @@ defmodule PotokIde.Social.AppFilesTest do
 
     assert {:error, :not_permitted} = AppFiles.prepare_media(ctx.member, ctx.group, nil, video)
   end
+
+  test "a document of the app goes to the public group too, and is kept", ctx do
+    pdf = %{name: "zapisnik.pdf", size: 900, type: "application/pdf"}
+
+    assert {:ok, upload} = AppFiles.prepare_document(ctx.owner, ctx.group, nil, pdf)
+    assert upload.file_group_id == ctx.files["public"]
+
+    docx = "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+
+    assert {:ok, _upload} =
+             AppFiles.prepare_document(ctx.owner, ctx.group, nil, %{pdf | type: docx})
+
+    assert {:error, :invalid_files} =
+             AppFiles.prepare_document(ctx.owner, ctx.group, nil, %{pdf | size: 21 * 1024 * 1024})
+
+    for type <- ~w(text/html image/svg+xml text/plain application/zip) do
+      assert {:error, :invalid_files} =
+               AppFiles.prepare_document(ctx.owner, ctx.group, nil, %{pdf | type: type})
+    end
+
+    assert {:error, :not_permitted} = AppFiles.prepare_document(ctx.member, ctx.group, nil, pdf)
+
+    {:ok, attachment} =
+      AppFiles.store(ctx.owner, upload, %{
+        storage_key: "g#{upload.file_group_id}/#{Ecto.UUID.generate()}",
+        filename: "zapisnik.pdf",
+        content_type: "application/pdf",
+        byte_size: 900
+      })
+
+    assert AppFiles.sweep(DateTime.add(DateTime.utc_now(), 2, :day)) == 0
+    assert Repo.get(ValueAttachment, attachment.id)
+  end
 end
