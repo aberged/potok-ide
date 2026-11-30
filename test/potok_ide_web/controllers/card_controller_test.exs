@@ -165,9 +165,17 @@ defmodule PotokIdeWeb.CardControllerTest do
                "drawn"
     end
 
+    test "is there three levels below the app, as a site's article in a section", ctx do
+      article = group!(ctx.owner, %{:parent => ctx.story, "name" => "Članak"})
+
+      assert ctx.conn |> get(linked_card(ctx.app.id, "#{article.id}.jpg")) |> response(200) ==
+               "drawn"
+    end
+
     test "looks like nothing where guests do not reach the group through the app", ctx do
       other = group!(ctx.owner)
-      deeper = group!(ctx.owner, %{:parent => ctx.story, "name" => "Dublje"})
+      below_story = group!(ctx.owner, %{:parent => ctx.story, "name" => "Ispod priče"})
+      deeper = group!(ctx.owner, %{:parent => below_story, "name" => "Dublje"})
       hidden = group_with_members!(ctx.owner, [], %{:parent => ctx.feed, "name" => "Skriveno"})
       closed = group_with_members!(ctx.owner, [], %{:parent => ctx.app, "name" => ".zatvoreno"})
       under_closed = group!(ctx.owner, %{:parent => closed, "name" => "Ispod"})

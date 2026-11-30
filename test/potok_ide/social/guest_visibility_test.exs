@@ -94,15 +94,27 @@ defmodule PotokIde.Social.GuestVisibilityTest do
     assert Enum.map(groups, & &1.id) == [ctx.open.id]
   end
 
-  test "what an app reaches for a guest is a public sub-group or a public group under one", ctx do
-    story = group!(ctx.owner, ctx.open, "gv-story", %{"is_public" => true})
-    deeper = group!(ctx.owner, story, "gv-deeper", %{"is_public" => true})
-    reach = &Social.get_visible_child_or_grandchild_group(ctx.parent, nil, &1)
+  test "what an app reaches for a guest is public, up to three levels down, and public on the way",
+       ctx do
+    section = group!(ctx.owner, ctx.open, "gv-section", %{"is_public" => true})
+    article = group!(ctx.owner, section, "gv-article", %{"is_public" => true})
+    too_deep = group!(ctx.owner, article, "gv-too-deep", %{"is_public" => true})
+    below_closed = group!(ctx.owner, ctx.below_closed, "gv-below-closed", %{"is_public" => true})
+    reach = &Social.get_visible_descendant_group(ctx.parent, nil, &1)
 
     assert reach.(ctx.open.id).id == ctx.open.id
-    assert reach.(story.id).id == story.id
+    assert reach.(section.id).id == section.id
+    assert reach.(article.id).id == article.id
 
-    for id <- [ctx.closed.id, ctx.below_closed.id, ctx.thread.id, deeper.id, ctx.parent.id] do
+    for id <- [
+          ctx.closed.id,
+          ctx.below_closed.id,
+          below_closed.id,
+          ctx.thread.id,
+          too_deep.id,
+          ctx.parent.id,
+          Social.root_group_id()
+        ] do
       assert reach.(id) == nil
     end
   end

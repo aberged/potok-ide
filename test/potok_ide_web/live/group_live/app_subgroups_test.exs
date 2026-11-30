@@ -510,7 +510,8 @@ defmodule PotokIdeWeb.GroupLive.AppSubgroupsTest do
           "is_public" => true
         })
 
-      deep = child!(ctx.owner, child!(ctx.owner, ctx.feed, "story"), "below-a-story")
+      below_story = child!(ctx.owner, child!(ctx.owner, ctx.feed, "story"), "below-a-story")
+      deep = child!(ctx.owner, below_story, "below-that")
 
       {:ok, value} = Social.create_value(ctx.owner, ctx.feed, %{"content" => "hello"})
 

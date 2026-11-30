@@ -456,10 +456,17 @@ defmodule PotokIdeWeb.PublicPreviewTest do
       other = public_group!(ctx.owner, %{"name" => "Druga grupa"})
       story = story!(ctx.owner, ctx.app, %{"is_public" => true})
 
-      deeper =
+      below_story =
         group_with_members!(ctx.owner, [], %{
           :parent => story,
           "name" => "Ispod priče",
+          "is_public" => true
+        })
+
+      deeper =
+        group_with_members!(ctx.owner, [], %{
+          :parent => below_story,
+          "name" => "Još dublje",
           "is_public" => true
         })
 

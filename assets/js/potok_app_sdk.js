@@ -198,9 +198,15 @@ const subgroupPage = options => ({
   brief: options.brief === true,
 })
 
-// `under`: the direct sub-group (its id) the calls on the groups below act in,
-// as a site keeps its articles in its sections; left out, the app's group.
+// `under`: the group the calls on the groups below act in, one or two levels
+// below the app's: its id, or the name of a direct sub-group (".site"). A site
+// keeps its sections in its `.site` and its articles in those sections; left
+// out, the app's group.
 const underParam = options => (options?.under == null ? {} : {under: options.under})
+
+// `root`: a direct sub-group (its id or name) that stands for the app's group,
+// as a site's `.site` holds its sections.
+const rootParam = options => (options?.root == null ? {} : {root: options.root})
 
 // When a draft opens by itself: `publishAt` (ISO 8601 with a zone, or null to
 // take the time away) and `publishAs` (`{isPublic, inheritsMembers}`, both
@@ -912,7 +918,8 @@ const potok = {
   // in, `to` does not. `aroundId` gives the groups around that one instead of
   // the first page, however far down it lies, and `has_newer` says there is more
   // above them.
-  // `name` may also be that sub-group's id, which stays when it is renamed.
+  // `name` may also be that sub-group's id, which stays when it is renamed,
+  // or the id of a group right under one (a site's section in its `.site`).
   // `brief: true` gives each group's `summary` (the text of its card, plain)
   // instead of its whole `description_html`.
   listSubgroups: (name, options = {}) =>
@@ -921,20 +928,27 @@ const potok = {
       ...subgroupPage(options),
     }),
 
-  // One group `listSubgroups` could return, or a direct sub-group, with its
-  // `parent_id`: what an app opens from its address (`getLinkedGroup`)
-  // without knowing where it stands. `{brief: true}` as in `listSubgroups`.
+  // A group up to three levels below this one (one `listSubgroups` could
+  // return, or a direct sub-group), with its `parent_id`: what an app opens
+  // from its address (`getLinkedGroup`) without knowing where it stands.
+  // `{brief: true}` as in `listSubgroups`.
   getSubgroup: (id, options = {}) => call("get_subgroup", {id, brief: options.brief === true}),
 
   // Groups one level under this group's direct sub-groups (or under `under`,
-  // a sub-group's id) whose name or text holds `q`, in any case, with or
+  // as in `listChildren`, or under the sub-groups of `root`, as a site's
+  // sections in `.site`) whose name or text holds `q`, in any case, with or
   // without diacritics, in either script: what a site's search box shows.
   // Each comes as with `brief`; newest first, page with `beforeId`.
   searchSubgroups: (q, options = {}) =>
-    call("search_subgroups", {q, ...subgroupPage(options), ...underParam(options)}),
+    call("search_subgroups", {
+      q,
+      ...subgroupPage(options),
+      ...underParam(options),
+      ...rootParam(options),
+    }),
 
-  // Takes the viewer to this group's parent, a sub-group of it or a group
-  // `listSubgroups` can return: to its chat, with `tab: "description"` to its
+  // Takes the viewer to this group's parent or a group up to three levels
+  // below it (as `getSubgroup`): to its chat, with `tab: "description"` to its
   // description, where a group that is an app runs, or with `tab: "settings"`
   // to its settings. The frame goes away with the page, so a pending
   // `localStorage` save goes first.
@@ -1009,9 +1023,11 @@ const potok = {
   // viewer's name, so they need a viewer who may edit this group
   // (`can_manage_children` in `getGroup`). Up to 50 per call (default 20),
   // the newest publication first; page with `beforeId`.
-  // Each takes `under`, a direct sub-group's id, to act on the groups right
-  // under that one instead: a site writes its articles into its sections. Not
-  // a sub-group that is an app, nor one keeping the app's files.
+  // Each takes `under`, a group one or two levels below this one (its id, or
+  // a direct sub-group's name), to act on the groups right under that one
+  // instead: a site writes its sections into `.site` and its articles into
+  // those sections. Not a sub-group that is an app, nor one keeping the app's
+  // files, nor a group under one of those.
   listChildren: (options = {}) =>
     call("list_children", {...subgroupPage(options), ...underParam(options)}),
 
@@ -1054,8 +1070,8 @@ const potok = {
       ...(options.updatedAt == null ? {} : {updated_at: options.updatedAt}),
     }),
 
-  // Moves a group under one of this group's direct sub-groups (`under`) to
-  // another of them (`to`): a site's article to another section.
+  // Moves a group from under `under` (as in `listChildren`) to under `to`,
+  // a group with the same parent: a site's article to another section.
   moveChild: (id, {under, to} = {}) => call("move_child", {id, under, to}),
 
   // Closes the group again, and its inherited members leave.
@@ -1063,8 +1079,11 @@ const potok = {
 
   // Gives the groups this app keeps (its sub-groups and the groups right under
   // them) this group's guests and open chat again, where they differ: for when
-  // those changed after the groups were made. `{ok: true, updated, skipped}`.
-  applyAccessToChildren: () => call("apply_access_to_children"),
+  // those changed after the groups were made. With `{root}`, a direct
+  // sub-group (id or name) the app keeps them in: that group, its sub-groups
+  // and the groups under those, as a site's `.site`, sections and articles.
+  // `{ok: true, updated, skipped}`.
+  applyAccessToChildren: (options = {}) => call("apply_access_to_children", rootParam(options)),
 
   // The description as it will be shown, sanitized on the server.
   previewDescription: (description, options = {}) =>

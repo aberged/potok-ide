@@ -188,13 +188,14 @@ defmodule PotokIdeWeb.GroupLive.GroupReactionsTest do
       assert_reply(view, %{ok: true, reactions: []})
     end
 
-    test "reaches two levels below the app and no others", ctx do
+    test "reaches three levels below the app and no others", ctx do
       unrelated = text_group!(ctx.owner, Social.get_root_group!(), "group-react-unrelated")
-      too_deep = text_group!(ctx.owner, ctx.story, "too-deep")
+      below_story = text_group!(ctx.owner, ctx.story, "below-story")
+      too_deep = text_group!(ctx.owner, below_story, "too-deep")
 
       view = open(ctx.conn, ctx.visitor_account, ctx.app_group)
 
-      for %{id: id} <- [ctx.feed, ctx.story] do
+      for %{id: id} <- [ctx.feed, ctx.story, below_story] do
         api(view, "toggle_group_reaction", %{"id" => id, "emoji" => "👍"})
         assert_reply(view, %{ok: true})
       end

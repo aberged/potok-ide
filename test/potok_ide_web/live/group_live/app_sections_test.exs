@@ -1,10 +1,11 @@
 defmodule PotokIdeWeb.GroupLive.AppSectionsTest do
   @moduledoc """
   What a site keeps the way a feed keeps `.feed`, one level deeper: sections
-  right under the app's group, made so that only editors add to them, and
-  articles under those (`under`). Lists of them come short (`brief`), an
-  address opens one wherever it stands (`get_subgroup`), drafts are shared
-  by the editors' roles, and the site's settings are for whoever opens it.
+  in its `.site` (`under: ".site"`), made so that only editors add to them,
+  and articles under those (`under`, two levels below the app). Lists of them
+  come short (`brief`), an address opens one wherever it stands
+  (`get_subgroup`), drafts are shared by the editors' roles, and the site's
+  settings are for whoever opens it.
   """
 
   use PotokIdeWeb.ConnCase, async: true
@@ -42,6 +43,8 @@ defmodule PotokIdeWeb.GroupLive.AppSectionsTest do
       {:ok, _assignment} = Social.assign_group_member_role(owner, site, profile.id, role.key)
     end
 
+    dot_site = group!(owner, site, ".site", %{"is_public" => true, "inherits_members" => true})
+
     %{
       owner_account: owner_account,
       owner: owner,
@@ -54,6 +57,7 @@ defmodule PotokIdeWeb.GroupLive.AppSectionsTest do
       outsider_account: outsider_account,
       outsider: outsider,
       site: site,
+      dot_site: dot_site,
       role: role
     }
   end
@@ -85,9 +89,11 @@ defmodule PotokIdeWeb.GroupLive.AppSectionsTest do
     reply
   end
 
+  # In the site's `.site`, named as the Sajt app names it.
   defp section!(view, name) do
     assert %{ok: true, group: section} =
              call(view, "create_child", %{
+               "under" => ".site",
                "name" => name,
                "is_public" => true,
                "inherits_members" => true,
@@ -116,6 +122,7 @@ defmodule PotokIdeWeb.GroupLive.AppSectionsTest do
                })
 
       assert article.parent_id == section.id
+      assert section.parent_id == ctx.dot_site.id
 
       section_group = Social.get_group!(section.id)
       refute Access.can?(ctx.member, section_group, :create_subgroups)
@@ -164,6 +171,49 @@ defmodule PotokIdeWeb.GroupLive.AppSectionsTest do
 
       assert %{ok: false, error: "not_found"} =
                call(view, "create_child", %{"under" => 999_999_999, "name" => "Ne"})
+
+      # Nor a group below one of those, a group three levels down, or an
+      # app's name.
+      below_app = group!(ctx.owner, app_child, "Ispod aplikacije", %{})
+      section = section!(view, "Vesti")
+      article = group!(ctx.owner, Social.get_group!(section.id), "Članak", %{})
+
+      for under <- [below_app.id, article.id, "Druga aplikacija", ".nema"] do
+        assert %{ok: false, error: "not_found"} =
+                 call(view, "list_children", %{"under" => under})
+      end
+    end
+
+    test "a section right under the site, as before `.site`, still takes its articles", ctx do
+      view = open_app(ctx.conn, ctx.owner_account, ctx.site)
+
+      assert %{ok: true, group: old} =
+               call(view, "create_child", %{
+                 "name" => "Stara rubrika",
+                 "is_public" => true,
+                 "inherits_members" => true,
+                 "editors_only" => true
+               })
+
+      assert old.parent_id == ctx.site.id
+
+      assert %{ok: true, group: article} =
+               call(view, "create_child", %{
+                 "under" => old.id,
+                 "name" => "Stari članak",
+                 "is_public" => true,
+                 "inherits_members" => true
+               })
+
+      assert %{ok: true, groups: [%{id: id}]} =
+               call(view, "list_subgroups", %{"id" => old.id})
+
+      assert id == article.id
+
+      assert %{ok: true, group: %{parent_id: parent_id}} =
+               call(view, "get_subgroup", %{"id" => article.id})
+
+      assert parent_id == old.id
     end
   end
 
@@ -272,6 +322,11 @@ defmodule PotokIdeWeb.GroupLive.AppSectionsTest do
       assert %{ok: true, group: %{parent_id: parent_id}} =
                call(ctx.view, "get_subgroup", %{"id" => ctx.section.id})
 
+      assert parent_id == ctx.dot_site.id
+
+      assert %{ok: true, group: %{parent_id: parent_id}} =
+               call(ctx.view, "get_subgroup", %{"id" => ctx.dot_site.id})
+
       assert parent_id == ctx.site.id
 
       assert %{ok: false, error: "not_found"} =
@@ -308,11 +363,28 @@ defmodule PotokIdeWeb.GroupLive.AppSectionsTest do
 
       view = open_app(build_conn(), ctx.owner_account, ctx.site)
 
-      assert %{ok: true, updated: 2, skipped: 0} = call(view, "apply_access_to_children")
-      assert Social.get_group!(ctx.section.id).description_for_guests
-      assert Social.get_group!(ctx.article.id).description_for_guests
+      assert %{ok: true, updated: 3, skipped: 0} =
+               call(view, "apply_access_to_children", %{"root" => ".site"})
 
-      assert %{ok: true, updated: 0} = call(view, "apply_access_to_children")
+      for %{id: id} <- [ctx.dot_site, ctx.section, ctx.article],
+          do: assert(Social.get_group!(id).description_for_guests)
+
+      assert %{ok: true, updated: 0} =
+               call(view, "apply_access_to_children", %{"root" => ".site"})
+
+      assert %{ok: false, error: "not_found"} =
+               call(view, "apply_access_to_children", %{"root" => ".nema"})
+    end
+
+    test "without `root` the access reaches the app's sub-groups and the groups under them",
+         ctx do
+      {:ok, _site} =
+        Social.update_group(ctx.owner, ctx.site, %{"description_for_guests" => true})
+
+      view = open_app(build_conn(), ctx.owner_account, ctx.site)
+
+      assert %{ok: true, updated: 2} = call(view, "apply_access_to_children")
+      refute Social.get_group!(ctx.article.id).description_for_guests
     end
   end
 

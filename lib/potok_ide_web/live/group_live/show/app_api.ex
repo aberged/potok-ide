@@ -13,7 +13,9 @@ defmodule PotokIdeWeb.GroupLive.Show.AppApi do
   call that was on its way while the viewer switched apps is refused.
 
   An app also keeps the groups right under its own (`list_children`,
-  `create_child` and the rest), and that acts in the viewer's name, so it works
+  `create_child` and the rest), or one or two levels deeper with `under`, as a
+  site keeps its sections in its `.site` and its articles in those sections.
+  That acts in the viewer's name, so it works
   only for a viewer who may edit the app's group. They are the ones who could
   rewrite the app anyway, and by default only admins hold that permission.
   A reaction is the one exception (`toggle_group_reaction`): it needs a reader,
@@ -859,8 +861,9 @@ defmodule PotokIdeWeb.GroupLive.Show.AppApi do
   end
 
   # An app runs for every viewer and with the viewer's sight, so it reaches
-  # below its group only through what that viewer can see, one level under a
-  # direct sub-group.
+  # below its group only through what that viewer can see: the groups under a
+  # direct sub-group (by its id or name), or under a group right below one (by
+  # its id), as a site's articles stand in a section of its `.site`.
   defp run("list_subgroups", params, socket) do
     %{group: group, current_profile: profile} = socket.assigns
 
@@ -873,8 +876,9 @@ defmodule PotokIdeWeb.GroupLive.Show.AppApi do
     end
   end
 
-  # Groups one level under the app's direct sub-groups (or under `under`) by a
-  # part of their name or text, as a site's search box: the cards only.
+  # Groups one level under the app's direct sub-groups (or under `under`, or
+  # under the sub-groups of `root`) by a part of their name or text, as a
+  # site's search box: the cards only.
   defp run("search_subgroups", params, socket) do
     %{group: group, current_profile: profile} = socket.assigns
 
@@ -904,7 +908,7 @@ defmodule PotokIdeWeb.GroupLive.Show.AppApi do
     %{group: group, current_profile: profile} = socket.assigns
 
     with id when is_integer(id) <- non_negative_integer(params["id"]),
-         %Group{} = found <- Social.get_visible_child_or_grandchild_group(group, profile, id),
+         %Group{} = found <- Social.get_visible_descendant_group(group, profile, id),
          false <- found.id in Social.app_file_group_ids(group) do
       [payload] = subgroup_payloads([found], profile, params["brief"] == true)
       {%{ok: true, group: Map.put(payload, :parent_id, found.parent_id)}, socket}
@@ -913,8 +917,8 @@ defmodule PotokIdeWeb.GroupLive.Show.AppApi do
     end
   end
 
-  # An app sends its viewer no further than its parent and the two levels below
-  # it, and only to what that viewer can see; to its own group only for its
+  # An app sends its viewer no further than its parent and the three levels
+  # below it, and only to what that viewer can see; to its own group only for its
   # settings or its templates, as its chat and description are where it runs.
   defp run("open_group", params, socket) do
     %{group: group, current_profile: profile} = socket.assigns
@@ -949,7 +953,7 @@ defmodule PotokIdeWeb.GroupLive.Show.AppApi do
     %{group: group, current_profile: profile} = socket.assigns
 
     with id when is_integer(id) <- non_negative_integer(params["id"]),
-         %Group{} = target <- Social.get_visible_child_or_grandchild_group(group, profile, id),
+         %Group{} = target <- Social.get_visible_descendant_group(group, profile, id),
          {:ok, socket} <- take_write_token(socket) do
       case Social.toggle_group_reaction(profile, target, params["emoji"]) do
         {:ok, reactions} ->
@@ -1256,14 +1260,17 @@ defmodule PotokIdeWeb.GroupLive.Show.AppApi do
 
   # What a group below goes to guests and outsiders with follows the app's
   # group, also when that changed after the group was made: one write for all
-  # the groups the app keeps that its editor may change.
-  defp run("apply_access_to_children", _params, socket) do
+  # the groups the app keeps that its editor may change. With `root`, the
+  # direct sub-group the app keeps them in (a site's `.site`), that group and
+  # the groups below it instead.
+  defp run("apply_access_to_children", params, socket) do
     %{group: group, current_profile: profile} = socket.assigns
 
     with :ok <- require_child_manager(socket),
+         {:ok, base, opts} <- access_base(params, socket),
          {:ok, socket} <- take_write_token(socket) do
       %{updated: updated, skipped: skipped} =
-        Social.align_children_access(profile, group, access_flags(group))
+        Social.align_children_access(profile, base, access_flags(group), opts)
 
       {%{ok: true, updated: updated, skipped: skipped}, socket}
     else
@@ -1285,8 +1292,8 @@ defmodule PotokIdeWeb.GroupLive.Show.AppApi do
     end
   end
 
-  # A group the app keeps under one of its direct sub-groups goes under
-  # another of them (`to`): a site's article to another section.
+  # A group the app keeps under one of its sub-groups goes under another
+  # with the same parent (`to`): a site's article to another section.
   defp run("move_child", params, socket) do
     profile = socket.assigns.current_profile
 
@@ -1651,7 +1658,7 @@ defmodule PotokIdeWeb.GroupLive.Show.AppApi do
   end
 
   defp share_target(group, profile, id, true),
-    do: Social.get_visible_child_or_grandchild_group(group, profile, id)
+    do: Social.get_visible_descendant_group(group, profile, id)
 
   defp share_target(group, profile, id, false), do: reachable_group(group, profile, id)
 
@@ -1670,7 +1677,7 @@ defmodule PotokIdeWeb.GroupLive.Show.AppApi do
     do: Social.get_visible_group(profile, id)
 
   defp reachable_group(group, profile, id),
-    do: Social.get_visible_child_or_grandchild_group(group, profile, id)
+    do: Social.get_visible_descendant_group(group, profile, id)
 
   defp require_child_manager(socket) do
     if manages_children?(socket.assigns.access) do
@@ -1807,29 +1814,71 @@ defmodule PotokIdeWeb.GroupLive.Show.AppApi do
   end
 
   # Where the calls that keep groups below act: the app's own group, or with
-  # `under` one of its direct sub-groups, as a site writes its articles into
-  # its sections. Never a sub-group that is an app or keeps the app's files:
-  # those belong to code and to Potok.
+  # `under` a group one or two levels below it, as a site writes its sections
+  # into its `.site` and its articles into a section there. `under` is the
+  # group's id, or the name of a direct sub-group (`".site"`), the oldest the
+  # viewer sees. Never a sub-group that is an app or keeps the app's files,
+  # nor one under such a group: those belong to code and to Potok.
   defp children_parent(%{"under" => under}, socket) when not is_nil(under) do
     %{group: group, current_profile: profile} = socket.assigns
 
-    with id when is_integer(id) <- non_negative_integer(under),
-         %Group{uses_api: false} = section <- Social.get_visible_child_group(group, profile, id),
-         false <- section.id in Social.app_file_group_ids(group) do
-      {:ok, section}
-    else
-      _not_found -> {:error, error("not_found", nil)}
+    case section_group(group, profile, under, :one_or_two) do
+      %Group{} = section -> {:ok, section}
+      nil -> {:error, error("not_found", nil)}
     end
   end
 
   defp children_parent(_params, socket), do: {:ok, socket.assigns.group}
 
-  # The direct sub-group `listSubgroups` reads under: by its id, which stays
-  # when it is renamed, or by its name.
+  # A group an app keeps groups in: by name, a direct sub-group; by id, a
+  # direct sub-group or (`:one_or_two`) a group under one
+  # (`Social.get_visible_section_group/3`). Neither an app nor one of the
+  # app's file groups.
+  defp section_group(group, profile, name, _depth) when is_binary(name) do
+    with %Group{uses_api: false} = found <-
+           Social.get_visible_child_group_by_name(group, profile, name),
+         false <- found.id in Social.app_file_group_ids(group) do
+      found
+    else
+      _not_found -> nil
+    end
+  end
+
+  defp section_group(group, profile, id, :one_or_two) when is_integer(id) and id >= 0,
+    do: Social.get_visible_section_group(group, profile, id)
+
+  defp section_group(group, profile, id, :one) when is_integer(id) and id >= 0 do
+    with %Group{uses_api: false} = found <- Social.get_visible_child_group(group, profile, id),
+         false <- found.id in Social.app_file_group_ids(group) do
+      found
+    else
+      _not_found -> nil
+    end
+  end
+
+  defp section_group(_group, _profile, _other, _depth), do: nil
+
+  # The group `apply_access_to_children` aligns below: the app's own, or with
+  # `root` the direct sub-group it keeps its groups in, which it aligns too.
+  defp access_base(%{"root" => root}, socket) when not is_nil(root) do
+    %{group: group, current_profile: profile} = socket.assigns
+
+    case section_group(group, profile, root, :one) do
+      %Group{} = base -> {:ok, base, with_self: true}
+      nil -> {:error, error("not_found", nil)}
+    end
+  end
+
+  defp access_base(_params, socket), do: {:ok, socket.assigns.group, []}
+
+  # The group `listSubgroups` reads under: a direct sub-group by its id, which
+  # stays when it is renamed, or by its name, or a group right under one by
+  # its id.
   defp subgroups_parent(group, profile, params) do
     case {non_negative_integer(params["id"]), params["name"]} do
       {id, _name} when is_integer(id) ->
-        Social.get_visible_child_group(group, profile, id)
+        Social.get_visible_child_group(group, profile, id) ||
+          Social.get_visible_grandchild_group(group, profile, id)
 
       {nil, name} when is_binary(name) ->
         Social.get_visible_child_group_by_name(group, profile, name)
@@ -1914,17 +1963,20 @@ defmodule PotokIdeWeb.GroupLive.Show.AppApi do
     }
   end
 
-  # Where `search_subgroups` looks: one direct sub-group (`under`), or all of
-  # them but apps and the app's file groups.
-  defp search_parents(%{"under" => under}, socket) when not is_nil(under) do
+  # Where `search_subgroups` looks: one group the app keeps groups in
+  # (`under`, as in `children_parent/2`), the sub-groups of the direct
+  # sub-group `root` (a site's sections in its `.site`), or all the app's
+  # direct sub-groups but apps and its file groups.
+  defp search_parents(%{"under" => under} = params, socket) when not is_nil(under) do
+    with {:ok, section} <- children_parent(params, socket), do: {:ok, [section.id]}
+  end
+
+  defp search_parents(%{"root" => root}, socket) when not is_nil(root) do
     %{group: group, current_profile: profile} = socket.assigns
 
-    with id when is_integer(id) <- non_negative_integer(under),
-         %Group{uses_api: false} = section <- Social.get_visible_child_group(group, profile, id),
-         false <- section.id in Social.app_file_group_ids(group) do
-      {:ok, [section.id]}
-    else
-      _not_found -> {:error, error("not_found", nil)}
+    case section_group(group, profile, root, :one) do
+      %Group{} = base -> {:ok, Social.visible_section_ids(base, profile)}
+      nil -> {:error, error("not_found", nil)}
     end
   end
 

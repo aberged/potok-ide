@@ -1633,18 +1633,24 @@ defmodule PotokIde.Social do
   Gives the groups an app keeps below `group` the `flags` it passes
   (`"has_public_chat"`, `"description_for_guests"`) where they differ: its
   direct sub-groups but apps and its file groups, and the groups right under
-  those, as a site keeps sections and their articles. Each goes through
-  `update_group/3`, so one that `editor` may not edit is skipped. Returns
-  `%{updated: count, skipped: count}`.
+  those, as a site keeps sections and their articles. With `with_self: true`
+  `group` itself too, when it is the sub-group the app keeps them in (a
+  site's `.site`). Each goes through `update_group/3`, so one that `editor`
+  may not edit is skipped. Returns `%{updated: count, skipped: count}`.
   """
-  def align_children_access(%Profile{} = editor, %Group{} = group, flags) when is_map(flags) do
+  def align_children_access(%Profile{} = editor, %Group{} = group, flags, opts \\ [])
+      when is_map(flags) do
     section_ids = visible_section_ids(group, editor)
+    self_ids = if Keyword.get(opts, :with_self, false), do: [group.id], else: []
 
     has_public_chat = Map.fetch!(flags, "has_public_chat")
     for_guests = Map.fetch!(flags, "description_for_guests")
 
     visible_plain_groups(editor)
-    |> where([g], g.id in ^section_ids or g.parent_id in ^section_ids)
+    |> where(
+      [g],
+      g.id in ^section_ids or g.parent_id in ^section_ids or g.id in ^self_ids
+    )
     |> where(
       [g],
       g.has_public_chat != ^has_public_chat or g.description_for_guests != ^for_guests
@@ -6752,14 +6758,63 @@ defmodule PotokIde.Social do
 
   @doc """
   The group `id` an app of `group` reaches for the profile: one of its direct
-  sub-groups or a group under one, both seen by the profile. A nil profile is
-  a guest, who sees public groups only, so the group in between must be
-  public too.
+  sub-groups or a group up to two levels under one (a site's article in a
+  section of its `.site`), each group on the way seen by the profile. A nil
+  profile is a guest, who sees public groups only, so the groups in between
+  must be public too.
   """
-  def get_visible_child_or_grandchild_group(%Group{} = group, profile, id)
+  def get_visible_descendant_group(%Group{} = group, profile, id)
       when is_viewer(profile) and is_integer(id) do
-    get_visible_child_group(group, profile, id) ||
-      get_visible_grandchild_group(group, profile, id)
+    visible = visible_plain_groups(profile)
+
+    with %Group{} = found <- Repo.one(where(visible, [g], g.id == ^id)),
+         true <- reaches_up_to?(visible, group.id, found.parent_id, 2) do
+      found
+    else
+      _not_reached -> nil
+    end
+  end
+
+  # Whether `parent_id` is `top_id`, or a group in `visible` whose parent is,
+  # going at most `hops` groups further up. Primary keys only.
+  defp reaches_up_to?(_visible, top_id, top_id, _hops), do: true
+  defp reaches_up_to?(_visible, _top_id, nil, _hops), do: false
+  defp reaches_up_to?(_visible, _top_id, _parent_id, 0), do: false
+
+  defp reaches_up_to?(visible, top_id, parent_id, hops) do
+    case Repo.one(from(g in visible, where: g.id == ^parent_id, select: {g.parent_id})) do
+      {next_id} -> reaches_up_to?(visible, top_id, next_id, hops - 1)
+      nil -> false
+    end
+  end
+
+  @doc """
+  The group `id` one or two levels below `group` the profile can see, as a
+  site's section is in its `.site`: a direct sub-group, or a group under one
+  that is itself neither an app nor one of `group`'s file groups. Never an
+  app. Where an app's calls that keep groups act (`AppApi`, `under`).
+  """
+  def get_visible_section_group(%Group{} = group, profile, id)
+      when is_viewer(profile) and is_integer(id) do
+    file_ids = app_file_group_ids(group)
+
+    case get_visible_child_group(group, profile, id) do
+      %Group{uses_api: false} = child ->
+        if child.id in file_ids, do: nil, else: child
+
+      %Group{} ->
+        nil
+
+      nil ->
+        with %Group{uses_api: false} = found <- get_visible_grandchild_group(group, profile, id),
+             %Group{uses_api: false} = middle <-
+               get_visible_child_group(group, profile, found.parent_id),
+             false <- middle.id in file_ids do
+          found
+        else
+          _not_reached -> nil
+        end
+    end
   end
 
   # Groups the profile can see, the rule of `visible_children_sql/1`, without

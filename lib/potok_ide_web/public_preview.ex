@@ -218,15 +218,15 @@ defmodule PotokIdeWeb.PublicPreview do
   @doc """
   The group of an app and the group a link into it names (`?at=`), as
   `{app, item}`: both seen by guests, the item one of the app's sub-groups or
-  a group under one, as an app reaches them
-  (`Social.get_visible_child_or_grandchild_group/3`). nil for anything else,
-  so a link cannot put the app's mark on another group.
+  a group up to two levels under one, as an app reaches them
+  (`Social.get_visible_descendant_group/3`). nil for anything else, so a
+  link cannot put the app's mark on another group.
   """
   def linked_groups(app_id, item_id) do
     with app_id when is_integer(app_id) <- parse_id(app_id),
          item_id when is_integer(item_id) <- parse_id(item_id),
          %Group{} = app <- Social.get_public_group(app_id),
-         %Group{} = item <- Social.get_visible_child_or_grandchild_group(app, nil, item_id),
+         %Group{} = item <- Social.get_visible_descendant_group(app, nil, item_id),
          true <- Group.guest_preview?(item) do
       {app, item}
     else

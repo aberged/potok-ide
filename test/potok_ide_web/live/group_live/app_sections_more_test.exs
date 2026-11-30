@@ -33,6 +33,12 @@ defmodule PotokIdeWeb.GroupLive.AppSectionsMoreTest do
 
     add_member!(owner, site, member)
 
+    group!(owner, site, ".site", %{
+      "is_public" => true,
+      "inherits_members" => true,
+      "description_for_guests" => true
+    })
+
     view = open_app(build_conn(), owner_account, site)
     news = section!(view, "Vesti")
     sport = section!(view, "Sport")
@@ -76,9 +82,11 @@ defmodule PotokIdeWeb.GroupLive.AppSectionsMoreTest do
     reply
   end
 
+  # In the site's `.site`, as the Sajt app makes them.
   defp section!(view, name) do
     assert %{ok: true, group: section} =
              call(view, "create_child", %{
+               "under" => ".site",
                "name" => name,
                "is_public" => true,
                "inherits_members" => true,
@@ -111,6 +119,9 @@ defmodule PotokIdeWeb.GroupLive.AppSectionsMoreTest do
 
   defp names(%{groups: groups}), do: groups |> Enum.map(& &1.name) |> Enum.sort()
 
+  # A search of the whole site: the sections of its `.site`.
+  defp search(view, q), do: call(view, "search_subgroups", %{"q" => q, "root" => ".site"})
+
   describe "search" do
     setup ctx do
       article!(
@@ -125,23 +136,27 @@ defmodule PotokIdeWeb.GroupLive.AppSectionsMoreTest do
     end
 
     test "finds articles by their name or text, without minding case or diacritics", ctx do
-      assert ["Proleće u Topoliku"] =
-               names(call(ctx.view, "search_subgroups", %{"q" => "ciscenje"}))
+      assert ["Proleće u Topoliku"] = names(search(ctx.view, "ciscenje"))
+      assert ["Proleće u Topoliku"] = names(search(ctx.view, "OBALE reke"))
+      assert ["Turnir u fudbalu"] = names(search(ctx.view, "turnir"))
 
-      assert ["Proleće u Topoliku"] =
-               names(call(ctx.view, "search_subgroups", %{"q" => "OBALE reke"}))
-
-      assert ["Turnir u fudbalu"] = names(call(ctx.view, "search_subgroups", %{"q" => "turnir"}))
-
-      assert %{groups: [found]} = call(ctx.view, "search_subgroups", %{"q" => "obale"})
+      assert %{groups: [found]} = search(ctx.view, "obale")
       assert found.summary =~ "obale"
       assert found.description_html == nil
     end
 
+    test "without `root` looks one level under the app's own sub-groups only", ctx do
+      assert [] = names(call(ctx.view, "search_subgroups", %{"q" => "turnir"}))
+      assert ["Sport"] = names(call(ctx.view, "search_subgroups", %{"q" => "sport"}))
+
+      assert %{ok: false, error: "not_found"} =
+               call(ctx.view, "search_subgroups", %{"q" => "turnir", "root" => ".nema"})
+    end
+
     test "reads no markers or tags as text", ctx do
-      assert [] = names(call(ctx.view, "search_subgroups", %{"q" => "potok-site"}))
-      assert [] = names(call(ctx.view, "search_subgroups", %{"q" => "strong"}))
-      assert [] = names(call(ctx.view, "search_subgroups", %{"q" => "   "}))
+      assert [] = names(search(ctx.view, "potok-site"))
+      assert [] = names(search(ctx.view, "strong"))
+      assert [] = names(search(ctx.view, "   "))
     end
 
     test "looks in one section with `under`", ctx do
@@ -173,7 +188,7 @@ defmodule PotokIdeWeb.GroupLive.AppSectionsMoreTest do
 
       render_hook(guest, "app_api", %{
         "method" => "search_subgroups",
-        "params" => %{"q" => "sastanak"},
+        "params" => %{"q" => "sastanak", "root" => ".site"},
         "app_id" => ""
       })
 
@@ -181,7 +196,7 @@ defmodule PotokIdeWeb.GroupLive.AppSectionsMoreTest do
 
       render_hook(guest, "app_api", %{
         "method" => "search_subgroups",
-        "params" => %{"q" => "prijavljene"},
+        "params" => %{"q" => "prijavljene", "root" => ".site"},
         "app_id" => ""
       })
 
