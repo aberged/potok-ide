@@ -226,6 +226,67 @@ defmodule PotokIde.Social.GroupKindChangeTest do
     end
   end
 
+  describe "a site" do
+    test "a group that becomes a site gets its .site, as an MZ group did", ctx do
+      chat = create(ctx, "chat")
+
+      assert {:ok, %{group: site, feed: nil, site: %Group{} = dot_site, plan: plan}} =
+               change(ctx, chat, "site")
+
+      assert plan.site == :create
+      assert site.uses_api
+      assert dot_site.name == ".site"
+      assert dot_site.parent_id == site.id
+      assert dot_site.home_page == :subgroups
+      refute dot_site.uses_api
+    end
+
+    test "a site that becomes a chat keeps its .site, and takes it back later", ctx do
+      site = create(ctx, "site")
+      [dot_site] = Repo.all(from(g in Group, where: g.parent_id == ^site.id))
+
+      assert {:ok, %{group: chat, plan: plan}} = change(ctx, site, "chat")
+      assert plan.leaves_site
+      assert Repo.get(Group, dot_site.id)
+
+      assert {:ok, %{site: nil, plan: %{site: :reuse}}} = change(ctx, chat, "site")
+      assert Repo.aggregate(from(g in Group, where: g.parent_id == ^site.id), :count) == 1
+    end
+
+    test "its .site has no kind to change", ctx do
+      site = create(ctx, "site")
+      dot_site = Repo.one!(from(g in Group, where: g.parent_id == ^site.id))
+
+      assert {:error, :kind_not_here} = change(ctx, dot_site, "chat")
+    end
+
+    test "one who may not make sub-groups gets no site" do
+      facts = %{
+        parent: %Group{id: 1, is_root: false},
+        alt_names: [],
+        max_alts: 20,
+        feed_child?: false,
+        site_child?: false,
+        file_group?: false,
+        feed_part?: false,
+        site_part?: false,
+        can_create_subgroups?: false,
+        picture: nil
+      }
+
+      assert {:error, :site_not_permitted} =
+               GroupPresets.change_plan(%Group{preset: :chat}, "site", facts, "x")
+
+      assert {:ok, %{site: :reuse}} =
+               GroupPresets.change_plan(
+                 %Group{preset: :chat},
+                 "site",
+                 %{facts | site_child?: true},
+                 "x"
+               )
+    end
+  end
+
   describe "what stands in the way" do
     test "the same kind again", ctx do
       chat = create(ctx, "chat")

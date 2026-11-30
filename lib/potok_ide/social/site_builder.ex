@@ -21,6 +21,7 @@ defmodule PotokIde.Social.SiteBuilder do
     Group,
     Profile,
     ScheduledPublications,
+    SiteContent,
     SiteDoc
   }
 
@@ -42,21 +43,26 @@ defmodule PotokIde.Social.SiteBuilder do
   def profile(email, username), do: AreaImport.profile(email, username, false)
 
   @doc """
-  The sections `names` (`[key: name]`) as direct children of `site` that only
-  editors add groups to, public and open to guests: `{:ok, %{key => group}}`.
+  The sections `names` (`[key: name]`) in the `.site` of `site`
+  (`SiteContent.ensure_group/2`), which only editors add groups to, public
+  and open to guests: `{:ok, %{key => group}}`.
   """
   def sections(%Profile{} = profile, %Group{} = site, names) do
-    Enum.reduce_while(names, {:ok, %{}}, fn {key, name}, {:ok, sections} ->
-      case Social.create_editors_only_group(profile, site, %{
-             "name" => name,
-             "is_public" => true,
-             "inherits_members" => true,
-             "description_for_guests" => true
-           }) do
-        {:ok, section} -> {:cont, {:ok, Map.put(sections, key, section)}}
-        {:error, reason} -> {:halt, {:error, {:section, name, reason}}}
-      end
-    end)
+    with {:ok, dot_site} <- SiteContent.ensure_group(profile, site) do
+      Enum.reduce_while(names, {:ok, %{}}, fn {key, name}, {:ok, sections} ->
+        case Social.create_editors_only_group(profile, dot_site, %{
+               "name" => name,
+               "is_public" => true,
+               "inherits_members" => true,
+               "description_for_guests" => true
+             }) do
+          {:ok, section} -> {:cont, {:ok, Map.put(sections, key, section)}}
+          {:error, reason} -> {:halt, {:error, {:section, name, reason}}}
+        end
+      end)
+    else
+      {:error, reason} -> {:error, {:site_group, reason}}
+    end
   end
 
   @doc "Saves the app's config of `site` over `revision` (nil for the first)."

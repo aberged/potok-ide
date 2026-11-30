@@ -486,7 +486,7 @@ defmodule PotokIde.Social.SiteExample do
             "Glas Potoka ne postoji, kao ni mesto Potok: ovo je primer sajta napravljenog aplikacijom <strong>Sajt</strong> u Potoku. Ljudi, mesta, vesti i rezultati su izmišljeni, a slike su nacrtane."
           ),
           p(
-            "Sajt je grupa u aplikaciji Potok. Rubrike su njene podgrupe, a svaki članak je podgrupa rubrike, sa svojim razgovorom, reakcijama i karticom linka."
+            "Sajt je grupa u aplikaciji Potok. Rubrike su u njenoj podgrupi .site, a svaki članak je podgrupa rubrike, sa svojim razgovorom, reakcijama i karticom linka."
           ),
           h(2, "Šta ovde možeš da vidiš"),
           ul([

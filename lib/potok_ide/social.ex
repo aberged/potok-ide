@@ -653,7 +653,8 @@ defmodule PotokIde.Social do
   @doc """
   Creates a group from a preset of `GroupPresets` with all that goes with it,
   or nothing at all. `choices` are what the viewer picked. Returns the group
-  and, for a feed, the `.feed` below it, which is where its author writes.
+  and, for a feed, the `.feed` below it, which is where its author writes,
+  and for a site the `.site` its sections go into.
 
   Nobody hears of a group before it all stands, so the news goes out last.
 
@@ -694,26 +695,32 @@ defmodule PotokIde.Social do
                [],
                GroupPresets.preset(preset)
              ),
-           {:ok, feed, feed_created} <- insert_preset_feed(creator, group, preset) do
+           {:ok, part, part_created} <- insert_preset_part(creator, group, preset) do
         # An import (`opts[:processes]` false) starts none.
         started =
           if Keyword.get(opts, :processes, true),
             do: Engine.start_on_subgroup(group, parent, creator),
             else: []
 
-        {group, feed, created ++ feed_created, started}
+        {group, part, created ++ part_created, started}
       else
         {:error, reason} -> Repo.rollback(reason)
       end
     end)
     |> case do
-      {:ok, {group, feed, created, started}} ->
+      {:ok, {group, part, created, started}} ->
         Enum.each(created, fn {parent, group, changes} ->
           broadcast_group_created(creator, parent, group, changes)
         end)
 
         if started != [], do: PotokIde.Processes.Scheduler.nudge()
-        {:ok, %{group: group, feed: feed}}
+
+        {:ok,
+         %{
+           group: group,
+           feed: if(preset == "feed", do: part),
+           site: if(preset == "site", do: part)
+         }}
 
       {:error, reason} ->
         {:error, reason}
@@ -917,7 +924,9 @@ defmodule PotokIde.Social do
     made |> Enum.flat_map(&elem(&1, 1)) |> broadcast_inheritance_changes()
   end
 
-  defp insert_preset_feed(%Profile{} = creator, %Group{} = group, "feed") do
+  # The sub-group a kind comes with: a feed's `.feed`, where only editors add
+  # posts, and a site's `.site`, which uses the site's manifest as it is.
+  defp insert_preset_part(%Profile{} = creator, %Group{} = group, "feed") do
     insert_preset_group(
       creator,
       group,
@@ -926,7 +935,46 @@ defmodule PotokIde.Social do
     )
   end
 
-  defp insert_preset_feed(_creator, _group, _preset), do: {:ok, nil, []}
+  defp insert_preset_part(%Profile{} = creator, %Group{} = group, "site"),
+    do: insert_preset_group(creator, group, GroupPresets.site_attrs(group), [])
+
+  defp insert_preset_part(_creator, _group, _preset), do: {:ok, nil, []}
+
+  @doc """
+  The `.site` of the site `site`, the oldest of that name, whoever sees it:
+  where its sections are (`PotokIde.Social.SiteContent`). Nil when it has none.
+  """
+  def get_site_group(%Group{} = site) do
+    case named_child_id(site, GroupPresets.site_group_name()) do
+      nil -> nil
+      id -> Repo.get(Group, id)
+    end
+  end
+
+  @doc """
+  Makes the `.site` of `site` as the kind does (`GroupPresets.site_attrs/1`),
+  in `profile`'s name, who must be able to make a sub-group there:
+  `{:ok, group}` or `{:error, reason}` as `create_group/3`.
+  """
+  def create_site_group(%Profile{} = profile, %Group{} = site) do
+    History.transaction([actor: profile], fn ->
+      case insert_preset_part(profile, site, "site") do
+        {:ok, group, created} -> {group, created}
+        {:error, reason} -> Repo.rollback(reason)
+      end
+    end)
+    |> case do
+      {:ok, {group, created}} ->
+        Enum.each(created, fn {parent, group, changes} ->
+          broadcast_group_created(profile, parent, group, changes)
+        end)
+
+        {:ok, group}
+
+      {:error, reason} ->
+        {:error, reason}
+    end
+  end
 
   # `preset` is the one the group is made from, nil for what comes with it.
   defp insert_preset_group(%Profile{} = creator, %Group{} = parent, attrs, taken, preset \\ nil) do
@@ -1316,6 +1364,7 @@ defmodule PotokIde.Social do
   def group_kind_facts(%Profile{} = editor, %Group{} = group) do
     parent = group.parent_id && Repo.get(Group, group.parent_id)
     feed_name = GroupPresets.feed_group_name()
+    site_name = GroupPresets.site_group_name()
 
     %{
       parent: parent,
@@ -1328,8 +1377,10 @@ defmodule PotokIde.Social do
         ),
       max_alts: max_alt_descriptions(),
       feed_child?: feed_child_id(group) != nil,
+      site_child?: named_child_id(group, site_name) != nil,
       file_group?: parent != nil and app_file_group?(parent, group.id),
       feed_part?: parent != nil and parent.uses_api and group.name == feed_name,
+      site_part?: parent != nil and parent.uses_api and group.name == site_name,
       can_create_subgroups?:
         member_of_group?(editor, group) and Access.can?(editor, group, :create_subgroups),
       picture: load_picture(group).group_picture_url
@@ -1351,9 +1402,10 @@ defmodule PotokIde.Social do
   `GroupPresets.change_plan/4` says: what stood in its description goes to
   an alternative description for its editors, with everything its app kept
   (`AppScope.move/4`), and the kind's description, home page and picture
-  come in. A feed gets its `.feed`.
+  come in. A feed gets its `.feed`, a site its `.site`.
 
-  Returns `{:ok, %{group: group, plan: plan, parked: alt | nil, feed: group | nil}}`.
+  Returns `{:ok, %{group: group, plan: plan, parked: alt | nil, feed: group | nil,
+  site: group | nil}}`, `feed` and `site` only when they were made.
   """
   def change_group_preset(%Profile{} = editor, %Group{} = group, key, park_name)
       when is_binary(park_name) do
@@ -1388,22 +1440,13 @@ defmodule PotokIde.Social do
         # What stood there is its editors' alone from now on, as it was before too.
         if parked, do: History.close_description(updated, parked.visible_role_keys)
 
-        {feed, created} =
-          case plan.feed do
-            :create ->
-              case insert_preset_feed(editor, updated, "feed") do
-                {:ok, feed, created} -> {feed, created}
-                {:error, reason} -> Repo.rollback(reason)
-              end
+        {feed, feed_created} = kind_part(editor, updated, "feed", plan.feed)
+        {site, site_created} = kind_part(editor, updated, "site", Map.get(plan, :site))
 
-            _keep_or_reuse ->
-              {nil, []}
-          end
-
-        {updated, plan, parked, feed, created}
+        {updated, plan, parked, feed, site, feed_created ++ site_created}
       end)
       |> case do
-        {:ok, {updated, plan, parked, feed, created}} ->
+        {:ok, {updated, plan, parked, feed, site, created}} ->
           broadcast_group_updated(updated)
 
           if updated.parent_id,
@@ -1416,13 +1459,23 @@ defmodule PotokIde.Social do
             broadcast_group_created(editor, parent, group, changes)
           end)
 
-          {:ok, %{group: updated, plan: plan, parked: parked, feed: feed}}
+          {:ok, %{group: updated, plan: plan, parked: parked, feed: feed, site: site}}
 
         {:error, reason} ->
           {:error, reason}
       end
     end
   end
+
+  # The `.feed` or `.site` a new kind comes with, when the group has none yet.
+  defp kind_part(editor, group, preset, :create) do
+    case insert_preset_part(editor, group, preset) do
+      {:ok, part, created} -> {part, created}
+      {:error, reason} -> Repo.rollback(reason)
+    end
+  end
+
+  defp kind_part(_editor, _group, _preset, _keep_or_reuse), do: {nil, []}
 
   # The old default, text or app, as an alternative only its editors see, with
   # everything filed under the default description.
@@ -1593,11 +1646,14 @@ defmodule PotokIde.Social do
   end
 
   # The `.feed` Feed reads is the oldest one, whoever sees it.
-  defp feed_child_id(%Group{id: id}) do
+  defp feed_child_id(%Group{} = group), do: named_child_id(group, GroupPresets.feed_group_name())
+
+  # The oldest sub-group of `group` called exactly `name`, whoever sees it.
+  defp named_child_id(%Group{id: id}, name) do
     from(g in Group,
       where:
-        g.parent_id == ^id and g.name == ^GroupPresets.feed_group_name() and
-          is_nil(g.parent_value_id) and g.is_direct == false,
+        g.parent_id == ^id and g.name == ^name and is_nil(g.parent_value_id) and
+          g.is_direct == false,
       order_by: [asc: g.id],
       limit: 1,
       select: g.id
@@ -1688,6 +1744,39 @@ defmodule PotokIde.Social do
 
       target.parent_id != source.parent_id or target.uses_api or target.is_direct or
           not is_nil(target.parent_value_id) ->
+        {:error, :not_sibling}
+
+      not Access.can?(editor, group, :edit_group) or
+        not Access.can?(editor, source, :edit_group) or
+        not member_of_group?(editor, target) or
+          not Access.can?(editor, target, :create_subgroups) ->
+        {:error, :not_permitted}
+
+      true ->
+        move_group(editor, group, source, target)
+    end
+  end
+
+  @doc """
+  Moves `group` under `target`, a sibling of it: a site's section into the
+  `.site` beside it (`SiteContent.nest/1`). Only whom it inherits members and
+  roles from changes. `editor` must edit the group and its parent, and may
+  make groups in `target` as `create_group/3` asks. Never an app, a thread, a
+  conversation or one of the parent's app's file groups, on either side.
+
+  History tells of it in both parents (`history_sub_group_moved`).
+  """
+  def move_into_sibling(%Profile{} = editor, %Group{} = group, %Group{} = target) do
+    source = group.parent_id && Repo.get(Group, group.parent_id)
+
+    cond do
+      is_nil(source) or source.is_root or group.uses_api or group.is_direct or
+        not is_nil(group.parent_value_id) or group.id == target.id ->
+        {:error, :not_permitted}
+
+      target.parent_id != source.id or target.uses_api or target.is_direct or
+        not is_nil(target.parent_value_id) or app_file_group?(source, target.id) or
+          app_file_group?(source, group.id) ->
         {:error, :not_sibling}
 
       not Access.can?(editor, group, :edit_group) or

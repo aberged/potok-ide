@@ -2,11 +2,12 @@ defmodule PotokIde.Social.GroupPresetsTest do
   # The test of the failed second step locks the groups table with a trigger.
   use PotokIde.DataCase, async: false
 
+  import Ecto.Query, only: [from: 2]
   import PotokIde.EventsFixtures
 
   alias PotokIde.Repo
   alias PotokIde.Social
-  alias PotokIde.Social.{Access, Group, GroupPresets}
+  alias PotokIde.Social.{Access, Group, GroupManifest, GroupPresets}
 
   @feed_build "priv/apps/feed.html"
   @feed_creator_build "priv/apps/feed_creator.html"
@@ -119,11 +120,11 @@ defmodule PotokIde.Social.GroupPresetsTest do
       assert Social.list_child_groups(group) == []
     end
 
-    test "a site opens on its app, public under a public parent, and makes its sections later",
+    test "a site opens on its app, public under a public parent, with a `.site` for its sections",
          ctx do
       assert GroupPresets.defaults("site", ctx.parent)["is_public"]
 
-      assert {:ok, %{group: group, feed: nil}} =
+      assert {:ok, %{group: group, feed: nil, site: %Group{} = dot_site}} =
                create(ctx, "site", GroupPresets.defaults("site", ctx.parent))
 
       assert group.uses_api
@@ -135,7 +136,29 @@ defmodule PotokIde.Social.GroupPresetsTest do
       assert group.is_public
       refute group.description_for_guests
       assert GroupPresets.shown(group) == :site
-      assert Social.list_child_groups(group) == []
+      assert [%{id: id}] = Social.list_child_groups(group)
+      assert id == dot_site.id
+
+      # A plain folder, public with the site, that takes its members and uses
+      # its manifest as it is, so a role made in the site later counts there.
+      assert dot_site.name == ".site"
+      assert dot_site.parent_id == group.id
+      assert dot_site.home_page == :subgroups
+      refute dot_site.uses_api
+      assert dot_site.is_public
+      assert dot_site.inherits_members
+      assert is_nil(dot_site.preset)
+      refute Repo.exists?(from(m in GroupManifest, where: m.group_id == ^dot_site.id))
+      assert Social.member_of_group?(ctx.member, dot_site)
+
+      {:ok, _manifest} = Social.create_own_group_manifest(ctx.owner, group)
+      {:ok, role} = Social.create_group_role(ctx.owner, group, %{"name" => "urednik"})
+
+      {:ok, _role} =
+        Social.set_group_role_permission(ctx.owner, group, role.key, :edit_group, :allow)
+
+      {:ok, _} = Social.assign_group_member_role(ctx.owner, group, ctx.member.id, role.key)
+      assert Access.can?(ctx.member, Social.get_group!(dot_site.id), :edit_group)
 
       closed = group_with_members!(ctx.owner, [], %{"is_public" => false})
       refute GroupPresets.defaults("site", closed)["is_public"]

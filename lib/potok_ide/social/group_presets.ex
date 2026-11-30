@@ -30,12 +30,19 @@ defmodule PotokIde.Social.GroupPresets do
   # Feed finds its stories by this exact name: see `docs/feed-i-feedcreator.md`.
   @feed_group ".feed"
 
+  # The Sajt app keeps its sections in a sub-group of this exact name, and
+  # its articles and pages under them (`PotokIde.Social.SiteContent`).
+  @site_group ".site"
+
   @chosen_by_viewer ~w(name is_public inherits_members inherit_role_keys)
 
   def keys, do: @keys
 
   @doc "The exact name of the sub-group that holds a feed's posts."
   def feed_group_name, do: @feed_group
+
+  @doc "The exact name of the sub-group that holds a site's sections."
+  def site_group_name, do: @site_group
 
   @doc """
   The presets a new group under `parent` can start from. The root has its own
@@ -127,6 +134,25 @@ defmodule PotokIde.Social.GroupPresets do
   end
 
   @doc """
+  The attributes of the `.site` under the site `group`: a plain group that
+  opens on its sections, public when the site is, inheriting its members,
+  and going to guests and outsiders as the site does. It keeps no manifest
+  of its own, so a role made in the site later reaches it too.
+  """
+  def site_attrs(%Group{} = group) do
+    %{
+      "name" => @site_group,
+      "description" => "",
+      "description_format" => :markdown,
+      "home_page" => :subgroups,
+      "is_public" => group.is_public,
+      "inherits_members" => true,
+      "description_for_guests" => group.description_for_guests == true,
+      "has_public_chat" => group.has_public_chat == true
+    }
+  end
+
+  @doc """
   What makes a group of kind `preset` what it is: its description (an app's
   file for the presets with an app) and the page it opens on.
   """
@@ -140,8 +166,10 @@ defmodule PotokIde.Social.GroupPresets do
   - `:alt_names`, the lowercase names of its alternative descriptions, and
     `:max_alts`, how many it may have;
   - `:feed_child?`, whether it holds a `.feed`;
+  - `:site_child?`, whether it holds a `.site`;
   - `:file_group?`, whether an app of its parent keeps files in it;
   - `:feed_part?`, whether it is the `.feed` of a feed;
+  - `:site_part?`, whether it is the `.site` of a site;
   - `:can_create_subgroups?`, whether the editor may make a sub-group in it;
   - `:picture`, its picture as stored.
 
@@ -151,7 +179,8 @@ defmodule PotokIde.Social.GroupPresets do
   the group (`park`), with everything its app keeps: always an app, as the
   next one would read what it kept, and a text only when an app replaces it.
   "No kind" (nil) only drops the name of the kind. A feed gets its `.feed`,
-  the one it holds if any; a feed that becomes something else keeps it.
+  the one it holds if any; a feed that becomes something else keeps it. A
+  site gets its `.site` the same way.
 
   `park_name` names that alternative when the description had no name of its
   own. The page and `Social.change_group_preset/4` both read this, so what
@@ -179,6 +208,9 @@ defmodule PotokIde.Social.GroupPresets do
           plan.feed == :create and not facts.can_create_subgroups? ->
             {:error, :feed_not_permitted}
 
+          plan.site == :create and not facts.can_create_subgroups? ->
+            {:error, :site_not_permitted}
+
           true ->
             {:ok, plan}
         end
@@ -188,11 +220,12 @@ defmodule PotokIde.Social.GroupPresets do
   @doc """
   Whether `group` has a kind of its own to change: not the root, a direct
   conversation or a thread, and not a part of an app (the files an app keeps,
-  the `.feed` of a feed).
+  the `.feed` of a feed, the `.site` of a site).
   """
   def kind_here?(%Group{} = group, facts) do
     not (group.is_root or group.is_direct or not is_nil(group.parent_value_id) or
-           is_nil(facts.parent) or facts.file_group? or facts.feed_part?)
+           is_nil(facts.parent) or facts.file_group? or facts.feed_part? or
+           Map.get(facts, :site_part?, false))
   end
 
   @doc "Whether `group` could have a kind at all, by what it is (`kind_here?/2` asks more)."
@@ -212,9 +245,13 @@ defmodule PotokIde.Social.GroupPresets do
       home_page: key && kind_attrs(key)["home_page"],
       feed: if(key == "feed", do: if(facts.feed_child?, do: :reuse, else: :create)),
       leaves_feed: key != "feed" and group.preset == :feed and facts.feed_child?,
+      site: if(key == "site", do: if(site_child?(facts), do: :reuse, else: :create)),
+      leaves_site: key != "site" and group.preset == :site and site_child?(facts),
       picture: if(key && picture_follows?(group, facts.picture), do: :replace, else: :keep)
     }
   end
+
+  defp site_child?(facts), do: Map.get(facts, :site_child?, false)
 
   # The kind the group shows already. A group that lost its app (or got one)
   # since is not that kind any more, so picking it again sets it up again.
@@ -326,7 +363,8 @@ defmodule PotokIde.Social.GroupPresets do
 
   # The Sajt app keeps the site's look, menus and sections in its config, which
   # it saves as public on its editors' first visit, and makes its sections
-  # itself (`createChild` with `editorsOnly`): its articles are groups under them.
+  # itself (`createChild` with `editorsOnly`) in the `.site` that comes with the
+  # kind (`site_attrs/1`): its articles are groups under them.
   defp kind_attrs_of("site") do
     %{
       "description" => app("sajt.html"),

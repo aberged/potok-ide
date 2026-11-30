@@ -61,7 +61,7 @@ defmodule PotokIdeWeb.GroupLive.Show.KindMenu do
   def error_message(:kind_not_here),
     do:
       gettext(
-        "This group belongs to an app (it keeps its files, or holds a feed's posts), so its kind stays."
+        "This group belongs to an app (it keeps its files, a feed's posts or a site's sections), so its kind stays."
       )
 
   def error_message(:same_kind), do: gettext("The group is already of this kind.")
@@ -78,6 +78,13 @@ defmodule PotokIdeWeb.GroupLive.Show.KindMenu do
       gettext(
         "A feed needs a sub-group %{name} for its posts, and you may not create sub-groups here.",
         name: GroupPresets.feed_group_name()
+      )
+
+  def error_message(:site_not_permitted),
+    do:
+      gettext(
+        "A site needs a sub-group %{name} for its sections, and you may not create sub-groups here.",
+        name: GroupPresets.site_group_name()
       )
 
   def error_message(_reason), do: gettext("Could not change the kind.")
@@ -305,7 +312,8 @@ defmodule PotokIdeWeb.GroupLive.Show.KindMenu do
   # What changes, then what stays, each a line with an icon.
   defp lines(%Group{} = group, tile, plan) do
     [
-      plan.key && plan.feed != :reuse && {"hero-sparkles", Map.get(tile, :summary)},
+      plan.key && plan.feed != :reuse && Map.get(plan, :site) != :reuse &&
+        {"hero-sparkles", Map.get(tile, :summary)},
       plan.key == nil &&
         {"hero-tag",
          gettext("The group no longer carries a kind. Its description, app and home page stay.")},
@@ -314,6 +322,12 @@ defmodule PotokIdeWeb.GroupLive.Show.KindMenu do
          gettext(
            "It opens on the Feed app again and takes back the sub-group %{name} it holds, with its posts.",
            name: GroupPresets.feed_group_name()
+         )},
+      Map.get(plan, :site) == :reuse &&
+        {"hero-window",
+         gettext(
+           "It opens on the Site app again and takes back the sub-group %{name} it holds, with its sections.",
+           name: GroupPresets.site_group_name()
          )},
       plan.park && plan.park.kind == :text &&
         {"hero-document-duplicate",
@@ -328,6 +342,12 @@ defmodule PotokIdeWeb.GroupLive.Show.KindMenu do
          gettext(
            "The sub-group %{name} and its posts stay. Delete them yourself if you no longer need them.",
            name: GroupPresets.feed_group_name()
+         )},
+      Map.get(plan, :leaves_site) &&
+        {"hero-window",
+         gettext(
+           "The sub-group %{name} and its sections stay. Delete them yourself if you no longer need them.",
+           name: GroupPresets.site_group_name()
          )},
       plan.picture == :replace && {"hero-photo", gettext("It gets the picture of its new kind.")},
       plan.park && plan.park.kind == :app && group.description_for_guests &&

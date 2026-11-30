@@ -48,6 +48,11 @@ defmodule PotokIde.Social.SiteExampleTest do
   defp children(%Group{id: id}),
     do: Repo.all(from(g in Group, where: g.parent_id == ^id, order_by: g.id))
 
+  # The sections, in the site's `.site`.
+  defp sections(site), do: site |> Social.get_site_group() |> children()
+
+  defp descendants(group), do: group |> children() |> Enum.flat_map(&[&1 | descendants(&1)])
+
   defp split(description) do
     ["<!--potok-site " <> marker, rest] = String.split(description, "-->\n", parts: 2)
     html = String.replace(rest, ~r/^<meta name="description" content="[^"]*">/, "")
@@ -66,9 +71,12 @@ defmodule PotokIde.Social.SiteExampleTest do
     assert report.url =~ "/groups/#{site.id}"
   end
 
-  test "four sections where only editors add groups, open to guests", %{site: site} do
+  test "four sections in its .site where only editors add groups, open to guests",
+       %{site: site} do
     files = site |> AppData.get_config(nil) |> AppFiles.groups() |> Map.values()
-    sections = site |> children() |> Enum.reject(&(&1.id in files))
+    assert [dot_site] = site |> children() |> Enum.reject(&(&1.id in files))
+    assert dot_site.name == ".site" and dot_site.is_public
+    sections = children(dot_site)
 
     assert Enum.map(sections, & &1.name) == ["Stranice", "Vesti", "Kultura", "Sport"]
 
@@ -82,7 +90,7 @@ defmodule PotokIde.Social.SiteExampleTest do
        %{site: site, report: report} do
     items =
       site
-      |> children()
+      |> sections()
       |> Enum.flat_map(&children/1)
 
     assert length(items) == report.articles
@@ -128,7 +136,7 @@ defmodule PotokIde.Social.SiteExampleTest do
 
     srcs =
       site
-      |> children()
+      |> sections()
       |> Enum.flat_map(&children/1)
       |> Enum.flat_map(fn item ->
         Regex.scan(~r/<img src="([^"]+)"/, item.description, capture: :all_but_first)
@@ -148,7 +156,7 @@ defmodule PotokIde.Social.SiteExampleTest do
 
     # Covers are the articles' own pictures.
     assert site
-           |> children()
+           |> sections()
            |> Enum.flat_map(&children/1)
            |> Enum.filter(&(&1.name == "Nova rasveta u Ulici lipa"))
            |> Enum.map(
@@ -163,7 +171,7 @@ defmodule PotokIde.Social.SiteExampleTest do
 
     ids =
       site
-      |> children()
+      |> sections()
       |> Enum.flat_map(&[&1 | children(&1)])
       |> MapSet.new(& &1.id)
 
@@ -196,7 +204,7 @@ defmodule PotokIde.Social.SiteExampleTest do
 
   test "remove/1 takes the whole site away, and nothing else", %{profile: profile, site: site} do
     other = group_with_members!(profile, [])
-    ids = site |> children() |> Enum.flat_map(&[&1.id | Enum.map(children(&1), fn c -> c.id end)])
+    ids = site |> descendants() |> Enum.map(& &1.id)
 
     assert {:ok, deleted, 0} = SiteExample.remove(site.id)
     assert deleted == length(ids) + 1

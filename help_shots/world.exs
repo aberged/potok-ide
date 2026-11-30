@@ -592,9 +592,13 @@ defmodule HelpShots.World do
     members(luka, site, ~w(milica nikola) |> Enum.map(p))
     {:ok, site} = Social.update_group(luka, site, %{"description_for_guests" => true})
 
+    # Its sections are in the `.site` the kind brought, as the app makes them.
+    {:ok, dot_site} =
+      Social.update_group(luka, Social.get_site_group(site), %{"description_for_guests" => true})
+
     section = fn name ->
       {:ok, section} =
-        Social.create_editors_only_group(luka, site, %{
+        Social.create_editors_only_group(luka, dot_site, %{
           "name" => name,
           "is_public" => true,
           "inherits_members" => true,

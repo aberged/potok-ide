@@ -226,7 +226,8 @@ defmodule PotokIde.Social.SiteImport.MzDunavTest do
     {:ok, report} = MzDunav.create(ctx.group.id, ctx.account.email)
     site = Repo.get!(Group, report.site)
     config = AppData.get_config(site, nil).data
-    section = fn name -> Enum.find(children(site), &(&1.name == name)) end
+    dot_site = Enum.find(children(site), &(&1.name == ".site"))
+    section = fn name -> Enum.find(children(dot_site), &(&1.name == name)) end
     {report, site, config, section}
   end
 
@@ -241,7 +242,8 @@ defmodule PotokIde.Social.SiteImport.MzDunavTest do
     assert site.preset == :site and site.uses_api
     assert site.description_for_guests
     assert site.name == "Dunav"
-    names = Enum.map(children(site), & &1.name)
+    assert [dot_site] = Enum.filter(children(site), &(&1.name == ".site"))
+    names = Enum.map(children(dot_site), & &1.name)
     assert Enum.all?(~w(Novosti Sećanja Stranice), &(&1 in names))
 
     assert [parked] = Repo.all(from(d in GroupAltDescription, where: d.group_id == ^site.id))
@@ -430,7 +432,13 @@ defmodule PotokIde.Social.SiteImport.MzDunavTest do
 
     # Three sections, three articles, three pages.
     assert {:ok, 9, 0} = MzDunav.remove(site.id)
-    assert Enum.map(children(site), & &1.name) |> Enum.sort() == ["Files", "Private files"]
+
+    assert Enum.map(children(site), & &1.name) |> Enum.sort() == [
+             ".site",
+             "Files",
+             "Private files"
+           ]
+
     assert Repo.get!(Group, site.id).preset == :site
 
     assert {:ok, %{articles: 3}} = MzDunav.create(site.id, ctx.account.email)
