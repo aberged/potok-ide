@@ -101,7 +101,7 @@ msgid "Could not send invitation."
 msgstr ""
 
 #: lib/potok_ide_web/live/group_live/show/create_group_tab.ex:180
-#: lib/potok_ide_web/live/group_live/show/create_menu.ex:571
+#: lib/potok_ide_web/live/group_live/show/create_menu.ex:572
 #, elixir-autogen, elixir-format
 msgid "Create"
 msgstr ""
@@ -122,7 +122,7 @@ msgid "Create sub-group"
 msgstr ""
 
 #: lib/potok_ide_web/live/group_live/show/create_group_tab.ex:177
-#: lib/potok_ide_web/live/group_live/show/create_menu.ex:568
+#: lib/potok_ide_web/live/group_live/show/create_menu.ex:569
 #: lib/potok_ide_web/live/profile_live/components.ex:404
 #: lib/potok_ide_web/live/profile_live/new.ex:76
 #, elixir-autogen, elixir-format
@@ -135,7 +135,7 @@ msgid "Current profile:"
 msgstr ""
 
 #: lib/potok_ide_web/live/group_live/show.ex:3163
-#: lib/potok_ide_web/live/group_live/show.ex:7603
+#: lib/potok_ide_web/live/group_live/show.ex:7604
 #: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:1251
 #: lib/potok_ide_web/live/group_live/show/components.ex:1554
 #: lib/potok_ide_web/live/group_live/show/create_group_tab.ex:125
@@ -189,8 +189,8 @@ msgstr ""
 #: lib/potok_ide_web/components/layouts.ex:362
 #: lib/potok_ide_web/live/group_live/show.ex:403
 #: lib/potok_ide_web/live/group_live/show.ex:404
-#: lib/potok_ide_web/live/group_live/show.ex:7688
-#: lib/potok_ide_web/live/group_live/show.ex:7693
+#: lib/potok_ide_web/live/group_live/show.ex:7689
+#: lib/potok_ide_web/live/group_live/show.ex:7694
 #: lib/potok_ide_web/live/group_live/show/components.ex:717
 #: lib/potok_ide_web/live/profile_live/index.ex:154
 #, elixir-autogen, elixir-format
@@ -239,7 +239,7 @@ msgstr ""
 msgid "Invitation not found."
 msgstr "Invitation not found."
 
-#: lib/potok_ide_web/live/group_live/show.ex:6277
+#: lib/potok_ide_web/live/group_live/show.ex:6278
 #, elixir-autogen, elixir-format
 msgid "Invitation sent."
 msgstr ""
@@ -387,7 +387,7 @@ msgid "Members"
 msgstr ""
 
 #: lib/potok_ide_web/live/group_live/show/create_group_tab.ex:57
-#: lib/potok_ide_web/live/group_live/show/create_menu.ex:510
+#: lib/potok_ide_web/live/group_live/show/create_menu.ex:511
 #: lib/potok_ide_web/live/group_live/show/edit_group_tab.ex:240
 #: lib/potok_ide_web/live/group_live/show/edit_group_tab.ex:1022
 #: lib/potok_ide_web/live/group_live/show/history_words.ex:434
@@ -508,7 +508,7 @@ msgid "Sharing"
 msgstr ""
 
 #: lib/potok_ide_web/live/group_live/show.ex:696
-#: lib/potok_ide_web/live/group_live/show.ex:7605
+#: lib/potok_ide_web/live/group_live/show.ex:7606
 #: lib/potok_ide_web/live/group_live/show/access_catalog.ex:149
 #: lib/potok_ide_web/live/group_live/show/access_tab.ex:513
 #: lib/potok_ide_web/live/group_live/show/group_menu.ex:66
@@ -639,7 +639,7 @@ msgstr ""
 #: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:1327
 #: lib/potok_ide_web/live/group_live/show/create_group_tab.ex:171
 #: lib/potok_ide_web/live/group_live/show/edit_group_tab.ex:1114
-#: lib/potok_ide_web/live/group_live/show/group_deletion_dialog.ex:310
+#: lib/potok_ide_web/live/group_live/show/group_deletion_dialog.ex:312
 #: lib/potok_ide_web/live/group_live/show/process_entities.ex:185
 #: lib/potok_ide_web/live/group_live/show/processes_tab.ex:615
 #: lib/potok_ide_web/live/group_live/show/processes_tab.ex:1030
@@ -987,8 +987,8 @@ msgid "Access request already pending."
 msgstr ""
 
 #: lib/potok_ide_web/live/group_live/show.ex:2135
-#: lib/potok_ide_web/live/group_live/show.ex:7806
-#: lib/potok_ide_web/live/group_live/show.ex:7819
+#: lib/potok_ide_web/live/group_live/show.ex:7807
+#: lib/potok_ide_web/live/group_live/show.ex:7820
 #: lib/potok_ide_web/live/group_live/show/request_dialogs.ex:597
 #: lib/potok_ide_web/live/request_live/index.ex:985
 #: lib/potok_ide_web/live/request_live/index.ex:1027
@@ -999,7 +999,7 @@ msgstr ""
 msgid "Access request not found."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show.ex:7787
+#: lib/potok_ide_web/live/group_live/show.ex:7788
 #, elixir-autogen, elixir-format
 msgid "Access request pending"
 msgstr ""
@@ -1021,7 +1021,7 @@ msgstr ""
 msgid "Choose another profile to open a direct group."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/group_deletion_dialog.ex:521
+#: lib/potok_ide_web/live/group_live/show/group_deletion_dialog.ex:526
 #, elixir-autogen, elixir-format
 msgid "Could not delete group."
 msgstr ""
@@ -1038,20 +1038,20 @@ msgstr ""
 msgid "Could not send access request."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show.ex:7812
-#: lib/potok_ide_web/live/group_live/show.ex:7815
+#: lib/potok_ide_web/live/group_live/show.ex:7813
+#: lib/potok_ide_web/live/group_live/show.ex:7816
 #: lib/potok_ide_web/live/request_live/index.ex:1404
 #, elixir-autogen, elixir-format
 msgid "Could not update access request."
 msgstr "Could not update value."
 
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:472
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:2268
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:474
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:2320
 #, elixir-autogen, elixir-format
 msgid "Could not update group description."
 msgstr "Could not update value."
 
-#: lib/potok_ide_web/live/group_live/show.ex:6113
+#: lib/potok_ide_web/live/group_live/show.ex:6114
 #, elixir-autogen, elixir-format
 msgid "Could not update group."
 msgstr "Could not update value."
@@ -1072,7 +1072,7 @@ msgid "Default profile:"
 msgstr ""
 
 #: lib/potok_ide_web/live/group_live/show/edit_group_tab.ex:940
-#: lib/potok_ide_web/live/group_live/show/group_deletion_dialog.ex:319
+#: lib/potok_ide_web/live/group_live/show/group_deletion_dialog.ex:321
 #, elixir-autogen, elixir-format
 msgid "Delete group"
 msgstr ""
@@ -1094,7 +1094,7 @@ msgstr ""
 msgid "Group deleted."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show.ex:6097
+#: lib/potok_ide_web/live/group_live/show.ex:6098
 #, elixir-autogen, elixir-format
 msgid "Group updated."
 msgstr ""
@@ -1154,7 +1154,7 @@ msgstr ""
 #: lib/potok_ide_web/controllers/page_html/public_group_page.html.heex:25
 #: lib/potok_ide_web/live/group_live/show/components.ex:1136
 #: lib/potok_ide_web/live/group_live/show/create_group_tab.ex:74
-#: lib/potok_ide_web/live/group_live/show/create_menu.ex:516
+#: lib/potok_ide_web/live/group_live/show/create_menu.ex:517
 #: lib/potok_ide_web/live/group_live/show/edit_group_tab.ex:262
 #, elixir-autogen, elixir-format
 msgid "Public group"
@@ -1230,7 +1230,7 @@ msgid "Start typing to preview the description."
 msgstr ""
 
 #: lib/potok_ide_web/live/group_live/show.ex:2448
-#: lib/potok_ide_web/live/group_live/show.ex:7257
+#: lib/potok_ide_web/live/group_live/show.ex:7258
 #, elixir-autogen, elixir-format
 msgid "That profile is not a group member."
 msgstr ""
@@ -1257,12 +1257,12 @@ msgstr ""
 msgid "You are already a group member."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:322
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:372
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:393
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:423
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:760
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:1591
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:324
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:374
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:395
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:425
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:762
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:1598
 #, elixir-autogen, elixir-format
 msgid "You must be a group member to access group data values."
 msgstr ""
@@ -1714,10 +1714,10 @@ msgstr ""
 msgid "Show password"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:1603
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:1703
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:2128
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:2361
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:1610
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:1710
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:2180
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:2413
 #, elixir-autogen, elixir-format
 msgid "Too many changes in a short time. Try again shortly."
 msgstr ""
@@ -1972,7 +1972,7 @@ msgstr ""
 msgid "Threads"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show.ex:7222
+#: lib/potok_ide_web/live/group_live/show.ex:7223
 #, elixir-autogen, elixir-format
 msgid "A group must keep at least one admin."
 msgstr ""
@@ -2010,8 +2010,8 @@ msgstr ""
 msgid "Change the group's settings, description and app data."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show.ex:7259
-#: lib/potok_ide_web/live/group_live/show.ex:7265
+#: lib/potok_ide_web/live/group_live/show.ex:7260
+#: lib/potok_ide_web/live/group_live/show.ex:7266
 #, elixir-autogen, elixir-format
 msgid "Could not update roles."
 msgstr ""
@@ -2061,7 +2061,7 @@ msgstr ""
 msgid "Deny"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show.ex:7231
+#: lib/potok_ide_web/live/group_live/show.ex:7232
 #, elixir-autogen, elixir-format
 msgid "Direct conversations do not have roles or invitations."
 msgstr ""
@@ -2182,7 +2182,7 @@ msgstr ""
 msgid "Role name"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show.ex:7245
+#: lib/potok_ide_web/live/group_live/show.ex:7246
 #, elixir-autogen, elixir-format
 msgid "Role not found."
 msgstr ""
@@ -2192,7 +2192,7 @@ msgstr ""
 msgid "Role renamed."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show.ex:7170
+#: lib/potok_ide_web/live/group_live/show.ex:7171
 #, elixir-autogen, elixir-format
 msgid "Role · %{count} member"
 msgid_plural "Role · %{count} members"
@@ -2244,17 +2244,17 @@ msgstr ""
 msgid "Sub-groups without their own manifest use these roles too."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show.ex:7243
+#: lib/potok_ide_web/live/group_live/show.ex:7244
 #, elixir-autogen, elixir-format
 msgid "The admin and everyone roles cannot be renamed or deleted."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show.ex:7237
+#: lib/potok_ide_web/live/group_live/show.ex:7238
 #, elixir-autogen, elixir-format
 msgid "The default manifest cannot be changed."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show.ex:7240
+#: lib/potok_ide_web/live/group_live/show.ex:7241
 #, elixir-autogen, elixir-format
 msgid "This group already has its own manifest."
 msgstr ""
@@ -2264,7 +2264,7 @@ msgstr ""
 msgid "This group has its own manifest"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show.ex:7234
+#: lib/potok_ide_web/live/group_live/show.ex:7235
 #, elixir-autogen, elixir-format
 msgid "This group inherits its roles. Create its own manifest to change them."
 msgstr ""
@@ -2299,20 +2299,20 @@ msgstr ""
 msgid "Your roles in this group do not allow posting messages."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show.ex:7217
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:451
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:490
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:959
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:1132
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:1227
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:1464
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:1588
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:1679
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:1692
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:1974
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:2260
-#: lib/potok_ide_web/live/group_live/show/group_deletion_dialog.ex:390
-#: lib/potok_ide_web/live/group_live/show/group_deletion_dialog.ex:519
+#: lib/potok_ide_web/live/group_live/show.ex:7218
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:453
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:492
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:963
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:1136
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:1231
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:1471
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:1595
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:1686
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:1699
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:2026
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:2312
+#: lib/potok_ide_web/live/group_live/show/group_deletion_dialog.ex:393
+#: lib/potok_ide_web/live/group_live/show/group_deletion_dialog.ex:524
 #: lib/potok_ide_web/live/group_live/show/request_dialogs.ex:574
 #, elixir-autogen, elixir-format
 msgid "Your roles in this group do not allow that."
@@ -2417,7 +2417,7 @@ msgstr ""
 msgid "Remove file"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show.ex:5422
+#: lib/potok_ide_web/live/group_live/show.ex:5423
 #, elixir-autogen, elixir-format
 msgid "Remove the files that cannot be attached."
 msgstr ""
@@ -2427,7 +2427,7 @@ msgstr ""
 msgid "Show files as"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show.ex:5448
+#: lib/potok_ide_web/live/group_live/show.ex:5449
 #, elixir-autogen, elixir-format
 msgid "Some files could not be uploaded. Please try again."
 msgstr ""
@@ -2452,7 +2452,7 @@ msgstr ""
 msgid "Upload progress"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show.ex:5425
+#: lib/potok_ide_web/live/group_live/show.ex:5426
 #, elixir-autogen, elixir-format
 msgid "Wait until the files finish uploading."
 msgstr ""
@@ -2494,7 +2494,7 @@ msgstr ""
 msgid "Only part of the results is shown. Narrow the search, or open a sub-group to search inside it."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show.ex:7700
+#: lib/potok_ide_web/live/group_live/show.ex:7701
 #: lib/potok_ide_web/live/group_live/show/group_sidebar.ex:836
 #: lib/potok_ide_web/live/group_live/show/sub_groups_tab.ex:674
 #, elixir-autogen, elixir-format
@@ -2508,13 +2508,13 @@ msgstr ""
 #: lib/potok_ide_web/controllers/page_html/public_group_page.html.heex:66
 #: lib/potok_ide_web/live/group_live/guest_sheet.ex:117
 #: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:930
-#: lib/potok_ide_web/live/group_live/show/create_menu.ex:691
+#: lib/potok_ide_web/live/group_live/show/create_menu.ex:692
 #: lib/potok_ide_web/live/group_live/show/group_deletion_dialog.ex:84
-#: lib/potok_ide_web/live/group_live/show/group_deletion_dialog.ex:341
+#: lib/potok_ide_web/live/group_live/show/group_deletion_dialog.ex:343
 #: lib/potok_ide_web/live/group_live/show/group_sheet.ex:119
 #: lib/potok_ide_web/live/group_live/show/group_sidebar.ex:542
 #: lib/potok_ide_web/live/group_live/show/history_tab.ex:281
-#: lib/potok_ide_web/live/group_live/show/kind_menu.ex:174
+#: lib/potok_ide_web/live/group_live/show/kind_menu.ex:181
 #: lib/potok_ide_web/live/group_live/show/media_viewer.ex:64
 #: lib/potok_ide_web/live/group_live/show/media_viewer.ex:65
 #: lib/potok_ide_web/live/group_live/show/process_editor.ex:457
@@ -2590,7 +2590,7 @@ msgstr ""
 msgid "This file cannot be previewed in the browser."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show.ex:6201
+#: lib/potok_ide_web/live/group_live/show.ex:6202
 #, elixir-autogen, elixir-format
 msgid "A group can have at most %{count} alternative descriptions."
 msgstr ""
@@ -2608,7 +2608,7 @@ msgstr ""
 msgid "Alternative descriptions"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show.ex:6213
+#: lib/potok_ide_web/live/group_live/show.ex:6214
 #, elixir-autogen, elixir-format
 msgid "Another description already uses the name of the current default."
 msgstr ""
@@ -2622,8 +2622,8 @@ msgstr ""
 msgid "App"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show.ex:6214
-#: lib/potok_ide_web/live/group_live/show.ex:6217
+#: lib/potok_ide_web/live/group_live/show.ex:6215
+#: lib/potok_ide_web/live/group_live/show.ex:6218
 #, elixir-autogen, elixir-format
 msgid "Could not save the description."
 msgstr ""
@@ -2648,7 +2648,7 @@ msgstr ""
 msgid "Description deleted."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show.ex:6139
+#: lib/potok_ide_web/live/group_live/show.ex:6140
 #, elixir-autogen, elixir-format
 msgid "Description saved."
 msgstr ""
@@ -2720,7 +2720,7 @@ msgstr ""
 msgid "New description"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show.ex:6206
+#: lib/potok_ide_web/live/group_live/show.ex:6207
 #, elixir-autogen, elixir-format
 msgid "Remove the role limit to make it the default."
 msgstr ""
@@ -2730,7 +2730,7 @@ msgstr ""
 msgid "Save description"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show.ex:6209
+#: lib/potok_ide_web/live/group_live/show.ex:6210
 #, elixir-autogen, elixir-format
 msgid "That description no longer exists."
 msgstr ""
@@ -2775,14 +2775,14 @@ msgid "Every member of the parent group is also a member here, with the same rol
 msgstr ""
 
 #: lib/potok_ide_web/live/group_live/show/create_group_tab.ex:92
-#: lib/potok_ide_web/live/group_live/show/create_menu.ex:532
+#: lib/potok_ide_web/live/group_live/show/create_menu.ex:533
 #: lib/potok_ide_web/live/group_live/show/process_editor.ex:1016
 #, elixir-autogen, elixir-format
 msgid "Every member of this group is also a member of the sub-group, with the same roles."
 msgstr ""
 
 #: lib/potok_ide_web/live/group_live/show/create_group_tab.ex:88
-#: lib/potok_ide_web/live/group_live/show/create_menu.ex:528
+#: lib/potok_ide_web/live/group_live/show/create_menu.ex:529
 #: lib/potok_ide_web/live/group_live/show/edit_group_tab.ex:308
 #: lib/potok_ide_web/live/group_live/show/process_editor.ex:1013
 #, elixir-autogen, elixir-format
@@ -2804,12 +2804,12 @@ msgstr ""
 msgid "Member of the parent group"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show.ex:7251
+#: lib/potok_ide_web/live/group_live/show.ex:7252
 #, elixir-autogen, elixir-format
 msgid "This member comes from the parent group. Remove them there."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show.ex:7254
+#: lib/potok_ide_web/live/group_live/show.ex:7255
 #, elixir-autogen, elixir-format
 msgid "This role comes from the parent group. Change it there."
 msgstr ""
@@ -3635,7 +3635,7 @@ msgid "Discard"
 msgstr ""
 
 #: lib/potok_ide_web/live/group_live/show/create_group_tab.ex:78
-#: lib/potok_ide_web/live/group_live/show/create_menu.ex:518
+#: lib/potok_ide_web/live/group_live/show/create_menu.ex:519
 #: lib/potok_ide_web/live/group_live/show/edit_group_tab.ex:266
 #, elixir-autogen, elixir-format
 msgid "Everyone can see the group and ask to join it."
@@ -3875,7 +3875,7 @@ msgid "Share"
 msgstr ""
 
 #: lib/potok_ide_web/live/activity_live/words.ex:193
-#: lib/potok_ide_web/live/group_live/show.ex:6953
+#: lib/potok_ide_web/live/group_live/show.ex:6954
 #, elixir-autogen, elixir-format
 msgid "%{names} and %{count} more"
 msgstr ""
@@ -4312,7 +4312,7 @@ msgid "A group on Potok."
 msgstr ""
 
 #: lib/potok_ide_web/live/group_live/show/create_group_tab.ex:79
-#: lib/potok_ide_web/live/group_live/show/create_menu.ex:519
+#: lib/potok_ide_web/live/group_live/show/create_menu.ex:520
 #: lib/potok_ide_web/live/group_live/show/edit_group_tab.ex:267
 #, elixir-autogen, elixir-format
 msgid "Its name, picture and a short part of its description also show outside Potok, to anyone with the link."
@@ -4534,9 +4534,9 @@ msgid "About the group"
 msgstr ""
 
 #: lib/potok_ide_web/live/group_live/show.ex:298
-#: lib/potok_ide_web/live/group_live/show/create_menu.ex:562
-#: lib/potok_ide_web/live/group_live/show/create_menu.ex:661
-#: lib/potok_ide_web/live/group_live/show/kind_menu.ex:282
+#: lib/potok_ide_web/live/group_live/show/create_menu.ex:563
+#: lib/potok_ide_web/live/group_live/show/create_menu.ex:662
+#: lib/potok_ide_web/live/group_live/show/kind_menu.ex:289
 #, elixir-autogen, elixir-format
 msgid "Back"
 msgstr ""
@@ -4546,7 +4546,7 @@ msgstr ""
 msgid "Group sections"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show.ex:7604
+#: lib/potok_ide_web/live/group_live/show.ex:7605
 #: lib/potok_ide_web/live/group_live/show/access_catalog.ex:147
 #: lib/potok_ide_web/live/group_live/show/group_menu.ex:45
 #, elixir-autogen, elixir-format
@@ -4558,8 +4558,8 @@ msgstr ""
 msgid "Copy"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:412
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:1649
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:414
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:1656
 #, elixir-autogen, elixir-format
 msgid "Could not save the data value."
 msgstr ""
@@ -4645,13 +4645,13 @@ msgstr ""
 msgid "Apps"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:1129
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:1724
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:2010
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:2051
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:2081
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:2116
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:2256
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:1133
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:1731
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:2062
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:2103
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:2133
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:2168
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:2308
 #, elixir-autogen, elixir-format
 msgid "Could not save the group."
 msgstr ""
@@ -4718,7 +4718,7 @@ msgstr ""
 msgid "It goes to the chat as a message with the file. Deleting that message removes the picture from the description."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show.ex:5292
+#: lib/potok_ide_web/live/group_live/show.ex:5293
 #, elixir-autogen, elixir-format
 msgid "Picture for the group's description"
 msgid_plural "Pictures for the group's description"
@@ -4741,7 +4741,7 @@ msgstr ""
 msgid "Sending the picture..."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show.ex:6158
+#: lib/potok_ide_web/live/group_live/show.ex:6159
 #: lib/potok_ide_web/live/group_live/show/description_template_form.ex:167
 #, elixir-autogen, elixir-format
 msgid "Still needed: %{fields}"
@@ -4752,9 +4752,9 @@ msgstr ""
 msgid "Template:"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show.ex:5186
-#: lib/potok_ide_web/live/group_live/show.ex:5307
-#: lib/potok_ide_web/live/group_live/show.ex:5391
+#: lib/potok_ide_web/live/group_live/show.ex:5187
+#: lib/potok_ide_web/live/group_live/show.ex:5308
+#: lib/potok_ide_web/live/group_live/show.ex:5392
 #: lib/potok_ide_web/live/group_live/show/description_template_form.ex:387
 #: lib/potok_ide_web/live/group_live/show/description_template_form.ex:523
 #, elixir-autogen, elixir-format
@@ -4781,7 +4781,7 @@ msgstr ""
 msgid "Options of the group %{name}"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/create_menu.ex:431
+#: lib/potok_ide_web/live/group_live/show/create_menu.ex:432
 #, elixir-autogen, elixir-format
 msgid "A new group in %{name}."
 msgstr ""
@@ -4801,7 +4801,7 @@ msgstr ""
 msgid "For talking. It opens on the messages."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/create_menu.ex:325
+#: lib/potok_ide_web/live/group_live/show/create_menu.ex:326
 #, elixir-autogen, elixir-format
 msgid "It opens on its text, which you write right after, from a template."
 msgstr ""
@@ -4826,17 +4826,17 @@ msgstr ""
 msgid "News to swipe through."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/create_menu.ex:323
+#: lib/potok_ide_web/live/group_live/show/create_menu.ex:324
 #, elixir-autogen, elixir-format
 msgid "Page"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/create_menu.ex:483
+#: lib/potok_ide_web/live/group_live/show/create_menu.ex:484
 #, elixir-autogen, elixir-format
 msgid "Set everything up yourself"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/create_menu.ex:324
+#: lib/potok_ide_web/live/group_live/show/create_menu.ex:325
 #, elixir-autogen, elixir-format
 msgid "Text that shows first, from a template."
 msgstr ""
@@ -4846,7 +4846,7 @@ msgstr ""
 msgid "The feed is ready. This is where you write its posts."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/create_menu.ex:429
+#: lib/potok_ide_web/live/group_live/show/create_menu.ex:430
 #, elixir-autogen, elixir-format
 msgid "What kind of group do you need?"
 msgstr ""
@@ -4928,7 +4928,7 @@ msgstr ""
 msgid "They cannot write or react here, ask to join or be invited."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show.ex:7214
+#: lib/potok_ide_web/live/group_live/show.ex:7215
 #, elixir-autogen, elixir-format
 msgid "Too many messages at once. Try again in a moment."
 msgstr ""
@@ -4971,7 +4971,7 @@ msgstr ""
 msgid "You cannot send pictures in this group."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:1621
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:1628
 #, elixir-autogen, elixir-format
 msgid "A file is missing or does not fit."
 msgstr ""
@@ -4991,32 +4991,32 @@ msgstr ""
 msgid "Private files"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:1606
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:1613
 #, elixir-autogen, elixir-format
 msgid "That is too much to save."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:1627
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:1634
 #, elixir-autogen, elixir-format
 msgid "The group for private files is no longer closed."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:1624
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:1631
 #, elixir-autogen, elixir-format
 msgid "The group that keeps the files is gone."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:1600
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:1607
 #, elixir-autogen, elixir-format
 msgid "The scores are out, so the answer can no longer change."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:1594
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:1601
 #, elixir-autogen, elixir-format
 msgid "This no longer takes answers."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:1597
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:1604
 #, elixir-autogen, elixir-format
 msgid "You have already answered."
 msgstr ""
@@ -5053,14 +5053,14 @@ msgstr ""
 msgid "Too many requests in a short time. Try again in %{minutes} min."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:1646
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:1653
 #, elixir-autogen, elixir-format
 msgid "Counting took too long. Try narrowing it down."
 msgstr ""
 
 #: lib/potok_ide_web/live/group_live/guest_app.ex:180
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:2238
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:2374
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:2290
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:2426
 #, elixir-autogen, elixir-format
 msgid "Too many requests in a short time. Try again shortly."
 msgstr ""
@@ -5088,7 +5088,7 @@ msgid "Kind of sub-groups"
 msgstr ""
 
 #: lib/potok_ide_web/live/group_live/show/choice_menus.ex:45
-#: lib/potok_ide_web/live/group_live/show/kind_menu.ex:92
+#: lib/potok_ide_web/live/group_live/show/kind_menu.ex:99
 #: lib/potok_ide_web/pin_icons.ex:160
 #, elixir-autogen, elixir-format
 msgid "No kind"
@@ -6379,17 +6379,17 @@ msgid_plural "reached %{count} followers"
 msgstr[0] ""
 msgstr[1] ""
 
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:2076
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:2128
 #, elixir-autogen, elixir-format
 msgid "From 1 to %{count} groups at a time."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:1223
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:1227
 #, elixir-autogen, elixir-format
 msgid "Some of these groups were saved in between. Send them again."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:2243
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:2295
 #, elixir-autogen, elixir-format
 msgid "The map took too long. Zoom in and try again."
 msgstr ""
@@ -6588,7 +6588,7 @@ msgstr ""
 msgid "started by %{username}"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show.ex:7248
+#: lib/potok_ide_web/live/group_live/show.ex:7249
 #, elixir-autogen, elixir-format
 msgid "An app's process leaves its app's group only when its rule is removed."
 msgstr ""
@@ -8248,7 +8248,7 @@ msgstr ""
 msgid "saturday"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/create_menu.ex:466
+#: lib/potok_ide_web/live/group_live/show/create_menu.ex:467
 #, elixir-autogen, elixir-format
 msgid "A group that stands somewhere else."
 msgstr ""
@@ -8258,12 +8258,12 @@ msgstr ""
 msgid "Could not place the shortcut."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/create_menu.ex:586
+#: lib/potok_ide_web/live/group_live/show/create_menu.ex:587
 #, elixir-autogen, elixir-format
 msgid "A shortcut in %{name}."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/create_menu.ex:649
+#: lib/potok_ide_web/live/group_live/show/create_menu.ex:650
 #, elixir-autogen, elixir-format
 msgid "No group by that name that you see and that is not here yet."
 msgstr ""
@@ -8273,14 +8273,14 @@ msgstr ""
 msgid "Remove shortcut"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/create_menu.ex:601
 #: lib/potok_ide_web/live/group_live/show/create_menu.ex:602
+#: lib/potok_ide_web/live/group_live/show/create_menu.ex:603
 #, elixir-autogen, elixir-format
 msgid "Search groups by name"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/create_menu.ex:464
-#: lib/potok_ide_web/live/group_live/show/create_menu.ex:584
+#: lib/potok_ide_web/live/group_live/show/create_menu.ex:465
+#: lib/potok_ide_web/live/group_live/show/create_menu.ex:585
 #: lib/potok_ide_web/live/group_live/show/group_sidebar.ex:879
 #: lib/potok_ide_web/live/group_live/show/sub_groups_tab.ex:596
 #: lib/potok_ide_web/live/group_live/show/sub_groups_tab.ex:785
@@ -8308,12 +8308,12 @@ msgstr ""
 msgid "This shortcut can't be removed."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/create_menu.ex:648
+#: lib/potok_ide_web/live/group_live/show/create_menu.ex:649
 #, elixir-autogen, elixir-format
 msgid "Type the name of the group you are looking for."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/create_menu.ex:636
+#: lib/potok_ide_web/live/group_live/show/create_menu.ex:637
 #, elixir-autogen, elixir-format
 msgid "in %{name}"
 msgstr ""
@@ -9519,17 +9519,17 @@ msgstr ""
 msgid "holds too many items"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:698
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:700
 #, elixir-autogen, elixir-format
 msgid "Only the group's members are asked by its processes."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:725
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:727
 #, elixir-autogen, elixir-format
 msgid "Only the group's members start its processes."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:2308
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:2360
 #, elixir-autogen, elixir-format
 msgid "Open the group's page to do that."
 msgstr ""
@@ -10222,64 +10222,64 @@ msgstr ""
 msgid "Change"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/kind_menu.ex:160
-#: lib/potok_ide_web/live/group_live/show/kind_menu.ex:185
-#: lib/potok_ide_web/live/group_live/show/kind_menu.ex:292
+#: lib/potok_ide_web/live/group_live/show/kind_menu.ex:167
+#: lib/potok_ide_web/live/group_live/show/kind_menu.ex:192
+#: lib/potok_ide_web/live/group_live/show/kind_menu.ex:299
 #, elixir-autogen, elixir-format
 msgid "Change kind"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/kind_menu.ex:289
+#: lib/potok_ide_web/live/group_live/show/kind_menu.ex:296
 #, elixir-autogen, elixir-format
 msgid "Changing..."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/kind_menu.ex:83
+#: lib/potok_ide_web/live/group_live/show/kind_menu.ex:90
 #, elixir-autogen, elixir-format
 msgid "Could not change the kind."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/kind_menu.ex:335
+#: lib/potok_ide_web/live/group_live/show/kind_menu.ex:355
 #, elixir-autogen, elixir-format
 msgid "Guests who have its page open see the old app until they reload it."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/kind_menu.ex:332
+#: lib/potok_ide_web/live/group_live/show/kind_menu.ex:352
 #, elixir-autogen, elixir-format
 msgid "It gets the picture of its new kind."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/kind_menu.ex:255
+#: lib/potok_ide_web/live/group_live/show/kind_menu.ex:262
 #, elixir-autogen, elixir-format
 msgid "It goes, with all its data, to the alternative description “%{name}”, which only those who edit the group see. From there you can make it the default again."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/kind_menu.ex:314
+#: lib/potok_ide_web/live/group_live/show/kind_menu.ex:322
 #, elixir-autogen, elixir-format
 msgid "It opens on the Feed app again and takes back the sub-group %{name} it holds, with its posts."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/kind_menu.ex:337
+#: lib/potok_ide_web/live/group_live/show/kind_menu.ex:357
 #, elixir-autogen, elixir-format
 msgid "Its name, access, members, messages and sub-groups stay as they are."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/kind_menu.ex:240
+#: lib/potok_ide_web/live/group_live/show/kind_menu.ex:247
 #, elixir-autogen, elixir-format
 msgid "New kind of %{name}"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/kind_menu.ex:209
+#: lib/potok_ide_web/live/group_live/show/kind_menu.ex:216
 #, elixir-autogen, elixir-format
 msgid "Now"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/kind_menu.ex:93
+#: lib/potok_ide_web/live/group_live/show/kind_menu.ex:100
 #, elixir-autogen, elixir-format
 msgid "Only the kind's name goes; the rest stays."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/kind_menu.ex:292
+#: lib/potok_ide_web/live/group_live/show/kind_menu.ex:299
 #, elixir-autogen, elixir-format
 msgid "Overwrite and change"
 msgstr ""
@@ -10294,17 +10294,17 @@ msgstr ""
 msgid "Previous description"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/kind_menu.ex:166
+#: lib/potok_ide_web/live/group_live/show/kind_menu.ex:173
 #, elixir-autogen, elixir-format
 msgid "Save or discard your changes first: changing the kind sets the form anew."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/kind_menu.ex:301
+#: lib/potok_ide_web/live/group_live/show/kind_menu.ex:308
 #, elixir-autogen, elixir-format
 msgid "The %{app} app will be overwritten."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/kind_menu.ex:300
+#: lib/potok_ide_web/live/group_live/show/kind_menu.ex:307
 #, elixir-autogen, elixir-format
 msgid "The current app will be overwritten."
 msgstr ""
@@ -10324,17 +10324,17 @@ msgstr ""
 msgid "The group is already of this kind."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/kind_menu.ex:311
+#: lib/potok_ide_web/live/group_live/show/kind_menu.ex:319
 #, elixir-autogen, elixir-format
 msgid "The group no longer carries a kind. Its description, app and home page stay."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show.ex:6048
+#: lib/potok_ide_web/live/group_live/show.ex:6049
 #, elixir-autogen, elixir-format
 msgid "The kind is changed."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show.ex:6052
+#: lib/potok_ide_web/live/group_live/show.ex:6053
 #, elixir-autogen, elixir-format
 msgid "The kind is changed. The previous description is among the alternative descriptions, as “%{name}”."
 msgstr ""
@@ -10344,24 +10344,19 @@ msgstr ""
 msgid "The name, picture and kind members see."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/kind_menu.ex:328
+#: lib/potok_ide_web/live/group_live/show/kind_menu.ex:342
 #, elixir-autogen, elixir-format
 msgid "The sub-group %{name} and its posts stay. Delete them yourself if you no longer need them."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/kind_menu.ex:320
+#: lib/potok_ide_web/live/group_live/show/kind_menu.ex:334
 #, elixir-autogen, elixir-format
 msgid "The text of its description goes to the alternative description “%{name}”, which only those who edit the group see."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/kind_menu.ex:325
+#: lib/potok_ide_web/live/group_live/show/kind_menu.ex:339
 #, elixir-autogen, elixir-format
 msgid "The text of its description stays."
-msgstr ""
-
-#: lib/potok_ide_web/live/group_live/show/kind_menu.ex:63
-#, elixir-autogen, elixir-format
-msgid "This group belongs to an app (it keeps its files, or holds a feed's posts), so its kind stays."
 msgstr ""
 
 #: lib/potok_ide_web/live/group_live/show/kind_menu.ex:68
@@ -10369,7 +10364,7 @@ msgstr ""
 msgid "This kind is not offered here."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/kind_menu.ex:186
+#: lib/potok_ide_web/live/group_live/show/kind_menu.ex:193
 #, elixir-autogen, elixir-format
 msgid "What should %{name} be?"
 msgstr ""
@@ -10424,7 +10419,7 @@ msgstr ""
 msgid "Sending the pictures..."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show.ex:6014
+#: lib/potok_ide_web/live/group_live/show.ex:6015
 #, elixir-autogen, elixir-format
 msgid "Could not refresh the app."
 msgstr ""
@@ -10449,17 +10444,17 @@ msgstr ""
 msgid "Replace the app's code with the newest version? Its data stay. If someone changed its code by hand, download it first."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show.ex:5973
+#: lib/potok_ide_web/live/group_live/show.ex:5974
 #, elixir-autogen, elixir-format
 msgid "Save or discard your changes first: refreshing the app sets the form anew."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show.ex:6003
+#: lib/potok_ide_web/live/group_live/show.ex:6004
 #, elixir-autogen, elixir-format
 msgid "The %{name} app is the newest version now, and so is FeedCreator in %{feed}."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show.ex:6000
+#: lib/potok_ide_web/live/group_live/show.ex:6001
 #, elixir-autogen, elixir-format
 msgid "The %{name} app is the newest version now."
 msgstr ""
@@ -10469,12 +10464,12 @@ msgstr ""
 msgid "The %{name} app, %{size}"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show.ex:6009
+#: lib/potok_ide_web/live/group_live/show.ex:6010
 #, elixir-autogen, elixir-format
 msgid "The app is the newest version already."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show.ex:6012
+#: lib/potok_ide_web/live/group_live/show.ex:6013
 #, elixir-autogen, elixir-format
 msgid "This app is not one of Potok's, so Potok does not change it."
 msgstr ""
@@ -10484,14 +10479,14 @@ msgstr ""
 msgid "Choose an MP4, WebM or MOV video of up to %{size}."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show.ex:5265
-#: lib/potok_ide_web/live/group_live/show.ex:5279
+#: lib/potok_ide_web/live/group_live/show.ex:5266
+#: lib/potok_ide_web/live/group_live/show.ex:5280
 #: lib/potok_ide_web/live/group_live/show/description_template_form.ex:454
 #, elixir-autogen, elixir-format
 msgid "The video could not be sent."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show.ex:5253
+#: lib/potok_ide_web/live/group_live/show.ex:5254
 #, elixir-autogen, elixir-format
 msgid "Video for the group's description"
 msgstr ""
@@ -10742,12 +10737,12 @@ msgstr ""
 msgid "with **bold**, *italics* and links"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:1414
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:1421
 #, elixir-autogen, elixir-format
 msgid "The fields must be an object."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:1397
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:1404
 #, elixir-autogen, elixir-format
 msgid "This group has no such template."
 msgstr ""
@@ -10782,7 +10777,7 @@ msgstr ""
 msgid "Elected: only a decision of a poll changes it"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show.ex:7220
+#: lib/potok_ide_web/live/group_live/show.ex:7221
 #, elixir-autogen, elixir-format
 msgid "Electing admins ends only by a decision of a poll."
 msgstr ""
@@ -10817,12 +10812,12 @@ msgstr ""
 msgid "This group elects its admins. Admin comes and goes only by a decision of a poll, and the admins it had before stay for the time being, until an election takes their place or a decision takes the role."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show.ex:7225
+#: lib/potok_ide_web/live/group_live/show.ex:7226
 #, elixir-autogen, elixir-format
 msgid "This group elects its admins: Admin comes and goes by a decision of a poll."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show.ex:7228
+#: lib/potok_ide_web/live/group_live/show.ex:7229
 #, elixir-autogen, elixir-format
 msgid "This group elects its admins: only a decision of a poll removes an admin."
 msgstr ""
@@ -11085,7 +11080,7 @@ msgstr ""
 msgid "Assigned to members by an admin, or on request as said below."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show.ex:7271
+#: lib/potok_ide_web/live/group_live/show.ex:7272
 #, elixir-autogen, elixir-format
 msgid "Could not save the rule."
 msgstr ""
@@ -11438,7 +11433,7 @@ msgstr ""
 msgid "The group votes on admitting you."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show.ex:7785
+#: lib/potok_ide_web/live/group_live/show.ex:7786
 #, elixir-autogen, elixir-format
 msgid "The group votes on your request"
 msgstr ""
@@ -12546,7 +12541,7 @@ msgstr ""
 msgid "See the group like this"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show.ex:7118
+#: lib/potok_ide_web/live/group_live/show.ex:7119
 #, elixir-autogen, elixir-format
 msgid "The preview ended, as it no longer holds."
 msgstr ""
@@ -12898,7 +12893,7 @@ msgstr ""
 msgid "For your account"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show.ex:6293
+#: lib/potok_ide_web/live/group_live/show.ex:6294
 #, elixir-autogen, elixir-format
 msgid "Invitation sent to %{email}."
 msgstr ""
@@ -15051,7 +15046,7 @@ msgstr ""
 msgid "Share this page's link"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:1957
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:2009
 #, elixir-autogen, elixir-format
 msgid "Someone else saved this in the meantime."
 msgstr ""
@@ -15081,14 +15076,9 @@ msgstr ""
 msgid "%{actor} publishes the group at the time they set for it."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:1870
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:1919
 #, elixir-autogen, elixir-format
 msgid "Pick a time ahead, within a year."
-msgstr ""
-
-#: lib/potok_ide_web/live/group_live/show/create_menu.ex:315
-#, elixir-autogen, elixir-format
-msgid "It opens on the Site app: you pick a theme and who writes, it makes its sections, and articles and pages go under them, with menus, a home page and colors of your own."
 msgstr ""
 
 #: lib/potok_ide_web/live/group_live/show/create_menu.ex:313
@@ -15149,7 +15139,7 @@ msgid_plural "%{count} groups of its apps' files"
 msgstr[0] ""
 msgstr[1] ""
 
-#: lib/potok_ide_web/live/group_live/show/group_deletion_dialog.ex:526
+#: lib/potok_ide_web/live/group_live/show/group_deletion_dialog.ex:532
 #, elixir-autogen, elixir-format
 msgid "%{count} group went before it stopped."
 msgid_plural "%{count} groups went before it stopped."
@@ -15198,7 +15188,7 @@ msgid_plural "%{count} threads"
 msgstr[0] ""
 msgstr[1] ""
 
-#: lib/potok_ide_web/live/group_live/show/group_deletion_dialog.ex:321
+#: lib/potok_ide_web/live/group_live/show/group_deletion_dialog.ex:323
 #, elixir-autogen, elixir-format
 msgid "Delete the group and %{count} sub-group"
 msgid_plural "Delete the group and %{count} sub-groups"
@@ -15232,7 +15222,7 @@ msgid_plural "All its %{count} sub-groups go too, at every level"
 msgstr[0] ""
 msgstr[1] ""
 
-#: lib/potok_ide_web/live/group_live/show/group_deletion_dialog.ex:510
+#: lib/potok_ide_web/live/group_live/show/group_deletion_dialog.ex:515
 #, elixir-autogen, elixir-format
 msgid "Someone made a sub-group meanwhile: look again at what goes with the group."
 msgstr ""
@@ -15242,7 +15232,7 @@ msgstr ""
 msgid "The group goes only with all its sub-groups, and you delete only those where you are an admin. Ask their admins to delete them, or to make you an admin there."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/group_deletion_dialog.ex:422
+#: lib/potok_ide_web/live/group_live/show/group_deletion_dialog.ex:425
 #, elixir-autogen, elixir-format
 msgid "The name does not match."
 msgstr ""
@@ -15252,12 +15242,12 @@ msgstr ""
 msgid "Their history goes with them."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/group_deletion_dialog.ex:300
+#: lib/potok_ide_web/live/group_live/show/group_deletion_dialog.ex:301
 #, elixir-autogen, elixir-format
 msgid "Type the group's name to confirm: %{name}"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/group_deletion_dialog.ex:514
+#: lib/potok_ide_web/live/group_live/show/group_deletion_dialog.ex:519
 #, elixir-autogen, elixir-format
 msgid "You are not an admin in every group any more, so the deletion stopped there: look again at what goes with the group."
 msgstr ""
@@ -15284,4 +15274,29 @@ msgstr[1] ""
 #: lib/potok_ide_web/live/group_live/show/group_deletion_dialog.ex:74
 #, elixir-autogen, elixir-format
 msgid "“%{name}” goes for good, with everything in it."
+msgstr ""
+
+#: lib/potok_ide_web/live/group_live/show/kind_menu.ex:85
+#, elixir-autogen, elixir-format
+msgid "A site needs a sub-group %{name} for its sections, and you may not create sub-groups here."
+msgstr ""
+
+#: lib/potok_ide_web/live/group_live/show/kind_menu.ex:328
+#, elixir-autogen, elixir-format
+msgid "It opens on the Site app again and takes back the sub-group %{name} it holds, with its sections."
+msgstr ""
+
+#: lib/potok_ide_web/live/group_live/show/create_menu.ex:315
+#, elixir-autogen, elixir-format
+msgid "It opens on the Site app: you pick a theme and who writes, it makes its sections in a sub-group %{name}, and articles and pages go under them, with menus, a home page and colors of your own."
+msgstr ""
+
+#: lib/potok_ide_web/live/group_live/show/kind_menu.ex:348
+#, elixir-autogen, elixir-format
+msgid "The sub-group %{name} and its sections stay. Delete them yourself if you no longer need them."
+msgstr ""
+
+#: lib/potok_ide_web/live/group_live/show/kind_menu.ex:63
+#, elixir-autogen, elixir-format
+msgid "This group belongs to an app (it keeps its files, a feed's posts or a site's sections), so its kind stays."
 msgstr ""

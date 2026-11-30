@@ -313,7 +313,8 @@ defmodule PotokIdeWeb.GroupLive.Show.CreateMenu do
         hint: gettext("Pages, articles, menus and a theme."),
         summary:
           gettext(
-            "It opens on the Site app: you pick a theme and who writes, it makes its sections, and articles and pages go under them, with menus, a home page and colors of your own."
+            "It opens on the Site app: you pick a theme and who writes, it makes its sections in a sub-group %{name}, and articles and pages go under them, with menus, a home page and colors of your own.",
+            name: GroupPresets.site_group_name()
           )
       },
       %{

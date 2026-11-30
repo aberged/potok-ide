@@ -93,7 +93,7 @@ msgid "Could not send invitation."
 msgstr "Nije moguće poslati pozivnicu."
 
 #: lib/potok_ide_web/live/group_live/show/create_group_tab.ex:180
-#: lib/potok_ide_web/live/group_live/show/create_menu.ex:571
+#: lib/potok_ide_web/live/group_live/show/create_menu.ex:572
 #, elixir-autogen, elixir-format
 msgid "Create"
 msgstr "Kreiraj"
@@ -114,7 +114,7 @@ msgid "Create sub-group"
 msgstr "Kreiraj podgrupu"
 
 #: lib/potok_ide_web/live/group_live/show/create_group_tab.ex:177
-#: lib/potok_ide_web/live/group_live/show/create_menu.ex:568
+#: lib/potok_ide_web/live/group_live/show/create_menu.ex:569
 #: lib/potok_ide_web/live/profile_live/components.ex:404
 #: lib/potok_ide_web/live/profile_live/new.ex:76
 #, elixir-autogen, elixir-format
@@ -127,7 +127,7 @@ msgid "Current profile:"
 msgstr "Trenutni profil:"
 
 #: lib/potok_ide_web/live/group_live/show.ex:3163
-#: lib/potok_ide_web/live/group_live/show.ex:7603
+#: lib/potok_ide_web/live/group_live/show.ex:7604
 #: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:1251
 #: lib/potok_ide_web/live/group_live/show/components.ex:1554
 #: lib/potok_ide_web/live/group_live/show/create_group_tab.ex:125
@@ -181,8 +181,8 @@ msgstr "Grupa je kreirana."
 #: lib/potok_ide_web/components/layouts.ex:362
 #: lib/potok_ide_web/live/group_live/show.ex:403
 #: lib/potok_ide_web/live/group_live/show.ex:404
-#: lib/potok_ide_web/live/group_live/show.ex:7688
-#: lib/potok_ide_web/live/group_live/show.ex:7693
+#: lib/potok_ide_web/live/group_live/show.ex:7689
+#: lib/potok_ide_web/live/group_live/show.ex:7694
 #: lib/potok_ide_web/live/group_live/show/components.ex:717
 #: lib/potok_ide_web/live/profile_live/index.ex:154
 #, elixir-autogen, elixir-format
@@ -231,7 +231,7 @@ msgstr "Ova pozivnica je već prihvaćena ili je istekla."
 msgid "Invitation not found."
 msgstr "Pozivnica nije pronađena."
 
-#: lib/potok_ide_web/live/group_live/show.ex:6277
+#: lib/potok_ide_web/live/group_live/show.ex:6278
 #, elixir-autogen, elixir-format
 msgid "Invitation sent."
 msgstr "Pozivnica je poslata."
@@ -379,7 +379,7 @@ msgid "Members"
 msgstr "Članovi"
 
 #: lib/potok_ide_web/live/group_live/show/create_group_tab.ex:57
-#: lib/potok_ide_web/live/group_live/show/create_menu.ex:510
+#: lib/potok_ide_web/live/group_live/show/create_menu.ex:511
 #: lib/potok_ide_web/live/group_live/show/edit_group_tab.ex:240
 #: lib/potok_ide_web/live/group_live/show/edit_group_tab.ex:1022
 #: lib/potok_ide_web/live/group_live/show/history_words.ex:434
@@ -500,7 +500,7 @@ msgid "Sharing"
 msgstr "Deljenje"
 
 #: lib/potok_ide_web/live/group_live/show.ex:696
-#: lib/potok_ide_web/live/group_live/show.ex:7605
+#: lib/potok_ide_web/live/group_live/show.ex:7606
 #: lib/potok_ide_web/live/group_live/show/access_catalog.ex:149
 #: lib/potok_ide_web/live/group_live/show/access_tab.ex:513
 #: lib/potok_ide_web/live/group_live/show/group_menu.ex:66
@@ -631,7 +631,7 @@ msgstr "stranicu poštanskog sandučeta"
 #: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:1327
 #: lib/potok_ide_web/live/group_live/show/create_group_tab.ex:171
 #: lib/potok_ide_web/live/group_live/show/edit_group_tab.ex:1114
-#: lib/potok_ide_web/live/group_live/show/group_deletion_dialog.ex:310
+#: lib/potok_ide_web/live/group_live/show/group_deletion_dialog.ex:312
 #: lib/potok_ide_web/live/group_live/show/process_entities.ex:185
 #: lib/potok_ide_web/live/group_live/show/processes_tab.ex:615
 #: lib/potok_ide_web/live/group_live/show/processes_tab.ex:1030
@@ -979,8 +979,8 @@ msgid "Access request already pending."
 msgstr "Zahtev za pristup je već na čekanju."
 
 #: lib/potok_ide_web/live/group_live/show.ex:2135
-#: lib/potok_ide_web/live/group_live/show.ex:7806
-#: lib/potok_ide_web/live/group_live/show.ex:7819
+#: lib/potok_ide_web/live/group_live/show.ex:7807
+#: lib/potok_ide_web/live/group_live/show.ex:7820
 #: lib/potok_ide_web/live/group_live/show/request_dialogs.ex:597
 #: lib/potok_ide_web/live/request_live/index.ex:985
 #: lib/potok_ide_web/live/request_live/index.ex:1027
@@ -991,7 +991,7 @@ msgstr "Zahtev za pristup je već na čekanju."
 msgid "Access request not found."
 msgstr "Zahtev za pristup nije pronađen."
 
-#: lib/potok_ide_web/live/group_live/show.ex:7787
+#: lib/potok_ide_web/live/group_live/show.ex:7788
 #, elixir-autogen, elixir-format
 msgid "Access request pending"
 msgstr "Zahtev za pristup je na čekanju"
@@ -1013,7 +1013,7 @@ msgstr "Zahtev za pristup je poslat."
 msgid "Choose another profile to open a direct group."
 msgstr "Izaberi drugi profil da otvoriš direktnu grupu."
 
-#: lib/potok_ide_web/live/group_live/show/group_deletion_dialog.ex:521
+#: lib/potok_ide_web/live/group_live/show/group_deletion_dialog.ex:526
 #, elixir-autogen, elixir-format
 msgid "Could not delete group."
 msgstr "Nije moguće obrisati grupu."
@@ -1030,20 +1030,20 @@ msgstr "Nije moguće ukloniti člana."
 msgid "Could not send access request."
 msgstr "Nije moguće poslati zahtev za pristup."
 
-#: lib/potok_ide_web/live/group_live/show.ex:7812
-#: lib/potok_ide_web/live/group_live/show.ex:7815
+#: lib/potok_ide_web/live/group_live/show.ex:7813
+#: lib/potok_ide_web/live/group_live/show.ex:7816
 #: lib/potok_ide_web/live/request_live/index.ex:1404
 #, elixir-autogen, elixir-format
 msgid "Could not update access request."
 msgstr "Nije moguće ažurirati zahtev za pristup."
 
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:472
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:2268
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:474
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:2320
 #, elixir-autogen, elixir-format
 msgid "Could not update group description."
 msgstr "Nije moguće ažurirati opis grupe."
 
-#: lib/potok_ide_web/live/group_live/show.ex:6113
+#: lib/potok_ide_web/live/group_live/show.ex:6114
 #, elixir-autogen, elixir-format
 msgid "Could not update group."
 msgstr "Nije moguće ažurirati grupu."
@@ -1064,7 +1064,7 @@ msgid "Default profile:"
 msgstr "Podrazumevani profil:"
 
 #: lib/potok_ide_web/live/group_live/show/edit_group_tab.ex:940
-#: lib/potok_ide_web/live/group_live/show/group_deletion_dialog.ex:319
+#: lib/potok_ide_web/live/group_live/show/group_deletion_dialog.ex:321
 #, elixir-autogen, elixir-format
 msgid "Delete group"
 msgstr "Obriši grupu"
@@ -1086,7 +1086,7 @@ msgstr "Uređivač"
 msgid "Group deleted."
 msgstr "Grupa je obrisana."
 
-#: lib/potok_ide_web/live/group_live/show.ex:6097
+#: lib/potok_ide_web/live/group_live/show.ex:6098
 #, elixir-autogen, elixir-format
 msgid "Group updated."
 msgstr "Grupa je ažurirana."
@@ -1146,7 +1146,7 @@ msgstr "Profil nije pronađen."
 #: lib/potok_ide_web/controllers/page_html/public_group_page.html.heex:25
 #: lib/potok_ide_web/live/group_live/show/components.ex:1136
 #: lib/potok_ide_web/live/group_live/show/create_group_tab.ex:74
-#: lib/potok_ide_web/live/group_live/show/create_menu.ex:516
+#: lib/potok_ide_web/live/group_live/show/create_menu.ex:517
 #: lib/potok_ide_web/live/group_live/show/edit_group_tab.ex:262
 #, elixir-autogen, elixir-format
 msgid "Public group"
@@ -1222,7 +1222,7 @@ msgid "Start typing to preview the description."
 msgstr "Počni da kucaš i videćeš pregled opisa."
 
 #: lib/potok_ide_web/live/group_live/show.ex:2448
-#: lib/potok_ide_web/live/group_live/show.ex:7257
+#: lib/potok_ide_web/live/group_live/show.ex:7258
 #, elixir-autogen, elixir-format
 msgid "That profile is not a group member."
 msgstr "Taj profil nije član grupe."
@@ -1249,12 +1249,12 @@ msgstr "Već imaš pozivnicu za ovu grupu na čekanju."
 msgid "You are already a group member."
 msgstr "Već si član grupe."
 
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:322
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:372
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:393
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:423
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:760
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:1591
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:324
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:374
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:395
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:425
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:762
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:1598
 #, elixir-autogen, elixir-format
 msgid "You must be a group member to access group data values."
 msgstr "Vrednostima podataka grupe pristupaju samo njeni članovi."
@@ -1707,10 +1707,10 @@ msgstr "Osveži"
 msgid "Show password"
 msgstr "Prikaži lozinku"
 
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:1603
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:1703
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:2128
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:2361
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:1610
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:1710
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:2180
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:2413
 #, elixir-autogen, elixir-format
 msgid "Too many changes in a short time. Try again shortly."
 msgstr "Previše izmena za kratko vreme. Pokušaj ponovo uskoro."
@@ -1965,7 +1965,7 @@ msgstr "Prikaži niti"
 msgid "Threads"
 msgstr "Niti"
 
-#: lib/potok_ide_web/live/group_live/show.ex:7222
+#: lib/potok_ide_web/live/group_live/show.ex:7223
 #, elixir-autogen, elixir-format
 msgid "A group must keep at least one admin."
 msgstr "Grupa mora imati bar jednog administratora."
@@ -2003,8 +2003,8 @@ msgstr "Članovima je dodeljuje administrator."
 msgid "Change the group's settings, description and app data."
 msgstr "Izmena podešavanja, opisa i podataka aplikacije grupe."
 
-#: lib/potok_ide_web/live/group_live/show.ex:7259
-#: lib/potok_ide_web/live/group_live/show.ex:7265
+#: lib/potok_ide_web/live/group_live/show.ex:7260
+#: lib/potok_ide_web/live/group_live/show.ex:7266
 #, elixir-autogen, elixir-format
 msgid "Could not update roles."
 msgstr "Uloge nisu ažurirane."
@@ -2054,7 +2054,7 @@ msgstr "Brisanje poruka koje su napisali drugi."
 msgid "Deny"
 msgstr "Zabrani"
 
-#: lib/potok_ide_web/live/group_live/show.ex:7231
+#: lib/potok_ide_web/live/group_live/show.ex:7232
 #, elixir-autogen, elixir-format
 msgid "Direct conversations do not have roles or invitations."
 msgstr "Direktni razgovori nemaju uloge ni pozivnice."
@@ -2175,7 +2175,7 @@ msgstr "Uloga %{name} je obrisana."
 msgid "Role name"
 msgstr "Naziv uloge"
 
-#: lib/potok_ide_web/live/group_live/show.ex:7245
+#: lib/potok_ide_web/live/group_live/show.ex:7246
 #, elixir-autogen, elixir-format
 msgid "Role not found."
 msgstr "Uloga nije pronađena."
@@ -2185,7 +2185,7 @@ msgstr "Uloga nije pronađena."
 msgid "Role renamed."
 msgstr "Uloga je preimenovana."
 
-#: lib/potok_ide_web/live/group_live/show.ex:7170
+#: lib/potok_ide_web/live/group_live/show.ex:7171
 #, elixir-autogen, elixir-format
 msgid "Role · %{count} member"
 msgid_plural "Role · %{count} members"
@@ -2238,17 +2238,17 @@ msgstr "Otvaranje niti iz poruke."
 msgid "Sub-groups without their own manifest use these roles too."
 msgstr "Podgrupe bez sopstvenog manifesta takođe koriste ove uloge."
 
-#: lib/potok_ide_web/live/group_live/show.ex:7243
+#: lib/potok_ide_web/live/group_live/show.ex:7244
 #, elixir-autogen, elixir-format
 msgid "The admin and everyone roles cannot be renamed or deleted."
 msgstr "Uloge admin i everyone ne mogu se preimenovati ni obrisati."
 
-#: lib/potok_ide_web/live/group_live/show.ex:7237
+#: lib/potok_ide_web/live/group_live/show.ex:7238
 #, elixir-autogen, elixir-format
 msgid "The default manifest cannot be changed."
 msgstr "Podrazumevani manifest se ne može menjati."
 
-#: lib/potok_ide_web/live/group_live/show.ex:7240
+#: lib/potok_ide_web/live/group_live/show.ex:7241
 #, elixir-autogen, elixir-format
 msgid "This group already has its own manifest."
 msgstr "Ova grupa već ima sopstveni manifest."
@@ -2258,7 +2258,7 @@ msgstr "Ova grupa već ima sopstveni manifest."
 msgid "This group has its own manifest"
 msgstr "Ova grupa ima sopstveni manifest"
 
-#: lib/potok_ide_web/live/group_live/show.ex:7234
+#: lib/potok_ide_web/live/group_live/show.ex:7235
 #, elixir-autogen, elixir-format
 msgid "This group inherits its roles. Create its own manifest to change them."
 msgstr "Ova grupa nasleđuje uloge. Napravi sopstveni manifest da ih menjaš."
@@ -2293,20 +2293,20 @@ msgstr "Tvoje uloge u ovoj grupi ne dozvoljavaju upravljanje zahtevima."
 msgid "Your roles in this group do not allow posting messages."
 msgstr "Tvoje uloge u ovoj grupi ne dozvoljavaju pisanje poruka."
 
-#: lib/potok_ide_web/live/group_live/show.ex:7217
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:451
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:490
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:959
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:1132
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:1227
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:1464
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:1588
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:1679
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:1692
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:1974
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:2260
-#: lib/potok_ide_web/live/group_live/show/group_deletion_dialog.ex:390
-#: lib/potok_ide_web/live/group_live/show/group_deletion_dialog.ex:519
+#: lib/potok_ide_web/live/group_live/show.ex:7218
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:453
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:492
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:963
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:1136
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:1231
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:1471
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:1595
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:1686
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:1699
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:2026
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:2312
+#: lib/potok_ide_web/live/group_live/show/group_deletion_dialog.ex:393
+#: lib/potok_ide_web/live/group_live/show/group_deletion_dialog.ex:524
 #: lib/potok_ide_web/live/group_live/show/request_dialogs.ex:574
 #, elixir-autogen, elixir-format
 msgid "Your roles in this group do not allow that."
@@ -2412,7 +2412,7 @@ msgstr "Otvori grupu"
 msgid "Remove file"
 msgstr "Ukloni fajl"
 
-#: lib/potok_ide_web/live/group_live/show.ex:5422
+#: lib/potok_ide_web/live/group_live/show.ex:5423
 #, elixir-autogen, elixir-format
 msgid "Remove the files that cannot be attached."
 msgstr "Ukloni fajlove koji ne mogu da se zakače."
@@ -2422,7 +2422,7 @@ msgstr "Ukloni fajlove koji ne mogu da se zakače."
 msgid "Show files as"
 msgstr "Prikaži fajlove kao"
 
-#: lib/potok_ide_web/live/group_live/show.ex:5448
+#: lib/potok_ide_web/live/group_live/show.ex:5449
 #, elixir-autogen, elixir-format
 msgid "Some files could not be uploaded. Please try again."
 msgstr "Neki fajlovi nisu otpremljeni. Pokušaj ponovo."
@@ -2447,7 +2447,7 @@ msgstr "Fajl je veći od %{size}."
 msgid "Upload progress"
 msgstr "Napredak otpremanja"
 
-#: lib/potok_ide_web/live/group_live/show.ex:5425
+#: lib/potok_ide_web/live/group_live/show.ex:5426
 #, elixir-autogen, elixir-format
 msgid "Wait until the files finish uploading."
 msgstr "Sačekaj da se fajlovi otpreme."
@@ -2490,7 +2490,7 @@ msgstr "Učitavanje…"
 msgid "Only part of the results is shown. Narrow the search, or open a sub-group to search inside it."
 msgstr "Prikazan je samo deo rezultata. Suzi pretragu ili otvori podgrupu da pretražiš u njoj."
 
-#: lib/potok_ide_web/live/group_live/show.ex:7700
+#: lib/potok_ide_web/live/group_live/show.ex:7701
 #: lib/potok_ide_web/live/group_live/show/group_sidebar.ex:836
 #: lib/potok_ide_web/live/group_live/show/sub_groups_tab.ex:674
 #, elixir-autogen, elixir-format
@@ -2504,13 +2504,13 @@ msgstr "Podgrupe grupe %{name}"
 #: lib/potok_ide_web/controllers/page_html/public_group_page.html.heex:66
 #: lib/potok_ide_web/live/group_live/guest_sheet.ex:117
 #: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:930
-#: lib/potok_ide_web/live/group_live/show/create_menu.ex:691
+#: lib/potok_ide_web/live/group_live/show/create_menu.ex:692
 #: lib/potok_ide_web/live/group_live/show/group_deletion_dialog.ex:84
-#: lib/potok_ide_web/live/group_live/show/group_deletion_dialog.ex:341
+#: lib/potok_ide_web/live/group_live/show/group_deletion_dialog.ex:343
 #: lib/potok_ide_web/live/group_live/show/group_sheet.ex:119
 #: lib/potok_ide_web/live/group_live/show/group_sidebar.ex:542
 #: lib/potok_ide_web/live/group_live/show/history_tab.ex:281
-#: lib/potok_ide_web/live/group_live/show/kind_menu.ex:174
+#: lib/potok_ide_web/live/group_live/show/kind_menu.ex:181
 #: lib/potok_ide_web/live/group_live/show/media_viewer.ex:64
 #: lib/potok_ide_web/live/group_live/show/media_viewer.ex:65
 #: lib/potok_ide_web/live/group_live/show/process_editor.ex:457
@@ -2586,7 +2586,7 @@ msgstr "Prethodni"
 msgid "This file cannot be previewed in the browser."
 msgstr "Ovaj fajl ne može da se prikaže u pregledaču."
 
-#: lib/potok_ide_web/live/group_live/show.ex:6201
+#: lib/potok_ide_web/live/group_live/show.ex:6202
 #, elixir-autogen, elixir-format
 msgid "A group can have at most %{count} alternative descriptions."
 msgstr "Grupa može imati najviše %{count} alternativnih opisa."
@@ -2604,7 +2604,7 @@ msgstr "Svi članovi"
 msgid "Alternative descriptions"
 msgstr "Alternativni opisi"
 
-#: lib/potok_ide_web/live/group_live/show.ex:6213
+#: lib/potok_ide_web/live/group_live/show.ex:6214
 #, elixir-autogen, elixir-format
 msgid "Another description already uses the name of the current default."
 msgstr "Drugi opis već koristi ime trenutnog podrazumevanog opisa."
@@ -2618,8 +2618,8 @@ msgstr "Drugi opis već koristi ime trenutnog podrazumevanog opisa."
 msgid "App"
 msgstr "Aplikacija"
 
-#: lib/potok_ide_web/live/group_live/show.ex:6214
-#: lib/potok_ide_web/live/group_live/show.ex:6217
+#: lib/potok_ide_web/live/group_live/show.ex:6215
+#: lib/potok_ide_web/live/group_live/show.ex:6218
 #, elixir-autogen, elixir-format
 msgid "Could not save the description."
 msgstr "Nije moguće sačuvati opis."
@@ -2644,7 +2644,7 @@ msgstr "Obrisati sve vrednosti podataka aplikacije ovog opisa?"
 msgid "Description deleted."
 msgstr "Opis je obrisan."
 
-#: lib/potok_ide_web/live/group_live/show.ex:6139
+#: lib/potok_ide_web/live/group_live/show.ex:6140
 #, elixir-autogen, elixir-format
 msgid "Description saved."
 msgstr "Opis je sačuvan."
@@ -2716,7 +2716,7 @@ msgstr "Ime pored alternativnih opisa"
 msgid "New description"
 msgstr "Novi opis"
 
-#: lib/potok_ide_web/live/group_live/show.ex:6206
+#: lib/potok_ide_web/live/group_live/show.ex:6207
 #, elixir-autogen, elixir-format
 msgid "Remove the role limit to make it the default."
 msgstr "Ukloni ograničenje po ulogama da bi postao podrazumevani."
@@ -2726,7 +2726,7 @@ msgstr "Ukloni ograničenje po ulogama da bi postao podrazumevani."
 msgid "Save description"
 msgstr "Sačuvaj opis"
 
-#: lib/potok_ide_web/live/group_live/show.ex:6209
+#: lib/potok_ide_web/live/group_live/show.ex:6210
 #, elixir-autogen, elixir-format
 msgid "That description no longer exists."
 msgstr "Taj opis više ne postoji."
@@ -2771,14 +2771,14 @@ msgid "Every member of the parent group is also a member here, with the same rol
 msgstr "Svaki član roditeljske grupe je i član ove grupe, sa istim ulogama."
 
 #: lib/potok_ide_web/live/group_live/show/create_group_tab.ex:92
-#: lib/potok_ide_web/live/group_live/show/create_menu.ex:532
+#: lib/potok_ide_web/live/group_live/show/create_menu.ex:533
 #: lib/potok_ide_web/live/group_live/show/process_editor.ex:1016
 #, elixir-autogen, elixir-format
 msgid "Every member of this group is also a member of the sub-group, with the same roles."
 msgstr "Svaki član ove grupe je i član podgrupe, sa istim ulogama."
 
 #: lib/potok_ide_web/live/group_live/show/create_group_tab.ex:88
-#: lib/potok_ide_web/live/group_live/show/create_menu.ex:528
+#: lib/potok_ide_web/live/group_live/show/create_menu.ex:529
 #: lib/potok_ide_web/live/group_live/show/edit_group_tab.ex:308
 #: lib/potok_ide_web/live/group_live/show/process_editor.ex:1013
 #, elixir-autogen, elixir-format
@@ -2800,12 +2800,12 @@ msgstr "Nasleđeno iz roditeljske grupe"
 msgid "Member of the parent group"
 msgstr "Član roditeljske grupe"
 
-#: lib/potok_ide_web/live/group_live/show.ex:7251
+#: lib/potok_ide_web/live/group_live/show.ex:7252
 #, elixir-autogen, elixir-format
 msgid "This member comes from the parent group. Remove them there."
 msgstr "Ovaj član dolazi iz roditeljske grupe. Ukloni ga tamo."
 
-#: lib/potok_ide_web/live/group_live/show.ex:7254
+#: lib/potok_ide_web/live/group_live/show.ex:7255
 #, elixir-autogen, elixir-format
 msgid "This role comes from the parent group. Change it there."
 msgstr "Ova uloga dolazi iz roditeljske grupe. Promeni je tamo."
@@ -3631,7 +3631,7 @@ msgid "Discard"
 msgstr "Odbaci"
 
 #: lib/potok_ide_web/live/group_live/show/create_group_tab.ex:78
-#: lib/potok_ide_web/live/group_live/show/create_menu.ex:518
+#: lib/potok_ide_web/live/group_live/show/create_menu.ex:519
 #: lib/potok_ide_web/live/group_live/show/edit_group_tab.ex:266
 #, elixir-autogen, elixir-format
 msgid "Everyone can see the group and ask to join it."
@@ -3872,7 +3872,7 @@ msgid "Share"
 msgstr "Podeli"
 
 #: lib/potok_ide_web/live/activity_live/words.ex:193
-#: lib/potok_ide_web/live/group_live/show.ex:6953
+#: lib/potok_ide_web/live/group_live/show.ex:6954
 #, elixir-autogen, elixir-format
 msgid "%{names} and %{count} more"
 msgstr "%{names} i još %{count}"
@@ -4311,7 +4311,7 @@ msgid "A group on Potok."
 msgstr "Grupa na Potoku."
 
 #: lib/potok_ide_web/live/group_live/show/create_group_tab.ex:79
-#: lib/potok_ide_web/live/group_live/show/create_menu.ex:519
+#: lib/potok_ide_web/live/group_live/show/create_menu.ex:520
 #: lib/potok_ide_web/live/group_live/show/edit_group_tab.ex:267
 #, elixir-autogen, elixir-format
 msgid "Its name, picture and a short part of its description also show outside Potok, to anyone with the link."
@@ -4533,9 +4533,9 @@ msgid "About the group"
 msgstr "O grupi"
 
 #: lib/potok_ide_web/live/group_live/show.ex:298
-#: lib/potok_ide_web/live/group_live/show/create_menu.ex:562
-#: lib/potok_ide_web/live/group_live/show/create_menu.ex:661
-#: lib/potok_ide_web/live/group_live/show/kind_menu.ex:282
+#: lib/potok_ide_web/live/group_live/show/create_menu.ex:563
+#: lib/potok_ide_web/live/group_live/show/create_menu.ex:662
+#: lib/potok_ide_web/live/group_live/show/kind_menu.ex:289
 #, elixir-autogen, elixir-format
 msgid "Back"
 msgstr "Nazad"
@@ -4545,7 +4545,7 @@ msgstr "Nazad"
 msgid "Group sections"
 msgstr "Delovi grupe"
 
-#: lib/potok_ide_web/live/group_live/show.ex:7604
+#: lib/potok_ide_web/live/group_live/show.ex:7605
 #: lib/potok_ide_web/live/group_live/show/access_catalog.ex:147
 #: lib/potok_ide_web/live/group_live/show/group_menu.ex:45
 #, elixir-autogen, elixir-format
@@ -4557,8 +4557,8 @@ msgstr "Poruke"
 msgid "Copy"
 msgstr "Kopiraj"
 
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:412
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:1649
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:414
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:1656
 #, elixir-autogen, elixir-format
 msgid "Could not save the data value."
 msgstr "Nije moguće sačuvati vrednost podataka."
@@ -4644,13 +4644,13 @@ msgstr "Razgovori, događaji, fajlovi, uloge, notifikacije, grupe, podgrupe i ap
 msgid "Apps"
 msgstr "Aplikacije"
 
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:1129
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:1724
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:2010
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:2051
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:2081
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:2116
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:2256
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:1133
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:1731
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:2062
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:2103
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:2133
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:2168
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:2308
 #, elixir-autogen, elixir-format
 msgid "Could not save the group."
 msgstr "Nije moguće sačuvati grupu."
@@ -4717,7 +4717,7 @@ msgstr "Povratak na šablon briše ručnu izmenu. Nastavljaš?"
 msgid "It goes to the chat as a message with the file. Deleting that message removes the picture from the description."
 msgstr "Ide u chat kao poruka sa fajlom. Ako se ta poruka obriše, slika nestaje i iz opisa."
 
-#: lib/potok_ide_web/live/group_live/show.ex:5292
+#: lib/potok_ide_web/live/group_live/show.ex:5293
 #, elixir-autogen, elixir-format
 msgid "Picture for the group's description"
 msgid_plural "Pictures for the group's description"
@@ -4741,7 +4741,7 @@ msgstr "Ukloni sliku"
 msgid "Sending the picture..."
 msgstr "Šaljem sliku..."
 
-#: lib/potok_ide_web/live/group_live/show.ex:6158
+#: lib/potok_ide_web/live/group_live/show.ex:6159
 #: lib/potok_ide_web/live/group_live/show/description_template_form.ex:167
 #, elixir-autogen, elixir-format
 msgid "Still needed: %{fields}"
@@ -4752,9 +4752,9 @@ msgstr "Još treba: %{fields}"
 msgid "Template:"
 msgstr "Šablon:"
 
-#: lib/potok_ide_web/live/group_live/show.ex:5186
-#: lib/potok_ide_web/live/group_live/show.ex:5307
-#: lib/potok_ide_web/live/group_live/show.ex:5391
+#: lib/potok_ide_web/live/group_live/show.ex:5187
+#: lib/potok_ide_web/live/group_live/show.ex:5308
+#: lib/potok_ide_web/live/group_live/show.ex:5392
 #: lib/potok_ide_web/live/group_live/show/description_template_form.ex:387
 #: lib/potok_ide_web/live/group_live/show/description_template_form.ex:523
 #, elixir-autogen, elixir-format
@@ -4781,7 +4781,7 @@ msgstr "Šabloni su za pisane opise. Ovaj opis je aplikacija."
 msgid "Options of the group %{name}"
 msgstr "Opcije grupe %{name}"
 
-#: lib/potok_ide_web/live/group_live/show/create_menu.ex:431
+#: lib/potok_ide_web/live/group_live/show/create_menu.ex:432
 #, elixir-autogen, elixir-format
 msgid "A new group in %{name}."
 msgstr "Nova grupa u grupi %{name}."
@@ -4801,7 +4801,7 @@ msgstr "Folder"
 msgid "For talking. It opens on the messages."
 msgstr "Za razgovor. Otvara se na porukama."
 
-#: lib/potok_ide_web/live/group_live/show/create_menu.ex:325
+#: lib/potok_ide_web/live/group_live/show/create_menu.ex:326
 #, elixir-autogen, elixir-format
 msgid "It opens on its text, which you write right after, from a template."
 msgstr "Otvara se na tekstu, koji odmah zatim pišeš iz šablona."
@@ -4826,17 +4826,17 @@ msgstr "Drži podgrupe na okupu."
 msgid "News to swipe through."
 msgstr "Vesti koje se listaju prevlačenjem."
 
-#: lib/potok_ide_web/live/group_live/show/create_menu.ex:323
+#: lib/potok_ide_web/live/group_live/show/create_menu.ex:324
 #, elixir-autogen, elixir-format
 msgid "Page"
 msgstr "Stranica"
 
-#: lib/potok_ide_web/live/group_live/show/create_menu.ex:483
+#: lib/potok_ide_web/live/group_live/show/create_menu.ex:484
 #, elixir-autogen, elixir-format
 msgid "Set everything up yourself"
 msgstr "Podesi sve ručno"
 
-#: lib/potok_ide_web/live/group_live/show/create_menu.ex:324
+#: lib/potok_ide_web/live/group_live/show/create_menu.ex:325
 #, elixir-autogen, elixir-format
 msgid "Text that shows first, from a template."
 msgstr "Tekst koji se prvi vidi, iz šablona."
@@ -4846,7 +4846,7 @@ msgstr "Tekst koji se prvi vidi, iz šablona."
 msgid "The feed is ready. This is where you write its posts."
 msgstr "Feed je spreman. Ovde pišeš objave."
 
-#: lib/potok_ide_web/live/group_live/show/create_menu.ex:429
+#: lib/potok_ide_web/live/group_live/show/create_menu.ex:430
 #, elixir-autogen, elixir-format
 msgid "What kind of group do you need?"
 msgstr "Kakva grupa ti treba?"
@@ -4928,7 +4928,7 @@ msgstr "Uloga Svi ovde ne sme da piše, pa oni van grupe samo čitaju."
 msgid "They cannot write or react here, ask to join or be invited."
 msgstr "Ovde ne mogu da pišu ni da reaguju, niti da traže pristup i budu pozvani."
 
-#: lib/potok_ide_web/live/group_live/show.ex:7214
+#: lib/potok_ide_web/live/group_live/show.ex:7215
 #, elixir-autogen, elixir-format
 msgid "Too many messages at once. Try again in a moment."
 msgstr "Previše poruka odjednom. Pokušaj ponovo za trenutak."
@@ -4971,7 +4971,7 @@ msgstr "Do 10 fajlova po poruci, do 100 MB svaki. Slike, video i zvuk otvaraju s
 msgid "You cannot send pictures in this group."
 msgstr "U ovoj grupi ne možeš da šalješ slike."
 
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:1621
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:1628
 #, elixir-autogen, elixir-format
 msgid "A file is missing or does not fit."
 msgstr "Fajl nedostaje ili ne odgovara."
@@ -4991,32 +4991,32 @@ msgstr "Fajlovi poslati kroz %{name}. Otvaraju ih samo članovi ove grupe."
 msgid "Private files"
 msgstr "Privatni fajlovi"
 
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:1606
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:1613
 #, elixir-autogen, elixir-format
 msgid "That is too much to save."
 msgstr "To je previše za čuvanje."
 
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:1627
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:1634
 #, elixir-autogen, elixir-format
 msgid "The group for private files is no longer closed."
 msgstr "Grupa za privatne fajlove više nije zatvorena."
 
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:1624
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:1631
 #, elixir-autogen, elixir-format
 msgid "The group that keeps the files is gone."
 msgstr "Grupe koja čuva fajlove više nema."
 
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:1600
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:1607
 #, elixir-autogen, elixir-format
 msgid "The scores are out, so the answer can no longer change."
 msgstr "Ocene su objavljene, pa odgovor više ne može da se menja."
 
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:1594
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:1601
 #, elixir-autogen, elixir-format
 msgid "This no longer takes answers."
 msgstr "Odgovori se više ne primaju."
 
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:1597
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:1604
 #, elixir-autogen, elixir-format
 msgid "You have already answered."
 msgstr "Tvoj odgovor je već poslat."
@@ -5053,14 +5053,14 @@ msgstr "Forma je spremna. Napiši pitanja, pa je objavi."
 msgid "Too many requests in a short time. Try again in %{minutes} min."
 msgstr "Previše zahteva u kratkom roku. Pokušaj ponovo za %{minutes} min."
 
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:1646
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:1653
 #, elixir-autogen, elixir-format
 msgid "Counting took too long. Try narrowing it down."
 msgstr "Brojanje je trajalo predugo. Pokušaj da suziš izbor."
 
 #: lib/potok_ide_web/live/group_live/guest_app.ex:180
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:2238
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:2374
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:2290
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:2426
 #, elixir-autogen, elixir-format
 msgid "Too many requests in a short time. Try again shortly."
 msgstr "Previše zahteva u kratkom roku. Pokušaj ponovo uskoro."
@@ -5088,7 +5088,7 @@ msgid "Kind of sub-groups"
 msgstr "Vrsta podgrupa"
 
 #: lib/potok_ide_web/live/group_live/show/choice_menus.ex:45
-#: lib/potok_ide_web/live/group_live/show/kind_menu.ex:92
+#: lib/potok_ide_web/live/group_live/show/kind_menu.ex:99
 #: lib/potok_ide_web/pin_icons.ex:160
 #, elixir-autogen, elixir-format
 msgid "No kind"
@@ -6388,17 +6388,17 @@ msgstr[0] "stiglo do %{count} pratioca"
 msgstr[1] "stiglo do %{count} pratioca"
 msgstr[2] "stiglo do %{count} pratilaca"
 
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:2076
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:2128
 #, elixir-autogen, elixir-format
 msgid "From 1 to %{count} groups at a time."
 msgstr "Od 1 do %{count} grupa odjednom."
 
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:1223
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:1227
 #, elixir-autogen, elixir-format
 msgid "Some of these groups were saved in between. Send them again."
 msgstr "Neke od ovih grupa su u međuvremenu sačuvane. Pošalji ih ponovo."
 
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:2243
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:2295
 #, elixir-autogen, elixir-format
 msgid "The map took too long. Zoom in and try again."
 msgstr "Mapa se predugo učitava. Približi je i pokušaj ponovo."
@@ -6597,7 +6597,7 @@ msgstr "vlasnik %{username}"
 msgid "started by %{username}"
 msgstr "pokrenuo: %{username}"
 
-#: lib/potok_ide_web/live/group_live/show.ex:7248
+#: lib/potok_ide_web/live/group_live/show.ex:7249
 #, elixir-autogen, elixir-format
 msgid "An app's process leaves its app's group only when its rule is removed."
 msgstr "Proces aplikacije izlazi iz grupe aplikacije samo kad se ukloni njegovo pravilo."
@@ -8262,7 +8262,7 @@ msgstr "isti predmet"
 msgid "saturday"
 msgstr "subota"
 
-#: lib/potok_ide_web/live/group_live/show/create_menu.ex:466
+#: lib/potok_ide_web/live/group_live/show/create_menu.ex:467
 #, elixir-autogen, elixir-format
 msgid "A group that stands somewhere else."
 msgstr "Grupa koja stoji negde drugde."
@@ -8272,12 +8272,12 @@ msgstr "Grupa koja stoji negde drugde."
 msgid "Could not place the shortcut."
 msgstr "Prečica nije postavljena."
 
-#: lib/potok_ide_web/live/group_live/show/create_menu.ex:586
+#: lib/potok_ide_web/live/group_live/show/create_menu.ex:587
 #, elixir-autogen, elixir-format
 msgid "A shortcut in %{name}."
 msgstr "Prečica u grupi %{name}."
 
-#: lib/potok_ide_web/live/group_live/show/create_menu.ex:649
+#: lib/potok_ide_web/live/group_live/show/create_menu.ex:650
 #, elixir-autogen, elixir-format
 msgid "No group by that name that you see and that is not here yet."
 msgstr "Nema grupe tog naziva koju vidiš, a koja ovde još ne stoji."
@@ -8287,14 +8287,14 @@ msgstr "Nema grupe tog naziva koju vidiš, a koja ovde još ne stoji."
 msgid "Remove shortcut"
 msgstr "Ukloni prečicu"
 
-#: lib/potok_ide_web/live/group_live/show/create_menu.ex:601
 #: lib/potok_ide_web/live/group_live/show/create_menu.ex:602
+#: lib/potok_ide_web/live/group_live/show/create_menu.ex:603
 #, elixir-autogen, elixir-format
 msgid "Search groups by name"
 msgstr "Pretraži grupe po nazivu"
 
-#: lib/potok_ide_web/live/group_live/show/create_menu.ex:464
-#: lib/potok_ide_web/live/group_live/show/create_menu.ex:584
+#: lib/potok_ide_web/live/group_live/show/create_menu.ex:465
+#: lib/potok_ide_web/live/group_live/show/create_menu.ex:585
 #: lib/potok_ide_web/live/group_live/show/group_sidebar.ex:879
 #: lib/potok_ide_web/live/group_live/show/sub_groups_tab.ex:596
 #: lib/potok_ide_web/live/group_live/show/sub_groups_tab.ex:785
@@ -8322,12 +8322,12 @@ msgstr "Ova grupa već ima tu prečicu."
 msgid "This shortcut can't be removed."
 msgstr "Ovu prečicu ne možeš da ukloniš."
 
-#: lib/potok_ide_web/live/group_live/show/create_menu.ex:648
+#: lib/potok_ide_web/live/group_live/show/create_menu.ex:649
 #, elixir-autogen, elixir-format
 msgid "Type the name of the group you are looking for."
 msgstr "Upiši naziv grupe koju tražiš."
 
-#: lib/potok_ide_web/live/group_live/show/create_menu.ex:636
+#: lib/potok_ide_web/live/group_live/show/create_menu.ex:637
 #, elixir-autogen, elixir-format
 msgid "in %{name}"
 msgstr "u grupi %{name}"
@@ -9533,17 +9533,17 @@ msgstr "Ukloni"
 msgid "holds too many items"
 msgstr "ima previše stavki"
 
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:698
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:700
 #, elixir-autogen, elixir-format
 msgid "Only the group's members are asked by its processes."
 msgstr "Procesi grupe pitaju samo njene članove."
 
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:725
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:727
 #, elixir-autogen, elixir-format
 msgid "Only the group's members start its processes."
 msgstr "Procese grupe pokreću samo njeni članovi."
 
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:2308
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:2360
 #, elixir-autogen, elixir-format
 msgid "Open the group's page to do that."
 msgstr "Za to otvori stranicu grupe."
@@ -10239,64 +10239,64 @@ msgstr "Za objave je potrebna podgrupa %{name}, a ovde ne smeš da praviš podgr
 msgid "Change"
 msgstr "Promeni"
 
-#: lib/potok_ide_web/live/group_live/show/kind_menu.ex:160
-#: lib/potok_ide_web/live/group_live/show/kind_menu.ex:185
-#: lib/potok_ide_web/live/group_live/show/kind_menu.ex:292
+#: lib/potok_ide_web/live/group_live/show/kind_menu.ex:167
+#: lib/potok_ide_web/live/group_live/show/kind_menu.ex:192
+#: lib/potok_ide_web/live/group_live/show/kind_menu.ex:299
 #, elixir-autogen, elixir-format
 msgid "Change kind"
 msgstr "Promeni vrstu"
 
-#: lib/potok_ide_web/live/group_live/show/kind_menu.ex:289
+#: lib/potok_ide_web/live/group_live/show/kind_menu.ex:296
 #, elixir-autogen, elixir-format
 msgid "Changing..."
 msgstr "Menjam..."
 
-#: lib/potok_ide_web/live/group_live/show/kind_menu.ex:83
+#: lib/potok_ide_web/live/group_live/show/kind_menu.ex:90
 #, elixir-autogen, elixir-format
 msgid "Could not change the kind."
 msgstr "Vrsta nije mogla da se promeni."
 
-#: lib/potok_ide_web/live/group_live/show/kind_menu.ex:335
+#: lib/potok_ide_web/live/group_live/show/kind_menu.ex:355
 #, elixir-autogen, elixir-format
 msgid "Guests who have its page open see the old app until they reload it."
 msgstr "Gosti kojima je stranica otvorena vide staru aplikaciju dok je ne osveže."
 
-#: lib/potok_ide_web/live/group_live/show/kind_menu.ex:332
+#: lib/potok_ide_web/live/group_live/show/kind_menu.ex:352
 #, elixir-autogen, elixir-format
 msgid "It gets the picture of its new kind."
 msgstr "Dobija sliku nove vrste."
 
-#: lib/potok_ide_web/live/group_live/show/kind_menu.ex:255
+#: lib/potok_ide_web/live/group_live/show/kind_menu.ex:262
 #, elixir-autogen, elixir-format
 msgid "It goes, with all its data, to the alternative description “%{name}”, which only those who edit the group see. From there you can make it the default again."
 msgstr "Ona sa svim svojim podacima prelazi u alternativni opis „%{name}“, koji vide samo oni koji uređuju grupu. Odatle je možeš ponovo postaviti kao podrazumevani."
 
-#: lib/potok_ide_web/live/group_live/show/kind_menu.ex:314
+#: lib/potok_ide_web/live/group_live/show/kind_menu.ex:322
 #, elixir-autogen, elixir-format
 msgid "It opens on the Feed app again and takes back the sub-group %{name} it holds, with its posts."
 msgstr "Ponovo se otvara na aplikaciji Feed i vraća svoju podgrupu %{name}, sa objavama u njoj."
 
-#: lib/potok_ide_web/live/group_live/show/kind_menu.ex:337
+#: lib/potok_ide_web/live/group_live/show/kind_menu.ex:357
 #, elixir-autogen, elixir-format
 msgid "Its name, access, members, messages and sub-groups stay as they are."
 msgstr "Naziv, pristup, članovi, poruke i podgrupe ostaju kakvi su."
 
-#: lib/potok_ide_web/live/group_live/show/kind_menu.ex:240
+#: lib/potok_ide_web/live/group_live/show/kind_menu.ex:247
 #, elixir-autogen, elixir-format
 msgid "New kind of %{name}"
 msgstr "Nova vrsta grupe %{name}"
 
-#: lib/potok_ide_web/live/group_live/show/kind_menu.ex:209
+#: lib/potok_ide_web/live/group_live/show/kind_menu.ex:216
 #, elixir-autogen, elixir-format
 msgid "Now"
 msgstr "Sada"
 
-#: lib/potok_ide_web/live/group_live/show/kind_menu.ex:93
+#: lib/potok_ide_web/live/group_live/show/kind_menu.ex:100
 #, elixir-autogen, elixir-format
 msgid "Only the kind's name goes; the rest stays."
 msgstr "Odlazi samo naziv vrste, sve ostalo ostaje."
 
-#: lib/potok_ide_web/live/group_live/show/kind_menu.ex:292
+#: lib/potok_ide_web/live/group_live/show/kind_menu.ex:299
 #, elixir-autogen, elixir-format
 msgid "Overwrite and change"
 msgstr "Pregazi i promeni"
@@ -10311,17 +10311,17 @@ msgstr "Prethodna aplikacija"
 msgid "Previous description"
 msgstr "Prethodni opis"
 
-#: lib/potok_ide_web/live/group_live/show/kind_menu.ex:166
+#: lib/potok_ide_web/live/group_live/show/kind_menu.ex:173
 #, elixir-autogen, elixir-format
 msgid "Save or discard your changes first: changing the kind sets the form anew."
 msgstr "Prvo sačuvaj ili odbaci izmene: promena vrste ponovo postavlja formu."
 
-#: lib/potok_ide_web/live/group_live/show/kind_menu.ex:301
+#: lib/potok_ide_web/live/group_live/show/kind_menu.ex:308
 #, elixir-autogen, elixir-format
 msgid "The %{app} app will be overwritten."
 msgstr "Aplikacija %{app} biće pregažena."
 
-#: lib/potok_ide_web/live/group_live/show/kind_menu.ex:300
+#: lib/potok_ide_web/live/group_live/show/kind_menu.ex:307
 #, elixir-autogen, elixir-format
 msgid "The current app will be overwritten."
 msgstr "Postojeća aplikacija biće pregažena."
@@ -10341,17 +10341,17 @@ msgstr "Grupa već ima najviše alternativnih opisa koliko sme. Prvo obriši jed
 msgid "The group is already of this kind."
 msgstr "Grupa je već ove vrste."
 
-#: lib/potok_ide_web/live/group_live/show/kind_menu.ex:311
+#: lib/potok_ide_web/live/group_live/show/kind_menu.ex:319
 #, elixir-autogen, elixir-format
 msgid "The group no longer carries a kind. Its description, app and home page stay."
 msgstr "Grupa više nema vrstu. Opis, aplikacija i početna stranica ostaju."
 
-#: lib/potok_ide_web/live/group_live/show.ex:6048
+#: lib/potok_ide_web/live/group_live/show.ex:6049
 #, elixir-autogen, elixir-format
 msgid "The kind is changed."
 msgstr "Vrsta je promenjena."
 
-#: lib/potok_ide_web/live/group_live/show.ex:6052
+#: lib/potok_ide_web/live/group_live/show.ex:6053
 #, elixir-autogen, elixir-format
 msgid "The kind is changed. The previous description is among the alternative descriptions, as “%{name}”."
 msgstr "Vrsta je promenjena. Prethodni opis je među alternativnim opisima, kao „%{name}“."
@@ -10361,32 +10361,27 @@ msgstr "Vrsta je promenjena. Prethodni opis je među alternativnim opisima, kao 
 msgid "The name, picture and kind members see."
 msgstr "Naziv, slika i vrsta koje članovi vide."
 
-#: lib/potok_ide_web/live/group_live/show/kind_menu.ex:328
+#: lib/potok_ide_web/live/group_live/show/kind_menu.ex:342
 #, elixir-autogen, elixir-format
 msgid "The sub-group %{name} and its posts stay. Delete them yourself if you no longer need them."
 msgstr "Podgrupa %{name} i objave u njoj ostaju. Obriši ih ako ti više ne trebaju."
 
-#: lib/potok_ide_web/live/group_live/show/kind_menu.ex:320
+#: lib/potok_ide_web/live/group_live/show/kind_menu.ex:334
 #, elixir-autogen, elixir-format
 msgid "The text of its description goes to the alternative description “%{name}”, which only those who edit the group see."
 msgstr "Tekst opisa prelazi u alternativni opis „%{name}“, koji vide samo oni koji uređuju grupu."
 
-#: lib/potok_ide_web/live/group_live/show/kind_menu.ex:325
+#: lib/potok_ide_web/live/group_live/show/kind_menu.ex:339
 #, elixir-autogen, elixir-format
 msgid "The text of its description stays."
 msgstr "Tekst opisa ostaje."
-
-#: lib/potok_ide_web/live/group_live/show/kind_menu.ex:63
-#, elixir-autogen, elixir-format
-msgid "This group belongs to an app (it keeps its files, or holds a feed's posts), so its kind stays."
-msgstr "Ova grupa pripada aplikaciji (čuva njene fajlove ili objave), pa joj vrsta ostaje."
 
 #: lib/potok_ide_web/live/group_live/show/kind_menu.ex:68
 #, elixir-autogen, elixir-format
 msgid "This kind is not offered here."
 msgstr "Ova vrsta se ovde ne nudi."
 
-#: lib/potok_ide_web/live/group_live/show/kind_menu.ex:186
+#: lib/potok_ide_web/live/group_live/show/kind_menu.ex:193
 #, elixir-autogen, elixir-format
 msgid "What should %{name} be?"
 msgstr "Koje vrste da bude %{name}?"
@@ -10441,7 +10436,7 @@ msgstr "Ukloni sliku %{number}"
 msgid "Sending the pictures..."
 msgstr "Šaljem slike..."
 
-#: lib/potok_ide_web/live/group_live/show.ex:6014
+#: lib/potok_ide_web/live/group_live/show.ex:6015
 #, elixir-autogen, elixir-format
 msgid "Could not refresh the app."
 msgstr "Aplikacija nije osvežena."
@@ -10466,17 +10461,17 @@ msgstr "Osveži na najnoviju"
 msgid "Replace the app's code with the newest version? Its data stay. If someone changed its code by hand, download it first."
 msgstr "Zameniti kod aplikacije najnovijom verzijom? Njeni podaci ostaju. Ako je neko njen kod menjao ručno, prvo ga preuzmi."
 
-#: lib/potok_ide_web/live/group_live/show.ex:5973
+#: lib/potok_ide_web/live/group_live/show.ex:5974
 #, elixir-autogen, elixir-format
 msgid "Save or discard your changes first: refreshing the app sets the form anew."
 msgstr "Prvo sačuvaj ili odbaci izmene: osvežavanje aplikacije ponovo postavlja formu."
 
-#: lib/potok_ide_web/live/group_live/show.ex:6003
+#: lib/potok_ide_web/live/group_live/show.ex:6004
 #, elixir-autogen, elixir-format
 msgid "The %{name} app is the newest version now, and so is FeedCreator in %{feed}."
 msgstr "Aplikacija %{name} je sada najnovija verzija, a i FeedCreator u %{feed}."
 
-#: lib/potok_ide_web/live/group_live/show.ex:6000
+#: lib/potok_ide_web/live/group_live/show.ex:6001
 #, elixir-autogen, elixir-format
 msgid "The %{name} app is the newest version now."
 msgstr "Aplikacija %{name} je sada najnovija verzija."
@@ -10486,12 +10481,12 @@ msgstr "Aplikacija %{name} je sada najnovija verzija."
 msgid "The %{name} app, %{size}"
 msgstr "Aplikacija %{name}, %{size}"
 
-#: lib/potok_ide_web/live/group_live/show.ex:6009
+#: lib/potok_ide_web/live/group_live/show.ex:6010
 #, elixir-autogen, elixir-format
 msgid "The app is the newest version already."
 msgstr "Aplikacija je već najnovija verzija."
 
-#: lib/potok_ide_web/live/group_live/show.ex:6012
+#: lib/potok_ide_web/live/group_live/show.ex:6013
 #, elixir-autogen, elixir-format
 msgid "This app is not one of Potok's, so Potok does not change it."
 msgstr "Ova aplikacija nije Potokova, pa je Potok ne menja."
@@ -10501,14 +10496,14 @@ msgstr "Ova aplikacija nije Potokova, pa je Potok ne menja."
 msgid "Choose an MP4, WebM or MOV video of up to %{size}."
 msgstr "Izaberi MP4, WebM ili MOV video do %{size}."
 
-#: lib/potok_ide_web/live/group_live/show.ex:5265
-#: lib/potok_ide_web/live/group_live/show.ex:5279
+#: lib/potok_ide_web/live/group_live/show.ex:5266
+#: lib/potok_ide_web/live/group_live/show.ex:5280
 #: lib/potok_ide_web/live/group_live/show/description_template_form.ex:454
 #, elixir-autogen, elixir-format
 msgid "The video could not be sent."
 msgstr "Video nije poslat."
 
-#: lib/potok_ide_web/live/group_live/show.ex:5253
+#: lib/potok_ide_web/live/group_live/show.ex:5254
 #, elixir-autogen, elixir-format
 msgid "Video for the group's description"
 msgstr "Video za opis grupe"
@@ -10759,12 +10754,12 @@ msgstr "red liste"
 msgid "with **bold**, *italics* and links"
 msgstr "sa **masnim**, *kurzivom* i linkovima"
 
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:1414
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:1421
 #, elixir-autogen, elixir-format
 msgid "The fields must be an object."
 msgstr "Polja moraju biti objekat."
 
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:1397
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:1404
 #, elixir-autogen, elixir-format
 msgid "This group has no such template."
 msgstr "Ova grupa nema takav šablon."
@@ -10799,7 +10794,7 @@ msgstr "Raspiši izbore"
 msgid "Elected: only a decision of a poll changes it"
 msgstr "Bira se: menja je samo odluka glasanja"
 
-#: lib/potok_ide_web/live/group_live/show.ex:7220
+#: lib/potok_ide_web/live/group_live/show.ex:7221
 #, elixir-autogen, elixir-format
 msgid "Electing admins ends only by a decision of a poll."
 msgstr "Izbor administratora se gasi samo odlukom glasanja."
@@ -10834,12 +10829,12 @@ msgstr "Grupa sada bira administratore glasanjem."
 msgid "This group elects its admins. Admin comes and goes only by a decision of a poll, and the admins it had before stay for the time being, until an election takes their place or a decision takes the role."
 msgstr "Ova grupa bira administratore. Uloga Administrator se dobija i gubi samo odlukom glasanja, a dosadašnji administratori ostaju privremeno, dok ih izbor ne zameni ili im odluka ne oduzme ulogu."
 
-#: lib/potok_ide_web/live/group_live/show.ex:7225
+#: lib/potok_ide_web/live/group_live/show.ex:7226
 #, elixir-autogen, elixir-format
 msgid "This group elects its admins: Admin comes and goes by a decision of a poll."
 msgstr "Ova grupa bira administratore: ulogu Administrator daje i oduzima odluka glasanja."
 
-#: lib/potok_ide_web/live/group_live/show.ex:7228
+#: lib/potok_ide_web/live/group_live/show.ex:7229
 #, elixir-autogen, elixir-format
 msgid "This group elects its admins: only a decision of a poll removes an admin."
 msgstr "Ova grupa bira administratore: administratora uklanja samo odluka glasanja."
@@ -11102,7 +11097,7 @@ msgstr "Uvek glasanjem"
 msgid "Assigned to members by an admin, or on request as said below."
 msgstr "Članovima je dodeljuje administrator, ili se dobija na zahtev, kako piše ispod."
 
-#: lib/potok_ide_web/live/group_live/show.ex:7271
+#: lib/potok_ide_web/live/group_live/show.ex:7272
 #, elixir-autogen, elixir-format
 msgid "Could not save the rule."
 msgstr "Pravilo nije sačuvano."
@@ -11455,7 +11450,7 @@ msgstr "Odluka je sačuvana."
 msgid "The group votes on admitting you."
 msgstr "Grupa glasa o tvom prijemu."
 
-#: lib/potok_ide_web/live/group_live/show.ex:7785
+#: lib/potok_ide_web/live/group_live/show.ex:7786
 #, elixir-autogen, elixir-format
 msgid "The group votes on your request"
 msgstr "Grupa glasa o tvom zahtevu"
@@ -12569,7 +12564,7 @@ msgstr "Samo pregled: ništa se ne menja. Tvoje poruke i nepročitano ostaju tvo
 msgid "See the group like this"
 msgstr "Pogledaj grupu ovako"
 
-#: lib/potok_ide_web/live/group_live/show.ex:7118
+#: lib/potok_ide_web/live/group_live/show.ex:7119
 #, elixir-autogen, elixir-format
 msgid "The preview ended, as it no longer holds."
 msgstr "Pregled je završen, jer više ne važi."
@@ -12922,7 +12917,7 @@ msgstr "Drugim profilom"
 msgid "For your account"
 msgstr "Za tvoj nalog"
 
-#: lib/potok_ide_web/live/group_live/show.ex:6293
+#: lib/potok_ide_web/live/group_live/show.ex:6294
 #, elixir-autogen, elixir-format
 msgid "Invitation sent to %{email}."
 msgstr "Pozivnica je poslata na %{email}."
@@ -15085,7 +15080,7 @@ msgstr "Link poruke"
 msgid "Share this page's link"
 msgstr "Podeli link ove stranice"
 
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:1957
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:2009
 #, elixir-autogen, elixir-format
 msgid "Someone else saved this in the meantime."
 msgstr "Neko drugi je ovo sačuvao u međuvremenu."
@@ -15115,15 +15110,10 @@ msgstr "%{actor} premešta podgrupu „%{name}“ u „%{place}“."
 msgid "%{actor} publishes the group at the time they set for it."
 msgstr "%{actor} objavljuje grupu u zakazano vreme."
 
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:1870
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:1919
 #, elixir-autogen, elixir-format
 msgid "Pick a time ahead, within a year."
 msgstr "Izaberi vreme unapred, najviše godinu dana."
-
-#: lib/potok_ide_web/live/group_live/show/create_menu.ex:315
-#, elixir-autogen, elixir-format
-msgid "It opens on the Site app: you pick a theme and who writes, it makes its sections, and articles and pages go under them, with menus, a home page and colors of your own."
-msgstr "Otvara se na aplikaciji Sajt: biraš temu i ko piše, ona pravi svoje rubrike, a članci i stranice idu ispod njih, uz menije, početnu stranu i tvoje boje."
 
 #: lib/potok_ide_web/live/group_live/show/create_menu.ex:313
 #, elixir-autogen, elixir-format
@@ -15187,7 +15177,7 @@ msgstr[0] "%{count} grupa fajlova aplikacija"
 msgstr[1] "%{count} grupe fajlova aplikacija"
 msgstr[2] "%{count} grupa fajlova aplikacija"
 
-#: lib/potok_ide_web/live/group_live/show/group_deletion_dialog.ex:526
+#: lib/potok_ide_web/live/group_live/show/group_deletion_dialog.ex:532
 #, elixir-autogen, elixir-format
 msgid "%{count} group went before it stopped."
 msgid_plural "%{count} groups went before it stopped."
@@ -15243,7 +15233,7 @@ msgstr[0] "%{count} nit"
 msgstr[1] "%{count} niti"
 msgstr[2] "%{count} niti"
 
-#: lib/potok_ide_web/live/group_live/show/group_deletion_dialog.ex:321
+#: lib/potok_ide_web/live/group_live/show/group_deletion_dialog.ex:323
 #, elixir-autogen, elixir-format
 msgid "Delete the group and %{count} sub-group"
 msgid_plural "Delete the group and %{count} sub-groups"
@@ -15279,7 +15269,7 @@ msgstr[0] "Sa njom ide i %{count} podgrupa, na svim nivoima ispod nje"
 msgstr[1] "Sa njom idu i %{count} podgrupe, na svim nivoima ispod nje"
 msgstr[2] "Sa njom ide i %{count} podgrupa, na svim nivoima ispod nje"
 
-#: lib/potok_ide_web/live/group_live/show/group_deletion_dialog.ex:510
+#: lib/potok_ide_web/live/group_live/show/group_deletion_dialog.ex:515
 #, elixir-autogen, elixir-format
 msgid "Someone made a sub-group meanwhile: look again at what goes with the group."
 msgstr "Neko je u međuvremenu napravio podgrupu: pogledaj ponovo šta ide sa grupom."
@@ -15289,7 +15279,7 @@ msgstr "Neko je u međuvremenu napravio podgrupu: pogledaj ponovo šta ide sa gr
 msgid "The group goes only with all its sub-groups, and you delete only those where you are an admin. Ask their admins to delete them, or to make you an admin there."
 msgstr "Grupa ide samo sa svim svojim podgrupama, a ti brišeš samo one u kojima si administrator. Zamoli njihove administratore da ih obrišu ili da te tamo postave za administratora."
 
-#: lib/potok_ide_web/live/group_live/show/group_deletion_dialog.ex:422
+#: lib/potok_ide_web/live/group_live/show/group_deletion_dialog.ex:425
 #, elixir-autogen, elixir-format
 msgid "The name does not match."
 msgstr "Ime se ne poklapa."
@@ -15299,12 +15289,12 @@ msgstr "Ime se ne poklapa."
 msgid "Their history goes with them."
 msgstr "Njihova istorija nestaje s njima."
 
-#: lib/potok_ide_web/live/group_live/show/group_deletion_dialog.ex:300
+#: lib/potok_ide_web/live/group_live/show/group_deletion_dialog.ex:301
 #, elixir-autogen, elixir-format
 msgid "Type the group's name to confirm: %{name}"
 msgstr "Upiši ime grupe da potvrdiš: %{name}"
 
-#: lib/potok_ide_web/live/group_live/show/group_deletion_dialog.ex:514
+#: lib/potok_ide_web/live/group_live/show/group_deletion_dialog.ex:519
 #, elixir-autogen, elixir-format
 msgid "You are not an admin in every group any more, so the deletion stopped there: look again at what goes with the group."
 msgstr "Više nisi administrator u svakoj grupi, pa je brisanje tu stalo: pogledaj ponovo šta ide sa grupom."
@@ -15334,3 +15324,28 @@ msgstr[2] "i još %{count} podgrupa koje ne vidiš"
 #, elixir-autogen, elixir-format
 msgid "“%{name}” goes for good, with everything in it."
 msgstr "„%{name}“ nestaje zauvek, sa svim što je u njoj."
+
+#: lib/potok_ide_web/live/group_live/show/kind_menu.ex:85
+#, elixir-autogen, elixir-format
+msgid "A site needs a sub-group %{name} for its sections, and you may not create sub-groups here."
+msgstr "Za rubrike sajta je potrebna podgrupa %{name}, a ovde ne smeš da praviš podgrupe."
+
+#: lib/potok_ide_web/live/group_live/show/kind_menu.ex:328
+#, elixir-autogen, elixir-format
+msgid "It opens on the Site app again and takes back the sub-group %{name} it holds, with its sections."
+msgstr "Ponovo se otvara na aplikaciji Sajt i vraća svoju podgrupu %{name}, sa rubrikama u njoj."
+
+#: lib/potok_ide_web/live/group_live/show/create_menu.ex:315
+#, elixir-autogen, elixir-format
+msgid "It opens on the Site app: you pick a theme and who writes, it makes its sections in a sub-group %{name}, and articles and pages go under them, with menus, a home page and colors of your own."
+msgstr "Otvara se na aplikaciji Sajt: biraš temu i ko piše, ona pravi svoje rubrike u podgrupi %{name}, a članci i stranice idu ispod njih, uz menije, početnu stranu i tvoje boje."
+
+#: lib/potok_ide_web/live/group_live/show/kind_menu.ex:348
+#, elixir-autogen, elixir-format
+msgid "The sub-group %{name} and its sections stay. Delete them yourself if you no longer need them."
+msgstr "Podgrupa %{name} i rubrike u njoj ostaju. Obriši ih ako ti više ne trebaju."
+
+#: lib/potok_ide_web/live/group_live/show/kind_menu.ex:63
+#, elixir-autogen, elixir-format
+msgid "This group belongs to an app (it keeps its files, a feed's posts or a site's sections), so its kind stays."
+msgstr "Ova grupa pripada aplikaciji (čuva njene fajlove, objave feed-a ili rubrike sajta), pa joj vrsta ostaje."
