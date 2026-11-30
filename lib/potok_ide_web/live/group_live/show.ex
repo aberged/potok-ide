@@ -51,6 +51,7 @@ defmodule PotokIdeWeb.GroupLive.Show do
     CreateGroupTab,
     EditGroupTab,
     FilesTab,
+    GroupDeletionDialog,
     GroupDescriptionTab,
     GroupMenu,
     GroupSidebar,
@@ -1050,6 +1051,7 @@ defmodule PotokIdeWeb.GroupLive.Show do
       />
       <ProfileCard.dialog card={@profile_card} />
       <ReportDialog.dialog report={@report_dialog} />
+      <GroupDeletionDialog.dialog state={@group_deletion} />
       <HistoryTab.dialog open={@history_open} manifest={@access.manifest} />
       <ProcessForm.dialog state={@process_form} />
       <ProcessesTab.start_dialog start={@processes_start} />
@@ -1224,6 +1226,7 @@ defmodule PotokIdeWeb.GroupLive.Show do
          |> assign(:decision_dialog, nil)
          |> assign(:profile_card, nil)
          |> assign(:report_dialog, nil)
+         |> GroupDeletionDialog.init()
          |> assign(:group_tags, [])
          |> assign(:group_reactions, [])
          |> assign(:can_react_to_group, false)
@@ -1391,6 +1394,9 @@ defmodule PotokIdeWeb.GroupLive.Show do
 
   def handle_event("history_" <> _ = event, params, socket),
     do: HistoryState.handle_event(event, params, socket)
+
+  def handle_event("group_deletion_" <> _ = event, params, socket),
+    do: GroupDeletionDialog.handle_event(event, params, socket)
 
   def handle_event("group_template_" <> _ = event, params, socket) do
     if Access.can?(socket.assigns.access, :edit_group),
@@ -3047,45 +3053,6 @@ defmodule PotokIdeWeb.GroupLive.Show do
     end
   end
 
-  def handle_event("delete_group", _params, socket) do
-    current_profile = socket.assigns.current_profile
-    group = socket.assigns.group
-
-    if not socket.assigns.is_member do
-      {:noreply,
-       put_flash(socket, :error, gettext("You must be a group member to delete this group."))}
-    else
-      case Social.delete_group(current_profile, group) do
-        {:ok, _deleted_group} ->
-          {:noreply,
-           socket
-           |> put_flash(:info, gettext("Group deleted."))
-           |> push_navigate(to: delete_group_redirect_path(group.parent_id))}
-
-        {:error, :cannot_delete_root_group} ->
-          {:noreply, put_flash(socket, :error, gettext("The root group cannot be deleted."))}
-
-        {:error, :not_a_group_member} ->
-          {:noreply,
-           put_flash(socket, :error, gettext("You must be a group member to delete this group."))}
-
-        {:error, :not_permitted} ->
-          {:noreply, put_flash(socket, :error, access_error_message(:not_permitted))}
-
-        {:error, :group_has_children} ->
-          {:noreply,
-           put_flash(
-             socket,
-             :error,
-             gettext("Delete this group's sub-groups before deleting the group.")
-           )}
-
-        {:error, _reason} ->
-          {:noreply, put_flash(socket, :error, gettext("Could not delete group."))}
-      end
-    end
-  end
-
   def handle_event("new_alt_description", _params, socket) do
     with_edit_group(socket, fn socket ->
       open_alt_description_form(socket, %GroupAltDescription{})
@@ -3769,6 +3736,12 @@ defmodule PotokIdeWeb.GroupLive.Show do
   end
 
   def handle_info({:group_deleted, _group_id, _parent_id}, socket), do: {:noreply, socket}
+
+  def handle_info({:group_deletion, _event, _detail} = message, socket),
+    do: {:noreply, GroupDeletionDialog.handle_info(message, socket)}
+
+  def handle_info({:group_deletion, :progress, _done, _total} = message, socket),
+    do: {:noreply, GroupDeletionDialog.handle_info(message, socket)}
 
   def handle_info({:presence_changed, topic, key, online?}, socket) do
     with true <- topic == Social.group_presence_topic(socket.assigns.group),

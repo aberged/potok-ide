@@ -278,6 +278,8 @@ Edit group has everything else: name, picture and kind, access and membership (p
 
 You change the group's kind in Edit group → Basics, with Change. The new kind brings its description, the page the group opens on, and its picture if the group still has the old kind's. If that would overwrite an app, or an app would take the place of a text, Potok warns you first: the old description, with all the data of its app, goes among the alternative descriptions, which only those who edit the group see, and you bring it back from there with "Make default". A feed that becomes something else keeps the sub-group with its posts.
 
+Its admin deletes a group, in Edit group → Danger zone. Before it goes, Potok shows what goes with it: messages, files, threads, and its apps' records and file groups. A group with sub-groups goes only with all of them, at every level, and only if you are an admin in each: then you see their list and what changes outside them (shortcuts to them in other groups go, and events of other groups held there keep only the name of the place), and you type the group's name to confirm. If others lead a sub-group, Potok names it and the group stays. The deletion goes on if you close the page, and cannot be undone.
+
 ![Edit group: access and membership, with how the link looks outside Potok](uredi-grupu)
 
 ## Members and roles {:#clanovi}

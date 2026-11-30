@@ -925,15 +925,14 @@ defmodule PotokIdeWeb.GroupLive.Show.EditGroupTab do
                 <p class="font-medium">{gettext("Delete the group")}</p>
                 <p class="text-sm text-base-content/65">
                   {gettext(
-                    "Deletes the group with its messages and files. A group with sub-groups cannot be deleted."
+                    "Deletes the group with its messages, threads and files. A group with sub-groups goes only with all of them, when you are an admin in each."
                   )}
                 </p>
               </div>
               <.button
                 id="group-delete-button"
                 type="button"
-                phx-click="delete_group"
-                data-confirm={gettext("Are you sure you want to delete this group?")}
+                phx-click="group_deletion_open"
                 variant="danger"
                 class="shrink-0"
               >

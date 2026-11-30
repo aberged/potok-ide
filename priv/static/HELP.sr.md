@@ -284,6 +284,8 @@ Uredi grupu ima sve ostalo: naziv, sliku i vrstu, pristup i članstvo (javna gru
 
 Vrstu grupe menjaš u Uredi grupu → Osnovno, dugmetom Promeni. Nova vrsta donosi svoj opis, stranicu na kojoj se grupa otvara i svoju sliku, ako grupa još ima sliku stare vrste. Ako bi time bila pregažena aplikacija, ili bi aplikacija zauzela mesto teksta, Potok te prvo upozori: stari opis, sa svim podacima svoje aplikacije, prelazi među alternativne opise, koje vide samo oni koji uređuju grupu, i odatle ga vraćaš sa „Postavi kao podrazumevani“. Feed koji postane nešto drugo zadržava podgrupu sa objavama.
 
+Grupu briše njen administrator, u Uredi grupu → Opasna zona. Pre brisanja Potok pokaže šta ide s njom: poruke, fajlove, niti, zapise i grupe fajlova njenih aplikacija. Grupa sa podgrupama ide samo sa svim podgrupama, na svim nivoima, i samo ako si administrator u svakoj od njih: tada vidiš njihov spisak i šta se menja van njih (prečice ka njima u drugim grupama nestaju, a događaji drugih grupa na njihovom mestu zadržavaju samo naziv mesta), pa upišeš ime grupe da potvrdiš. Ako neku podgrupu vode drugi, Potok je imenuje i grupa ostaje. Brisanje se nastavlja i ako zatvoriš stranicu, i ne može da se poništi.
+
 ![Uredi grupu: pristup i članstvo, sa izgledom linka van Potoka](uredi-grupu)
 
 ## Članovi i uloge {:#clanovi}

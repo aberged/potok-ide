@@ -4,7 +4,9 @@ defmodule PotokIdeWeb.GroupLive.ShowTest do
   import Ecto.Query, only: [from: 2]
   import Phoenix.LiveViewTest
   import PotokIde.AccountsFixtures
-  import PotokIde.EventsFixtures, only: [account_with_profile!: 1, add_member!: 3]
+
+  import PotokIde.EventsFixtures,
+    only: [account_with_profile!: 1, add_member!: 3, group_with_members!: 3]
 
   alias PotokIde.Accounts
   alias PotokIde.Repo
@@ -2550,6 +2552,15 @@ defmodule PotokIdeWeb.GroupLive.ShowTest do
       |> element("#group-delete-button")
       |> render_click()
 
+      # A group without sub-groups asks for no name.
+      assert has_element?(lv, "#group-deletion-dialog #group-deletion-messages")
+      refute has_element?(lv, "#group-deletion-name")
+      refute has_element?(lv, "#group-deletion-subgroups")
+
+      lv
+      |> form("#group-deletion-form")
+      |> render_submit()
+
       assert_redirect(lv, ~p"/groups/#{root_group.id}")
       assert_raise Ecto.NoResultsError, fn -> Social.get_group!(group.id) end
     end
@@ -2614,38 +2625,77 @@ defmodule PotokIdeWeb.GroupLive.ShowTest do
       assert has_element?(lv, "#group-panel-edit-group")
     end
 
-    test "keeps the group when deletion is blocked by child groups", %{conn: conn} do
-      account = account_fixture()
-
-      {:ok, profile} =
-        Social.create_profile_for_account(account, %{
-          username: "delblock-own",
-          profile_picture_url: nil,
-          description: "",
-          description_format: :markdown,
-          sharing: :unique
-        })
-
-      account = Accounts.get_account!(account.id)
+    test "deletes a group with its sub-groups once its name is typed again", %{conn: conn} do
+      {account, profile} = account_with_profile!("deltree-own")
       root_group = Social.get_root_group!()
 
-      {:ok, parent_group} =
-        Social.create_group(profile, root_group, %{
-          "name" => "delete-blocked-parent",
-          "description" => "",
-          "description_format" => :markdown,
-          "is_public" => false,
-          "has_public_chat" => false
+      parent_group = group_with_members!(profile, [], %{"name" => "Stablo"})
+
+      child_group =
+        group_with_members!(profile, [], %{:parent => parent_group, "name" => "Grana"})
+
+      leaf_group = group_with_members!(profile, [], %{:parent => child_group, "name" => "List"})
+
+      {:ok, lv, _html} =
+        conn
+        |> log_in_account(account)
+        |> live(~p"/groups/#{parent_group.id}/edit_group")
+
+      # Someone reads the deepest group meanwhile.
+      {:ok, leaf_lv, _html} =
+        build_conn()
+        |> log_in_account(account)
+        |> live(~p"/groups/#{leaf_group.id}")
+
+      lv
+      |> element("#group-delete-button")
+      |> render_click()
+
+      assert has_element?(lv, "#group-deletion-subgroup-#{child_group.id}")
+      assert has_element?(lv, "#group-deletion-subgroup-#{leaf_group.id}")
+      assert has_element?(lv, "#group-deletion-submit[disabled]")
+
+      lv
+      |> form("#group-deletion-form", group_deletion: %{name: "Stablo"})
+      |> render_change()
+
+      refute has_element?(lv, "#group-deletion-submit[disabled]")
+
+      html =
+        lv
+        |> form("#group-deletion-form", group_deletion: %{name: "Grana"})
+        |> render_submit()
+
+      assert html =~ "The name does not match."
+      assert Social.get_group!(parent_group.id)
+
+      lv
+      |> form("#group-deletion-form", group_deletion: %{name: " stablo "})
+      |> render_submit()
+
+      assert_redirect(lv, ~p"/groups/#{root_group.id}")
+      # Every page of the tree goes to the group that stays.
+      assert_redirect(leaf_lv, ~p"/groups/#{root_group.id}")
+
+      for group <- [parent_group, child_group, leaf_group] do
+        assert_raise Ecto.NoResultsError, fn -> Social.get_group!(group.id) end
+      end
+    end
+
+    test "keeps the group when a sub-group has other admins", %{conn: conn} do
+      {account, profile} = account_with_profile!("delblock-own")
+      {_other_account, other} = account_with_profile!("delblock-other")
+
+      parent_group = group_with_members!(profile, [other], %{"name" => "Roditelj"})
+
+      theirs =
+        group_with_members!(other, [], %{
+          :parent => parent_group,
+          "name" => "Tudja",
+          "is_public" => true
         })
 
-      {:ok, _child_group} =
-        Social.create_group(profile, parent_group, %{
-          "name" => "delete-blocked-child",
-          "description" => "",
-          "description_format" => :markdown,
-          "is_public" => false,
-          "has_public_chat" => false
-        })
+      _hidden = group_with_members!(other, [], %{:parent => parent_group, "name" => "Skrivena"})
 
       {:ok, lv, _html} =
         conn
@@ -2656,8 +2706,11 @@ defmodule PotokIdeWeb.GroupLive.ShowTest do
       |> element("#group-delete-button")
       |> render_click()
 
-      assert render(lv) =~ "Delete this group&#39;s sub-groups before deleting the group."
-      assert Social.get_group!(parent_group.id).id == parent_group.id
+      assert has_element?(lv, "#group-deletion-blocking-#{theirs.id}")
+      assert has_element?(lv, "#group-deletion-hidden-blocking")
+      refute has_element?(lv, "#group-deletion-form")
+      refute render(lv) =~ "Skrivena"
+      assert Social.get_group!(parent_group.id)
     end
 
     test "renders value content as markdown and html", %{conn: conn} do

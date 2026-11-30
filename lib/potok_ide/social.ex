@@ -40,6 +40,7 @@ defmodule PotokIde.Social do
     GroupAltDescription,
     GroupAreas,
     GroupBlock,
+    GroupDeletion,
     GroupInvitation,
     GroupJoinRequestApproval,
     GroupJoinRequest,
@@ -2307,40 +2308,48 @@ defmodule PotokIde.Social do
     end
   end
 
+  @doc """
+  Deletes a group with its parts (threads, an app's records and file groups)
+  as its admin, but not one with sub-groups: `{:error, :group_has_children}`.
+  `PotokIde.Social.GroupDeletion` deletes it with its sub-groups too.
+  """
   def delete_group(%Profile{} = profile, %Group{} = group) do
-    cond do
-      group.is_root ->
-        {:error, :cannot_delete_root_group}
-
-      not member_of_group?(profile, group) ->
-        {:error, :not_a_group_member}
-
-      not Access.admin?(profile, group) ->
-        {:error, :not_permitted}
-
-      Repo.exists?(from child in Group, where: child.parent_id == ^group.id, select: 1) ->
-        {:error, :group_has_children}
-
-      true ->
-        remove_group(group, actor: profile)
+    case GroupDeletion.delete(profile, group) do
+      {:ok, %{group: deleted}} -> {:ok, deleted}
+      {:error, reason} -> {:error, reason}
     end
   end
 
   @doc """
-  Deletes a group that has no sub-groups, with its files, without asking who
-  may: `delete_group/2` asks first, and `PotokIde.Accounts.Deletion` decides it
-  for the groups that go with a deleted account. Callers make sure it has no
-  sub-groups, and say who does it (`PotokIde.History`).
+  Deletes one group, with its files, without asking who may:
+  `PotokIde.Social.GroupDeletion` asks first, and `PotokIde.Accounts.Deletion`
+  decides it for the groups that go with a deleted account. Callers say who
+  does it (`PotokIde.History`) and take the groups below it away first: one
+  that still has any is kept, `{:error, :group_has_children}`, and one that is
+  gone already gives `{:error, :not_found}`.
+
+  Its pages go to the group `redirect_id` (`:redirect_id`, its parent unless
+  given), where a whole tree goes to the parent of its top.
   """
-  def remove_group(%Group{} = group, signature) when is_list(signature) do
+  def remove_group(%Group{} = group, signature, opts \\ []) when is_list(signature) do
     parent_id = group.parent_id
+    redirect_id = Keyword.get(opts, :redirect_id, parent_id)
     # Its shortcuts go with it, so the groups that hold them are read first.
     shortcut_parent_ids = shortcut_parent_ids(group.id)
 
     # The group has no sub-groups, so its own values, sent and scheduled, hold
     # all the files that go with it. The scheduled ones go first, so one being
-    # sent meanwhile is waited for before the group is touched.
+    # sent meanwhile is waited for before the group is touched. A sub-group
+    # made meanwhile waits for the lock on its parent, and one made before it
+    # is seen.
     Multi.new()
+    |> Multi.run(:locked, fn repo, _changes ->
+      with {:ok, id} <- lock_group(repo, group) do
+        if repo.exists?(from(child in Group, where: child.parent_id == ^id, select: 1)),
+          do: {:error, :group_has_children},
+          else: {:ok, id}
+      end
+    end)
     |> Multi.delete_all(
       :scheduled,
       from(s in ScheduledValue, where: s.group_id == ^group.id, select: s.files)
@@ -2359,7 +2368,7 @@ defmodule PotokIde.Social do
          attachments: {_count, storage_keys}
        }} ->
         Storage.delete_later(storage_keys ++ ScheduledValue.storage_keys(files))
-        broadcast_group_deleted(deleted_group.id, parent_id)
+        broadcast_group_deleted(deleted_group.id, redirect_id)
 
         if parent_id do
           broadcast_child_group_changed(parent_id, deleted_group, :deleted)
@@ -6643,16 +6652,28 @@ defmodule PotokIde.Social do
   under any of its descriptions: their configs name them.
   """
   def app_file_group_ids(%Group{id: id}) do
+    [id] |> app_file_group_ids_by_group() |> Map.get(id, [])
+  end
+
+  @doc """
+  `app_file_group_ids/1` of several groups at once, `%{group_id => ids}`,
+  without the groups that have none.
+  """
+  def app_file_group_ids_by_group(group_ids) when is_list(group_ids) do
     from(v in Value,
-      where: v.group_id == ^id and v.is_data == true and v.collection == "config",
-      select: fragment("? -> 'files'", v.data)
+      where: v.group_id in ^group_ids and v.is_data == true and v.collection == "config",
+      select: {v.group_id, fragment("? -> 'files'", v.data)}
     )
     |> Repo.all()
     |> Enum.flat_map(fn
-      %{} = files -> files |> Map.values() |> Enum.filter(&is_integer/1)
-      _none -> []
+      {group_id, %{} = files} ->
+        for id <- Map.values(files), is_integer(id), do: {group_id, id}
+
+      {_group_id, _none} ->
+        []
     end)
-    |> Enum.uniq()
+    |> Enum.group_by(&elem(&1, 0), &elem(&1, 1))
+    |> Map.new(fn {group_id, ids} -> {group_id, Enum.uniq(ids)} end)
   end
 
   defp after_group(query, %Group{id: id} = target) do

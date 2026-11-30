@@ -90,6 +90,10 @@ config :potok_ide, async_app_data: false
 # Attached files on disk, deleted inline so tests can assert they are gone.
 config :potok_ide, async_storage_cleanup: false
 
+# A group deleted with its sub-groups goes in the page's own process, which
+# reaches the sandbox, rather than in a task of its own.
+config :potok_ide, async_group_deletion: false
+
 config :potok_ide, PotokIde.Storage,
   adapter: PotokIde.Storage.Local,
   root:

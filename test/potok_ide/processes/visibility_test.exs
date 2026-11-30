@@ -400,10 +400,9 @@ defmodule PotokIde.Processes.VisibilityTest do
       assert is_integer(awaited)
       assert Engine.fail_orphaned_calls() == 0
 
+      # The deletion fails it at once, rather than the hourly sweep.
       {:ok, _deleted} = Social.delete_group(ctx.owner, Social.get_group!(ctx.low.id))
       refute Repo.get(ValueProcess, awaited)
-
-      assert Engine.fail_orphaned_calls() == 1
 
       assert %ValueProcess{
                status: :failed,

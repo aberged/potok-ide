@@ -327,6 +327,25 @@ defmodule PotokIde.Social.GroupRequestsTest do
       assert request_poll(ctx.group, ctx.asker, :grant).effect_role_key == ctx.council.key
     end
 
+    # The approval holds only the poll, whose message goes with the group: the
+    # approval must go before the poll empties it.
+    test "a group that admitted someone by a vote is deleted with its sub-groups", ctx do
+      {:ok, request} = GroupRequests.request_access(ctx.asker, ctx.group, %{"role_keys" => []})
+      poll = Repo.get!(Poll, request.poll_id)
+      vote!(ctx.owner, ctx.owner_account, poll, 0)
+      vote!(ctx.member, ctx.member_account, poll, 0)
+      assert %Poll{effect_status: :applied} = end_poll!(poll)
+      assert Repo.get_by(GroupJoinRequestApproval, requester_id: ctx.asker.id)
+
+      _below = group_with_members!(ctx.owner, [], %{:parent => ctx.group})
+
+      assert {:ok, %{deleted: 2}} =
+               PotokIde.Social.GroupDeletion.delete(ctx.owner, ctx.group, with_subgroups: true)
+
+      refute Repo.get_by(GroupJoinRequestApproval, requester_id: ctx.asker.id)
+      refute Repo.get(Poll, poll.id)
+    end
+
     test "a vote that does not admit ends the request", ctx do
       {:ok, request} = GroupRequests.request_access(ctx.asker, ctx.group, %{})
       poll = Repo.get!(Poll, request.poll_id)
