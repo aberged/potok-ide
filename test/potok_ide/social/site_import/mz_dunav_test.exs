@@ -435,7 +435,13 @@ defmodule PotokIde.Social.SiteImport.MzDunavTest do
 
     assert [dot_site] = children(site)
     assert dot_site.name == ".site"
-    assert Enum.map(children(dot_site), & &1.name) |> Enum.sort() == ["Files", "Private files"]
+    # Named in Serbian, though the test speaks English as an `rpc` does.
+    assert Gettext.get_locale(PotokIdeWeb.Gettext) == "en"
+
+    assert Enum.map(children(dot_site), & &1.name) |> Enum.sort() == [
+             "Fajlovi",
+             "Privatni fajlovi"
+           ]
 
     assert Repo.get!(Group, site.id).preset == :site
 

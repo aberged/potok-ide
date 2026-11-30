@@ -41,7 +41,10 @@ defmodule PotokIde.Social.SiteExampleTest do
 
   setup %{dir: dir} do
     {account, profile} = account_with_profile!("glas-potoka")
+    # As in an `rpc` on a release, where Gettext speaks English.
+    Gettext.put_locale(PotokIdeWeb.Gettext, "en")
     {:ok, report} = SiteExample.create(account.email, nil, dir: dir)
+    assert Gettext.get_locale(PotokIdeWeb.Gettext) == "en"
     %{account: account, profile: profile, report: report, site: Repo.get!(Group, report.site)}
   end
 
@@ -77,9 +80,11 @@ defmodule PotokIde.Social.SiteExampleTest do
     assert [dot_site] = children(site)
     assert dot_site.name == ".site" and dot_site.is_public
 
-    # Its file groups stand in `.site` too, beside the sections.
+    # Its file groups stand in `.site` too, beside the sections, named in
+    # Serbian whatever language the caller spoke.
     {file_groups, sections} = dot_site |> children() |> Enum.split_with(&(&1.id in files))
-    assert length(file_groups) == 2
+    assert Enum.map(file_groups, & &1.name) |> Enum.sort() == ["Fajlovi", "Privatni fajlovi"]
+    assert Enum.all?(file_groups, &(&1.description =~ "Fajlovi poslati kroz Glas Potoka."))
 
     assert Enum.map(sections, & &1.name) == ["Stranice", "Vesti", "Kultura", "Sport"]
 

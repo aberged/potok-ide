@@ -50,9 +50,13 @@ defmodule PotokIde.Social.SiteExample do
 
   The pictures are drawn into a folder of their own that goes when it is
   done, or into `opts[:dir]`, which stays, and where a picture already drawn
-  is taken as it is.
+  is taken as it is. It runs in Serbian (`SiteBuilder.in_site_language/1`).
   """
   def create(email, username \\ nil, opts \\ []) do
+    SiteBuilder.in_site_language(fn -> make(email, username, opts) end)
+  end
+
+  defp make(email, username, opts) do
     with {:ok, profile} <- SiteBuilder.profile(email, username),
          root = Social.get_root_group!(),
          :ok <- not_made(profile, root) do

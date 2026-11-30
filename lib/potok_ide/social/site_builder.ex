@@ -43,6 +43,17 @@ defmodule PotokIde.Social.SiteBuilder do
   def profile(email, username), do: AreaImport.profile(email, username, false)
 
   @doc """
+  Runs `fun` in the app's own language (`PotokIdeWeb.Locale.default_locale/0`,
+  Serbian), as the site is made for readers there: what Potok names on the
+  way comes out in it, as the app's file groups ("Fajlovi", "Privatni
+  fajlovi") and their descriptions. An `rpc` on a release would otherwise
+  run in Gettext's own default, English. The caller's language comes back
+  afterwards.
+  """
+  def in_site_language(fun) when is_function(fun, 0),
+    do: Gettext.with_locale(PotokIdeWeb.Gettext, PotokIdeWeb.Locale.default_locale(), fun)
+
+  @doc """
   The sections `names` (`[key: name]`) in the `.site` of `site`
   (`SiteContent.ensure_group/2`), which only editors add groups to, public
   and open to guests: `{:ok, %{key => group}}`.

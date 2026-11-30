@@ -75,9 +75,14 @@ defmodule PotokIde.Social.SiteImport.MzDunav do
   `:no_account`, `:no_profile`, `:username_taken`, `:not_found`,
   `:not_permitted` (the profile may not edit the group), `:exists` (it is a
   site with sections already), or what failed on the way. Nothing in the
-  group changes until their site has answered and its files have come.
+  group changes until their site has answered and its files have come. It
+  runs in Serbian (`SiteBuilder.in_site_language/1`).
   """
   def create(group_id, email, username \\ nil, opts \\ []) do
+    SiteBuilder.in_site_language(fn -> make(group_id, email, username, opts) end)
+  end
+
+  defp make(group_id, email, username, opts) do
     base = opts[:base] || @base
 
     with {:ok, profile} <- SiteBuilder.profile(email, username),
