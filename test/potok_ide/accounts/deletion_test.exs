@@ -6,9 +6,19 @@ defmodule PotokIde.Accounts.DeletionTest do
 
   alias PotokIde.Accounts
   alias PotokIde.Accounts.{Account, AccountToken, Deletion}
+  alias PotokIde.History
   alias PotokIde.Repo
   alias PotokIde.Social
-  alias PotokIde.Social.{AccountProfile, Group, GroupMembership, Profile, Value}
+
+  alias PotokIde.Social.{
+    AccountProfile,
+    AppData,
+    AppFiles,
+    Group,
+    GroupMembership,
+    Profile,
+    Value
+  }
 
   setup do
     {owner_account, owner} = account_with_profile!("owner")
@@ -139,6 +149,58 @@ defmodule PotokIde.Accounts.DeletionTest do
       assert {:ok, _} = Deletion.delete(account)
       refute Repo.get(Group, alone.id)
       refute Repo.get(Group, inner.id)
+    end
+
+    test "a group where the person is alone goes with its threads, records and file groups" do
+      {account, loner} = account_with_profile!("loner")
+      alone = group_with_members!(loner, [], %{"uses_api" => true})
+      {:ok, _config} = AppData.save_config(loner, alone, nil, %{}, 0)
+
+      {:ok, %{"public" => public, "private" => private}} =
+        AppFiles.ensure_groups(loner, alone, nil)
+
+      {:ok, value} = Social.create_value(loner, alone, %{"content" => "tema"})
+      {:ok, thread} = Social.get_or_create_value_thread(loner, alone, value, %{"name" => "tema"})
+
+      # An app's record, which only an app's call makes: its key and no members.
+      record = group_with_members!(loner, [], %{:parent => alone, "name" => "Zapis"})
+
+      History.off(fn ->
+        Repo.update_all(from(g in Group, where: g.id == ^record.id), set: [external_key: "r1"])
+        Repo.delete_all(from(r in "group_member_roles", where: r.group_id == ^record.id))
+        Repo.delete_all(from(m in GroupMembership, where: m.group_id == ^record.id))
+      end)
+
+      preview = Deletion.preview(account)
+      assert preview.blocking == []
+      assert alone.id in Enum.map(preview.deleted_groups, & &1.id)
+
+      assert {:ok, _} = Deletion.delete(account)
+
+      for id <- [alone.id, thread.id, record.id, public, private],
+          do: refute(Repo.get(Group, id))
+    end
+
+    test "somebody else's sub-group keeps the group, every thread and the account" do
+      {account, loner} = account_with_profile!("loner")
+      alone = group_with_members!(loner, [], %{})
+      {:ok, value} = Social.create_value(loner, alone, %{"content" => "tema"})
+      {:ok, thread} = Social.get_or_create_value_thread(loner, alone, value, %{"name" => "tema"})
+
+      # A sub-group where somebody else writes.
+      {_other_account, other} = account_with_profile!("other")
+      outside = group_with_members!(loner, [other], %{parent: alone})
+      {:ok, inner} = Social.create_value(other, outside, %{"content" => "unutra"})
+
+      {:ok, inner_thread} =
+        Social.get_or_create_value_thread(other, outside, inner, %{"name" => "unutra"})
+
+      %{blocking: blocking, deleted_groups: []} = Deletion.preview(account)
+      assert alone.id in Enum.map(blocking, & &1.id)
+      assert {:error, {:blocked, _}} = Deletion.delete(account)
+
+      for group <- [alone, thread, outside, inner_thread], do: assert(Repo.get(Group, group.id))
+      assert Repo.get(Account, account.id)
     end
 
     test "a group with another admin stays, and only the membership goes", %{

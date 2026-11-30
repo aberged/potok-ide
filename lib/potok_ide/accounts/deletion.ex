@@ -43,8 +43,8 @@ defmodule PotokIde.Accounts.Deletion do
   the only admin who is a person, with other people in it or with sub-groups,
   blocks the deletion until the admin is handed over (`preview/1` names them).
   A group where it is the only person and an admin goes with the account, with
-  its files, when all its sub-groups go too; threads never do, as other people
-  read them.
+  its files and its parts (threads, an app's records and file groups, as in
+  `PotokIde.Social.GroupDeletion`), when all its sub-groups go too.
 
   The account goes last, and its sessions, sign-in links and devices with it.
   """
@@ -62,6 +62,7 @@ defmodule PotokIde.Accounts.Deletion do
     Access,
     AccountProfile,
     Group,
+    GroupDeletion,
     GroupRole,
     Profile,
     ScheduledPublications,
@@ -118,7 +119,7 @@ defmodule PotokIde.Accounts.Deletion do
     else
       ids = Enum.map(preview.tombstones, & &1.id)
       # The account leaves no history of its own going.
-      Enum.each(leaves_first(preview.deleted_groups), &Social.remove_group(&1, off: true))
+      remove_groups(preview.deleted_groups)
 
       History.off(fn -> delete_now(account, ids) end)
       |> case do
@@ -244,11 +245,19 @@ defmodule PotokIde.Accounts.Deletion do
     end
   end
 
+  # The sub-groups of each candidate. Its parts (threads, an app's records and
+  # file groups) are no sub-groups: they go with it (`GroupDeletion`).
   defp children([]), do: %{}
 
   defp children(parent_ids) do
-    from(g in Group, where: g.parent_id in ^parent_ids, select: {g.parent_id, g.id})
+    files = Social.app_file_group_ids_by_group(parent_ids)
+
+    from(g in Group,
+      where: g.parent_id in ^parent_ids and is_nil(g.parent_value_id) and is_nil(g.external_key),
+      select: {g.parent_id, g.id}
+    )
     |> Repo.all()
+    |> Enum.reject(fn {parent_id, id} -> id in Map.get(files, parent_id, []) end)
     |> Enum.group_by(&elem(&1, 0), &elem(&1, 1))
   end
 
@@ -269,18 +278,29 @@ defmodule PotokIde.Accounts.Deletion do
     from(g in Group, where: g.id in ^ids, order_by: g.name) |> Repo.all()
   end
 
-  # Sub-groups before their parents, as a group with sub-groups is never deleted.
-  defp leaves_first(groups) do
-    by_id = Map.new(groups, &{&1.id, &1})
-    depth = fn group -> depth(group, by_id, 0) end
-    Enum.sort_by(groups, depth, :desc)
-  end
+  # The groups that go and their parts, the deepest first, as a group with one
+  # below it is never deleted. A sub-group made since the preview stays with
+  # its parts, and so does its parent: `delete_now/2` then finds it blocking.
+  defp remove_groups([]), do: :ok
 
-  defp depth(%Group{parent_id: parent_id}, by_id, n) do
-    case Map.get(by_id, parent_id) do
-      nil -> n
-      parent -> depth(parent, by_id, n + 1)
-    end
+  defp remove_groups(groups) do
+    ids = MapSet.new(groups, & &1.id)
+
+    {_going, nodes} =
+      groups
+      |> Enum.reject(&MapSet.member?(ids, &1.parent_id))
+      # Each tree reads a group before those below it.
+      |> Enum.flat_map(&GroupDeletion.tree/1)
+      |> Enum.reduce({ids, []}, fn %{group: group, kind: kind} = node, {going, nodes} ->
+        if MapSet.member?(going, group.id) or
+             (kind in [:thread, :record, :files] and MapSet.member?(going, group.parent_id)),
+           do: {MapSet.put(going, group.id), [node | nodes]},
+           else: {going, nodes}
+      end)
+
+    nodes
+    |> Enum.sort_by(& &1.depth, :desc)
+    |> Enum.each(&Social.remove_group(&1.group, off: true))
   end
 
   ## The deletion
