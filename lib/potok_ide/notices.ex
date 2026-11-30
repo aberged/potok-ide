@@ -413,6 +413,7 @@ defmodule PotokIde.Notices do
     )
     |> notices_before(opts[:before_id])
     |> Repo.all()
+    |> LinkPreviews.forget_gone_groups()
     |> page()
   end
 
@@ -423,6 +424,7 @@ defmodule PotokIde.Notices do
       preload: [:creator]
     )
     |> Repo.one()
+    |> then(&(&1 && hd(LinkPreviews.forget_gone_groups([&1]))))
   end
 
   defp notices_before(query, nil), do: query
@@ -438,6 +440,7 @@ defmodule PotokIde.Notices do
     |> limit(^(@page_size + 1))
     |> received_before(opts[:before_id])
     |> Repo.all()
+    |> forget_gone_groups()
     |> page()
   end
 
@@ -447,6 +450,13 @@ defmodule PotokIde.Notices do
     |> received_query()
     |> where([r], r.notice_id == ^notice_id)
     |> Repo.one()
+    |> then(&(&1 && hd(forget_gone_groups([&1]))))
+  end
+
+  # A received notice's card of a group that is gone goes (`LinkPreviews`).
+  defp forget_gone_groups(rows) do
+    notices = rows |> Enum.map(& &1.notice) |> LinkPreviews.forget_gone_groups()
+    Enum.zip_with(rows, notices, &%{&1 | notice: &2})
   end
 
   defp received_query(%Profile{id: profile_id}) do

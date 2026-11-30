@@ -4822,6 +4822,7 @@ defmodule PotokIdeWeb.GroupLive.Show do
   # loads again, so a value a broadcast brings again (an edit, a reaction)
   # asks nothing, and a message edited since shows as it was until then.
   defp with_link_access(socket, values) do
+    values = LinkPreviews.forget_gone_groups(values)
     known = socket.private[:link_groups] || %{}
 
     asked =

@@ -19,7 +19,11 @@ defmodule PotokIde.LinkPreviews do
   and the page shows the message to whoever may read it.
   """
 
+  import Ecto.Query, only: [from: 2]
+
   alias PotokIde.LinkPreviews.HTTP
+  alias PotokIde.Repo
+  alias PotokIde.Social.Group
   alias PotokIde.UTF8
   alias PotokIdeWeb.{FormLinks, MessageLinks, PublicPreview}
 
@@ -195,6 +199,64 @@ defmodule PotokIde.LinkPreviews do
     do: if(preview["open"] == true, do: nil, else: group_id)
 
   def members_only_group_id(_preview), do: nil
+
+  @doc """
+  The values or notices whose kept card is of a Potok group that is gone,
+  without it: the card would name a group nobody opens any more, and lead to
+  a page that is not there. One query for all of them, and none when no card
+  is of a Potok group.
+  """
+  def forget_gone_groups(items) when is_list(items) do
+    case items |> Enum.flat_map(&group_ids(&1.link_preview)) |> Enum.uniq() do
+      [] ->
+        items
+
+      ids ->
+        alive =
+          from(g in Group, where: g.id in ^ids, select: g.id) |> Repo.all() |> MapSet.new()
+
+        Enum.map(items, fn item ->
+          if Enum.all?(group_ids(item.link_preview), &MapSet.member?(alive, &1)),
+            do: item,
+            else: %{item | link_preview: nil}
+        end)
+    end
+  end
+
+  # The groups a card of a link to Potok names: the group of its address, the
+  # one it opens on (`?at=`) and a form's.
+  defp group_ids(%{"url" => url} = preview) when is_binary(url) do
+    form = if is_integer(preview["group_id"]), do: [preview["group_id"]], else: []
+
+    if own_url?(url) do
+      %URI{path: path, query: query} = URI.parse(url)
+
+      at =
+        case URI.decode_query(query || "") do
+          %{"at" => at} -> [at]
+          _ -> []
+        end
+
+      address =
+        case String.split(path || "", "/", trim: true) do
+          ["groups", id | _] -> [id]
+          _ -> []
+        end
+
+      form ++ Enum.flat_map(address ++ at, &parse_group_id/1)
+    else
+      form
+    end
+  end
+
+  defp group_ids(_preview), do: []
+
+  defp parse_group_id(text) do
+    case Integer.parse(text) do
+      {id, ""} when id > 0 -> [id]
+      _ -> []
+    end
+  end
 
   defp fetch_cached(url) do
     PotokIde.Cache.fetch({:link_preview, url}, config(:cache_ttl, @cache_ttl), fn ->
