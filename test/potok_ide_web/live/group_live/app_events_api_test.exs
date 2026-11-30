@@ -76,7 +76,9 @@ defmodule PotokIdeWeb.GroupLive.AppEventsApiTest do
     view = open_app(ctx.member_account, ctx.app)
 
     call(view, "save_event", %{"key" => "round:7:meet", "event" => handout(ctx)})
-    assert_reply(view, %{ok: true, id: id, created: true})
+    assert_reply(view, %{ok: true, event_id: id, created: true} = reply)
+    # The frame spreads a reply over the call's own `id` (`GroupAppFrame`).
+    refute Map.has_key?(reply, :id)
 
     event = Events.get_event(ctx.member, id) |> elem(1)
     assert event.app_key == "round:7:meet"
@@ -87,7 +89,7 @@ defmodule PotokIdeWeb.GroupLive.AppEventsApiTest do
 
     moved = handout(ctx, %{"starts_at" => DateTime.to_iso8601(at(ctx.date, ~T[19:00:00]))})
     call(view, "save_event", %{"key" => "round:7:meet", "event" => moved})
-    assert_reply(view, %{ok: true, id: ^id, created: false})
+    assert_reply(view, %{ok: true, event_id: ^id, created: false})
     assert Repo.reload!(event).starts_at == at(ctx.date, ~T[19:00:00])
 
     call(view, "set_event_reminders", %{"key" => "round:7:meet", "minutes" => [60]})

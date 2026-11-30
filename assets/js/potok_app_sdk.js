@@ -978,8 +978,8 @@ const potok = {
   // minutes before the start: 0, 5, 15, 30, 60, 120, 1440, 2880 or 10080), and
   // what it leaves out is cleared. A cancelled one comes back. It is never
   // announced in the chat, and a change pushes nobody. Resolves to `{ok: true,
-  // id, created}`; `{ok: false, error: "invalid_event", fields}` names what the
-  // event refused.
+  // event_id, created}`; `{ok: false, error: "invalid_event", fields}` names
+  // what the event refused.
   saveEvent: (key, {title, startsAt, endsAt, place, point, description, reminders} = {}) =>
     call("save_event", {
       key,

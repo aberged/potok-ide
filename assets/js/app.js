@@ -1426,7 +1426,9 @@ const GroupAppFrame = {
         app_id: this.el.dataset.appId || "",
       })
       // A call that navigates (`open_group`) gets no reply: the page is leaving.
-      this.post({potok: 1, id, ...(reply ?? {ok: true})})
+      // The call's own `id` goes last: a reply may carry an `id` of its own
+      // (`delete_value`), and the frame matches answers to calls by it.
+      this.post({...(reply ?? {ok: true}), potok: 1, id})
     } catch (_error) {
       this.post({potok: 1, id, ok: false, error: "disconnected"})
     }

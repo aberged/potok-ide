@@ -968,8 +968,9 @@ defmodule PotokIdeWeb.GroupLive.Show.AppApi do
          :ok <- require_member(socket, calendar_members_only()),
          :ok <- event_turn(profile),
          {:ok, socket} <- take_write_token(socket) do
+      # `event_id`, never `id`: the frame's reply carries the call's own `id`.
       case AppEvents.save(profile, group, key, params["event"], app_time_zone(socket)) do
-        {:ok, event, created?} -> {%{ok: true, id: event.id, created: created?}, socket}
+        {:ok, event, created?} -> {%{ok: true, event_id: event.id, created: created?}, socket}
         {:error, reason} -> {event_error(reason), socket}
       end
     else
