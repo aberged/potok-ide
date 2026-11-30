@@ -10,10 +10,14 @@
 #   --only a,b   takes only these pictures and keeps the others
 #   --serve      builds the world and serves it until stopped, to look around
 #                (log in by opening the address it prints)
+#   --store DIR  takes the App Store's pictures of `store.json` instead, as
+#                PNGs for the 6.9" iPhone and the 13" iPad, into DIR/iphone and
+#                DIR/ipad; the help's pictures stay as they are
 
 Mix.env() == :test || Mix.raise("Run with MIX_ENV=test, see help_shots/README.md")
 
-{opts, _args} = OptionParser.parse!(System.argv(), strict: [only: :string, serve: :boolean])
+{opts, _args} =
+  OptionParser.parse!(System.argv(), strict: [only: :string, serve: :boolean, store: :string])
 
 root = File.cwd!()
 here = Path.join(root, "help_shots")
@@ -77,6 +81,37 @@ end
 
 node = System.find_executable("node") || Mix.raise("node is not on the PATH")
 only = if opts[:only], do: ["--only", opts[:only]], else: []
+
+if store = opts[:store] do
+  statuses =
+    for device <- ["iphone", "ipad"] do
+      png = Path.join(work, "store-#{device}")
+      out = Path.join(Path.expand(store), device)
+      File.mkdir_p!(png)
+      File.mkdir_p!(out)
+
+      {_, status} =
+        System.cmd(
+          node,
+          [Path.join(here, "shots.mjs"), world_path, png, "--list", "store.json"] ++
+            ["--device", device] ++ only,
+          cd: here,
+          into: IO.stream(),
+          stderr_to_stdout: true
+        )
+
+      # App Store Connect takes no transparency.
+      for file <- Path.wildcard(Path.join(png, "*.png")) do
+        target = Path.join(out, Path.basename(file))
+        {:ok, _} = PotokIde.ImageMagick.run([file, "-strip", "-alpha", "off", target])
+      end
+
+      status
+    end
+
+  IO.puts("\nWrote the App Store's pictures to #{Path.expand(store)}.")
+  System.halt(Enum.max(statuses))
+end
 
 {_, status} =
   System.cmd(node, [Path.join(here, "shots.mjs"), world_path, Path.join(work, "png")] ++ only,

@@ -1,0 +1,10 @@
+[
+  { "name": "01-razgovor", "from": "poruke" },
+  { "name": "02-grupe", "from": "pocetna" },
+  { "name": "03-glasanje", "from": "glasanje-detalji" },
+  { "name": "04-dogadjaj", "from": "dogadjaj" },
+  { "name": "05-mapa", "from": "mapa-grupa" },
+  { "name": "06-proces", "from": "zadruga-proces-crtez" },
+  { "name": "07-sajt", "from": "sajt" },
+  { "name": "08-forma", "from": "forma" }
+]

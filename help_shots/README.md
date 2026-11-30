@@ -27,6 +27,13 @@ reads when it compiles. Options go after the script:
   `/accounts/log-in/password` as `ana@example.com` (or marko, jelena, ...) with the
   password `hello world!`.
 
+- `--store DIR` takes the App Store's pictures instead: the entries of
+  `store.json`, each one a picture of `shots.json` taken whole (`from`), as PNGs
+  for the 6.9" iPhone (1320 × 2868) in `DIR/iphone` and the 13" iPad
+  (2064 × 2752) in `DIR/ipad`. The help's pictures stay as they are, and
+  `--only` takes names of `store.json` here. What goes into App Store Connect is
+  in `docs/app-store-listing.md`.
+
 Look at every picture you took before you commit it: a test sees that a picture is
 there, not that it shows the right thing.
 

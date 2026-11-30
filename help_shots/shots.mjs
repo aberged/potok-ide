@@ -1,30 +1,53 @@
 // Photographs the help world as a phone would. make.exs calls it:
 //
 //   node shots.mjs <world.json> <folder for PNGs> [--only name,name]
+//                  [--list store.json] [--device phone|iphone|ipad]
 //
 // Each entry of shots.json names a picture, who looks (`as`, a person of the
 // world, or nobody for a guest), the page (`url`, where `{groups.mz}` and the
 // like come from world.json), the steps that bring the screen to the moment
 // (`steps`) and, if not the whole screen, the element to cut out (`clip`).
+//
+// Another list (`--list`, as store.json for the App Store) may take an entry
+// of shots.json by its name (`from`), the whole screen, under a name of its own.
 import { chromium } from "playwright-core"
 import { mkdirSync, readFileSync } from "node:fs"
 import { join } from "node:path"
 
 const [worldPath, outDir, ...rest] = process.argv.slice(2)
 const world = JSON.parse(readFileSync(worldPath, "utf8"))
-const list = JSON.parse(readFileSync(new URL("./shots.json", import.meta.url), "utf8"))
-const onlyAt = rest.indexOf("--only")
-const only = onlyAt >= 0 ? rest[onlyAt + 1].split(",") : null
+const option = name => (rest.indexOf(name) >= 0 ? rest[rest.indexOf(name) + 1] : null)
+const read = file => JSON.parse(readFileSync(new URL(`./${file}`, import.meta.url), "utf8"))
+const help = read("shots.json")
+
+const list = read(option("--list") ?? "shots.json").map(shot => {
+  if (!shot.from) return shot
+  const base = help.find(entry => entry.name === shot.from)
+  if (!base) throw new Error(`Not in shots.json: ${shot.from}`)
+  return { ...base, clip: undefined, ...shot }
+})
+
+const only = option("--only")?.split(",") ?? null
 const shots = only ? list.filter(shot => only.includes(shot.name)) : list
 
 if (only) {
   const unknown = only.filter(name => !list.some(shot => shot.name === name))
-  if (unknown.length) throw new Error(`Not in shots.json: ${unknown.join(", ")}`)
+  if (unknown.length) throw new Error(`Not in the list: ${unknown.join(", ")}`)
 }
 
+// The help page's phone, and the App Store's 6.9" iPhone (1320 × 2868) and
+// 13" iPad (2064 × 2752).
+const screens = {
+  phone: { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2 },
+  iphone: { viewport: { width: 440, height: 956 }, deviceScaleFactor: 3 },
+  ipad: { viewport: { width: 1032, height: 1376 }, deviceScaleFactor: 2 },
+}
+
+const screen = screens[option("--device") ?? "phone"]
+if (!screen) throw new Error(`Unknown device ${option("--device")}`)
+
 const phone = {
-  viewport: { width: 390, height: 844 },
-  deviceScaleFactor: 2,
+  ...screen,
   isMobile: true,
   hasTouch: true,
   locale: "sr-Latn-RS",
