@@ -61,7 +61,7 @@ msgstr "Potvrdi i ostani prijavljen"
 #: lib/potok_ide_web/live/account_live/settings.ex:105
 #, elixir-autogen, elixir-format
 msgid "Confirm new password"
-msgstr "Potvrdite novu lozinku"
+msgstr "Potvrdi novu lozinku"
 
 #: lib/potok_ide_web/live/account_live/confirmation.ex:106
 #: lib/potok_ide_web/live/account_live/confirmation.ex:113
@@ -168,7 +168,7 @@ msgstr "Imejl adresa je uspešno promenjena."
 #: lib/potok_ide_web/live/account_live/login.ex:20
 #, elixir-autogen, elixir-format
 msgid "Enter your email and we'll send you a sign-in link."
-msgstr "Unesite svoj imejl i poslaćemo vam link za prijavu."
+msgstr "Unesi svoj imejl i poslaćemo ti link za prijavu."
 
 #: lib/potok_ide_web/live/group_live/show.ex:2563
 #: lib/potok_ide_web/live/group_live/show/create_menu.ex:223
@@ -200,7 +200,7 @@ msgstr "HTML"
 #: lib/potok_ide_web/controllers/account_session_controller.ex:78
 #, elixir-autogen, elixir-format
 msgid "If your email is in our system, you will receive instructions for logging in shortly."
-msgstr "Ako je vaš imejl u našem sistemu, uskoro ćete dobiti uputstva za prijavu."
+msgstr "Ako je tvoj imejl u našem sistemu, uskoro ćeš dobiti uputstva za prijavu."
 
 #: lib/potok_ide_web/controllers/account_session_controller.ex:145
 #, elixir-autogen, elixir-format
@@ -257,7 +257,7 @@ msgstr "Pozivnice koje sam poslao"
 #: lib/potok_ide_web/live/invitation_live/index.ex:301
 #, elixir-autogen, elixir-format
 msgid "Invitations your current profile has sent to other profiles."
-msgstr "Pozivnice koje je vaš trenutni profil poslao drugim profilima."
+msgstr "Pozivnice koje je tvoj trenutni profil poslao drugim profilima."
 
 #: lib/potok_ide_web/live/account_live/registration.ex:51
 #: lib/potok_ide_web/live/group_live/show/invite_profile_tab.ex:63
@@ -344,7 +344,7 @@ msgstr "Odjavi se"
 #: lib/potok_ide_web/controllers/account_session_controller.ex:120
 #, elixir-autogen, elixir-format
 msgid "Logged out successfully."
-msgstr "Uspešno ste odjavljeni."
+msgstr "Odjava je uspela."
 
 #: lib/potok_ide_web/live/account_live/confirmation.ex:136
 #: lib/potok_ide_web/live/account_live/confirmation.ex:146
@@ -361,7 +361,7 @@ msgstr "Magični link je nevažeći ili je istekao."
 #: lib/potok_ide_web/live/account_live/settings.ex:39
 #, elixir-autogen, elixir-format
 msgid "Manage your account email address and password settings"
-msgstr "Upravljajte podešavanjima imejl adrese i lozinke naloga"
+msgstr "Upravljaj podešavanjima imejl adrese i lozinke naloga"
 
 #: lib/potok_ide_web/live/group_live/show.ex:1204
 #: lib/potok_ide_web/live/group_live/show/edit_group_tab.ex:1399
@@ -442,7 +442,7 @@ msgstr "Lozinka je uspešno ažurirana!"
 #: lib/potok_ide_web/profile_auth.ex:327
 #, elixir-autogen, elixir-format
 msgid "Please select or create a profile first."
-msgstr "Prvo izaberite ili kreirajte profil."
+msgstr "Prvo izaberi ili kreiraj profil."
 
 #: lib/potok_ide_web/live/profile_live/new.ex:120
 #, elixir-autogen, elixir-format
@@ -527,12 +527,12 @@ msgstr "Link je nevažeći ili je istekao."
 #: lib/potok_ide_web/live/account_live/confirmation.ex:166
 #, elixir-autogen, elixir-format
 msgid "Tip: If you prefer passwords, you can enable them in the account settings."
-msgstr "Savet: ako više volite lozinke, možete ih uključiti u podešavanjima naloga."
+msgstr "Savet: ako više voliš lozinke, možeš ih uključiti u podešavanjima naloga."
 
 #: lib/potok_ide_web/live/account_live/login.ex:31
 #, elixir-autogen, elixir-format
 msgid "To see sent emails, visit"
-msgstr "Da biste videli poslate imejlove, posetite"
+msgstr "Da vidiš poslate imejlove, poseti"
 
 #: lib/potok_ide_web/live/profile_live/components.ex:978
 #, elixir-autogen, elixir-format
@@ -561,58 +561,58 @@ msgstr "Dobrodošli!"
 #: lib/potok_ide_web/live/account_live/login.ex:28
 #, elixir-autogen, elixir-format
 msgid "You are running the local mail adapter."
-msgstr "Koristite lokalni mejl adapter."
+msgstr "Koristiš lokalni mejl adapter."
 
 #: lib/potok_ide_web/live/group_live/show.ex:3288
 #, elixir-autogen, elixir-format
 msgid "You cannot invite yourself."
-msgstr "Ne možete pozvati sami sebe."
+msgstr "Ne možeš da pozoveš sebe."
 
 #: lib/potok_ide_web/live/group_live/show.ex:1252
 #: lib/potok_ide_web/live/group_live/show.ex:3888
 #: lib/potok_ide_web/live/group_live/show.ex:4282
 #, elixir-autogen, elixir-format
 msgid "You do not have access to that group."
-msgstr "Nemate pristup toj grupi."
+msgstr "Nemaš pristup toj grupi."
 
 #: lib/potok_ide_web/live/group_live/show.ex:2552
 #, elixir-autogen, elixir-format
 msgid "You must be a group member to create sub-groups."
-msgstr "Morate biti član grupe da biste kreirali podgrupe."
+msgstr "Podgrupe kreiraju samo članovi grupe."
 
 #: lib/potok_ide_web/live/group_live/show.ex:1429
 #: lib/potok_ide_web/live/group_live/show.ex:1708
 #, elixir-autogen, elixir-format
 msgid "You must be a group member to post messages."
-msgstr "Morate biti član grupe da biste slali poruke."
+msgstr "Poruke šalju samo članovi grupe."
 
 #: lib/potok_ide_web/live/group_live/show.ex:3252
 #: lib/potok_ide_web/live/group_live/show.ex:3285
 #, elixir-autogen, elixir-format
 msgid "You must be a member to invite."
-msgstr "Morate biti član da biste pozivali."
+msgstr "Pozivaju samo članovi."
 
 #: lib/potok_ide_web/account_auth.ex:286
 #: lib/potok_ide_web/account_auth.ex:442
 #, elixir-autogen, elixir-format
 msgid "You must log in to access this page."
-msgstr "Morate se prijaviti da biste pristupili ovoj stranici."
+msgstr "Prijavi se da otvoriš ovu stranicu."
 
 #: lib/potok_ide_web/account_auth.ex:303
 #, elixir-autogen, elixir-format
 msgid "You must re-authenticate to access this page."
-msgstr "Morate ponovo potvrditi identitet da biste pristupili ovoj stranici."
+msgstr "Ponovo potvrdi identitet da otvoriš ovu stranicu."
 
 #: lib/potok_ide_web/live/account_live/login.ex:19
 #: lib/potok_ide_web/live/account_live/password_login.ex:19
 #, elixir-autogen, elixir-format
 msgid "You need to reauthenticate to perform sensitive actions on your account."
-msgstr "Morate ponovo potvrditi identitet da biste izvršili osetljive radnje na nalogu."
+msgstr "Ponovo potvrdi identitet da izvršiš osetljive radnje na nalogu."
 
 #: lib/potok_ide_web/live/profile_live/index.ex:96
 #, elixir-autogen, elixir-format
 msgid "Your profiles"
-msgstr "Vaši profili"
+msgstr "Tvoji profili"
 
 #: lib/potok_ide_web/components/core_components.ex:86
 #: lib/potok_ide_web/components/layouts.ex:254
@@ -721,7 +721,7 @@ msgstr "Podešavanja"
 #: lib/potok_ide_web/live/group_live/show/components.ex:2390
 #, elixir-autogen, elixir-format
 msgid "Are you sure you want to delete this message?"
-msgstr "Da li ste sigurni da želite da obrišete ovu poruku?"
+msgstr "Da li sigurno želiš da obrišeš ovu poruku?"
 
 #: lib/potok_ide_web/live/group_live/show.ex:1774
 #, elixir-autogen, elixir-format
@@ -755,7 +755,7 @@ msgstr "Poruka nije pronađena."
 #: lib/potok_ide_web/live/group_live/show.ex:1763
 #, elixir-autogen, elixir-format
 msgid "You can only delete your own messages."
-msgstr "Možete brisati samo sopstvene poruke."
+msgstr "Možeš da brišeš samo svoje poruke."
 
 #: lib/potok_ide_web/live/group_live/show.ex:1692
 #, elixir-autogen, elixir-format
@@ -781,7 +781,7 @@ msgstr "Poruka je izmenjena."
 #: lib/potok_ide_web/live/group_live/show.ex:1682
 #, elixir-autogen, elixir-format
 msgid "You can only edit your own messages."
-msgstr "Možete menjati samo sopstvene poruke."
+msgstr "Možeš da menjaš samo svoje poruke."
 
 #: lib/potok_ide_web/live/profile_live/edit.ex:346
 #, elixir-autogen, elixir-format
@@ -812,7 +812,7 @@ msgstr "Provera podrške pregledača..."
 #: lib/potok_ide_web/live/profile_live/new.ex:35
 #, elixir-autogen, elixir-format
 msgid "Choose how this profile appears and whether it can be shared."
-msgstr "Izaberite kako ovaj profil izgleda i da li može da se deli."
+msgstr "Izaberi kako ovaj profil izgleda i da li može da se deli."
 
 #: lib/potok_ide_web/live/profile_live/index.ex:397
 #, elixir-autogen, elixir-format
@@ -837,7 +837,7 @@ msgstr "Omogući obaveštenja"
 #: lib/potok_ide_web/live/account_live/registration.ex:26
 #, elixir-autogen, elixir-format
 msgid "Invite people to potok by email"
-msgstr "Pozovite ljude u Potok putem imejla"
+msgstr "Pozovi ljude u Potok putem imejla"
 
 #: lib/potok_ide_web/live/profile_live/edit.ex:95
 #, elixir-autogen, elixir-format
@@ -885,12 +885,12 @@ msgstr "Mogu se pozivati samo deljeni profili."
 #: lib/potok_ide_web/live/profile_live/index.ex:67
 #, elixir-autogen, elixir-format
 msgid "Pending invitations for your current profile."
-msgstr "Pozivnice na čekanju za vaš trenutni profil."
+msgstr "Pozivnice na čekanju za tvoj trenutni profil."
 
 #: lib/potok_ide_web/live/profile_live/index.ex:29
 #, elixir-autogen, elixir-format
 msgid "Pick the profile you want to use, or open a dedicated page to create or edit one."
-msgstr "Izaberite profil koji želite da koristite ili otvorite posebnu stranicu da ga kreirate ili izmenite."
+msgstr "Izaberi profil koji želiš da koristiš ili otvori posebnu stranicu da ga kreiraš ili izmeniš."
 
 #: lib/potok_ide_web/live/profile_live/edit.ex:107
 #, elixir-autogen, elixir-format
@@ -905,17 +905,17 @@ msgstr "Push obaveštenja"
 #: lib/potok_ide_web/live/profile_live/edit.ex:298
 #, elixir-autogen, elixir-format
 msgid "Select a current profile before sending invitations."
-msgstr "Izaberite trenutni profil pre slanja pozivnica."
+msgstr "Izaberi trenutni profil pre slanja pozivnica."
 
 #: lib/potok_ide_web/live/profile_live/edit.ex:306
 #, elixir-autogen, elixir-format
 msgid "Select a shared profile before inviting another profile."
-msgstr "Izaberite deljeni profil pre pozivanja drugog profila."
+msgstr "Izaberi deljeni profil pre pozivanja drugog profila."
 
 #: lib/potok_ide_web/live/profile_live/edit.ex:96
 #, elixir-autogen, elixir-format
 msgid "Send an invitation by profile username."
-msgstr "Pošaljite pozivnicu pomoću korisničkog imena profila."
+msgstr "Pošalji pozivnicu pomoću korisničkog imena profila."
 
 #: lib/potok_ide_web/live/profile_live/edit.ex:112
 #, elixir-autogen, elixir-format
@@ -964,7 +964,7 @@ msgstr "Pozivnice za deljene profile"
 #: lib/potok_ide_web/live/profile_live/edit.ex:339
 #, elixir-autogen, elixir-format
 msgid "You cannot invite your own profile."
-msgstr "Ne možete pozvati sopstveni profil."
+msgstr "Ne možeš da pozoveš svoj profil."
 
 #: lib/potok_ide_web/live/group_live/show.ex:2471
 #: lib/potok_ide_web/live/request_live/index.ex:965
@@ -1011,7 +1011,7 @@ msgstr "Zahtev za pristup je poslat."
 #: lib/potok_ide_web/live/profile_live/direct.ex:41
 #, elixir-autogen, elixir-format
 msgid "Choose another profile to open a direct group."
-msgstr "Izaberite drugi profil da otvorite direktnu grupu."
+msgstr "Izaberi drugi profil da otvoriš direktnu grupu."
 
 #: lib/potok_ide_web/live/group_live/show/group_deletion_dialog.ex:521
 #, elixir-autogen, elixir-format
@@ -1204,7 +1204,7 @@ msgstr "Zahtevi"
 #: lib/potok_ide_web/live/request_live/index.ex:144
 #, elixir-autogen, elixir-format
 msgid "Review this access request for the selected group."
-msgstr "Pregledajte ovaj zahtev za pristup za izabranu grupu."
+msgstr "Pregledaj ovaj zahtev za pristup za izabranu grupu."
 
 #: lib/potok_ide_web/live/group_live/show.ex:2455
 #, elixir-autogen, elixir-format
@@ -1219,7 +1219,7 @@ msgstr "Podeli"
 #: lib/potok_ide_web/live/group_live/show/components.ex:1774
 #, elixir-autogen, elixir-format
 msgid "Start typing to preview the description."
-msgstr "Počnite da kucate da biste pregledali opis."
+msgstr "Počni da kucaš i videćeš pregled opisa."
 
 #: lib/potok_ide_web/live/group_live/show.ex:2448
 #: lib/potok_ide_web/live/group_live/show.ex:7257
@@ -1241,13 +1241,13 @@ msgstr "Trenutno nije moguće otvoriti direktnu grupu."
 #: lib/potok_ide_web/live/group_live/show/request_dialogs.ex:580
 #, elixir-autogen, elixir-format
 msgid "You already have a pending invitation to this group."
-msgstr "Već imate pozivnicu za ovu grupu na čekanju."
+msgstr "Već imaš pozivnicu za ovu grupu na čekanju."
 
 #: lib/potok_ide_web/live/group_live/show.ex:2245
 #: lib/potok_ide_web/live/group_live/show/request_dialogs.ex:577
 #, elixir-autogen, elixir-format
 msgid "You are already a group member."
-msgstr "Već ste član grupe."
+msgstr "Već si član grupe."
 
 #: lib/potok_ide_web/live/group_live/show/app_api.ex:322
 #: lib/potok_ide_web/live/group_live/show/app_api.ex:372
@@ -1257,7 +1257,7 @@ msgstr "Već ste član grupe."
 #: lib/potok_ide_web/live/group_live/show/app_api.ex:1591
 #, elixir-autogen, elixir-format
 msgid "You must be a group member to access group data values."
-msgstr "Morate biti član grupe da biste pristupili vrednostima podataka grupe."
+msgstr "Vrednostima podataka grupe pristupaju samo njeni članovi."
 
 #: lib/potok_ide_web/live/account_live/settings.ex:206
 #, elixir-autogen, elixir-format
@@ -1309,14 +1309,14 @@ msgstr "Chat"
 #: lib/potok_ide_web/live/profile_live/components.ex:485
 #, elixir-autogen, elixir-format
 msgid "Choose a valid image file."
-msgstr "Izaberite ispravnu sliku."
+msgstr "Izaberi ispravnu sliku."
 
 #: lib/potok_ide_web/live/group_live/show/components.ex:307
 #: lib/potok_ide_web/live/profile_live/components.ex:342
 #: lib/potok_ide_web/live/profile_live/components.ex:484
 #, elixir-autogen, elixir-format
 msgid "Choose an image smaller than 5 MB."
-msgstr "Izaberite sliku manju od 5 MB."
+msgstr "Izaberi sliku manju od 5 MB."
 
 #: lib/potok_ide_web/live/group_live/show/components.ex:326
 #: lib/potok_ide_web/live/profile_live/components.ex:349
@@ -1375,7 +1375,7 @@ msgstr "Token uređaja"
 #: lib/potok_ide_web/live/account_live/settings.ex:131
 #, elixir-autogen, elixir-format
 msgid "Enable notifications for this browser or for the installed Potok app on your device."
-msgstr "Uključite obaveštenja za ovaj pregledač ili za instaliranu Potok aplikaciju na svom uređaju."
+msgstr "Uključi obaveštenja za ovaj pregledač ili za instaliranu Potok aplikaciju na svom uređaju."
 
 #: lib/potok_ide_web/live/account_live/settings.ex:272
 #, elixir-autogen, elixir-format
@@ -1385,12 +1385,12 @@ msgstr "Endpoint"
 #: lib/potok_ide_web/live/group_live/show.ex:3279
 #, elixir-autogen, elixir-format
 msgid "Enter a valid email address."
-msgstr "Unesite ispravnu imejl adresu."
+msgstr "Unesi ispravnu imejl adresu."
 
 #: lib/potok_ide_web/live/account_live/password_login.ex:20
 #, elixir-autogen, elixir-format
 msgid "Enter your email and password to sign in."
-msgstr "Unesite imejl i lozinku da biste se prijavili."
+msgstr "Unesi imejl i lozinku da se prijaviš."
 
 #: lib/potok_ide_web/live/account_live/settings.ex:312
 #, elixir-autogen, elixir-format
@@ -1410,7 +1410,7 @@ msgstr "Pregled slike grupe"
 #: lib/potok_ide_web/live/request_live/index.ex:522
 #, elixir-autogen, elixir-format
 msgid "History of access requests your current profile created and that were approved."
-msgstr "Istorija zahteva za pristup koje je kreirao vaš trenutni profil i koji su odobreni."
+msgstr "Istorija zahteva za pristup koje je kreirao tvoj trenutni profil i koji su odobreni."
 
 #: lib/potok_ide_web/live/group_live/show/create_group_tab.ex:114
 #: lib/potok_ide_web/live/group_live/show/edit_group_tab.ex:403
@@ -1499,12 +1499,12 @@ msgstr "Bez identifikatora"
 #: lib/potok_ide_web/live/account_live/settings.ex:764
 #, elixir-autogen, elixir-format
 msgid "We couldn't send the confirmation email right now. Please try again later."
-msgstr "Trenutno nismo mogli da pošaljemo imejl za potvrdu. Pokušajte ponovo kasnije."
+msgstr "Trenutno nismo mogli da pošaljemo imejl za potvrdu. Pokušaj ponovo kasnije."
 
 #: lib/potok_ide_web/live/account_live/registration.ex:115
 #, elixir-autogen, elixir-format
 msgid "We couldn't send the invitation email right now. Please try again later."
-msgstr "Trenutno nismo mogli da pošaljemo pozivni imejl. Pokušajte ponovo kasnije."
+msgstr "Trenutno nismo mogli da pošaljemo pozivni imejl. Pokušaj ponovo kasnije."
 
 #: lib/potok_ide_web/live/account_live/settings.ex:219
 #, elixir-autogen, elixir-format
@@ -1604,7 +1604,7 @@ msgstr "Otpremi sa svog uređaja"
 #: lib/potok_ide_web/live/profile_live/components.ex:388
 #, elixir-autogen, elixir-format
 msgid "Use 2 to 16 letters or numbers. You can also include _, ., and -."
-msgstr "Koristite od 2 do 16 slova ili brojeva. Možete dodati i _, . i -."
+msgstr "Koristi od 2 do 16 slova ili brojeva. Možeš dodati i _, . i -."
 
 #: lib/potok_ide_web/live/account_live/password_login.ex:66
 #, elixir-autogen, elixir-format
@@ -1630,7 +1630,7 @@ msgstr "Potrebno je korisničko ime ili imejl."
 #: lib/potok_ide_web/account_auth.ex:458
 #, elixir-autogen, elixir-format
 msgid "You are already logged in. Please log out first if you want to log in to another account."
-msgstr "Već ste prijavljeni. Odjavite se prvo ako želite da se prijavite na drugi nalog."
+msgstr "Već imaš otvorenu prijavu. Odjavi se prvo ako želiš da se prijaviš na drugi nalog."
 
 #: lib/potok_ide_web/live/profile_live/components.ex:475
 #, elixir-autogen, elixir-format
@@ -1713,7 +1713,7 @@ msgstr "Prikaži lozinku"
 #: lib/potok_ide_web/live/group_live/show/app_api.ex:2361
 #, elixir-autogen, elixir-format
 msgid "Too many changes in a short time. Try again shortly."
-msgstr "Previše izmena za kratko vreme. Pokušajte ponovo uskoro."
+msgstr "Previše izmena za kratko vreme. Pokušaj ponovo uskoro."
 
 #: lib/potok_ide_web/live/group_live/show/components.ex:1427
 #: lib/potok_ide_web/live/group_live/show/components.ex:1428
@@ -1734,7 +1734,7 @@ msgstr "Nije moguće ažurirati reakciju."
 #: lib/potok_ide_web/live/group_live/show.ex:1782
 #, elixir-autogen, elixir-format
 msgid "You must be a group member to react."
-msgstr "Morate biti član grupe da biste reagovali."
+msgstr "Reaguju samo članovi grupe."
 
 #: lib/potok_ide_web/live/group_live/show/components.ex:3334
 #, elixir-autogen, elixir-format
@@ -1806,7 +1806,7 @@ msgstr "Kategorije"
 #, elixir-autogen, elixir-format
 msgctxt "emoji picker"
 msgid "Choose a skin tone (currently {skinTone})"
-msgstr "Izaberite boju kože (trenutno {skinTone})"
+msgstr "Izaberi boju kože (trenutno {skinTone})"
 
 #: lib/potok_ide_web/live/group_live/show/components.ex:3305
 #, elixir-autogen, elixir-format
@@ -1854,19 +1854,19 @@ msgstr "Boje kože"
 #, elixir-autogen, elixir-format
 msgctxt "emoji picker"
 msgid "When expanded, press up or down to select and enter to choose."
-msgstr "Kada je otvoreno, pritisnite strelicu gore ili dole za izbor i Enter za potvrdu."
+msgstr "Kada je otvoreno, pritisni strelicu gore ili dole za izbor i Enter za potvrdu."
 
 #: lib/potok_ide_web/live/group_live/show/components.ex:3308
 #, elixir-autogen, elixir-format
 msgctxt "emoji picker"
 msgid "When search results are available, press up or down to select and enter to choose."
-msgstr "Kada rezultati pretrage budu dostupni, pritisnite strelicu gore ili dole za izbor i Enter za potvrdu."
+msgstr "Kada rezultati pretrage budu dostupni, pritisni strelicu gore ili dole za izbor i Enter za potvrdu."
 
 #: lib/potok_ide_web/live/group_live/show/components.ex:3302
 #, elixir-autogen, elixir-format
 msgctxt "emoji picker"
 msgid "Your browser does not support color emoji."
-msgstr "Vaš pregledač ne podržava emodžije u boji."
+msgstr "Tvoj pregledač ne podržava emodžije u boji."
 
 #: lib/potok_ide_web/live/group_live/show/components.ex:3325
 #, elixir-autogen, elixir-format
@@ -2082,7 +2082,7 @@ msgstr "Ima sva prava, upravlja ulogama i dodeljuje ih članovima."
 #: lib/potok_ide_web/live/request_live/index.ex:450
 #, elixir-autogen, elixir-format
 msgid "History of access requests you approved."
-msgstr "Istorija zahteva za pristup koje ste odobrili."
+msgstr "Istorija zahteva za pristup koje je tvoj profil odobrio."
 
 #: lib/potok_ide_web/live/group_live/show/roles_tab.ex:125
 #, elixir-autogen, elixir-format
@@ -2122,7 +2122,7 @@ msgstr "Predlozi za pominjanje"
 #: lib/potok_ide_web/live/group_live/show/components.ex:2230
 #, elixir-autogen, elixir-format
 msgid "Mentioned you"
-msgstr "Pominje vas"
+msgstr "Pominje te"
 
 #: lib/potok_ide_web/live/group_live/show/roles_tab.ex:141
 #, elixir-autogen, elixir-format
@@ -2209,7 +2209,7 @@ msgstr "Uloge dozvoljavaju ili zabranjuju šta članovi mogu u ovoj grupi. Zabra
 #: lib/potok_ide_web/live/group_live/show/roles_tab.ex:95
 #, elixir-autogen, elixir-format
 msgid "Roles are assigned in each group separately. Create an own manifest to change the roles themselves."
-msgstr "Uloge se dodeljuju u svakoj grupi posebno. Napravite sopstveni manifest da biste menjali same uloge."
+msgstr "Uloge se dodeljuju u svakoj grupi posebno. Napravi sopstveni manifest da menjaš same uloge."
 
 #: lib/potok_ide_web/live/group_live/show/members_tab.ex:427
 #: lib/potok_ide_web/live/group_live/show/members_tab.ex:532
@@ -2261,7 +2261,7 @@ msgstr "Ova grupa ima sopstveni manifest"
 #: lib/potok_ide_web/live/group_live/show.ex:7234
 #, elixir-autogen, elixir-format
 msgid "This group inherits its roles. Create its own manifest to change them."
-msgstr "Ova grupa nasleđuje uloge. Napravite sopstveni manifest da biste ih menjali."
+msgstr "Ova grupa nasleđuje uloge. Napravi sopstveni manifest da ih menjaš."
 
 #: lib/potok_ide_web/live/group_live/show.ex:3452
 #, elixir-autogen, elixir-format
@@ -2286,12 +2286,12 @@ msgstr "Pisanje poruka i odgovora. Kod uloge Svi važi i za prijavljene posetioc
 #: lib/potok_ide_web/live/request_live/index.ex:1400
 #, elixir-autogen, elixir-format
 msgid "Your roles in this group do not allow managing requests."
-msgstr "Vaše uloge u ovoj grupi ne dozvoljavaju upravljanje zahtevima."
+msgstr "Tvoje uloge u ovoj grupi ne dozvoljavaju upravljanje zahtevima."
 
 #: lib/potok_ide_web/live/group_live/show/values_tab.ex:479
 #, elixir-autogen, elixir-format
 msgid "Your roles in this group do not allow posting messages."
-msgstr "Vaše uloge u ovoj grupi ne dozvoljavaju pisanje poruka."
+msgstr "Tvoje uloge u ovoj grupi ne dozvoljavaju pisanje poruka."
 
 #: lib/potok_ide_web/live/group_live/show.ex:7217
 #: lib/potok_ide_web/live/group_live/show/app_api.ex:451
@@ -2310,7 +2310,7 @@ msgstr "Vaše uloge u ovoj grupi ne dozvoljavaju pisanje poruka."
 #: lib/potok_ide_web/live/group_live/show/request_dialogs.ex:574
 #, elixir-autogen, elixir-format
 msgid "Your roles in this group do not allow that."
-msgstr "Vaše uloge u ovoj grupi to ne dozvoljavaju."
+msgstr "Tvoje uloge u ovoj grupi to ne dozvoljavaju."
 
 #: lib/potok_ide_web/live/group_live/show/roles_tab.ex:424
 #, elixir-autogen, elixir-format
@@ -2803,12 +2803,12 @@ msgstr "Član roditeljske grupe"
 #: lib/potok_ide_web/live/group_live/show.ex:7251
 #, elixir-autogen, elixir-format
 msgid "This member comes from the parent group. Remove them there."
-msgstr "Ovaj član dolazi iz roditeljske grupe. Uklonite ga tamo."
+msgstr "Ovaj član dolazi iz roditeljske grupe. Ukloni ga tamo."
 
 #: lib/potok_ide_web/live/group_live/show.ex:7254
 #, elixir-autogen, elixir-format
 msgid "This role comes from the parent group. Change it there."
-msgstr "Ova uloga dolazi iz roditeljske grupe. Promenite je tamo."
+msgstr "Ova uloga dolazi iz roditeljske grupe. Promeni je tamo."
 
 #: lib/potok_ide_web/live/group_live/show/edit_group_tab.ex:314
 #, elixir-autogen, elixir-format
@@ -2867,7 +2867,7 @@ msgstr "Najavi u četu"
 #: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:692
 #, elixir-autogen, elixir-format
 msgid "Are you coming?"
-msgstr "Da li dolazite?"
+msgstr "Da li dolaziš?"
 
 #: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:961
 #: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:969
@@ -2961,12 +2961,12 @@ msgstr "Događaj je otkazan"
 #: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:1440
 #, elixir-autogen, elixir-format
 msgid "Events of every group you are a member of."
-msgstr "Događaji svih grupa čiji ste član."
+msgstr "Događaji svih grupa čiji si član."
 
 #: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:1451
 #, elixir-autogen, elixir-format
 msgid "Events of this group and of its sub-groups you are in."
-msgstr "Događaji ove grupe i njenih podgrupa u kojima ste."
+msgstr "Događaji ove grupe i njenih podgrupa u kojima si."
 
 #: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:1453
 #, elixir-autogen, elixir-format
@@ -3123,7 +3123,7 @@ msgstr "Prikaži kalendar kao"
 #: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:599
 #, elixir-autogen, elixir-format
 msgid "Shown in your time zone; the event is in %{zone}."
-msgstr "Prikazano u vašoj vremenskoj zoni; događaj je u zoni %{zone}."
+msgstr "Prikazano u tvojoj vremenskoj zoni; događaj je u zoni %{zone}."
 
 #: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:956
 #: lib/potok_ide_web/live/group_live/show/history_words.ex:486
@@ -3217,24 +3217,24 @@ msgstr "Svake godine"
 #: lib/potok_ide_web/live/group_live/show/calendar_state.ex:776
 #, elixir-autogen, elixir-format
 msgid "You cannot answer this event."
-msgstr "Ne možete da odgovorite na ovaj događaj."
+msgstr "Ne možeš da odgovoriš na ovaj događaj."
 
 #: lib/potok_ide_web/live/group_live/show/calendar_state.ex:801
 #: lib/potok_ide_web/live/group_live/show/calendar_state.ex:816
 #: lib/potok_ide_web/live/group_live/show/calendar_state.ex:869
 #, elixir-autogen, elixir-format
 msgid "You cannot change this event."
-msgstr "Ne možete da menjate ovaj događaj."
+msgstr "Ne možeš da menjaš ovaj događaj."
 
 #: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:852
 #, elixir-autogen, elixir-format
 msgid "You chose your own reminders for this event."
-msgstr "Izabrali ste svoje podsetnike za ovaj događaj."
+msgstr "Za ovaj događaj važe tvoji podsetnici."
 
 #: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:853
 #, elixir-autogen, elixir-format
 msgid "You get the organizer's reminders."
-msgstr "Dobijate podsetnike organizatora."
+msgstr "Dobijaš podsetnike organizatora."
 
 #: lib/potok_ide_web/live/group_live/show/calendar_state.ex:903
 #, elixir-autogen, elixir-format
@@ -3285,7 +3285,7 @@ msgstr "Dodaj"
 #: lib/potok_ide_web/live/tag_live/index.ex:119
 #, elixir-autogen, elixir-format
 msgid "Add a tag to narrow down"
-msgstr "Dodajte tag da suzite izbor"
+msgstr "Dodaj tag da suziš izbor"
 
 #: lib/potok_ide_web/components/tag_components.ex:331
 #, elixir-autogen, elixir-format
@@ -3320,12 +3320,12 @@ msgstr "Ove tagove na profilu vide svi, npr. interesovanja ili veštine."
 #: lib/potok_ide_web/components/tag_components.ex:254
 #, elixir-autogen, elixir-format
 msgid "Everyone sees these tags on your profile."
-msgstr "Ove tagove na vašem profilu vide svi."
+msgstr "Ove tagove na tvom profilu vide svi."
 
 #: lib/potok_ide_web/live/tag_live/index.ex:54
 #, elixir-autogen, elixir-format
 msgid "Everything you can open that carries every chosen tag."
-msgstr "Sve što možete da otvorite, a nosi svaki izabrani tag."
+msgstr "Sve što možeš da otvoriš, a nosi svaki izabrani tag."
 
 #: lib/potok_ide_web/live/tag_live/index.ex:90
 #, elixir-autogen, elixir-format
@@ -3362,7 +3362,7 @@ msgstr "Nov ili postojeći tag"
 #: lib/potok_ide_web/live/tag_live/index.ex:264
 #, elixir-autogen, elixir-format
 msgid "No private tags yet. Add one from the # button on a message, file, event, group or member."
-msgstr "Još nema privatnih tagova. Dodajte ga dugmetom # na poruci, fajlu, događaju, grupi ili članu."
+msgstr "Još nema privatnih tagova. Dodaj ga dugmetom # na poruci, fajlu, događaju, grupi ili članu."
 
 #: lib/potok_ide_web/live/profile_live/edit.ex:132
 #: lib/potok_ide_web/live/tag_live/index.ex:362
@@ -3383,22 +3383,22 @@ msgstr "Ovde nema ničega."
 #: lib/potok_ide_web/live/tag_live/index.ex:189
 #, elixir-autogen, elixir-format
 msgid "Nothing you can open carries these tags."
-msgstr "Ništa što možete da otvorite nema ove tagove."
+msgstr "Ništa što možeš da otvoriš nema ove tagove."
 
 #: lib/potok_ide_web/live/tag_live/index.ex:53
 #, elixir-autogen, elixir-format
 msgid "Pick a tag to see everything that carries it."
-msgstr "Izaberite tag da vidite sve što ga nosi."
+msgstr "Izaberi tag da vidiš sve što ga nosi."
 
 #: lib/potok_ide_web/components/tag_components.ex:385
 #, elixir-autogen, elixir-format
 msgid "Private tag %{name}, seen only by you"
-msgstr "Privatni tag %{name}, vidite ga samo vi"
+msgstr "Privatni tag %{name}, vidiš ga samo ti"
 
 #: lib/potok_ide_web/components/tag_components.ex:324
 #, elixir-autogen, elixir-format
 msgid "Private tags are seen only by you."
-msgstr "Privatne tagove vidite samo vi."
+msgstr "Privatne tagove vidiš samo ti."
 
 #: lib/potok_ide_web/components/tag_components.ex:384
 #, elixir-autogen, elixir-format
@@ -3497,7 +3497,7 @@ msgstr "Ko vidi tag"
 #: lib/potok_ide_web/live/tag_editor.ex:191
 #, elixir-autogen, elixir-format
 msgid "You are not allowed to change the public tags here."
-msgstr "Ovde ne smete da menjate javne tagove."
+msgstr "Ovde ne smeš da menjaš javne tagove."
 
 #: lib/potok_ide_web/live/tag_live/index.ex:168
 #, elixir-autogen, elixir-format
@@ -3550,7 +3550,7 @@ msgstr "Javni"
 #: lib/potok_ide_web/live/tag_editor.ex:195
 #, elixir-autogen, elixir-format
 msgid "An item carries at most %{count} public tags and %{count} of your private ones."
-msgstr "Stavka može imati najviše %{count} javnih tagova i %{count} vaših privatnih."
+msgstr "Stavka može imati najviše %{count} javnih tagova i %{count} tvojih privatnih."
 
 #: lib/potok_ide_web/live/group_live/show/sub_groups_tab.ex:289
 #: lib/potok_ide_web/live/group_live/show/sub_groups_tab.ex:290
@@ -3701,7 +3701,7 @@ msgstr "Ko vidi grupu i ko je član."
 #: lib/potok_ide_web/live/profile_live/edit.ex:155
 #, elixir-autogen, elixir-format
 msgid "You have unsaved changes."
-msgstr "Imate nesačuvane izmene."
+msgstr "Imaš nesačuvane izmene."
 
 #: lib/potok_ide_web/live/group_live/show/create_group_tab.ex:31
 #, elixir-autogen, elixir-format
@@ -3711,7 +3711,7 @@ msgstr "Nova grupa unutar ove, sa vama kao administratorom."
 #: lib/potok_ide_web/live/group_live/show/invite_profile_tab.ex:17
 #, elixir-autogen, elixir-format
 msgid "Invite a profile by its username, or anyone by email."
-msgstr "Pozovite profil po korisničkom imenu ili bilo koga po imejlu."
+msgstr "Pozovi profil po korisničkom imenu ili bilo koga po imejlu."
 
 #: lib/potok_ide_web/live/group_live/show/members_tab.ex:78
 #, elixir-autogen, elixir-format
@@ -3726,12 +3726,12 @@ msgstr "Dobiće imejl sa linkom kojim se prijavljuju u Potok."
 #: lib/potok_ide_web/live/account_live/settings.ex:75
 #, elixir-autogen, elixir-format
 msgid "Set a password to log in without a link from your email."
-msgstr "Postavite lozinku da biste se prijavljivali bez linka iz imejla."
+msgstr "Postavi lozinku da se prijavljuješ bez linka iz imejla."
 
 #: lib/potok_ide_web/live/account_live/settings.ex:47
 #, elixir-autogen, elixir-format
 msgid "The address you log in with."
-msgstr "Adresa kojom se prijavljujete."
+msgstr "Adresa kojom se prijavljuješ."
 
 #: lib/potok_ide_web/live/request_live/index.ex:106
 #, elixir-autogen, elixir-format
@@ -3784,7 +3784,7 @@ msgstr "Nisi član"
 #: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:1437
 #, elixir-autogen, elixir-format
 msgid "Events of your groups and public events."
-msgstr "Događaji vaših grupa i javni događaji."
+msgstr "Događaji tvojih grupa i javni događaji."
 
 #: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:1263
 #, elixir-autogen, elixir-format
@@ -3831,12 +3831,12 @@ msgstr "Objavljivanje događaja"
 #: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:855
 #, elixir-autogen, elixir-format
 msgid "They come for the occurrences you answered Going or Maybe."
-msgstr "Stižu za termine na koje ste odgovorili Dolazim ili Možda."
+msgstr "Stižu za termine na koje je tvoj odgovor Dolazim ili Možda."
 
 #: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:229
 #, elixir-autogen, elixir-format
 msgid "Turn on a filter above to see events."
-msgstr "Uključite filter iznad da biste videli događaje."
+msgstr "Uključi filter iznad da vidiš događaje."
 
 #: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:1448
 #, elixir-autogen, elixir-format
@@ -3959,7 +3959,7 @@ msgstr "Politika privatnosti"
 #: lib/potok_ide_web/emails/account_emails.ex:113
 #, elixir-autogen, elixir-format
 msgid "Potok is where groups talk, exchange values, decide and remember what they decided."
-msgstr "Potok je mesto gde grupe razgovaraju, razmenjuju vrednosti, odlučuju i pamte šta su odlučili."
+msgstr "Potok je mesto gde grupe razgovaraju, razmenjuju vrednosti, odlučuju i pamte šta su odlučile."
 
 #: lib/potok_ide_web/components/layouts.ex:795
 #: lib/potok_ide_web/controllers/page_html/public_group_page.html.heex:89
@@ -4360,12 +4360,12 @@ msgstr "Dozvola za obaveštenja na uređaju je blokirana."
 #: lib/potok_ide_web/live/account_live/settings.ex:819
 #, elixir-autogen, elixir-format
 msgid "Enable notifications before sending a test push."
-msgstr "Uključite obaveštenja pre slanja probnog obaveštenja."
+msgstr "Uključi obaveštenja pre slanja probnog obaveštenja."
 
 #: lib/potok_ide_web/live/account_live/settings.ex:823
 #, elixir-autogen, elixir-format
 msgid "FCM is unavailable on this device right now. Ensure Google Play services are installed and updated, verify network access to Google services, then try again."
-msgstr "FCM trenutno nije dostupan na ovom uređaju. Proverite da li su Google Play usluge instalirane i ažurirane i da li uređaj ima pristup Google uslugama, pa pokušajte ponovo."
+msgstr "FCM trenutno nije dostupan na ovom uređaju. Proveri da li su Google Play usluge instalirane i ažurirane i da li uređaj ima pristup Google uslugama, pa pokušaj ponovo."
 
 #: lib/potok_ide_web/live/account_live/settings.ex:826
 #, elixir-autogen, elixir-format
@@ -4485,12 +4485,12 @@ msgstr "Šaljem probno obaveštenje..."
 #: lib/potok_ide_web/live/account_live/settings.ex:851
 #, elixir-autogen, elixir-format
 msgid "Test notification sent. Background the app if Android suppresses foreground banners."
-msgstr "Probno obaveštenje je poslato. Spustite aplikaciju u pozadinu ako ga Android ne prikaže dok je otvorena."
+msgstr "Probno obaveštenje je poslato. Spusti aplikaciju u pozadinu ako ga Android ne prikaže dok je otvorena."
 
 #: lib/potok_ide_web/live/account_live/settings.ex:855
 #, elixir-autogen, elixir-format
 msgid "Test notification sent. Minimize the app if the browser suppresses foreground notifications."
-msgstr "Probno obaveštenje je poslato. Umanjite aplikaciju ako ga pregledač ne prikaže dok je otvorena."
+msgstr "Probno obaveštenje je poslato. Umanji aplikaciju ako ga pregledač ne prikaže dok je otvorena."
 
 #: lib/potok_ide_web/controllers/push_subscription_controller.ex:68
 #, elixir-autogen, elixir-format
@@ -14247,7 +14247,7 @@ msgstr "Administrator, Svi i uloge koje sam napraviš, sa 20 dozvola: od pisanja
 #: lib/potok_ide_web/live/group_live/show/edit_group_tab.ex:903
 #, elixir-autogen, elixir-format
 msgid "Are you sure you want to delete all data values in this group? The group's history keeps them, until someone empties them there."
-msgstr "Da li ste sigurni da želite da obrišete sve vrednosti podataka u ovoj grupi? Istorija grupe ih čuva dok ih tamo neko ne isprazni."
+msgstr "Da li sigurno želiš da obrišeš sve vrednosti podataka u ovoj grupi? Istorija grupe ih čuva dok ih tamo neko ne isprazni."
 
 #: lib/potok_ide_web/live/group_live/show/edit_group_tab.ex:811
 #, elixir-autogen, elixir-format
