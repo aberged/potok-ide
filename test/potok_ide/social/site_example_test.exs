@@ -74,9 +74,12 @@ defmodule PotokIde.Social.SiteExampleTest do
   test "four sections in its .site where only editors add groups, open to guests",
        %{site: site} do
     files = site |> AppData.get_config(nil) |> AppFiles.groups() |> Map.values()
-    assert [dot_site] = site |> children() |> Enum.reject(&(&1.id in files))
+    assert [dot_site] = children(site)
     assert dot_site.name == ".site" and dot_site.is_public
-    sections = children(dot_site)
+
+    # Its file groups stand in `.site` too, beside the sections.
+    {file_groups, sections} = dot_site |> children() |> Enum.split_with(&(&1.id in files))
+    assert length(file_groups) == 2
 
     assert Enum.map(sections, & &1.name) == ["Stranice", "Vesti", "Kultura", "Sport"]
 

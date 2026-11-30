@@ -1790,6 +1790,42 @@ defmodule PotokIde.Social do
     end
   end
 
+  @doc """
+  Moves `file_group`, one that `app` keeps its files in (`AppFiles`), from
+  right under `app` into `target`, a sub-group of `app` that is no app: a
+  site's `.site` (`SiteContent.nest/1`). Its files open for whom they did: a
+  private one inherits nobody, a public one the app's members through
+  `target`. `editor` must edit `app` and may make groups in `target`, as
+  making file groups asks (`AppFiles.ensure_groups/3`), and needs no place in
+  the private one, whose members may be others.
+
+  History tells of it in both parents (`history_sub_group_moved`).
+  """
+  def move_app_file_group(
+        %Profile{} = editor,
+        %Group{} = app,
+        %Group{} = file_group,
+        %Group{} = target
+      ) do
+    own = app_file_group_ids(app)
+
+    cond do
+      file_group.parent_id != app.id or file_group.id not in own or file_group.uses_api ->
+        {:error, :not_permitted}
+
+      target.parent_id != app.id or target.uses_api or target.is_direct or
+        not is_nil(target.parent_value_id) or target.id in own ->
+        {:error, :not_sibling}
+
+      not Access.can?(editor, app, :edit_group) or not member_of_group?(editor, target) or
+          not Access.can?(editor, target, :create_subgroups) ->
+        {:error, :not_permitted}
+
+      true ->
+        move_group(editor, file_group, app, target)
+    end
+  end
+
   defp move_group(editor, group, source, target) do
     changeset =
       group
@@ -6743,11 +6779,20 @@ defmodule PotokIde.Social do
   defp except_groups(query, ids), do: where(query, [g], g.id not in ^ids)
 
   @doc """
-  The sub-groups of `group` that its apps keep their files in (`AppFiles`),
-  under any of its descriptions: their configs name them.
+  The groups that the apps of `group` keep their files in (`AppFiles`), under
+  any of its descriptions, and those the app of its parent keeps in it, as a
+  site keeps its files in its `.site`: their configs name them. So it holds
+  every file group of the app of `group`, wherever it stands, and every file
+  group right under `group`. The others it may hold never stand under
+  `group`, so leaving these out of its sub-groups leaves out nothing else.
   """
-  def app_file_group_ids(%Group{id: id}) do
-    [id] |> app_file_group_ids_by_group() |> Map.get(id, [])
+  def app_file_group_ids(%Group{id: id, parent_id: parent_id}) do
+    [id, parent_id]
+    |> Enum.reject(&is_nil/1)
+    |> config_file_group_ids()
+    |> Map.values()
+    |> Enum.concat()
+    |> Enum.uniq()
   end
 
   @doc """
@@ -6755,6 +6800,27 @@ defmodule PotokIde.Social do
   without the groups that have none.
   """
   def app_file_group_ids_by_group(group_ids) when is_list(group_ids) do
+    group_ids = Enum.uniq(group_ids)
+
+    parents =
+      from(g in Group,
+        where: g.id in ^group_ids and not is_nil(g.parent_id),
+        select: {g.id, g.parent_id}
+      )
+      |> Repo.all()
+      |> Map.new()
+
+    named = config_file_group_ids(Enum.uniq(group_ids ++ Map.values(parents)))
+
+    for id <- group_ids,
+        ids = Enum.uniq(Map.get(named, id, []) ++ Map.get(named, parents[id], [])),
+        ids != [],
+        into: %{},
+        do: {id, ids}
+  end
+
+  # The file groups the configs of `group_ids` name, `%{group_id => ids}`.
+  defp config_file_group_ids(group_ids) do
     from(v in Value,
       where: v.group_id in ^group_ids and v.is_data == true and v.collection == "config",
       select: {v.group_id, fragment("? -> 'files'", v.data)}
@@ -6768,7 +6834,6 @@ defmodule PotokIde.Social do
         []
     end)
     |> Enum.group_by(&elem(&1, 0), &elem(&1, 1))
-    |> Map.new(fn {group_id, ids} -> {group_id, Enum.uniq(ids)} end)
   end
 
   defp after_group(query, %Group{id: id} = target) do
@@ -6896,6 +6961,7 @@ defmodule PotokIde.Social do
 
       nil ->
         with %Group{uses_api: false} = found <- get_visible_grandchild_group(group, profile, id),
+             false <- found.id in file_ids,
              %Group{uses_api: false} = middle <-
                get_visible_child_group(group, profile, found.parent_id),
              false <- middle.id in file_ids do

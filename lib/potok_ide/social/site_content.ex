@@ -2,15 +2,16 @@ defmodule PotokIde.Social.SiteContent do
   @moduledoc """
   Where a site of the Sajt app (preset `site`) keeps what it shows: a
   sub-group `.site` of the site's group (`GroupPresets.site_group_name/0`),
-  its sections in it and its articles and pages under those. So the site's
-  own sub-groups stay the group's, as a feed keeps its posts in `.feed`.
+  its sections in it and its articles and pages under those, and the two
+  groups that keep the app's files (`AppFiles`). So the site's own
+  sub-groups stay the group's, as a feed keeps its posts in `.feed`.
 
   The app names `.site` in its calls (`under: ".site"`, `root: ".site"`) and
   never keeps its id; its config names the sections by id, which a move
   keeps. The kind brings `.site` (`Social.create_group_from_preset/6`,
   `Social.change_group_preset/4`); `ensure_group/2` makes it for whoever
-  builds a site on the server, and `nest/1` moves the sections of a site
-  made before `.site` into it.
+  builds a site on the server, and `nest/1` moves the sections and the file
+  groups of a site made before `.site` into it.
   """
 
   import Ecto.Query
@@ -19,7 +20,7 @@ defmodule PotokIde.Social.SiteContent do
 
   alias PotokIde.Repo
   alias PotokIde.Social
-  alias PotokIde.Social.{Access, AppData, Group, GroupMemberRole, GroupRole, Profile}
+  alias PotokIde.Social.{Access, AppData, AppFiles, Group, GroupMemberRole, GroupRole, Profile}
 
   @doc """
   The `.site` of `site`, made in `profile`'s name when it has none:
@@ -35,17 +36,19 @@ defmodule PotokIde.Social.SiteContent do
   @doc """
   Brings a site made before `.site` to it: makes its `.site` if it has none,
   moves into it every section its config names that is still a direct
-  sub-group of the site (`Social.move_into_sibling/3`), and brings the Sajt
-  app to its newest build (`Social.refresh_app/3`), which looks for its
-  sections there. The config stays as it is: it names sections by id.
+  sub-group of the site (`Social.move_into_sibling/3`) and the groups that
+  keep its files (`Social.move_app_file_group/4`), and brings the Sajt app to
+  its newest build (`Social.refresh_app/3`), which looks for its sections
+  there. The config stays as it is: it names them by id.
 
   It acts as the site's first admin: its creator while they are one, else
   the admin who has been one longest, so history names who stands behind it.
   Once done, it does nothing more.
 
-  Returns `{:ok, %{site, site_group, created, moved, kept, app}}`: `kept` the
-  sections it could not move, `app` `:refreshed`, `:current` (already the
-  newest), `:unknown` (not a build Potok knows) or `{:error, reason}`. Or
+  Returns `{:ok, %{site, site_group, created, moved, files, kept, app}}`:
+  `moved` sections and `files` file groups, `kept` the groups it could not
+  move with why, `app` `:refreshed`, `:current` (already the newest),
+  `:unknown` (not a build Potok knows) or `{:error, reason}`. Or
   `{:error, :not_a_site | :no_admin | reason}`.
   """
   def nest(%Group{preset: :site, uses_api: true} = site) do
@@ -53,15 +56,16 @@ defmodule PotokIde.Social.SiteContent do
          created? = is_nil(Social.get_site_group(site)),
          {:ok, %Group{} = dot_site} <- ensure_group(admin, site) do
       {moved, kept} =
-        site
-        |> section_ids()
-        |> direct_children(site)
-        |> Enum.reduce({0, []}, fn section, {moved, kept} ->
-          case Social.move_into_sibling(admin, section, dot_site) do
-            {:ok, _moved} -> {moved + 1, kept}
-            {:error, reason} -> {moved, [{section.id, reason} | kept]}
-          end
-        end)
+        move_all(
+          still_under(site, &section_ids/1),
+          &Social.move_into_sibling(admin, &1, dot_site)
+        )
+
+      {files, kept_files} =
+        move_all(
+          still_under(site, &file_group_ids/1),
+          &Social.move_app_file_group(admin, site, &1, dot_site)
+        )
 
       {:ok,
        %{
@@ -69,7 +73,8 @@ defmodule PotokIde.Social.SiteContent do
          site_group: dot_site.id,
          created: created?,
          moved: moved,
-         kept: Enum.reverse(kept),
+         files: files,
+         kept: kept ++ kept_files,
          app: refresh(admin, site)
        }}
     else
@@ -106,15 +111,34 @@ defmodule PotokIde.Social.SiteContent do
     end)
   end
 
-  # The ids of the sections the site's config names, in its order.
-  defp section_ids(%Group{} = site) do
-    case AppData.get_config(site, nil) do
-      %{data: %{"sections" => sections}} when is_list(sections) ->
-        for %{"id" => id} when is_integer(id) <- sections, uniq: true, do: id
+  # The groups the site's config names that still stand right under it.
+  defp still_under(%Group{} = site, ids_of) do
+    site |> AppData.get_config(nil) |> ids_of.() |> direct_children(site)
+  end
 
-      _none ->
-        []
-    end
+  # `{moved, kept}`: how many `move` moved, and the others with why.
+  defp move_all(groups, move) do
+    {moved, kept} =
+      Enum.reduce(groups, {0, []}, fn group, {moved, kept} ->
+        case move.(group) do
+          {:ok, _moved} -> {moved + 1, kept}
+          {:error, reason} -> {moved, [{group.id, reason} | kept]}
+        end
+      end)
+
+    {moved, Enum.reverse(kept)}
+  end
+
+  # The ids of the sections a config names, in its order.
+  defp section_ids(%{data: %{"sections" => sections}}) when is_list(sections),
+    do: for(%{"id" => id} when is_integer(id) <- sections, uniq: true, do: id)
+
+  defp section_ids(_config), do: []
+
+  # The ids of the groups that keep the app's files, the public one first.
+  defp file_group_ids(config) do
+    files = AppFiles.groups(config)
+    for target <- ["public", "private"], id = files[target], is_integer(id), uniq: true, do: id
   end
 
   # Those of `ids` that still stand right under the site, in that order.

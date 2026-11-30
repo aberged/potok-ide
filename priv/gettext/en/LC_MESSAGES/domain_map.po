@@ -3907,11 +3907,6 @@ msgstr ""
 msgid "A site's sections are <Group>groups</Group> in a sub-group of the site that comes with its kind, takes its members and uses its <GroupManifest>manifest</GroupManifest> as it is, so a role made in the site later counts there too. The sections are made so that only the editors add to them: in a <GroupManifest>manifest</GroupManifest> of the section's own, All members lose the permission to make sub-groups and every <GroupRole>role</GroupRole> that may edit the group gets it, so an editor who is no admin can still write there. A role added above later reaches a section only when an admin adds it there too. An article is a group under a section. As a draft it is private and inherits only the members who hold the editors' roles, so every editor sees it and nobody else; a group that is private and inherits only by roles counts as unpublished, so it gets its date of publication only when it opens to everyone it may reach, and loses it when it turns back. Its editor can move it to another section of the same site, and the history of both sections tells of it, naming the other one only to whoever sees it."
 msgstr ""
 
-#: lib/potok_ide_web/domain_copy.ex:1849
-#, elixir-autogen, elixir-format
-msgid "An app can be a whole site, as the Site preset's is: its menus, home page, theme and the roles of its editors are its config, which it can open to everyone who sees the app, guests too, while its secret part stays with its editors. Its sections are in one sub-group of the site, which comes with the kind, and only editors add to them; its pages and articles are <Group>groups</Group> under them, with their own chat for comments, reactions and link cards, written in blocks whose HTML Potok cleans and lets say what each block is. Its editors put documents in them too (PDF, Word, LibreOffice), which anyone who reads the page downloads. A visitor moves between its pages as on any site, Back and Forward included."
-msgstr ""
-
 #: lib/potok_ide_web/domain_copy.ex:1918
 #, elixir-autogen, elixir-format
 msgid "Below its group it sees only what the viewer sees, and no further than two levels under a direct sub-group."
@@ -3930,4 +3925,9 @@ msgstr ""
 #: lib/potok_ide_web/domain_copy.ex:1922
 #, elixir-autogen, elixir-format
 msgid "It writes to groups only for a viewer who may edit its own group, no further than three levels below it, and it neither deletes a group nor makes one an app."
+msgstr ""
+
+#: lib/potok_ide_web/domain_copy.ex:1849
+#, elixir-autogen, elixir-format
+msgid "An app can be a whole site, as the Site preset's is: its menus, home page, theme and the roles of its editors are its config, which it can open to everyone who sees the app, guests too, while its secret part stays with its editors. Its sections are in one sub-group of the site, which comes with the kind, together with the two groups that keep its pictures and documents, and only editors add to the sections; its pages and articles are <Group>groups</Group> under them, with their own chat for comments, reactions and link cards, written in blocks whose HTML Potok cleans and lets say what each block is. Its editors put documents in them too (PDF, Word, LibreOffice), which anyone who reads the page downloads. A visitor moves between its pages as on any site, Back and Forward included."
 msgstr ""

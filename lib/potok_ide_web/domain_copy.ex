@@ -1848,7 +1848,7 @@ defmodule PotokIdeWeb.DomainCopy do
           text:
             dgettext(
               "domain_map",
-              "An app can be a whole site, as the Site preset's is: its menus, home page, theme and the roles of its editors are its config, which it can open to everyone who sees the app, guests too, while its secret part stays with its editors. Its sections are in one sub-group of the site, which comes with the kind, and only editors add to them; its pages and articles are <Group>groups</Group> under them, with their own chat for comments, reactions and link cards, written in blocks whose HTML Potok cleans and lets say what each block is. Its editors put documents in them too (PDF, Word, LibreOffice), which anyone who reads the page downloads. A visitor moves between its pages as on any site, Back and Forward included."
+              "An app can be a whole site, as the Site preset's is: its menus, home page, theme and the roles of its editors are its config, which it can open to everyone who sees the app, guests too, while its secret part stays with its editors. Its sections are in one sub-group of the site, which comes with the kind, together with the two groups that keep its pictures and documents, and only editors add to the sections; its pages and articles are <Group>groups</Group> under them, with their own chat for comments, reactions and link cards, written in blocks whose HTML Potok cleans and lets say what each block is. Its editors put documents in them too (PDF, Word, LibreOffice), which anyone who reads the page downloads. A visitor moves between its pages as on any site, Back and Forward included."
             )
         },
         %{

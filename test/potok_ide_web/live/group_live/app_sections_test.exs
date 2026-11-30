@@ -184,6 +184,72 @@ defmodule PotokIdeWeb.GroupLive.AppSectionsTest do
       end
     end
 
+    test "a site keeps its file groups in `.site`, out of every list and search", ctx do
+      {:ok, %{group: site, site: dot_site}} =
+        Social.create_group_from_preset(ctx.owner, Social.get_root_group!(), "site", %{
+          "name" => "Sajt sa fajlovima",
+          "is_public" => true,
+          "inherits_members" => false
+        })
+
+      view = open_app(ctx.conn, ctx.owner_account, site)
+      assert %{ok: true} = call(view, "save_config", %{"data" => %{}, "revision" => 0})
+
+      assert %{ok: true, files: %{"public" => public_id, "private" => private_id}} =
+               call(view, "ensure_file_groups")
+
+      for id <- [public_id, private_id],
+          do: assert(Social.get_group!(id).parent_id == dot_site.id)
+
+      assert %{ok: true, files: %{"public" => "ok", "private" => "ok"}} =
+               call(view, "get_config")
+
+      section = section!(view, "Vesti")
+
+      assert {:ok, _article} =
+               Social.create_group(ctx.owner, Social.get_group!(section.id), %{
+                 "name" => "Files of the week",
+                 "description" => "",
+                 "description_format" => :markdown,
+                 "is_public" => true
+               })
+
+      assert %{ok: true, groups: [%{id: dot_site_id}]} = call(view, "list_children")
+      assert dot_site_id == dot_site.id
+
+      assert %{ok: true, groups: [%{id: section_id}]} =
+               call(view, "list_children", %{"under" => ".site"})
+
+      assert section_id == section.id
+
+      assert %{ok: true, groups: [%{id: ^section_id}]} =
+               call(view, "list_subgroups", %{"name" => ".site"})
+
+      for id <- [public_id, private_id] do
+        assert %{ok: false, error: "not_found"} = call(view, "list_children", %{"under" => id})
+        assert %{ok: false, error: "not_found"} = call(view, "get_subgroup", %{"id" => id})
+      end
+
+      # Without `root` it searches right under `.site`, where the file groups
+      # stand beside the section; with it, the articles.
+      for {params, names} <- [
+            {%{"q" => "files"}, []},
+            {%{"q" => "files", "root" => ".site"}, ["Files of the week"]}
+          ] do
+        assert %{ok: true, groups: found} = call(view, "search_subgroups", params)
+        assert Enum.map(found, & &1.name) == names
+      end
+
+      # Opening the site's content to guests leaves its files closed to them.
+      {:ok, _site} = Social.update_group(ctx.owner, site, %{"description_for_guests" => true})
+      view = open_app(build_conn(), ctx.owner_account, site)
+      assert %{ok: true} = call(view, "apply_access_to_children", %{"root" => ".site"})
+
+      assert Social.get_group!(section.id).description_for_guests
+      refute Social.get_group!(public_id).description_for_guests
+      refute Social.get_group!(private_id).description_for_guests
+    end
+
     test "a section right under the site, as before `.site`, still takes its articles", ctx do
       view = open_app(ctx.conn, ctx.owner_account, ctx.site)
 

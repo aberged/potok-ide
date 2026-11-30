@@ -433,11 +433,9 @@ defmodule PotokIde.Social.SiteImport.MzDunavTest do
     # Three sections, three articles, three pages.
     assert {:ok, 9, 0} = MzDunav.remove(site.id)
 
-    assert Enum.map(children(site), & &1.name) |> Enum.sort() == [
-             ".site",
-             "Files",
-             "Private files"
-           ]
+    assert [dot_site] = children(site)
+    assert dot_site.name == ".site"
+    assert Enum.map(children(dot_site), & &1.name) |> Enum.sort() == ["Files", "Private files"]
 
     assert Repo.get!(Group, site.id).preset == :site
 

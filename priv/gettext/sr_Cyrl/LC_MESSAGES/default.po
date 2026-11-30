@@ -2341,7 +2341,7 @@ msgstr "Качење фајлова"
 msgid "Attach files to messages."
 msgstr "Качење фајлова уз поруке."
 
-#: lib/potok_ide/social/app_files.ex:106
+#: lib/potok_ide/social/app_files.ex:112
 #: lib/potok_ide_web/controllers/page_html.ex:228
 #: lib/potok_ide_web/controllers/page_html/home.html.heex:31
 #: lib/potok_ide_web/live/group_live/show/access_catalog.ex:150
@@ -4976,17 +4976,17 @@ msgstr "У овој групи не можеш да шаљеш слике."
 msgid "A file is missing or does not fit."
 msgstr "Фајл недостаје или не одговара."
 
-#: lib/potok_ide/social/app_files.ex:108
+#: lib/potok_ide/social/app_files.ex:114
 #, elixir-autogen, elixir-format
 msgid "Files sent with %{name}. Every member of that group opens them."
 msgstr "Фајлови послати кроз %{name}. Отвара их сваки члан те групе."
 
-#: lib/potok_ide/social/app_files.ex:121
+#: lib/potok_ide/social/app_files.ex:127
 #, elixir-autogen, elixir-format
 msgid "Files sent with %{name}. Only members of this group open them."
 msgstr "Фајлови послати кроз %{name}. Отварају их само чланови ове групе."
 
-#: lib/potok_ide/social/app_files.ex:119
+#: lib/potok_ide/social/app_files.ex:125
 #, elixir-autogen, elixir-format
 msgid "Private files"
 msgstr "Приватни фајлови"

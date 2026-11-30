@@ -2,7 +2,8 @@ defmodule PotokIde.Social.AppFiles do
   @moduledoc """
   Files sent with an app's values (a form's file questions) and the app's own
   pictures. They live in two sub-groups of the app's group, made the first time
-  the app needs one:
+  the app needs one; a site keeps them in its `.site` (`SiteContent`), so the
+  site's group holds nothing of the app's but that:
 
   - **private** ("Privatni fajlovi"): closed and inheriting no members. Only its
     members open its files: at first the editor who made it, then whoever is
@@ -54,8 +55,8 @@ defmodule PotokIde.Social.AppFiles do
 
   @doc """
   Makes the app's file groups that are missing, as an editor who may make
-  sub-groups, and records them in the config, which must exist. Returns
-  `{:ok, files}`.
+  sub-groups, and records them in the config, which must exist: under the
+  app's group, or a site's under its `.site`. Returns `{:ok, files}`.
   """
   def ensure_groups(%Profile{} = profile, %Group{} = group, alt) do
     group = Repo.get!(Group, group.id)
@@ -80,7 +81,7 @@ defmodule PotokIde.Social.AppFiles do
         else
           Social.create_groups_quietly(
             profile,
-            group,
+            home(group, alt),
             Enum.map(missing, &group_attrs(&1, group)),
             @taken,
             fn made ->
@@ -100,6 +101,11 @@ defmodule PotokIde.Social.AppFiles do
         end
     end
   end
+
+  # Where new file groups go: the `.site` of a site, for the site's own app,
+  # else the app's group.
+  defp home(%Group{preset: :site} = group, nil), do: Social.get_site_group(group) || group
+  defp home(%Group{} = group, _alt), do: group
 
   defp group_attrs("public", %Group{} = parent) do
     %{
@@ -130,24 +136,30 @@ defmodule PotokIde.Social.AppFiles do
   @doc """
   The file group of `target` ("public" or "private") as it stands now: one
   that left the app's group is missing, and a private one that is no longer
-  closed is exposed, so nothing more goes into it.
+  closed is exposed, so nothing more goes into it. It stands right under the
+  app's group, or under a sub-group of it that is no app, as a site's stand
+  in its `.site`.
   """
   def file_group(files, %Group{id: app_group_id}, target) do
-    case Map.get(files, target) do
-      id when is_integer(id) ->
-        case Repo.get(Group, id) do
-          %Group{parent_id: ^app_group_id, uses_api: false} = file_group ->
-            if target == "private" and not Group.closed?(file_group),
-              do: {:error, :files_exposed},
-              else: {:ok, file_group}
-
-          _gone ->
-            {:error, :files_missing}
-        end
-
-      _none ->
-        {:error, :files_missing}
+    with id when is_integer(id) <- Map.get(files, target),
+         %Group{uses_api: false} = file_group <- Repo.get(Group, id),
+         true <- in_app?(file_group, app_group_id) do
+      if target == "private" and not Group.closed?(file_group),
+        do: {:error, :files_exposed},
+        else: {:ok, file_group}
+    else
+      _gone -> {:error, :files_missing}
     end
+  end
+
+  defp in_app?(%Group{parent_id: id}, id), do: true
+  defp in_app?(%Group{parent_id: nil}, _app_group_id), do: false
+
+  defp in_app?(%Group{parent_id: parent_id}, app_group_id) do
+    match?(
+      %Group{parent_id: ^app_group_id, uses_api: false, parent_value_id: nil, is_direct: false},
+      Repo.get(Group, parent_id)
+    )
   end
 
   @doc """

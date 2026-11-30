@@ -1,8 +1,9 @@
 defmodule PotokIde.Social.SiteContentTest do
   @moduledoc """
-  A site made before `.site` keeps its sections right under its group;
-  `SiteContent.nest/1` moves them into a `.site` and nothing else changes:
-  members and roles, drafts only its editors see, the config and its ids.
+  A site made before `.site` keeps its sections and its file groups right
+  under its group; `SiteContent.nest/1` moves them into a `.site` and nothing
+  else changes: members and roles, drafts only its editors see, who opens
+  its files, the config and its ids.
   """
 
   use PotokIde.DataCase, async: true
@@ -13,7 +14,7 @@ defmodule PotokIde.Social.SiteContentTest do
   alias PotokIde.History.GroupChange
   alias PotokIde.Repo
   alias PotokIde.Social
-  alias PotokIde.Social.{Access, AppData, Group, SiteContent}
+  alias PotokIde.Social.{Access, AppData, AppFiles, Group, GroupDeletion, SiteContent}
 
   setup do
     {_account, owner} = account_with_profile!("nest-owner")
@@ -84,6 +85,9 @@ defmodule PotokIde.Social.SiteContentTest do
 
     {:ok, _config} = AppData.save_config(owner, site, nil, data, 0)
 
+    # The editor sent the first picture, so the private group is theirs alone.
+    {:ok, files} = AppFiles.ensure_groups(editor, site, nil)
+
     %{
       owner: owner,
       editor: editor,
@@ -93,7 +97,8 @@ defmodule PotokIde.Social.SiteContentTest do
       pages: pages,
       article: article,
       draft: draft,
-      data: data
+      data: data,
+      files: files
     }
   end
 
@@ -101,7 +106,7 @@ defmodule PotokIde.Social.SiteContentTest do
     assert Social.get_site_group(ctx.site) == nil
     config = AppData.get_config(ctx.site, nil)
 
-    assert {:ok, %{created: true, moved: 2, kept: [], app: :current} = report} =
+    assert {:ok, %{created: true, moved: 2, files: 2, kept: [], app: :current} = report} =
              SiteContent.nest(ctx.site)
 
     dot_site = Social.get_site_group(ctx.site)
@@ -137,6 +142,86 @@ defmodule PotokIde.Social.SiteContentTest do
     assert {dot_site.id, ctx.owner.id} in moved_in
   end
 
+  test "moves the file groups too, and their files open for whom they did", ctx do
+    %{"public" => public_id, "private" => private_id} = ctx.files
+    members = fn id -> id |> Social.get_group!() |> member_ids() end
+    private_before = members.(private_id)
+    assert private_before == [ctx.editor.id]
+
+    assert {:ok, %{files: 2, kept: []}} = SiteContent.nest(ctx.site)
+    dot_site = Social.get_site_group(ctx.site)
+
+    for id <- [public_id, private_id],
+        do: assert(Repo.get!(Group, id).parent_id == dot_site.id)
+
+    # The owner moved the private group without being in it, and nobody came in.
+    assert members.(private_id) == private_before
+
+    assert Enum.sort(members.(public_id)) ==
+             Enum.sort([ctx.owner.id, ctx.editor.id, ctx.member.id])
+
+    # The app still finds them where they stand now, and sends its pictures there.
+    assert {:ok, %{id: ^public_id}} = AppFiles.file_group(ctx.files, ctx.site, "public")
+    assert {:ok, %{id: ^private_id}} = AppFiles.file_group(ctx.files, ctx.site, "private")
+
+    assert {:ok, %{file_group_id: ^public_id}} =
+             AppFiles.prepare_image(ctx.owner, ctx.site, nil, %{
+               name: "a.png",
+               size: 100,
+               type: "image/png"
+             })
+
+    # The site's group holds only `.site`, and the file groups stay out of
+    # its lists there as they did beside it.
+    assert [%{id: id}] = Social.list_child_groups(Repo.get!(Group, ctx.site.id))
+    assert id == dot_site.id
+    refute public_id in Social.visible_section_ids(dot_site, ctx.owner)
+    assert public_id in Social.app_file_group_ids(dot_site)
+
+    # They are parts of `.site`, which go with it.
+    kinds = Map.new(GroupDeletion.tree(ctx.site), &{&1.group.id, &1.kind})
+    assert kinds[public_id] == :files and kinds[private_id] == :files
+    assert kinds[dot_site.id] == :subgroup
+  end
+
+  test "a new site makes its file groups in its .site", ctx do
+    {:ok, %{group: site, site: dot_site}} =
+      Social.create_group_from_preset(ctx.owner, Social.get_root_group!(), "site", %{
+        "name" => "Novi sajt",
+        "is_public" => true,
+        "inherits_members" => false
+      })
+
+    {:ok, _config} = AppData.save_config(ctx.owner, site, nil, %{}, 0)
+    {:ok, files} = AppFiles.ensure_groups(ctx.owner, site, nil)
+
+    for id <- Map.values(files), do: assert(Repo.get!(Group, id).parent_id == dot_site.id)
+    assert {:ok, %{files: 0, moved: 0}} = SiteContent.nest(site)
+  end
+
+  test "only one of the app's own file groups moves, and only into a sub-group of the app",
+       ctx do
+    {:ok, dot_site} = SiteContent.ensure_group(ctx.owner, ctx.site)
+    public = Social.get_group!(ctx.files["public"])
+    site = Repo.get!(Group, ctx.site.id)
+
+    assert {:error, :not_permitted} =
+             Social.move_app_file_group(ctx.owner, site, Social.get_group!(ctx.news.id), dot_site)
+
+    assert {:error, :not_sibling} =
+             Social.move_app_file_group(
+               ctx.owner,
+               site,
+               public,
+               Social.get_group!(ctx.article.id)
+             )
+
+    assert {:error, :not_permitted} =
+             Social.move_app_file_group(ctx.member, site, public, dot_site)
+
+    assert {:ok, _moved} = Social.move_app_file_group(ctx.owner, site, public, dot_site)
+  end
+
   test "a second time, or with a .site there already, it moves only what is still outside",
        ctx do
     {:ok, dot_site} = SiteContent.ensure_group(ctx.owner, ctx.site)
@@ -146,7 +231,7 @@ defmodule PotokIde.Social.SiteContentTest do
     assert {:ok, %{created: false, moved: 2, site_group: id}} = SiteContent.nest(ctx.site)
     assert id == dot_site.id
 
-    assert {:ok, %{created: false, moved: 0, kept: []}} = SiteContent.nest(ctx.site.id)
+    assert {:ok, %{created: false, moved: 0, files: 0, kept: []}} = SiteContent.nest(ctx.site.id)
     assert [%{id: ^id}] = Social.list_child_groups(Repo.get!(Group, ctx.site.id))
   end
 
@@ -157,5 +242,9 @@ defmodule PotokIde.Social.SiteContentTest do
     assert site_id == ctx.site.id
     assert SiteContent.nest(ctx.news.id) == {:error, :not_a_site}
     assert SiteContent.nest(-1) == {:error, :not_found}
+  end
+
+  defp member_ids(group) do
+    group |> Social.list_group_members() |> Enum.map(& &1.id)
   end
 end
