@@ -982,6 +982,9 @@ const APP_FRAME_METHODS = new Set([
   "get_personal",
   "set_personal",
   "delete_personal",
+  "save_event",
+  "cancel_event",
+  "set_event_reminders",
 ])
 
 // The app's personal memory (`PotokIde.Social.AppProfileStore`). A guest has

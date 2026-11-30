@@ -620,6 +620,7 @@ defmodule PotokIdeWeb.DomainCopy do
   defp own_field("Event", "cancelled_at"), do: dgettext("domain_map", "cancelled at")
   defp own_field("Event", "sequence"), do: dgettext("domain_map", "schedule version")
   defp own_field("Event", "value_id"), do: dgettext("domain_map", "announcing value")
+  defp own_field("Event", "app_key"), do: dgettext("domain_map", "an app's own key")
   defp own_field("Event", "start_date"), do: dgettext("domain_map", "start date")
   defp own_field("Event", "start_time"), do: dgettext("domain_map", "start time")
   defp own_field("Event", "end_date"), do: dgettext("domain_map", "end date")
@@ -1320,6 +1321,10 @@ defmodule PotokIdeWeb.DomainCopy do
     dgettext("domain_map", "The end is not before the start.")
   end
 
+  def check_text("group_events_app_key_check") do
+    dgettext("domain_map", "An app's key for an event has from 1 to 64 characters.")
+  end
+
   def check_text("group_events_recurrence_interval_check") do
     dgettext("domain_map", "The repeat interval is from 1 to 99.")
   end
@@ -1780,6 +1785,15 @@ defmodule PotokIdeWeb.DomainCopy do
             )
         },
         %{
+          icon: "hero-calendar-days",
+          title: dgettext("domain_map", "Keeps events in the calendar"),
+          text:
+            dgettext(
+              "domain_map",
+              "It can put <Event>events</Event> in its group's calendar, each under a key of its own, change them and cancel them, with the rights its viewer has in the calendar, and give the viewer a reminder of their own. Its events are never announced in the chat, and it never reaches an event a person added. That is how each round of a joint order gets its deadline, its trip to the producer and its handout, at their places on the map, with a reminder an hour before for those they concern."
+            )
+        },
+        %{
           icon: "hero-folder-plus",
           title: dgettext("domain_map", "Keeps the groups below it"),
           text:
@@ -1930,6 +1944,10 @@ defmodule PotokIdeWeb.DomainCopy do
         dgettext(
           "domain_map",
           "It does not vote and does not change a poll: a vote can be final, so that takes place on Potok's own page."
+        ),
+        dgettext(
+          "domain_map",
+          "In the calendar it reaches only the events it keeps under its own keys, with the viewer's rights there, and of the reminders it sets only the viewer's own."
         ),
         dgettext(
           "domain_map",
@@ -2361,6 +2379,14 @@ defmodule PotokIdeWeb.DomainCopy do
           dgettext(
             "domain_map",
             "An <Event>event</Event>'s place is words, and it can also stand on the map: at the place of a <Group>group</Group> or at a place of its own, never both. A place of its own is a point, an area or a route, as a group's is, drawn the same way, and an area or a route keeps its pin. Only a group with a place that the author sees can be picked, and the event then stands where the group stands, even after the group moves. Whoever does not see that group sees only the words, and deleting the group leaves the words as well. A link from a group or from an event opens the root's map on its place, which stands out whatever the filters, and an event shows a card of its own there."
+          )
+      },
+      %{
+        title: dgettext("domain_map", "An app keeps its events under keys"),
+        text:
+          dgettext(
+            "domain_map",
+            "An app of a <Group>group</Group> puts an <Event>event</Event> in its calendar under a key of its own, unique in the group, and finds it again by that key, so a call sent twice makes no second one. It acts in its viewer's name: a new event needs the viewer's right to add events, a change or a cancellation the author or the right to change everyone's. It never reaches an event without a key, one a person added. Its events are never announced in the chat, and changing or cancelling one pushes nobody, while the reminders follow the new time; a save of a cancelled one brings it back. Each person sets their own <MemberSetting>reminders</MemberSetting> through it, and nobody else's, so the app gives a reminder to those an event concerns as each of them acts."
           )
       },
       %{

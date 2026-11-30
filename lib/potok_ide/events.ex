@@ -346,6 +346,8 @@ defmodule PotokIde.Events do
   Adds an event to `group`; the form's times are read in `time_zone`, which
   the event keeps. With `announce: true` (the default) it is posted in the
   group's chat when the creator may post there, and members get a push.
+  `app_key:` is the key the group's app keeps the event under
+  (`PotokIde.Events.AppEvents`).
   """
   def create_event(%Profile{} = creator, %Group{} = group, attrs, time_zone, opts \\ []) do
     access = Access.for_profile(creator, group)
@@ -353,7 +355,12 @@ defmodule PotokIde.Events do
     if can_create?(access, group) do
       now = DateTime.utc_now(:second)
 
-      %Event{group_id: group.id, creator_id: creator.id, reminded_through: now}
+      %Event{
+        group_id: group.id,
+        creator_id: creator.id,
+        reminded_through: now,
+        app_key: Keyword.get(opts, :app_key)
+      }
       |> Event.changeset(attrs, time_zone)
       |> check_publish(access, group)
       |> check_place(creator)
@@ -424,21 +431,28 @@ defmodule PotokIde.Events do
   Changes an event. The form's times are read in the event's own zone. With
   `notify: true` (the default) members, and those who said they come to a
   public event, are told when its time, place or repeat rule changed.
+
+  A cancelled event stays cancelled (`{:error, :cancelled}`), unless
+  `reinstate: true` brings it back: a round of an app that was cancelled
+  and then restored (`PotokIde.Events.AppEvents`). Members' own reminders
+  stay, and none from before now is sent.
   """
   def update_event(%Profile{} = actor, %Event{} = event, attrs, opts \\ []) do
     group = event_group(event)
     access = Access.for_profile(actor, group)
+    reinstate? = Keyword.get(opts, :reinstate, false)
 
     cond do
       not can_manage?(access, actor, event) ->
         {:error, :not_permitted}
 
-      Event.cancelled?(event) ->
+      Event.cancelled?(event) and not reinstate? ->
         {:error, :cancelled}
 
       true ->
         History.transaction([actor: actor], fn ->
           locked = lock_event!(event.id)
+          reinstated? = Event.cancelled?(locked)
 
           changeset =
             locked
@@ -452,11 +466,20 @@ defmodule PotokIde.Events do
           notable? = Enum.any?(@notable_fields, &Map.has_key?(changeset.changes, &1))
 
           changeset =
-            if schedule_changed?,
+            if schedule_changed? or reinstated?,
               do: Ecto.Changeset.put_change(changeset, :sequence, locked.sequence + 1),
               else: changeset
 
-          changeset = put_next_reminder(changeset, locked.reminded_through, :stored)
+          {changeset, since} =
+            if reinstated? do
+              now = DateTime.utc_now(:second)
+
+              {Ecto.Changeset.change(changeset, cancelled_at: nil, reminded_through: now), now}
+            else
+              {changeset, locked.reminded_through}
+            end
+
+          changeset = put_next_reminder(changeset, since, :stored)
 
           # Read before the answers they gave may be dropped.
           followers = if notable?, do: follower_ids(locked, {:since, today(locked)}), else: []
@@ -492,10 +515,11 @@ defmodule PotokIde.Events do
 
   @doc """
   Cancels an event: it leaves the calendar, its chat card says it was
-  cancelled, and members who did not decline its next occurrence are told,
-  as are those who said they come to an occurrence of a public one.
+  cancelled, and with `notify: true` (the default) members who did not
+  decline its next occurrence are told, as are those who said they come to
+  an occurrence of a public one.
   """
-  def cancel_event(%Profile{} = actor, %Event{} = event) do
+  def cancel_event(%Profile{} = actor, %Event{} = event, opts \\ []) do
     group = event_group(event)
 
     cond do
@@ -522,7 +546,7 @@ defmodule PotokIde.Events do
             broadcast_event(cancelled, {:events_changed, group.id})
             Social.refresh_value(cancelled.value_id)
 
-            if next do
+            if next && Keyword.get(opts, :notify, true) do
               payload_for = Notifications.cancelled(actor, group, cancelled)
               followers = follower_ids(event, {:since, today(event)})
 

@@ -59,7 +59,7 @@
       <div class="hg-swipe">{dgettext("help_guides", "The picture scrolls left and right.")}</div>
       <div class="hg-scroll">
         <svg
-          viewBox="0 0 1200 690"
+          viewBox="0 0 1200 756"
           role="img"
           aria-label={
             dgettext(
@@ -68,11 +68,11 @@
             )
           }
         >
-          <rect class="hg-server" x="384" y="96" width="804" height="580" rx="16" />
-          <text class="hg-t-lab hg-f-muted" x="400" y="667">
+          <rect class="hg-server" x="384" y="96" width="804" height="646" rx="16" />
+          <text class="hg-t-lab hg-f-muted" x="400" y="733">
             {dgettext("help_guides", "Potok's server")}
           </text>
-          <text class="hg-t-lab hg-f-muted" x="24" y="667">
+          <text class="hg-t-lab hg-f-muted" x="24" y="733">
             {dgettext("help_guides", "the viewer's browser")}
           </text>
 
@@ -127,9 +127,9 @@
             {dgettext("help_guides", "push, “Waiting for you”")}
           </text>
 
-          <rect class="hg-col hg-col-app" x="24" y="120" width="280" height="520" rx="12" />
-          <rect class="hg-col hg-col-potok" x="424" y="120" width="320" height="520" rx="12" />
-          <rect class="hg-col hg-col-proc" x="864" y="120" width="312" height="520" rx="12" />
+          <rect class="hg-col hg-col-app" x="24" y="120" width="280" height="586" rx="12" />
+          <rect class="hg-col hg-col-potok" x="424" y="120" width="320" height="586" rx="12" />
+          <rect class="hg-col hg-col-proc" x="864" y="120" width="312" height="586" rx="12" />
 
           <text class="hg-t-title hg-f-app" x="44" y="152">{dgettext("help_guides", "App")}</text>
           <text class="hg-t-sub" x="44" y="170">
@@ -148,18 +148,18 @@
             {dgettext("help_guides", "on the server, under their own profile")}
           </text>
 
-          <rect class="hg-band" x="436" y="184" width="18" height="400" rx="4" />
-          <rect class="hg-band" x="714" y="184" width="18" height="400" rx="4" />
+          <rect class="hg-band" x="436" y="184" width="18" height="466" rx="4" />
+          <rect class="hg-band" x="714" y="184" width="18" height="466" rx="4" />
           <text
             class="hg-t-band"
-            transform="translate(448.5 384) rotate(-90)"
+            transform="translate(448.5 417) rotate(-90)"
             text-anchor="middle"
           >
             {dgettext("help_guides", "PERMISSION CHECK")}
           </text>
           <text
             class="hg-t-band"
-            transform="translate(726.5 384) rotate(-90)"
+            transform="translate(726.5 417) rotate(-90)"
             text-anchor="middle"
           >
             {dgettext("help_guides", "PERMISSION CHECK")}
@@ -480,22 +480,51 @@
             {dgettext("help_guides", "answer")}
           </text>
 
-          <text class="hg-t-note" x="44" y="606">
+          <rect class="hg-row-potok" x="464" y="586" width="240" height="52" rx="8" />
+          <text class="hg-t-row" x="478" y="609">{dgettext("help_guides", "Calendar")}</text>
+          <text class="hg-t-sub" x="478" y="626">
+            {dgettext("help_guides", "events, answers, reminders")}
+          </text>
+
+          <rect class="hg-row-app" x="40" y="586" width="248" height="52" rx="8" />
+          <text class="hg-t-row" x="54" y="609">
+            {dgettext("help_guides", "Its own events")}
+          </text>
+          <text class="hg-t-mono hg-f-app" x="54" y="626">saveEvent · setEventReminders</text>
+
+          <rect class="hg-row-none" x="880" y="586" width="280" height="52" rx="8" />
+          <text class="hg-t-note" x="894" y="616">
+            {dgettext("help_guides", "does not touch the calendar")}
+          </text>
+
+          <line
+            class="hg-ar hg-s-app"
+            x1="288"
+            y1="612"
+            x2="464"
+            y2="612"
+            marker-end="url(#hg-m-app)"
+          />
+          <text class="hg-t-lab hg-f-app" x="376" y="605" text-anchor="middle">
+            {dgettext("help_guides", "by its own key")}
+          </text>
+
+          <text class="hg-t-note" x="44" y="672">
             {dgettext("help_guides", "It does not see Potok's page,")}
           </text>
-          <text class="hg-t-note" x="44" y="622">
+          <text class="hg-t-note" x="44" y="688">
             {dgettext("help_guides", "its cookies or the drawings of processes.")}
           </text>
-          <text class="hg-t-note" x="584" y="606" text-anchor="middle">
+          <text class="hg-t-note" x="584" y="672" text-anchor="middle">
             {dgettext("help_guides", "The server checks again")}
           </text>
-          <text class="hg-t-note" x="584" y="622" text-anchor="middle">
+          <text class="hg-t-note" x="584" y="688" text-anchor="middle">
             {dgettext("help_guides", "every call and every step.")}
           </text>
-          <text class="hg-t-note" x="884" y="606">
+          <text class="hg-t-note" x="884" y="672">
             {dgettext("help_guides", "Other triggers: a schedule, Start,")}
           </text>
-          <text class="hg-t-note" x="884" y="622">
+          <text class="hg-t-note" x="884" y="688">
             {dgettext("help_guides", "a call from another process, a signal.")}
           </text>
         </svg>
@@ -503,7 +532,7 @@
       <figcaption>
         {dgettext(
           "help_guides",
-          "Every arrow that enters the group goes through the check of permissions, on the app's side and on the processes' side. An app writes only into its own collections and does not read the chat. A process writes as a member, under its own profile, and people answer it in Potok's dialogs and on the Processes tab. The yellow row is one flow through all three columns: an instance waits for a person, Potok counts that, and the app can show it and let the viewer pick an outcome, with no sight of the drawing. Each run leaves a trace of its steps, with who answered it, on the Processes tab."
+          "Every arrow that enters the group goes through the check of permissions, on the app's side and on the processes' side. An app writes only into its own collections, keeps only its own events in the calendar and does not read the chat. A process writes as a member, under its own profile, and people answer it in Potok's dialogs and on the Processes tab. The yellow row is one flow through all three columns: an instance waits for a person, Potok counts that, and the app can show it and let the viewer pick an outcome, with no sight of the drawing. Each run leaves a trace of its steps, with who answered it, on the Processes tab."
         )}
       </figcaption>
     </figure>
@@ -1028,6 +1057,14 @@
               "help_guides",
               "It does not see the drawings of processes, does not vote and does not change a poll."
             )}
+          </li>
+          <li>
+            <.hg_text text={
+              dgettext(
+                "help_guides",
+                "In the calendar it reaches only the events it keeps under keys of its own (`saveEvent`), with the rights its viewer has there. It announces none in the chat and sets nobody's reminder but the viewer's."
+              )
+            } />
           </li>
           <li>{dgettext("help_guides", "For a guest it only reads.")}</li>
         </ul>

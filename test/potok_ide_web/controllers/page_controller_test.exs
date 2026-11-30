@@ -88,9 +88,9 @@ defmodule PotokIdeWeb.PageControllerTest do
       end
 
       assert Enum.count(LazyHTML.query(document, "#domain-chips [data-domain]")) == 11
-      assert Enum.count(LazyHTML.query(document, "#domain-mechanisms article")) == 52
-      assert Enum.count(LazyHTML.query(document, "#domain-apps-capabilities article")) == 20
-      assert Enum.count(LazyHTML.query(document, "#domain-apps-limits li")) == 12
+      assert Enum.count(LazyHTML.query(document, "#domain-mechanisms article")) == 53
+      assert Enum.count(LazyHTML.query(document, "#domain-apps-capabilities article")) == 21
+      assert Enum.count(LazyHTML.query(document, "#domain-apps-limits li")) == 13
       assert Enum.count(LazyHTML.query(document, "#domain-caption [data-caption]")) == 3
 
       assert Enum.count(LazyHTML.query(document, "#domain-caption [data-caption]:not([hidden])")) ==

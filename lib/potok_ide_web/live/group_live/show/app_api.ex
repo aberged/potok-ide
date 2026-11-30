@@ -45,6 +45,13 @@ defmodule PotokIdeWeb.GroupLive.Show.AppApi do
   picture on the pin (`RootMapState`, `?point=`); the group's own place stays
   as it is.
 
+  An app keeps events in its group's calendar under keys of its own
+  (`save_event`, `cancel_event`), with its viewer's rights to the calendar,
+  and sets the viewer's own reminders for them (`set_event_reminders`):
+  Naručivanje's rounds, each a deadline, a trip and a handout. It reaches no
+  event a person added, and its events are never announced in the chat
+  (`PotokIde.Events.AppEvents`).
+
   Reads are free, but counts and sums (`summarize_values`, `aggregate_values`)
   scan every value the app keeps and hold the page for up to five seconds, so
   they are limited per viewer (`PotokIde.RateLimit`, `:app_heavy_read`).
@@ -67,6 +74,7 @@ defmodule PotokIdeWeb.GroupLive.Show.AppApi do
   import Phoenix.Component, only: [assign: 3]
   import Phoenix.LiveView, only: [push_navigate: 2, redirect: 2]
 
+  alias PotokIde.Events.AppEvents
   alias PotokIde.Polls
   alias PotokIde.Processes
   alias PotokIde.Polls.{Poll, Rules, View}
@@ -135,6 +143,7 @@ defmodule PotokIdeWeb.GroupLive.Show.AppApi do
     list_processes complete_task retry_process cancel_process
     list_waiting open_process_form list_startable open_process_start
     list_personal get_personal set_personal delete_personal
+    save_event cancel_event set_event_reminders
   )
 
   # What a guest may call of those: reads, with a guest's sight (`Social`
@@ -949,6 +958,58 @@ defmodule PotokIdeWeb.GroupLive.Show.AppApi do
     end
   end
 
+  # An event the app keeps in its group's calendar under a key of its own, in
+  # its viewer's name and with the viewer's rights (`Events.AppEvents`). A new
+  # one reads its times in the viewer's zone, which the page sent.
+  defp run("save_event", params, socket) do
+    %{group: group, current_profile: profile} = socket.assigns
+
+    with {:ok, key} <- event_key(params["key"]),
+         :ok <- require_member(socket, calendar_members_only()),
+         :ok <- event_turn(profile),
+         {:ok, socket} <- take_write_token(socket) do
+      case AppEvents.save(profile, group, key, params["event"], app_time_zone(socket)) do
+        {:ok, event, created?} -> {%{ok: true, id: event.id, created: created?}, socket}
+        {:error, reason} -> {event_error(reason), socket}
+      end
+    else
+      {:error, reply} -> {reply, socket}
+    end
+  end
+
+  defp run("cancel_event", params, socket) do
+    %{group: group, current_profile: profile} = socket.assigns
+
+    with {:ok, key} <- event_key(params["key"]),
+         :ok <- require_member(socket, calendar_members_only()),
+         :ok <- event_turn(profile),
+         {:ok, socket} <- take_write_token(socket) do
+      case AppEvents.cancel(profile, group, key) do
+        {:ok, _event} -> {%{ok: true}, socket}
+        {:error, reason} -> {event_error(reason), socket}
+      end
+    else
+      {:error, reply} -> {reply, socket}
+    end
+  end
+
+  # The viewer's own reminders for an event the app keeps, or with `minutes`
+  # nil the organizer's again.
+  defp run("set_event_reminders", params, socket) do
+    %{group: group, current_profile: profile} = socket.assigns
+
+    with {:ok, key} <- event_key(params["key"]),
+         :ok <- require_member(socket, calendar_members_only()),
+         {:ok, socket} <- take_write_token(socket) do
+      case AppEvents.set_reminders(profile, group, key, params["minutes"]) do
+        :ok -> {%{ok: true}, socket}
+        {:error, reason} -> {event_error(reason), socket}
+      end
+    else
+      {:error, reply} -> {reply, socket}
+    end
+  end
+
   defp run("toggle_group_reaction", params, socket) do
     %{group: group, current_profile: profile} = socket.assigns
 
@@ -1710,6 +1771,52 @@ defmodule PotokIdeWeb.GroupLive.Show.AppApi do
          error("rate_limited", gettext("Too many changes in a short time. Try again shortly."))}
     end
   end
+
+  defp event_key(key) do
+    if AppEvents.valid_key?(key), do: {:ok, key}, else: {:error, error("invalid_key", nil)}
+  end
+
+  defp calendar_members_only, do: gettext("Only the group's members use its calendar.")
+
+  # Events an app adds or cancels, per profile on all its pages: a busy day of
+  # rounds fits, a loop does not fill the group's calendar.
+  defp event_turn(profile) do
+    case RateLimit.hit(:app_events, profile.id) do
+      :ok ->
+        :ok
+
+      {:error, :rate_limited, _retry_after} ->
+        {:error,
+         error("rate_limited", gettext("Too many changes in a short time. Try again shortly."))}
+    end
+  end
+
+  # The zone the page's calendar reads times in, as the browser sent it.
+  defp app_time_zone(socket) do
+    zone = Map.get(socket.assigns, :calendar_time_zone)
+
+    if is_binary(zone) and match?({:ok, _now}, DateTime.now(zone)), do: zone, else: "Etc/UTC"
+  end
+
+  defp event_error(:not_found), do: error("not_found", nil)
+
+  defp event_error(:not_permitted),
+    do: error("forbidden", gettext("Your roles in this group do not allow that."))
+
+  defp event_error(%Ecto.Changeset{errors: errors}) do
+    error("invalid_event", gettext("Could not save the event."))
+    |> Map.put(:fields, errors |> Keyword.keys() |> Enum.map(&event_field/1) |> Enum.uniq())
+  end
+
+  defp event_error(_invalid), do: error("invalid_event", gettext("Could not save the event."))
+
+  # The names an app gave what the event refused.
+  defp event_field(field) when field in [:start_date, :start_time, :starts_at], do: "starts_at"
+  defp event_field(field) when field in [:end_date, :end_time, :ends_at], do: "ends_at"
+  defp event_field(field) when field in [:latitude, :longitude], do: "point"
+  defp event_field(:location), do: "place"
+  defp event_field(:reminder_minutes), do: "reminders"
+  defp event_field(field), do: Atom.to_string(field)
 
   # A place is a group from a preset, with what the page's menu lets one pick
   # and its defaults, standing where the map was tapped.

@@ -11,7 +11,7 @@ msgstr ""
 "Language: sr\n"
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100 != 11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10||n%100>=20) ? 1 : 2);\n"
 
-#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:605
+#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:613
 #, elixir-autogen, elixir-format
 msgid "%{c1} a copy of the prices"
 msgstr "%{c1} kopija cena"
@@ -21,12 +21,12 @@ msgstr "%{c1} kopija cena"
 msgid "%{c1} in %{c2}"
 msgstr "%{c1} u %{c2}"
 
-#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:661
+#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:669
 #, elixir-autogen, elixir-format
 msgid "%{c1} is only a number in the data;"
 msgstr "%{c1} je samo broj u podacima;"
 
-#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:538
+#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:546
 #, elixir-autogen, elixir-format
 msgid "%{c1} · one value"
 msgstr "%{c1} · jedna vrednost"
@@ -71,17 +71,17 @@ msgstr "%{l}Svi%{r} ∪ (dodeljene u G ∩ uloge iz M)"
 msgid "%{role} (every member)"
 msgstr "%{role} (svaki član)"
 
-#: lib/potok_ide_web/help_guides.ex:684
+#: lib/potok_ide_web/help_guides.ex:701
 #, elixir-autogen, elixir-format
 msgid "(Everyone cannot deny)"
 msgstr "(Svi ne može da zabrani)"
 
-#: lib/potok_ide_web/help_guides.ex:683
+#: lib/potok_ide_web/help_guides.ex:700
 #, elixir-autogen, elixir-format
 msgid "(does not change)"
 msgstr "(ne menja se)"
 
-#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:607
+#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:636
 #, elixir-autogen, elixir-format
 msgid "1 · A resident starts a report from the app"
 msgstr "1 · Stanar pokreće prijavu iz aplikacije"
@@ -91,7 +91,7 @@ msgstr "1 · Stanar pokreće prijavu iz aplikacije"
 msgid "1. The manifest in force, M"
 msgstr "1. Važeći manifest M"
 
-#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:610
+#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:639
 #, elixir-autogen, elixir-format
 msgid "2 · The manager picks an outcome in the app"
 msgstr "2 · Upravnik bira ishod u aplikaciji"
@@ -106,7 +106,7 @@ msgstr "2. Uloge R"
 msgid "3 l of milk in round 812"
 msgstr "3 l mleka u turi 812"
 
-#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:613
+#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:642
 #, elixir-autogen, elixir-format
 msgid "3 · The report calls the Repairer and waits"
 msgstr "3 · Prijava zove Majstora i čeka"
@@ -116,7 +116,7 @@ msgstr "3 · Prijava zove Majstora i čeka"
 msgid "3. Permissions"
 msgstr "3. Dozvole"
 
-#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:616
+#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:645
 #, elixir-autogen, elixir-format
 msgid "4 · Everyone in the sub-group finds out"
 msgstr "4 · Svi u podgrupi saznaju"
@@ -161,12 +161,12 @@ msgstr "Puna oznaka znači da grupa ima svoj manifest, prazna da koristi tuđi. 
 msgid "A group in Potok keeps data and rules. An app and a process work on the same group, but do not see each other. An app asks Potok through the API, a process writes into the group as its member, and both times Potok checks the permissions."
 msgstr "Grupa u Potoku čuva podatke i pravila. Aplikacija i proces rade nad istom grupom, ali se međusobno ne vide. Aplikacija pita Potok preko API-ja, proces upisuje u grupu kao njen član, a Potok oba puta proveri dozvole."
 
-#: lib/potok_ide_web/help_guides.ex:671
+#: lib/potok_ide_web/help_guides.ex:688
 #, elixir-autogen, elixir-format
 msgid "A guest with no account"
 msgstr "Gost bez naloga"
 
-#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:1072
+#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:1109
 #, elixir-autogen, elixir-format
 msgid "A loop goes through at most %{items} items."
 msgstr "Petlja prolazi najviše %{items} stavki."
@@ -191,7 +191,7 @@ msgstr "Komšinica u turi 812 poruči 3 litra mleka i dodirne „Sačuvaj porud�
 msgid "A neighbor orders"
 msgstr "Komšinica poručuje"
 
-#: lib/potok_ide_web/help_guides.ex:670
+#: lib/potok_ide_web/help_guides.ex:687
 #, elixir-autogen, elixir-format
 msgid "A neighbor · not a member"
 msgstr "Komšija · nije član"
@@ -206,17 +206,17 @@ msgstr "Nova vrednost aplikacije"
 msgid "A person and a role"
 msgstr "Osoba i uloga"
 
-#: lib/potok_ide_web/controllers/page_html/help_access.html.heex:1141
+#: lib/potok_ide_web/controllers/page_html/help_access.html.heex:1149
 #, elixir-autogen, elixir-format
 msgid "A poll says which roles vote, which see the results and the details, and how unique and shared profiles vote."
 msgstr "Glasanje kaže koje uloge glasaju, koje vide rezultate i pojedinosti, i kako glasaju jedinstveni i deljeni profili."
 
-#: lib/potok_ide_web/controllers/page_html/help_access.html.heex:1147
+#: lib/potok_ide_web/controllers/page_html/help_access.html.heex:1155
 #, elixir-autogen, elixir-format
 msgid "A process asks a role by a form or a decision, and sends it a push, if it may mention roles."
 msgstr "Proces pita ulogu formom ili odlukom, i šalje joj push, ako sme da pominje uloge."
 
-#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:841
+#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:870
 #, elixir-autogen, elixir-format
 msgid "A process talks to another process only by a step drawn for it, a call or a signal. What a process writes, a message or a sub-group, starts no process, so two processes cannot spin in a circle by accident."
 msgstr "Proces razgovara s drugim procesom samo korakom nacrtanim za to, pozivom ili signalom. Ono što proces napiše, poruka ili podgrupa, ne pokreće nijedan proces, pa se dva procesa ne mogu slučajno vrteti u krug."
@@ -226,7 +226,7 @@ msgstr "Proces razgovara s drugim procesom samo korakom nacrtanim za to, pozivom
 msgid "A profile is a member of a group and holds assignments of roles in it. A group has at most one manifest of its own, and a manifest holds roles with lists of what they allow and deny. An assignment and a role are joined only by the role's key."
 msgstr "Profil je član grupe i drži dodele uloga u njoj. Grupa ima najviše jedan svoj manifest, a manifest sadrži uloge sa listama dozvola i zabrana. Dodelu i ulogu spaja samo ključ uloge."
 
-#: lib/potok_ide_web/help_guides.ex:724
+#: lib/potok_ide_web/help_guides.ex:741
 #, elixir-autogen, elixir-format
 msgid "A profile you set"
 msgstr "Podešen profil"
@@ -241,12 +241,12 @@ msgstr "Projekat iz šablona %{c1} se gradi u jedan fajl %{c2}, koji se otprema 
 msgid "A role assignment is a record of the group in which the profile is a member, and a role is a record of a manifest, which may belong to an ancestor. Only the role's key joins them, so an assignment of a role the manifest in force does not have brings nothing. The role Everyone is assigned to nobody: every member holds it by membership itself."
 msgstr "Dodela uloge je zapis grupe u kojoj je profil član, a uloga je zapis manifesta, koji može da pripada i nekom pretku. Spaja ih samo ključ uloge, pa dodela uloge koje u važećem manifestu nema ne donosi ništa. Uloga Svi se nikome ne dodeljuje: drži je svaki član samim članstvom."
 
-#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:541
+#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:570
 #, elixir-autogen, elixir-format
 msgid "A sequence: a resident starts a fault report from the app, the manager picks an outcome in the app, the report calls the process Repairer, which hands back the entity Termin, and a message arrives in the fault's sub-group."
 msgstr "Sekvenca: stanar pokreće prijavu kvara iz aplikacije, upravnik bira ishod u aplikaciji, prijava zove proces Majstor koji vraća entitet Termin, a poruka stiže u podgrupu kvara."
 
-#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:853
+#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:882
 #, elixir-autogen, elixir-format
 msgid "A tree of groups: the public process Repairer in Zgrada Cvetna 12 is called by processes of the group above and of the group below, but not of the neighboring building. A message a process writes does not start another process."
 msgstr "Stablo grupa: javan proces Majstor u Zgradi Cvetna 12 zovu procesi grupe iznad i grupe ispod, ali ne i susedne zgrade. Poruka koju proces napiše ne pokreće drugi proces."
@@ -264,7 +264,7 @@ msgstr "Prava pristupa u Potoku"
 msgid "Admin"
 msgstr "Administrator"
 
-#: lib/potok_ide_web/help_guides.ex:690
+#: lib/potok_ide_web/help_guides.ex:707
 #, elixir-autogen, elixir-format
 msgid "Admin holds every permission"
 msgstr "Administrator drži sve dozvole"
@@ -289,12 +289,12 @@ msgstr "Administrator, Kućni savet, Podstanar, Svi"
 msgid "Alternative description"
 msgstr "Alternativni opis"
 
-#: lib/potok_ide_web/controllers/page_html/help_access.html.heex:1129
+#: lib/potok_ide_web/controllers/page_html/help_access.html.heex:1137
 #, elixir-autogen, elixir-format
 msgid "An alternative description can be seen by some roles only, along with those who may edit the group."
 msgstr "Alternativni opis može da vide samo neke uloge, uz one koji smeju da uređuju grupu."
 
-#: lib/potok_ide_web/help_guides.ex:439
+#: lib/potok_ide_web/help_guides.ex:447
 #, elixir-autogen, elixir-format
 msgid "An app's `localStorage`, a copy in Potok's page, apart for every app."
 msgstr "`localStorage` aplikacije, kopija u Potokovoj stranici, posebno za svaku aplikaciju."
@@ -304,7 +304,7 @@ msgstr "`localStorage` aplikacije, kopija u Potokovoj stranici, posebno za svaku
 msgid "An entity and a group field"
 msgstr "Entitet i polje grupe"
 
-#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:1085
+#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:1122
 #, elixir-autogen, elixir-format
 msgid "An instance carries a copy of the drawing, so a change holds only for new instances."
 msgstr "Instanca nosi kopiju crteža, pa izmena važi tek za nove instance."
@@ -319,7 +319,7 @@ msgstr "Instanca procesa stoji na formi ili odluci dok neko ne odgovori. Odatle 
 msgid "An instance waits for a person"
 msgstr "Instanca čeka osobu"
 
-#: lib/potok_ide_web/help_guides.ex:665
+#: lib/potok_ide_web/help_guides.ex:682
 #, elixir-autogen, elixir-format
 msgid "Ana · Admin"
 msgstr "Ana · Administrator"
@@ -331,8 +331,8 @@ msgstr "Komšija gleda turu 812"
 
 #: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:25
 #: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:134
-#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:568
-#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:1010
+#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:597
+#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:1039
 #, elixir-autogen, elixir-format
 msgid "App"
 msgstr "Aplikacija"
@@ -357,12 +357,12 @@ msgstr "Podaci aplikacija"
 msgid "Assigns and takes away roles"
 msgstr "Dodeljuje i skida uloge"
 
-#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:1063
+#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:1100
 #, elixir-autogen, elixir-format
 msgid "At most %{run} steps in a row without waiting, %{steps} in its whole life and %{writes} writes a minute."
 msgstr "Najviše %{run} koraka zaredom bez čekanja, %{steps} za ceo život i %{writes} upisa u minuti."
 
-#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:992
+#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:1021
 #, elixir-autogen, elixir-format
 msgid "B starts on the word “fault”"
 msgstr "B se pali na reč „kvar“"
@@ -392,7 +392,7 @@ msgstr "Menja uloge i dozvole"
 msgid "Chat"
 msgstr "Razgovor"
 
-#: lib/potok_ide_web/help_guides.ex:383
+#: lib/potok_ide_web/help_guides.ex:390
 #, elixir-autogen, elixir-format
 msgid "Data in collections"
 msgstr "Podaci u kolekcijama"
@@ -428,7 +428,7 @@ msgid "Entities and group fields"
 msgstr "Entiteti i polja grupe"
 
 #: lib/potok_ide_web/controllers/page_html/help_access.html.heex:282
-#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:904
+#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:933
 #, elixir-autogen, elixir-format
 msgid "Entrance A"
 msgstr "Ulaz A"
@@ -443,7 +443,7 @@ msgstr "Svaki opis označen"
 msgid "Every permission, all %{n}"
 msgstr "Sve dozvole, svih %{n}"
 
-#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:1091
+#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:1128
 #, elixir-autogen, elixir-format
 msgid "Every step goes in its own transaction, so what it writes happens once."
 msgstr "Svaki korak ide u svojoj transakciji, pa se ono što upiše desi jednom."
@@ -458,12 +458,12 @@ msgstr "Svaki korak ide u svojoj transakciji, pa se ono što upiše desi jednom.
 msgid "Everyone"
 msgstr "Svi"
 
-#: lib/potok_ide_web/help_guides.ex:708
+#: lib/potok_ide_web/help_guides.ex:725
 #, elixir-autogen, elixir-format
 msgid "Everyone may not react"
 msgstr "Svi ne sme da reaguje"
 
-#: lib/potok_ide_web/help_guides.ex:712
+#: lib/potok_ide_web/help_guides.ex:729
 #, elixir-autogen, elixir-format
 msgid "Everyone may not write"
 msgstr "Svi ne sme da piše"
@@ -483,17 +483,17 @@ msgstr "Primeri profila"
 msgid "Exceptions in a public group:"
 msgstr "Izuzeci u javnoj grupi:"
 
-#: lib/potok_ide_web/help_guides.ex:391
+#: lib/potok_ide_web/help_guides.ex:399
 #, elixir-autogen, elixir-format
 msgid "Files, description, sign-in"
 msgstr "Fajlovi, opis, prijava"
 
-#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:1032
+#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:1069
 #, elixir-autogen, elixir-format
 msgid "For a guest it only reads."
 msgstr "Za gosta samo čita."
 
-#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:1097
+#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:1134
 #, elixir-autogen, elixir-format
 msgid "From a process nobody learns who wrote an anonymous value."
 msgstr "Iz procesa niko ne saznaje ko je napisao anonimnu vrednost."
@@ -520,7 +520,7 @@ msgstr "Vraća se na nasleđeni"
 msgid "Group"
 msgstr "Grupa"
 
-#: lib/potok_ide_web/help_guides.ex:385
+#: lib/potok_ide_web/help_guides.ex:392
 #, elixir-autogen, elixir-format
 msgid "Groups below"
 msgstr "Grupe ispod"
@@ -530,7 +530,7 @@ msgstr "Grupe ispod"
 msgid "Groups below it"
 msgstr "Grupe ispod sebe"
 
-#: lib/potok_ide_web/help_guides.ex:457
+#: lib/potok_ide_web/help_guides.ex:465
 #, elixir-autogen, elixir-format
 msgid "Groups by one `createChildren`, all or none, for one token."
 msgstr "Grupa jednim `createChildren`, sve ili nijedna, za jedan token."
@@ -567,7 +567,7 @@ msgstr "Ima?"
 
 #: lib/potok_ide_web/controllers/page_html/help_access.html.heex:238
 #: lib/potok_ide_web/controllers/page_html/help_access.html.heex:307
-#: lib/potok_ide_web/help_guides.ex:558
+#: lib/potok_ide_web/help_guides.ex:575
 #, elixir-autogen, elixir-format
 msgid "House council"
 msgstr "Kućni savet"
@@ -592,32 +592,32 @@ msgstr "U pregledaču radi uz %{c1},"
 msgid "It also deletes its assignments in every group that uses that manifest. Groups with a copy of their own keep their role."
 msgstr "Briše i njene dodele u svim grupama koje koriste taj manifest. Grupe sa svojom kopijom zadržavaju svoju ulogu."
 
-#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:1082
+#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:1119
 #, elixir-autogen, elixir-format
 msgid "It checks every call again, whatever the app asked for."
 msgstr "Ponovo proveri svaki poziv, šta god aplikacija tražila."
 
-#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:484
+#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:513
 #, elixir-autogen, elixir-format
 msgid "It does not see Potok's page,"
 msgstr "Ne vidi Potokovu stranicu,"
 
-#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:1027
+#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:1056
 #, elixir-autogen, elixir-format
 msgid "It does not see the drawings of processes, does not vote and does not change a poll."
 msgstr "Ne vidi crteže procesa, ne glasa i ne menja anketu."
 
-#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:1045
+#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:1082
 #, elixir-autogen, elixir-format
 msgid "It sends a push to a role only with the right to mention roles."
 msgstr "Push ulozi šalje samo uz pravo da pominje uloge."
 
-#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:1039
+#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:1076
 #, elixir-autogen, elixir-format
 msgid "It writes in its own group and in the sub-groups it made itself, as far as the permissions there let it."
 msgstr "Piše u svojoj grupi i u podgrupama koje je sam napravio, koliko mu tamo dozvole daju."
 
-#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:1013
+#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:1042
 #, elixir-autogen, elixir-format
 msgid "It writes only into its own collections. It reads other apps' values only outside collections, and another app's collection never."
 msgstr "Upisuje samo u svoje kolekcije. Tuđe vrednosti čita samo van kolekcija, a tuđu kolekciju nikad."
@@ -627,33 +627,33 @@ msgstr "Upisuje samo u svoje kolekcije. Tuđe vrednosti čita samo van kolekcija
 msgid "Its own collections"
 msgstr "Svoje kolekcije"
 
-#: lib/potok_ide_web/help_guides.ex:667
+#: lib/potok_ide_web/help_guides.ex:684
 #, elixir-autogen, elixir-format
 msgid "Jelena · only Everyone"
 msgstr "Jelena · samo Svi"
 
-#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:669
+#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:677
 #, elixir-autogen, elixir-format
 msgid "Kept by Potok, by the rules"
 msgstr "Drži Potok, po pravilima"
 
-#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:685
+#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:693
 #, elixir-autogen, elixir-format
 msgid "Kept by the app itself"
 msgstr "Drži aplikacija sama"
 
-#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:907
+#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:936
 #, elixir-autogen, elixir-format
 msgid "Lift"
 msgstr "Lift"
 
-#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:753
+#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:761
 #, elixir-autogen, elixir-format
 msgid "Limits the server keeps"
 msgstr "Granice koje drži server"
 
 #: lib/potok_ide_web/controllers/page_html/help_access.html.heex:208
-#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:871
+#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:900
 #, elixir-autogen, elixir-format
 msgid "Local community"
 msgstr "Mesna zajednica"
@@ -694,7 +694,7 @@ msgstr "Pravi grupu"
 msgid "Makes a manifest of its own"
 msgstr "Pravi svoj manifest"
 
-#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:561
+#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:590
 #, elixir-autogen, elixir-format
 msgid "Manager"
 msgstr "Upravnik"
@@ -704,12 +704,12 @@ msgstr "Upravnik"
 msgid "Manifest"
 msgstr "Manifest"
 
-#: lib/potok_ide_web/help_guides.ex:386
+#: lib/potok_ide_web/help_guides.ex:393
 #, elixir-autogen, elixir-format
 msgid "Map"
 msgstr "Mapa"
 
-#: lib/potok_ide_web/help_guides.ex:666
+#: lib/potok_ide_web/help_guides.ex:683
 #, elixir-autogen, elixir-format
 msgid "Marko · House council"
 msgstr "Marko · Kućni savet"
@@ -724,7 +724,7 @@ msgstr "Članovi i uloge"
 msgid "Membership"
 msgstr "Članstvo"
 
-#: lib/potok_ide_web/controllers/page_html/help_access.html.heex:1153
+#: lib/potok_ide_web/controllers/page_html/help_access.html.heex:1161
 #, elixir-autogen, elixir-format
 msgid "Mentioning a role in a message tells everyone who holds it, with the permission Mention roles."
 msgstr "Pominjanje uloge u poruci javlja svima koji je drže, uz dozvolu Pominjanje uloga."
@@ -734,7 +734,7 @@ msgstr "Pominjanje uloge u poruci javlja svima koji je drže, uz dozvolu Pominja
 msgid "Mleko adds %{c1} and %{c2},"
 msgstr "Mleko dodaje %{c1} i %{c2},"
 
-#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:575
+#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:583
 #, elixir-autogen, elixir-format
 msgid "Mleko builds the rules from the roles an editor picks."
 msgstr "Mleko pravila sastavlja iz uloga koje urednik izabere."
@@ -744,7 +744,7 @@ msgstr "Mleko pravila sastavlja iz uloga koje urednik izabere."
 msgid "Mleko has no database of its own. All it remembers are values of the group marked as data, each in one collection, and the settings are one value in the collection `config`."
 msgstr "Mleko nema svoju bazu. Sve što pamti su vrednosti grupe označene kao podaci, svaka u jednoj kolekciji, a podešavanja su jedna vrednost u kolekciji `config`."
 
-#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:523
+#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:531
 #, elixir-autogen, elixir-format
 msgid "Mleko's settings are one value with rules for the collections %{c1}, %{c2} and %{c3}. Potok checks every write by those rules, and the links between values, such as %{c4}, exist only in the data and are kept by the app."
 msgstr "Podešavanja Mleka su jedna vrednost sa pravilima za kolekcije %{c1}, %{c2} i %{c3}. Potok po tim pravilima proverava svaki upis, a veze između vrednosti, kao %{c4}, postoje samo u podacima i čuva ih aplikacija."
@@ -764,12 +764,12 @@ msgstr "Administratoru se ništa ne može zabraniti"
 msgid "On another description"
 msgstr "Na drugom opisu"
 
-#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:522
+#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:551
 #, elixir-autogen, elixir-format
 msgid "One fault, from a tap to a message"
 msgstr "Jedan kvar, od dodira do poruke"
 
-#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:496
+#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:525
 #, elixir-autogen, elixir-format
 msgid "Other triggers: a schedule, Start,"
 msgstr "Ostali okidači: raspored, Pokreni,"
@@ -790,45 +790,45 @@ msgstr "Ljudi"
 msgid "Permission"
 msgstr "Dozvola"
 
-#: lib/potok_ide_web/help_guides.ex:668
+#: lib/potok_ide_web/help_guides.ex:685
 #, elixir-autogen, elixir-format
 msgid "Petar · Tenant"
 msgstr "Petar · Podstanar"
 
-#: lib/potok_ide_web/help_guides.ex:388
+#: lib/potok_ide_web/help_guides.ex:396
 #, elixir-autogen, elixir-format
 msgid "Polls"
 msgstr "Ankete"
 
 #: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:16
-#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:575
-#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:1079
+#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:604
+#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:1116
 #, elixir-autogen, elixir-format
 msgid "Potok"
 msgstr "Potok"
 
-#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:581
+#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:589
 #, elixir-autogen, elixir-format
 msgid "Potok checks every write by the rule of its collection"
 msgstr "svaki upis Potok proverava po pravilu njegove kolekcije"
 
-#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:706
+#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:714
 #, elixir-autogen, elixir-format
 msgid "Potok reads the rules from the settings in the same transaction as the write, so an order after the collection closes does not get through. Links between values, such as `round: 812`, exist only in the data, so what depends on them (a round's deadline, one order per person) Mleko checks itself. The driver ticks what was picked up in a value of their own, so by the `edit_own` rule only they can. The names, numbers and settings are an example."
 msgstr "Pravila iz podešavanja Potok čita u istoj transakciji kao i upis, pa porudžbina posle zatvaranja kolekcije ne prolazi. Veze između vrednosti, kao `round: 812`, postoje samo u podacima, pa ono što zavisi od njih (rok ture, jedna porudžbina po osobi) Mleko proverava samo. Vozač čekira preuzeto u svojoj vrednosti, pa to po pravilu `edit_own` može samo on. Imena, brojevi i podešavanja su primer."
 
-#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:556
+#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:564
 #, elixir-autogen, elixir-format
 msgid "Potok reads them at every write"
 msgstr "Potok ih čita pri svakom upisu"
 
-#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:659
+#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:688
 #, elixir-autogen, elixir-format
 msgid "Potok's Start dialog"
 msgstr "Potokov dijalog Start"
 
 #: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:73
-#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:549
+#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:578
 #, elixir-autogen, elixir-format
 msgid "Potok's server"
 msgstr "server Potoka"
@@ -839,28 +839,28 @@ msgid "Potok, processes and apps"
 msgstr "Potok, procesi i aplikacije"
 
 #: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:36
-#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:1036
+#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:1073
 #, elixir-autogen, elixir-format
 msgid "Process"
 msgstr "Proces"
 
-#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:957
+#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:986
 #, elixir-autogen, elixir-format
 msgid "Process A"
 msgstr "Proces A"
 
-#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:989
+#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:1018
 #, elixir-autogen, elixir-format
 msgid "Process B"
 msgstr "Proces B"
 
 #: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:145
-#: lib/potok_ide_web/help_guides.ex:387
+#: lib/potok_ide_web/help_guides.ex:395
 #, elixir-autogen, elixir-format
 msgid "Processes"
 msgstr "Procesi"
 
-#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:839
+#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:868
 #, elixir-autogen, elixir-format
 msgid "Processes among themselves"
 msgstr "Procesi među sobom"
@@ -876,12 +876,12 @@ msgstr "Profil"
 msgid "Profile P opens group G"
 msgstr "Profil P otvara grupu G"
 
-#: lib/potok_ide_web/help_guides.ex:389
+#: lib/potok_ide_web/help_guides.ex:397
 #, elixir-autogen, elixir-format
 msgid "Reactions, sharing, link"
 msgstr "Reakcije, deljenje, link"
 
-#: lib/potok_ide_web/help_guides.ex:697
+#: lib/potok_ide_web/help_guides.ex:714
 #, elixir-autogen, elixir-format
 msgid "Reacts to the group"
 msgstr "Reaguje na grupu"
@@ -891,29 +891,29 @@ msgstr "Reaguje na grupu"
 msgid "Read"
 msgstr "Pročitaj"
 
-#: lib/potok_ide_web/help_guides.ex:698
+#: lib/potok_ide_web/help_guides.ex:715
 #, elixir-autogen, elixir-format
 msgid "Reads the chat"
 msgstr "Čita razgovor"
 
-#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:589
+#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:618
 #, elixir-autogen, elixir-format
 msgid "Repairer"
 msgstr "Majstor"
 
-#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:888
+#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:917
 #, elixir-autogen, elixir-format
 msgid "Repairer · public"
 msgstr "Majstor · javan"
 
-#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:582
-#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:884
-#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:900
+#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:611
+#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:913
+#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:929
 #, elixir-autogen, elixir-format
 msgid "Reporting a fault"
 msgstr "Prijava kvara"
 
-#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:554
+#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:583
 #, elixir-autogen, elixir-format
 msgid "Resident"
 msgstr "Stanar"
@@ -928,13 +928,13 @@ msgstr "Uloga"
 msgid "Role assignment"
 msgstr "Dodela uloge"
 
-#: lib/potok_ide_web/controllers/page_html/help_access.html.heex:1123
+#: lib/potok_ide_web/controllers/page_html/help_access.html.heex:1131
 #, elixir-autogen, elixir-format
 msgid "Roles also work outside these %{n} permissions"
 msgstr "Uloge rade i van ovih %{n} dozvola"
 
 #: lib/potok_ide_web/controllers/page_html/help_access.html.heex:196
-#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:866
+#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:895
 #, elixir-autogen, elixir-format
 msgid "Root"
 msgstr "Koren"
@@ -949,12 +949,12 @@ msgstr "Tura 812 dobije porudžbinu"
 msgid "S and T took no part"
 msgstr "S i T nisu učestvovali"
 
-#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:535
+#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:543
 #, elixir-autogen, elixir-format
 msgid "Settings"
 msgstr "Podešavanja"
 
-#: lib/potok_ide_web/help_guides.ex:384
+#: lib/potok_ide_web/help_guides.ex:391
 #, elixir-autogen, elixir-format
 msgid "Settings and people"
 msgstr "Podešavanja i ljudi"
@@ -979,7 +979,7 @@ msgstr "Podgrupa"
 msgid "Sub-groups"
 msgstr "Podgrupe"
 
-#: lib/potok_ide_web/help_guides.ex:564
+#: lib/potok_ide_web/help_guides.ex:581
 #, elixir-autogen, elixir-format
 msgid "Tenant"
 msgstr "Podstanar"
@@ -989,7 +989,7 @@ msgstr "Podstanar"
 msgid "The Admin of a group that has a manifest of its own. Admin always has everything, Everyone only allows, and the root's manifest is not changed. A change holds for every group below that uses that manifest."
 msgstr "Administrator grupe koja ima svoj manifest. Administrator uvek ima sve, Svi samo dozvoljava, a korenski manifest se ne menja. Promena važi za svaku grupu ispod koja taj manifest koristi."
 
-#: lib/potok_ide_web/help_guides.ex:475
+#: lib/potok_ide_web/help_guides.ex:492
 #, elixir-autogen, elixir-format
 msgid "The answer to a call from an app the viewer has closed in the meantime."
 msgstr "Odgovor na poziv aplikacije koju je gledalac u međuvremenu zatvorio."
@@ -999,7 +999,7 @@ msgstr "Odgovor na poziv aplikacije koju je gledalac u međuvremenu zatvorio."
 msgid "The app's code"
 msgstr "Kod aplikacije"
 
-#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:830
+#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:859
 #, elixir-autogen, elixir-format
 msgid "The app's work is teal, Potok's blue, a process's purple, and people are in the color of the text. The yellow part of a bar means the instance waits for a person, the gray one that it waits for the process it called. The app sees the drawing at no step, and the Repairer hands back to the report only the entity Termin, whose note the manager writes with the decision."
 msgstr "Tirkizno radi aplikacija, plavo Potok, ljubičasto proces, a ljudi su u boji teksta. Žuti deo stuba znači da instanca čeka osobu, sivi da čeka proces koji je pozvala. Aplikacija ni u jednom koraku ne vidi crtež, a Majstor prijavi vraća samo entitet Termin, čiju napomenu upravnik upiše uz odluku."
@@ -1009,7 +1009,7 @@ msgstr "Tirkizno radi aplikacija, plavo Potok, ljubičasto proces, a ljudi su u 
 msgid "The architecture of a Potok app"
 msgstr "Arhitektura Potok aplikacije"
 
-#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:526
+#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:555
 #, elixir-autogen, elixir-format
 msgid "The example is Zgrada Cvetna 12 from the help, with the processes “Reporting a fault” and “Repairer” (<a1>steps 9 and 10</a1>). One thing is added here: the report is started, and its first outcome picked, by an app in the building's description. In the help that is done on the Processes tab, and the process is the same either way."
 msgstr "Primer je Zgrada Cvetna 12 iz pomoći, sa procesima „Prijava kvara“ i „Majstor“ (<a1>koraci 9 i 10</a1>). Jedno je ovde dodato: prijavu pokreće i prvi ishod bira aplikacija u opisu zgrade. U pomoći se to radi na kartici Procesi, a proces je u oba slučaja isti."
@@ -1049,7 +1049,7 @@ msgstr "LiveView grupe"
 msgid "The group's page"
 msgstr "Stranica grupe"
 
-#: lib/potok_ide_web/help_guides.ex:412
+#: lib/potok_ide_web/help_guides.ex:420
 #, elixir-autogen, elixir-format
 msgid "The most one value in a collection holds, and an app's settings."
 msgstr "Najviše jedna vrednost u kolekciji i podešavanja aplikacije."
@@ -1064,15 +1064,15 @@ msgstr "Put jednog upisa"
 #: lib/potok_ide_web/controllers/page_html/help_access.html.heex:404
 #: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:16
 #: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:237
-#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:517
+#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:525
 #: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:59
-#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:535
-#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:847
+#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:564
+#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:876
 #, elixir-autogen, elixir-format
 msgid "The picture scrolls left and right."
 msgstr "Slika se pomera levo-desno."
 
-#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:512
+#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:541
 #, elixir-autogen, elixir-format
 msgid "The picture shows the steps that touch the group. All the steps a process is drawn from:"
 msgstr "Slika pokazuje korake koji diraju grupu. Svi koraci od kojih se proces crta:"
@@ -1092,17 +1092,17 @@ msgstr "Plavo su uloge koje profil drži."
 msgid "The root and the local community have manifests of their own. Zgrada Cvetna 12 and Entrance A use the local community's manifest, and Entrance A also inherits the members of Zgrada 12. Zgrada Cvetna 14 has its own copy of the manifest, and its thread uses it and takes only the participants."
 msgstr "Koren i Mesna zajednica imaju svoje manifeste. Zgrada Cvetna 12 i Ulaz A koriste manifest Mesne zajednice, a Ulaz A nasleđuje i članove Zgrade 12. Zgrada Cvetna 14 ima svoju kopiju manifesta, a njena nit ga koristi i uzima samo učesnike."
 
-#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:1107
+#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:1144
 #, elixir-autogen, elixir-format
 msgid "The rules are copied from the <a1>domain map</a1> and from the code."
 msgstr "Pravila su prepisana sa <a1>mape domena</a1> i iz koda."
 
-#: lib/potok_ide_web/controllers/page_html/help_access.html.heex:1135
+#: lib/potok_ide_web/controllers/page_html/help_access.html.heex:1143
 #, elixir-autogen, elixir-format
 msgid "The rules of an app's collections say which roles write, and which read everything."
 msgstr "Pravila kolekcija aplikacije kažu koje uloge pišu, a koje čitaju sve."
 
-#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:490
+#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:519
 #, elixir-autogen, elixir-format
 msgid "The server checks again"
 msgstr "Server ponovo proverava"
@@ -1112,7 +1112,7 @@ msgstr "Server ponovo proverava"
 msgid "The table is the manifest M1 of the example, which Zgrada Cvetna 12 uses from the local community. Pick a profile or set its roles yourself, then click a field in the table to change what a role does with a permission. The result is worked out by the same rules as in `Access`."
 msgstr "Tabela je manifest M1 iz primera, koji Zgrada Cvetna 12 koristi od Mesne zajednice. Izaberi profil ili mu sam podesi uloge, pa klikni na polje u tabeli da promeniš šta uloga radi sa dozvolom. Rezultat se računa istim pravilima kao u `Access`."
 
-#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:764
+#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:772
 #, elixir-autogen, elixir-format
 msgid "The template is the project `potok-vite`, and the example the project `potok-mleko`."
 msgstr "Šablon je projekat `potok-vite`, a primer projekat `potok-mleko`."
@@ -1157,12 +1157,12 @@ msgstr "Niz stablo se nasleđuju dve različite stvari. Manifest se nasleđuje u
 msgid "Two inheritances down the tree"
 msgstr "Dva nasleđivanja niz stablo"
 
-#: lib/potok_ide_web/help_guides.ex:430
+#: lib/potok_ide_web/help_guides.ex:438
 #, elixir-autogen, elixir-format
 msgid "Values of a profile that is not a member of a public group, where a rule lets it write, in one group across all its apps."
 msgstr "Vrednosti nečlana javne grupe, gde ga pravilo pušta da piše, u jednoj grupi kroz sve njene aplikacije."
 
-#: lib/potok_ide_web/help_guides.ex:669
+#: lib/potok_ide_web/help_guides.ex:686
 #, elixir-autogen, elixir-format
 msgid "Vesna · council and tenant"
 msgstr "Vesna · savet i podstanar"
@@ -1172,7 +1172,7 @@ msgstr "Vesna · savet i podstanar"
 msgid "Waiting for a person"
 msgstr "Čeka osobu"
 
-#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:953
+#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:982
 #, elixir-autogen, elixir-format
 msgid "What a process writes starts no process"
 msgstr "Upis procesa ne pokreće proces"
@@ -1187,7 +1187,7 @@ msgstr "Šta profil sme u grupi zavisi od tri stvari: od manifesta koji grupa ko
 msgid "What a right is made of"
 msgstr "Od čega se pravo sastoji"
 
-#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:716
+#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:724
 #, elixir-autogen, elixir-format
 msgid "What an app can ask for"
 msgstr "Šta aplikacija može da traži"
@@ -1207,7 +1207,7 @@ msgstr "Šta čeka koga"
 msgid "Where Mleko keeps its data"
 msgstr "Gde Mleko drži podatke"
 
-#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:1007
+#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:1036
 #, elixir-autogen, elixir-format
 msgid "Where each one stops"
 msgstr "Gde koji staje"
@@ -1252,35 +1252,35 @@ msgstr "Zašto"
 msgid "Work it out yourself"
 msgstr "Izračunaj sam"
 
-#: lib/potok_ide_web/help_guides.ex:402
+#: lib/potok_ide_web/help_guides.ex:410
 #, elixir-autogen, elixir-format
 msgid "Writes in a row per open page, and then the tokens fill up again in %{seconds} s."
 msgstr "Upisa zaredom po otvorenoj stranici, pa se tokeni dopunjuju za %{seconds} s."
 
-#: lib/potok_ide_web/help_guides.ex:699
+#: lib/potok_ide_web/help_guides.ex:716
 #, elixir-autogen, elixir-format
 msgid "Writes in the chat"
 msgstr "Piše u razgovor"
 
-#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:875
+#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:904
 #, elixir-autogen, elixir-format
 msgid "Yearly check"
 msgstr "Godišnji pregled"
 
 #: lib/potok_ide_web/controllers/page_html/help_access.html.heex:216
-#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:578
-#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:880
+#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:607
+#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:909
 #, elixir-autogen, elixir-format
 msgid "Zgrada Cvetna 12"
 msgstr "Zgrada Cvetna 12"
 
 #: lib/potok_ide_web/controllers/page_html/help_access.html.heex:246
-#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:896
+#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:925
 #, elixir-autogen, elixir-format
 msgid "Zgrada Cvetna 14"
 msgstr "Zgrada Cvetna 14"
 
-#: lib/potok_ide_web/help_guides.ex:466
+#: lib/potok_ide_web/help_guides.ex:474
 #, elixir-autogen, elixir-format
 msgid "`summarizeValues` and `aggregateValues` read all of an app's values, so they are limited per viewer, together with `listWaiting`, `placeShapes` and `listPlaces`."
 msgstr "`summarizeValues` i `aggregateValues` čitaju sve vrednosti aplikacije, pa su ograničeni po gledaocu, zajedno sa `listWaiting`, `placeShapes` i `listPlaces`."
@@ -1290,7 +1290,7 @@ msgstr "`summarizeValues` i `aggregateValues` čitaju sve vrednosti aplikacije, 
 msgid "a %{c1}, left out"
 msgstr "%{c1}, van builda"
 
-#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:499
+#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:528
 #, elixir-autogen, elixir-format
 msgid "a call from another process, a signal."
 msgstr "poziv drugog procesa, signal."
@@ -1300,12 +1300,12 @@ msgstr "poziv drugog procesa, signal."
 msgid "a copy of M1, the same keys"
 msgstr "kopija M1, isti ključevi"
 
-#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:769
+#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:798
 #, elixir-autogen, elixir-format
 msgid "a decision on the Processes tab"
 msgstr "odluka na kartici Procesi"
 
-#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:704
+#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:733
 #, elixir-autogen, elixir-format
 msgid "a decision waits for the manager"
 msgstr "odluka čeka upravnika"
@@ -1315,12 +1315,12 @@ msgstr "odluka čeka upravnika"
 msgid "a denial beats every allowance; Everyone only allows"
 msgstr "zabrana pobeđuje svaku dozvolu; Svi samo dozvoljava"
 
-#: lib/potok_ide_web/help_guides.ex:693
+#: lib/potok_ide_web/help_guides.ex:710
 #, elixir-autogen, elixir-format
 msgid "a denial beats the allowance"
 msgstr "zabrana pobeđuje dozvolu"
 
-#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:585
+#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:614
 #, elixir-autogen, elixir-format
 msgid "a drawn process"
 msgstr "nacrtan proces"
@@ -1335,17 +1335,17 @@ msgstr "lice u grupama"
 msgid "a group without one uses an ancestor's"
 msgstr "grupa bez svog koristi pretkov"
 
-#: lib/potok_ide_web/help_guides.ex:688
+#: lib/potok_ide_web/help_guides.ex:705
 #, elixir-autogen, elixir-format
 msgid "a guest has no profile, and so no permissions"
 msgstr "gost nema profil, pa ni dozvole"
 
-#: lib/potok_ide_web/help_guides.ex:725
+#: lib/potok_ide_web/help_guides.ex:742
 #, elixir-autogen, elixir-format
 msgid "a guest, with no profile"
 msgstr "gost, bez profila"
 
-#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:557
+#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:586
 #, elixir-autogen, elixir-format
 msgid "a member of the building"
 msgstr "član zgrade"
@@ -1355,13 +1355,13 @@ msgstr "član zgrade"
 msgid "a member of the group"
 msgstr "član grupe"
 
-#: lib/potok_ide_web/help_guides.ex:717
+#: lib/potok_ide_web/help_guides.ex:734
 #, elixir-autogen, elixir-format
 msgid "a member reads the chat of their group"
 msgstr "član čita razgovor svoje grupe"
 
-#: lib/potok_ide_web/help_guides.ex:714
-#: lib/potok_ide_web/help_guides.ex:719
+#: lib/potok_ide_web/help_guides.ex:731
+#: lib/potok_ide_web/help_guides.ex:736
 #, elixir-autogen, elixir-format
 msgid "a member: by the permission %{permission}"
 msgstr "član: po dozvoli %{permission}"
@@ -1376,12 +1376,12 @@ msgstr "proces po gledaocu"
 msgid "a project template"
 msgstr "šablon projekta"
 
-#: lib/potok_ide_web/help_guides.ex:707
+#: lib/potok_ide_web/help_guides.ex:724
 #, elixir-autogen, elixir-format
 msgid "a public group, and Everyone may react"
 msgstr "javna grupa, a Svi sme da reaguje"
 
-#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:688
+#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:696
 #, elixir-autogen, elixir-format
 msgid "a round's deadline and one order per person (the earliest holds)"
 msgstr "rok ture i jedna porudžbina po osobi (važi najranija)"
@@ -1396,7 +1396,7 @@ msgstr "red u tabeli %{c1}"
 msgid "a thread: only participants"
 msgstr "nit: samo učesnici"
 
-#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:678
+#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:686
 #, elixir-autogen, elixir-format
 msgid "a value up to %{kb} KB, settings up to %{ckb} KB"
 msgstr "vrednost do %{kb} KB, podešavanja do %{ckb} KB"
@@ -1411,13 +1411,13 @@ msgstr "doda %{c1} opisa na ekranu"
 msgid "all the CSS"
 msgstr "sav CSS"
 
-#: lib/potok_ide_web/help_guides.ex:691
+#: lib/potok_ide_web/help_guides.ex:708
 #, elixir-autogen, elixir-format
 msgid "allowed by"
 msgstr "dozvoljava"
 
 #: lib/potok_ide_web/controllers/page_html/help_access.html.heex:785
-#: lib/potok_ide_web/help_guides.ex:678
+#: lib/potok_ide_web/help_guides.ex:695
 #, elixir-autogen, elixir-format
 msgid "allows"
 msgstr "dozvoljava"
@@ -1432,12 +1432,12 @@ msgstr "dozvoljava […]"
 msgid "also adds the dependencies' licences"
 msgstr "dodaje i licence zavisnosti"
 
-#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:725
+#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:733
 #, elixir-autogen, elixir-format
 msgid "also works for a guest of a public group"
 msgstr "radi i za gosta javne grupe"
 
-#: lib/potok_ide_web/help_guides.ex:681
+#: lib/potok_ide_web/help_guides.ex:698
 #, elixir-autogen, elixir-format
 msgid "always has"
 msgstr "uvek ima"
@@ -1452,7 +1452,7 @@ msgstr "dodela uloge koje M nema se ne broji"
 msgid "an entity types the input · step: changes a field"
 msgstr "entitet je tip ulaza · korak: menja polje"
 
-#: lib/potok_ide_web/help_guides.ex:711
+#: lib/potok_ide_web/help_guides.ex:728
 #, elixir-autogen, elixir-format
 msgid "an open chat, and Everyone may write"
 msgstr "otvoren razgovor, a Svi sme da piše"
@@ -1477,7 +1477,7 @@ msgstr "druga aplikacija"
 msgid "another app of the group"
 msgstr "druga aplikacija grupe"
 
-#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:592
+#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:621
 #, elixir-autogen, elixir-format
 msgid "another process calls it"
 msgstr "zove ga drugi proces"
@@ -1517,22 +1517,22 @@ msgstr "na formi ili odluci, do roka"
 msgid "at most one per group"
 msgstr "najviše jedan po grupi"
 
-#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:620
+#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:628
 #, elixir-autogen, elixir-format
 msgid "author: another neighbor"
 msgstr "autor: komšija"
 
-#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:627
+#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:635
 #, elixir-autogen, elixir-format
 msgid "author: the driver"
 msgstr "autor: vozač"
 
-#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:612
+#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:620
 #, elixir-autogen, elixir-format
 msgid "author: the neighbor"
 msgstr "autor: komšinica"
 
-#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:600
+#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:608
 #, elixir-autogen, elixir-format
 msgid "author: the organizer"
 msgstr "autor: organizator"
@@ -1547,27 +1547,27 @@ msgstr "pregledač"
 msgid "built in: Admin, Everyone"
 msgstr "ugrađene: Administrator, Svi"
 
-#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:758
+#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:787
 #, elixir-autogen, elixir-format
 msgid "call: fault, deadline 7 days"
 msgstr "poziv: kvar, rok 7 dana"
 
-#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:919
+#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:948
 #, elixir-autogen, elixir-format
 msgid "calls"
 msgstr "zove"
 
-#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:927
+#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:956
 #, elixir-autogen, elixir-format
 msgid "calls from above: may"
 msgstr "zove odozgo: sme"
 
-#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:935
+#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:964
 #, elixir-autogen, elixir-format
 msgid "calls from below: may"
 msgstr "zove odozdo: sme"
 
-#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:694
+#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:702
 #, elixir-autogen, elixir-format
 msgid "cancelling is an empty order, as an author does not delete"
 msgstr "otkazivanje je prazna porudžbina, jer autor ne briše"
@@ -1582,18 +1582,18 @@ msgstr "menja polje"
 msgid "checks the source and the method"
 msgstr "proveri izvor i metodu"
 
-#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:681
+#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:710
 #, elixir-autogen, elixir-format
 msgid "checks who may, starts"
 msgstr "proveri ko sme, pokreće"
 
-#: lib/potok_ide_web/help_guides.ex:692
+#: lib/potok_ide_web/help_guides.ex:709
 #, elixir-autogen, elixir-format
 msgid "denied by"
 msgstr "zabranjuje"
 
 #: lib/potok_ide_web/controllers/page_html/help_access.html.heex:786
-#: lib/potok_ide_web/help_guides.ex:679
+#: lib/potok_ide_web/help_guides.ex:696
 #, elixir-autogen, elixir-format
 msgid "denies"
 msgstr "zabranjuje"
@@ -1608,7 +1608,7 @@ msgstr "zabranjuje […]"
 msgid "direct or inherited"
 msgstr "direktno ili nasleđeno"
 
-#: lib/potok_ide_web/help_guides.ex:686
+#: lib/potok_ide_web/help_guides.ex:703
 #, elixir-autogen, elixir-format
 msgid "does not have it"
 msgstr "nema"
@@ -1623,7 +1623,7 @@ msgstr "ne čuje ovaj upis"
 msgid "does not read the chat"
 msgstr "ne čita razgovor"
 
-#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:985
+#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:1014
 #, elixir-autogen, elixir-format
 msgid "does not start"
 msgstr "ne pokreće"
@@ -1633,22 +1633,22 @@ msgstr "ne pokreće"
 msgid "does not touch group fields"
 msgstr "ne dira polja grupe"
 
-#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:675
+#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:683
 #, elixir-autogen, elixir-format
 msgid "each changes only their own value (%{c1})"
 msgstr "svako menja samo svoju vrednost (%{c1})"
 
-#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:541
+#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:549
 #, elixir-autogen, elixir-format
 msgid "editors change them; %{c1} keeps them from being overwritten"
 msgstr "menjaju ih urednici; %{c1} sprečava da se pregaze"
 
-#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:802
+#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:831
 #, elixir-autogen, elixir-format
 msgid "end “Agreed”, Termin"
 msgstr "kraj „Dogovoreno“, Termin"
 
-#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:493
+#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:522
 #, elixir-autogen, elixir-format
 msgid "every call and every step."
 msgstr "svaki poziv i svaki korak."
@@ -1663,7 +1663,7 @@ msgstr "primer: Komšijsko mleko"
 msgid "for every"
 msgstr "za svakog"
 
-#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:948
+#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:977
 #, elixir-autogen, elixir-format
 msgid "from the side: no"
 msgstr "sa strane: ne"
@@ -1688,8 +1688,8 @@ msgstr "grupa · profil"
 msgid "group · profile · key"
 msgstr "grupa · profil · ključ"
 
-#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:723
-#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:737
+#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:731
+#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:745
 #, elixir-autogen, elixir-format
 msgid "guest"
 msgstr "gost"
@@ -1699,7 +1699,7 @@ msgstr "gost"
 msgid "has an account (is not a guest)"
 msgstr "ima nalog (nije gost)"
 
-#: lib/potok_ide_web/help_guides.ex:685
+#: lib/potok_ide_web/help_guides.ex:702
 #, elixir-autogen, elixir-format
 msgid "has it"
 msgstr "ima"
@@ -1735,7 +1735,7 @@ msgstr "ako nije blokiran; bez fajlova i niti"
 msgid "in a group"
 msgstr "u grupi"
 
-#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:571
+#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:600
 #, elixir-autogen, elixir-format
 msgid "in the building's description"
 msgstr "u opisu zgrade"
@@ -1755,7 +1755,7 @@ msgstr "nasleđuje članove i uloge"
 msgid "is a member"
 msgstr "je član"
 
-#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:487
+#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:516
 #, elixir-autogen, elixir-format
 msgid "its cookies or the drawings of processes."
 msgstr "kolačiće ni crteže procesa."
@@ -1775,7 +1775,7 @@ msgstr "ključ · ime"
 msgid "live"
 msgstr "uživo"
 
-#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:825
+#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:854
 #, elixir-autogen, elixir-format
 msgid "live and push"
 msgstr "uživo i push"
@@ -1810,7 +1810,7 @@ msgstr "vide je članovi, javnu svi"
 msgid "membership and roles: kept %{s} s, with an epoch"
 msgstr "članstvo i uloge: keš %{s} s, uz epohu"
 
-#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:972
+#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:1001
 #, elixir-autogen, elixir-format
 msgid "message “fault…”"
 msgstr "poruka „kvar…“"
@@ -1827,17 +1827,17 @@ msgstr "poruke su vrednosti, niti su grupe"
 msgid "no"
 msgstr "ne"
 
-#: lib/potok_ide_web/help_guides.ex:694
+#: lib/potok_ide_web/help_guides.ex:711
 #, elixir-autogen, elixir-format
 msgid "none of their roles allows it"
 msgstr "nijedna njegova uloga ne dozvoljava"
 
-#: lib/potok_ide_web/help_guides.ex:689
+#: lib/potok_ide_web/help_guides.ex:706
 #, elixir-autogen, elixir-format
 msgid "not a member, so holds no role"
 msgstr "nije član, pa ne drži nijednu ulogu"
 
-#: lib/potok_ide_web/help_guides.ex:726
+#: lib/potok_ide_web/help_guides.ex:743
 #, elixir-autogen, elixir-format
 msgid "not a member: holds no role"
 msgstr "nije član: ne drži nijednu ulogu"
@@ -1847,7 +1847,7 @@ msgstr "nije član: ne drži nijednu ulogu"
 msgid "not its description: nothing"
 msgstr "nije njen opis: ništa"
 
-#: lib/potok_ide_web/help_guides.ex:729
+#: lib/potok_ide_web/help_guides.ex:746
 #, elixir-autogen, elixir-format
 msgid "of %{count} permissions"
 msgstr "od %{count} dozvola"
@@ -1883,17 +1883,17 @@ msgstr "jedan nalog ih ima više"
 msgid "one file, everything inside"
 msgstr "jedan fajl, sve unutra"
 
-#: lib/potok_ide_web/help_guides.ex:702
+#: lib/potok_ide_web/help_guides.ex:719
 #, elixir-autogen, elixir-format
 msgid "only a signed-in profile reacts"
 msgstr "reaguje samo prijavljen profil"
 
-#: lib/potok_ide_web/help_guides.ex:704
+#: lib/potok_ide_web/help_guides.ex:721
 #, elixir-autogen, elixir-format
 msgid "only a signed-in profile writes"
 msgstr "piše samo prijavljen profil"
 
-#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:572
+#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:580
 #, elixir-autogen, elixir-format
 msgid "only editors read it"
 msgstr "čitaju samo urednici"
@@ -1908,12 +1908,12 @@ msgstr "ulogu Svi daje samo članstvo"
 msgid "open chat"
 msgstr "otvoren razgovor"
 
-#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:590
+#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:598
 #, elixir-autogen, elixir-format
 msgid "orders; each their own"
 msgstr "porudžbine; svako svoju"
 
-#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:791
+#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:820
 #, elixir-autogen, elixir-format
 msgid "outcome and comment"
 msgstr "ishod i komentar"
@@ -1963,12 +1963,12 @@ msgstr "push, „Čeka tebe“"
 msgid "reads"
 msgstr "čita"
 
-#: lib/potok_ide_web/help_guides.ex:727
+#: lib/potok_ide_web/help_guides.ex:744
 #, elixir-autogen, elixir-format
 msgid "roles:"
 msgstr "uloge:"
 
-#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:586
+#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:594
 #, elixir-autogen, elixir-format
 msgid "rounds; the organizer opens them"
 msgstr "ture; otvara ih organizator"
@@ -1979,7 +1979,7 @@ msgid "rules, the write, processes"
 msgstr "pravila, upis, procesi"
 
 #: lib/potok_ide_web/controllers/page_html/help_access.html.heex:787
-#: lib/potok_ide_web/help_guides.ex:680
+#: lib/potok_ide_web/help_guides.ex:697
 #, elixir-autogen, elixir-format
 msgid "says nothing"
 msgstr "ne kaže ništa"
@@ -2006,12 +2006,12 @@ msgstr "pokreće"
 msgid "step: form, decision, push to a role"
 msgstr "korak: forma, odluka, push ulozi"
 
-#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:692
+#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:721
 #, elixir-autogen, elixir-format
 msgid "sub-group “Fault: lift”"
 msgstr "podgrupa „Kvar: lift“"
 
-#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:637
+#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:666
 #, elixir-autogen, elixir-format
 msgid "taps “Report a fault”"
 msgstr "dodirne „Prijavi kvar“"
@@ -2031,17 +2031,17 @@ msgstr "HTML aplikacije Mleko"
 msgid "the SDK calls the collection's listeners"
 msgstr "SDK zove slušaoce kolekcije"
 
-#: lib/potok_ide_web/help_guides.ex:703
+#: lib/potok_ide_web/help_guides.ex:720
 #, elixir-autogen, elixir-format
 msgid "the chat is behind the sign-in"
 msgstr "razgovor je iza prijave"
 
-#: lib/potok_ide_web/help_guides.ex:710
+#: lib/potok_ide_web/help_guides.ex:727
 #, elixir-autogen, elixir-format
 msgid "the chat is not open"
 msgstr "razgovor nije otvoren"
 
-#: lib/potok_ide_web/help_guides.ex:709
+#: lib/potok_ide_web/help_guides.ex:726
 #, elixir-autogen, elixir-format
 msgid "the chat is open; a block does not stop reading"
 msgstr "razgovor je otvoren; blok čitanje ne zaustavlja"
@@ -2051,22 +2051,22 @@ msgstr "razgovor je otvoren; blok čitanje ne zaustavlja"
 msgid "the content of %{c1} from %{c2}"
 msgstr "sadržaj %{c1} iz %{c2}"
 
-#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:664
+#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:672
 #, elixir-autogen, elixir-format
 msgid "the database does not check that link."
 msgstr "baza tu vezu ne proverava."
 
-#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:746
+#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:775
 #, elixir-autogen, elixir-format
 msgid "the decision's outcome"
 msgstr "ishod odluke"
 
-#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:670
+#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:699
 #, elixir-autogen, elixir-format
 msgid "the fault's title and description"
 msgstr "naslov i opis kvara"
 
-#: lib/potok_ide_web/help_guides.ex:705
+#: lib/potok_ide_web/help_guides.ex:722
 #, elixir-autogen, elixir-format
 msgid "the group is not public"
 msgstr "grupa nije javna"
@@ -2076,7 +2076,7 @@ msgstr "grupa nije javna"
 msgid "the profile is blocked in it"
 msgstr "profil je blokiran u njoj"
 
-#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:564
+#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:593
 #, elixir-autogen, elixir-format
 msgid "the role that decides"
 msgstr "uloga koja odlučuje"
@@ -2126,7 +2126,7 @@ msgstr "brojač „Čeka tebe“, kartica Procesi"
 msgid "then runs your %{c1}"
 msgstr "pa pokrene tvoj %{c1}"
 
-#: lib/potok_ide_web/help_guides.ex:706
+#: lib/potok_ide_web/help_guides.ex:723
 #, elixir-autogen, elixir-format
 msgid "they are blocked"
 msgstr "blokiran je"
@@ -2166,7 +2166,7 @@ msgstr "tipovi za procese; deljeni brojači"
 msgid "types, values"
 msgstr "tipovi, vrednosti"
 
-#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:719
+#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:727
 #, elixir-autogen, elixir-format
 msgid "used by Mleko"
 msgstr "koristi Mleko"
@@ -2211,7 +2211,7 @@ msgstr "čeka da okvir bude spreman"
 msgid "which description"
 msgstr "koji opis"
 
-#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:594
+#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:602
 #, elixir-autogen, elixir-format
 msgid "who drives and who picked up what"
 msgstr "ko vozi i ko je šta preuzeo"
@@ -2226,12 +2226,12 @@ msgstr "ko gleda"
 msgid "who may do what; notices and push"
 msgstr "ko sme šta; obaveštenja i push"
 
-#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:672
+#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:680
 #, elixir-autogen, elixir-format
 msgid "who may write: the roles in %{c1}"
 msgstr "ko sme da upiše: uloge iz %{c1}"
 
-#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:697
+#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:705
 #, elixir-autogen, elixir-format
 msgid "whoever came forward first drives; only they tick what was picked up"
 msgstr "vozi onaj ko se prvi javio; samo on čekira preuzeto"
@@ -2247,7 +2247,7 @@ msgid "without Potok."
 msgstr "bez Potoka."
 
 #: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:399
-#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:968
+#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:997
 #, elixir-autogen, elixir-format
 msgid "writes"
 msgstr "piše"
@@ -2309,12 +2309,12 @@ msgstr "· piše i reaguje u njemu koliko Svi sme,"
 msgid "· writes into an app's public collection"
 msgstr "· piše u javnu kolekciju aplikacije"
 
-#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:780
+#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:809
 #, elixir-autogen, elixir-format
 msgid "“Agreed” and a comment"
 msgstr "„Dogovoreno“ i komentar"
 
-#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:724
+#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:753
 #, elixir-autogen, elixir-format
 msgid "“Calling a repairer”"
 msgstr "„Zovemo majstora“"
@@ -2324,7 +2324,7 @@ msgstr "„Zovemo majstora“"
 msgid "“Save the order”"
 msgstr "„Sačuvaj porudžbinu“"
 
-#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:814
+#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:843
 #, elixir-autogen, elixir-format
 msgid "“The repairer is coming.” + the note"
 msgstr "„Majstor dolazi.“ + napomena"
@@ -2394,7 +2394,7 @@ msgstr "isti opis? token za upis (%{burst} / %{window} s)"
 msgid "the write and its processes, together"
 msgstr "upis i procesi kolekcije, zajedno"
 
-#: lib/potok_ide_web/controllers/page_html/help_access.html.heex:1113
+#: lib/potok_ide_web/controllers/page_html/help_access.html.heex:1121
 #, elixir-autogen, elixir-format
 msgid "<b>A deleted account</b> leaves its profile as \"Deleted user\", a member of no group and with no role. A group never loses its last Admin, so the person first makes someone else Admin of each group they alone hold."
 msgstr "<b>Obrisan nalog</b> ostavlja svoj profil kao „Obrisan korisnik“, bez članstva u ijednoj grupi i bez uloga. Grupa nikad ne ostaje bez poslednjeg Admina, pa osoba prvo nekog drugog postavi za Admina svake grupe koju drži sama."
@@ -2404,22 +2404,22 @@ msgstr "<b>Obrisan nalog</b> ostavlja svoj profil kao „Obrisan korisnik“, be
 msgid "An app is one HTML file that you upload into the description, on its own or in a ZIP. Potok adds the rest of the frame for every viewer. The frame has no `allow-same-origin`, so it does not see Potok's page, its cookies or the session, and talks to Potok only by messages. When the HTML or the viewer's access (membership, roles) changes, the frame loads again, as an app reads its data once, at the start. A site from another address fits in an app too, in a frame of its own inside this one: the SDK tells it the theme and the language and passes on only the calls the description lists on that frame (`data-potok-api`). It also remembers the page the site's reader is on, so a rebuilt frame opens there, and `?page=` in the group's address names a chapter. In Potok's phone app the frame cannot open a new tab, so it hands such a link, also one from a site, to the page, which opens it like a link in a message: another address in the browser, Potok's own in the app."
 msgstr "Aplikacija je jedan HTML fajl koji otpremiš u opis, sam ili u ZIP-u. Ostatak okvira Potok dodaje za svakog gledaoca. Okvir nema `allow-same-origin`, pa ne vidi Potokovu stranicu, kolačiće ni sesiju, i sa Potokom razgovara samo porukama. Kad se promeni HTML ili pristup gledaoca (članstvo, uloge), okvir se učita ponovo, jer aplikacija svoje podatke čita jednom, na početku. U aplikaciju može da stane i sajt sa druge adrese, u svom okviru unutar ovog: SDK mu javlja temu i jezik i prosleđuje samo pozive koje opis navede na tom okviru (`data-potok-api`). Pamti i stranicu na kojoj je čitalac sajta, pa se okvir napravljen iznova otvara tamo, a `?page=` u adresi grupe imenuje poglavlje. U Potokovoj aplikaciji za telefon okvir ne može da otvori novu karticu, pa takav link, i onaj iz sajta, predaje stranici, a ona ga otvara kao link u poruci: drugu adresu u pregledaču, Potokovu u aplikaciji."
 
-#: lib/potok_ide_web/help_guides.ex:448
+#: lib/potok_ide_web/help_guides.ex:456
 #, elixir-autogen, elixir-format
 msgid "Keys an app keeps in its personal memory for one person, and the most one holds. Only that person reads them; a guest's stay in the browser."
 msgstr "Ključevi koje aplikacija čuva u ličnoj memoriji za jednu osobu, i koliko najviše drži jedan. Čita ih samo ta osoba; gostu ostaju u pregledaču."
 
-#: lib/potok_ide_web/help_guides.ex:390
+#: lib/potok_ide_web/help_guides.ex:398
 #, elixir-autogen, elixir-format
 msgid "Personal memory"
 msgstr "Lična memorija"
 
-#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:997
+#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:1026
 #, elixir-autogen, elixir-format
 msgid "The Repairer is public, so processes of the groups above Zgrada Cvetna 12 and of the groups below it call it. The neighboring branch, Zgrada Cvetna 14, cannot. A private process is called only by its own group. A group field does not leave the group. A signal reaches the groups above and below only where a wait or a start says it hears them, never the neighboring branch, and a call made from a call goes at most %{depth} deep. To a caller from another group the Repairer hands only the Termin and the name of the end it reached. The groups around Zgrada Cvetna 12 and the processes A and B are made up for this picture."
 msgstr "Majstor je javan, pa ga zovu procesi grupa iznad Zgrade Cvetna 12 i procesi grupa ispod nje. Susedna grana, Zgrada Cvetna 14, ne može. Privatan proces zove samo njegova grupa. Polje grupe ne izlazi iz grupe. Signal stiže do grupa iznad i ispod samo tamo gde čekanje ili pokretanje kaže da ih čuje, nikad do susedne grane, a poziv iz poziva ide najviše %{depth} u dubinu. Pozivaocu iz druge grupe Majstor predaje samo Termin i ime kraja do kog je stigao. Grupe oko Zgrade Cvetna 12 i procesi A i B izmišljeni su za ovu sliku."
 
-#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:891
+#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:920
 #, elixir-autogen, elixir-format
 msgid "a group field stays here; a signal, if asked"
 msgstr "polje grupe ostaje ovde; signal, ako se traži"
@@ -2444,7 +2444,7 @@ msgstr "Ko sme da uređuje grupu (`edit_group`), osim u direktnom razgovoru i ni
 msgid "<b>A decision of a poll</b> that gives or takes a role is put to every member who may vote, with a quorum and a deadline, and is carried out as the poll ends. The role it gave keeps the poll (`poll_id`). In a group run by its founders only an Admin raises one; a process raises one through its owner, an Admin, and holds no more than Everyone all the same."
 msgstr "<b>Odluka glasanja</b> koja dodeljuje ili oduzima ulogu stavlja se pred sve članove koji smeju da glasaju, sa kvorumom i rokom, i sprovodi se kad se glasanje završi. Uloga koju je dala pamti to glasanje (`poll_id`). U grupi koju vode osnivači takvu odluku raspisuje samo Administrator; proces je raspisuje preko svog vlasnika, Administratora, i svejedno nema više od uloge Svi."
 
-#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:1051
+#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:1088
 #, elixir-autogen, elixir-format
 msgid "It gives or takes no role itself. Its Poll step puts that to the group, saying how unique and shared profiles vote, and the decision does it as the poll ends; in a group run by its founders only while its owner is an Admin."
 msgstr "Sam ne dodeljuje i ne oduzima uloge. Korak Glasanje to stavlja pred grupu, uz to kako glasaju jedinstveni i deljeni profili, a odluka to uradi kad se glasanje završi; u grupi koju vode osnivači samo dok je vlasnik procesa Administrator."
@@ -2489,7 +2489,7 @@ msgstr "Onaj ko sme da upravlja zahtevima (`manage_join_requests`), kako kaže p
 msgid "Writes how a role is had, and how the group admits"
 msgstr "Piše kako se dobija uloga i kako grupa prima"
 
-#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:1057
+#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:1094
 #, elixir-autogen, elixir-format
 msgid "It decides no request to join or for a role: that is for whoever manages requests, or for a vote."
 msgstr "Ne odlučuje ni o jednom zahtevu za pristup ili za ulogu: to je posao onoga ko upravlja zahtevima, ili glasanja."
@@ -2539,17 +2539,17 @@ msgstr "<b>Detalji profila</b> svaki za sebe kažu ko ih vidi: samo nalozi koji 
 msgid "<b>Finding a profile</b> follows what it chose: everyone, whoever knows its exact username or shares a group with it, or only whoever shares a group with it. A refusal looks like a name nobody has. The suggestions when inviting offer only people the inviter shares a group with and profiles open to everyone."
 msgstr "<b>Pronalaženje profila</b> ide po njegovom izboru: svi, ko zna njegovo tačno korisničko ime ili je s njim u nekoj grupi, ili samo ko je s njim u nekoj grupi. Odbijanje izgleda kao ime koje niko nema. Predlozi pri pozivanju nude samo ljude sa kojima je onaj ko poziva u nekoj grupi i profile otvorene za sve."
 
-#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:504
+#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:533
 #, elixir-autogen, elixir-format
-msgid "Every arrow that enters the group goes through the check of permissions, on the app's side and on the processes' side. An app writes only into its own collections and does not read the chat. A process writes as a member, under its own profile, and people answer it in Potok's dialogs and on the Processes tab. The yellow row is one flow through all three columns: an instance waits for a person, Potok counts that, and the app can show it and let the viewer pick an outcome, with no sight of the drawing. Each run leaves a trace of its steps, with who answered it, on the Processes tab."
-msgstr "Svaka strelica koja ulazi u grupu prolazi proveru dozvola, sa strane aplikacije i sa strane procesa. Aplikacija upisuje samo u svoje kolekcije i ne čita razgovor. Proces upisuje kao član, pod svojim profilom, a ljudi mu odgovaraju u Potokovim dijalozima i na kartici Procesi. Žuti red je isti tok kroz sve tri kolone: instanca čeka osobu, Potok to broji, a aplikacija to može da pokaže i da pusti gledaoca da izabere ishod, bez uvida u crtež. Svako pokretanje ostavlja trag svojih koraka, sa tim ko mu je odgovorio, na kartici Procesi."
+msgid "Every arrow that enters the group goes through the check of permissions, on the app's side and on the processes' side. An app writes only into its own collections, keeps only its own events in the calendar and does not read the chat. A process writes as a member, under its own profile, and people answer it in Potok's dialogs and on the Processes tab. The yellow row is one flow through all three columns: an instance waits for a person, Potok counts that, and the app can show it and let the viewer pick an outcome, with no sight of the drawing. Each run leaves a trace of its steps, with who answered it, on the Processes tab."
+msgstr "Svaka strelica koja ulazi u grupu prolazi proveru dozvola, sa strane aplikacije i sa strane procesa. Aplikacija upisuje samo u svoje kolekcije, u kalendaru vodi samo svoje događaje i ne čita razgovor. Proces upisuje kao član, pod svojim profilom, a ljudi mu odgovaraju u Potokovim dijalozima i na kartici Procesi. Žuti red je isti tok kroz sve tri kolone: instanca čeka osobu, Potok to broji, a aplikacija to može da pokaže i da pusti gledaoca da izabere ishod, bez uvida u crtež. Svako pokretanje ostavlja trag svojih koraka, sa tim ko mu je odgovorio, na kartici Procesi."
 
 #: lib/potok_ide_web/controllers/page_html/help_access.html.heex:914
 #, elixir-autogen, elixir-format
 msgid "Every other change in the group goes into its history (`History`), which the database writes itself. Every member reads it, each thing by its own rules (`Reader`): an alternative description by its roles of today and of that time, each side of a change apart, an app's record by the rules of its collection and by its author, grades as far as they were released, and drawings that are off, templates, fields and entities whoever edits the group. Nobody outside the group reads any of it, and in a preview under other roles nothing is the viewer's own. Putting back (`Restore`) takes the right to make the change, and never touches who may come in."
 msgstr "Svaka druga promena u grupi ide u njenu istoriju (`History`), koju baza upisuje sama. Čita je svaki član, svaku stvar po njenim pravilima (`Reader`): alternativni opis po današnjim ulogama i po onima iz tog trenutka, svaku stranu promene posebno, zapis aplikacije po pravilima kolekcije i njegov autor, ocene onoliko koliko su objavljene, a isključene crteže, šablone, polja i entitete ko uređuje grupu. Ko je van grupe ne čita ništa od toga, a u pregledu pod drugim ulogama ništa nije gledaočevo. Vraćanje (`Restore`) traži pravo na samu promenu i nikad ne dira ko sme da uđe."
 
-#: lib/potok_ide_web/help_guides.ex:421
+#: lib/potok_ide_web/help_guides.ex:429
 #, elixir-autogen, elixir-format
 msgid "Old versions of one record the group's history keeps. What an editor changes in the settings within five minutes is one version, and `secret` is in none."
 msgstr "Toliko starih verzija jednog zapisa čuva istorija grupe. Ono što urednik u podešavanjima promeni u roku od pet minuta jedna je verzija, a `secret` nije ni u jednoj."
@@ -2559,7 +2559,7 @@ msgstr "Toliko starih verzija jednog zapisa čuva istorija grupe. Ono što uredn
 msgid "Reads what changed"
 msgstr "Čita šta se promenilo"
 
-#: lib/potok_ide_web/controllers/page_html/help_access.html.heex:1105
+#: lib/potok_ide_web/controllers/page_html/help_access.html.heex:1113
 #, elixir-autogen, elixir-format
 msgid "<b>What a profile did</b> over all its groups (`Activity`) is read by the accounts that hold it and by nobody else: being an Admin of a group opens no one's. Each thing is there by the rights the profile has today: a message if it reads the chat or may open the thread, a poll, an event and a group by their own rules, and a record or a run of an app if it sees the app's description. What is in a group it left is not there, and is again once it is back. Of a shared profile each holder reads all of it, but of the ballots given by holders as themselves only their own."
 msgstr "<b>Ono što je profil radio</b> u svim svojim grupama (`Activity`) čitaju nalozi koji ga drže i niko drugi: ko je Admin grupe, ne otvara ničije. Svaka stvar je tu po pravima koja profil ima danas: poruka ako čita razgovor ili sme da otvori nit, glasanje, događaj i grupa po svojim pravilima, a zapis ili tok aplikacije ako vidi opis aplikacije. Onoga što je u grupi iz koje je izašao nema, a opet je tu kad se vrati. Od deljenog profila svaki držalac čita sve, a od glasova koje držaoci daju u svoje ime samo svoj."
@@ -2594,7 +2594,7 @@ msgstr "Ko čita razgovor grupe, prijavljuje poruku koju je napisao neko drugi, 
 msgid "<b>A link to a message</b> in a chat shows its author, text and first picture only to those who may read it: the members of its group, and everyone in an open chat, unless it announces an event that is not public. Those in the group a thread was opened in read the thread's messages too, but see their pictures only once they open the thread. The message is read anew for every reader and never copied: an edit shows, a deleted one leaves no card. The others see the card a guest would get, or only the link."
 msgstr "<b>Link ka poruci</b> u razgovoru pokazuje njenog autora, tekst i prvu sliku samo onima koji smeju da je čitaju: članovima njene grupe, i svima u otvorenom razgovoru, osim kad najavljuje događaj koji nije javan. Oni iz grupe u kojoj je nit otvorena čitaju i poruke niti, ali njihove slike vide tek kad otvore nit. Poruka se čita iznova za svakog čitaoca i nikad se ne kopira: izmena se vidi, a obrisana ne ostavlja karticu. Ostali vide karticu koju bi dobio gost, ili samo link."
 
-#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:744
+#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:752
 #, elixir-autogen, elixir-format
 msgid "All of these are methods of the object `window.potok`. Each becomes one message to the page's frame, and the server checks it anew. For a guest the server lets through the marked reads, `getDescription`, what the public rules of a collection show to everyone, and a config that says it is public. The page answers `linkGroup`, `getLinkedGroup`, `openLogin` and `pickEmoji` by itself, without the server. `linkGroup` with `push` adds an entry to the browser's history: the page keeps its Back and Forward from LiveView and hands them to the app (`onLinkedGroupChange`), so a site's pages move like pages. The old API (`insertGroupValue`, `getGroupDataValues`) still works for apps written before the frame."
 msgstr "Sve su to metode objekta `window.potok`. Svaka postaje jedna poruka okviru stranice, a server je proverava iznova. Za gosta server propušta označena čitanja, `getDescription`, ono što javna pravila kolekcije pokazuju svima i podešavanja koja kažu da su javna. `linkGroup`, `getLinkedGroup`, `openLogin` i `pickEmoji` stranica rešava sama, bez servera. `linkGroup` sa `push` dodaje korak u istoriju pregledača: stranica njegove korake Nazad i Napred čuva od LiveView-a i predaje ih aplikaciji (`onLinkedGroupChange`), pa se strane sajta kreću kao strane. Stari API (`insertGroupValue`, `getGroupDataValues`) i dalje radi za aplikacije pisane pre okvira."
@@ -2609,7 +2609,7 @@ msgstr "Briše grupu"
 msgid "The group's Admin, never the root (`GroupDeletion`). Its threads, an app's records and its groups for files go with it; its sub-groups only when asked for too and only where they are Admin in every one, as an Admin of the parent holds no role below: one sub-group led by others keeps the whole tree, and the dialog names those they see and counts the rest."
 msgstr "Administrator grupe, a koren nikad (`GroupDeletion`). Sa njom idu njene niti, zapisi aplikacija i grupe za fajlove; podgrupe samo kad se i one traže i samo ako je administrator u svakoj od njih, jer administrator roditelja ispod nema nijednu ulogu: jedna podgrupa koju vode drugi zadržava celo stablo, a dijalog imenuje one koje vidi i broji ostale."
 
-#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:1020
+#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:1049
 #, elixir-autogen, elixir-format
 msgid "It makes and changes groups only for a viewer who may edit, and only right below its own or below a group one or two levels down (`under`), as a site keeps its sections in `.site` and its articles in those sections. The exception is a place on the map (`createPlace`): for that the permission to make sub-groups is enough."
 msgstr "Grupe pravi i menja samo za gledaoca koji sme da uređuje, i samo odmah ispod svoje ili ispod grupe jedan ili dva nivoa niže (`under`), kao što sajt drži rubrike u `.site`, a članke u tim rubrikama. Izuzetak je mesto na mapi (`createPlace`): za njega je dovoljna dozvola za podgrupe."
@@ -2618,3 +2618,49 @@ msgstr "Grupe pravi i menja samo za gledaoca koji sme da uređuje, i samo odmah 
 #, elixir-autogen, elixir-format
 msgid "Its maker becomes its first Admin. A new group has no manifest of its own and uses an ancestor's, as a site's `.site` uses the site's. The exceptions are `.feed`, a site's sections in `.site` (`editorsOnly`) and an app's groups for files, which are made with a manifest of their own, where All members lose the permission to make sub-groups and in a section every role that may edit gets it, and a sub-group a process makes: its Admins are the people the process names. A site's draft inherits only the editors' roles, so they all see it, and it counts as unpublished until it opens to everyone."
 msgstr "Tvorac postaje njen prvi Administrator. Nova grupa nema svoj manifest, nego koristi pretkov, kao što `.site` sajta koristi manifest sajta. Izuzeci su `.feed`, rubrike sajta u `.site` (`editorsOnly`) i grupe za fajlove aplikacije, koje nastaju sa svojim manifestom, u kome Svi članovi gube dozvolu za podgrupe, a u rubrici je dobija svaka uloga koja sme da uređuje, i podgrupa koju napravi proces: njeni Administratori su ljudi koje proces navede. Nacrt na sajtu nasleđuje samo uloge urednika, pa ga svi oni vide, i računa se kao neobjavljen dok se ne otvori svima."
+
+#: lib/potok_ide_web/controllers/page_html/help_access.html.heex:1105
+#, elixir-autogen, elixir-format
+msgid "<b>An event an app keeps</b> in the calendar is added in its viewer's name, with the viewer's right to add events, and changed or cancelled by its author or whoever may change everyone's (`AppEvents`). The app reaches no event a person added, and sets nobody's reminder but its viewer's."
+msgstr "<b>Događaj koji vodi aplikacija</b> u kalendaru dodaje se u ime njenog gledaoca, sa gledaočevim pravom da dodaje događaje, a menja ga ili otkazuje njegov autor ili onaj ko sme da menja tuđe (`AppEvents`). Aplikacija ne stiže do događaja koji je dodao čovek i ne podešava ničiji podsetnik osim gledaočevog."
+
+#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:484
+#: lib/potok_ide_web/help_guides.ex:394
+#, elixir-autogen, elixir-format
+msgid "Calendar"
+msgstr "Kalendar"
+
+#: lib/potok_ide_web/help_guides.ex:483
+#, elixir-autogen, elixir-format
+msgid "Events one person's apps add, change or cancel with `saveEvent` and `cancelEvent`, in all groups together."
+msgstr "Događaji koje aplikacije jedne osobe dodaju, menjaju ili otkazuju sa `saveEvent` i `cancelEvent`, u svim grupama zajedno."
+
+#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:1063
+#, elixir-autogen, elixir-format
+msgid "In the calendar it reaches only the events it keeps under keys of its own (`saveEvent`), with the rights its viewer has there. It announces none in the chat and sets nobody's reminder but the viewer's."
+msgstr "U kalendaru stiže samo do događaja koje vodi pod svojim ključevima (`saveEvent`), sa pravima koja tu ima njen gledalac. Nijedan ne najavljuje u razgovoru i ne podešava ničiji podsetnik osim gledaočevog."
+
+#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:491
+#, elixir-autogen, elixir-format
+msgid "Its own events"
+msgstr "Svoji događaji"
+
+#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:509
+#, elixir-autogen, elixir-format
+msgid "by its own key"
+msgstr "pod svojim ključem"
+
+#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:497
+#, elixir-autogen, elixir-format
+msgid "does not touch the calendar"
+msgstr "ne dira kalendar"
+
+#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:486
+#, elixir-autogen, elixir-format
+msgid "events, answers, reminders"
+msgstr "događaji, odgovori, podsetnici"
+
+#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:518
+#, elixir-autogen, elixir-format
+msgid "Its rounds also stand in the group's calendar, which Potok keeps: three events for each round, under keys made from the round's id (`saveEvent`), so the app keeps nothing more to find them again. A reminder an hour before is each person's own (`setEventReminders`), given as they order or offer to go."
+msgstr "Njegove ture stoje i u kalendaru grupe, koji vodi Potok: tri događaja za svaku turu, pod ključevima napravljenim od broja ture (`saveEvent`), pa aplikacija ne čuva ništa više da bi ih ponovo našla. Podsetnik sat pre je svakome njegov (`setEventReminders`), dobijen kad naruči ili se javi da ide po robu."

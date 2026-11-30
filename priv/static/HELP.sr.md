@@ -450,6 +450,8 @@ Događaj može biti jednokratan, celodnevni ili da se ponavlja svaki dan, nedelj
 
 Na događaj odgovaraš sa Dolazim, Možda ili Ne dolazim i vidiš ko dolazi. „Dodaj u moj kalendar“ ga prenosi u Google, Apple ili Outlook kalendar. Javni događaj se vidi i van grupe.
 
+Aplikacija grupe može sama da upiše svoje događaje i da ih menja: Naručivanje tako za svaku turu upisuje rok za porudžbine, odlazak kod proizvođača i podelu. Takav događaj ne ide u razgovor, a u njemu piše da ga vodi aplikacija grupe.
+
 ![Moj kalendar](kalendar) ![Događaj: vreme, mesto, ko dolazi i podsetnici](dogadjaj) ![Novi događaj](dogadjaj-forma)
 
 ## Glasanja {:#glasanja}
@@ -573,7 +575,7 @@ Neke vrste grupa dobijaju gotovu aplikaciju:
 - **Forma** ima pitanja raznih vrsta, pravila (ko popunjava, jednom ili više puta, do kog roka, anonimno), rezime odgovora, kviz i prilaganje fajlova. U podešavanjima, „Kad stigne odgovor“, uključuješ proces za svaki odgovor: najavu u razgovoru, podgrupu za odgovor i odluku jedne uloge, sa podsetnikom. Ko ima tu ulogu, odlučuje pravo u pregledu odgovora. Za proces sa više koraka, [nacrtaj ga](#nacrtaj-proces) u Potoku.
 - **Glasanja** pokazuju sva glasanja grupe na jednom mestu.
 - **Mapa** pokazuje podgrupe kao pinove, područja i rute.
-- **Naručivanje** vodi ture zajedničke nabavke: ko šta naručuje i koliko, ambalažu, ko ide po robu i šta košta prevoz, koliko ko duguje i ko je preuzeo i platio.
+- **Naručivanje** vodi ture zajedničke nabavke: ko šta naručuje i koliko, ambalažu, ko ide po robu i šta košta prevoz, koliko ko duguje i ko je preuzeo i platio. Svaku turu upisuje u kalendar grupe (rok, odlazak i podelu, sa mestima na mapi), sa podsetnikom sat pre onima kojih se tiče: ko je naručio, ko ide po robu i, za rok, ko još nije naručio.
 - **Sajt** je sajt grupe, sa menijima, rubrikama, člancima i stranicama: [opisan je ispod](#sajt).
 
 Grupa zadržava verziju aplikacije sa kojom je napravljena. Kad Potok dobije noviju, u Uredi grupu, Opis, piše „Potok ima noviju verziju aplikacije“, a dugme „Osveži na najnoviju“ menja samo njen kod: odgovori, porudžbine i ostali podaci ostaju. Feed tada osveži i FeedCreator u `.feed`. Aplikaciju koju Potok ne prepozna kao svoju ne dira.

@@ -677,6 +677,15 @@ defmodule PotokIdeWeb.GroupLive.Show.CalendarTab do
             />
           </dd>
         </div>
+        <div :if={@event.app_key} id="calendar-event-app" class="flex gap-3 text-base-content/65">
+          <dt class="pt-0.5">
+            <.icon name="hero-squares-2x2" class="size-4" />
+            <span class="sr-only">{gettext("App")}</span>
+          </dt>
+          <dd>
+            {gettext("The group's app keeps this event and changes it when something changes there.")}
+          </dd>
+        </div>
       </dl>
 
       <div

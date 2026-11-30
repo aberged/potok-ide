@@ -53,6 +53,10 @@ defmodule PotokIde.RateLimit do
     # an open dataset (some 35,000 rows) fits in a fraction of it, a runaway
     # loop does not fill the database.
     app_create_children: {2_000, :timer.hours(1)},
+    # Events an app adds, changes or cancels in its group's calendar
+    # (`saveEvent`, `cancelEvent`), per profile: Naručivanje writes three per
+    # round, so a busy hour of rounds fits and a loop does not fill a calendar.
+    app_events: {120, :timer.hours(1)},
     # Views of a big map app (`listPlaces` with a view, `listPlacesAt`), per
     # profile on all its pages, as for the root's map.
     app_map_view: {300, :timer.minutes(1)},
@@ -111,6 +115,7 @@ defmodule PotokIde.RateLimit do
     :profile_lookup,
     :app_create_place,
     :app_create_children,
+    :app_events,
     :tile_upstream,
     :app_file_sweep,
     :hosting_costs_sample
@@ -129,6 +134,7 @@ defmodule PotokIde.RateLimit do
           | :app_heavy_read
           | :app_create_place
           | :app_create_children
+          | :app_events
           | :app_map_view
           | :app_guest_client
           | :root_map_view

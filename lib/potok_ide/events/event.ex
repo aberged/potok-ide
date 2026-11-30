@@ -79,6 +79,9 @@ defmodule PotokIde.Events.Event do
     field :cancelled_at, :utc_datetime
     # Raised when the schedule changes, so calendar apps replace an imported copy.
     field :sequence, :integer, default: 0
+    # The key the group's app keeps the event under (`PotokIde.Events.AppEvents`),
+    # unique in the group; nil for an event a person added. Set once, never cast.
+    field :app_key, :string
 
     # The form edits local dates and times in `time_zone`.
     field :start_date, :date, virtual: true
@@ -188,6 +191,7 @@ defmodule PotokIde.Events.Event do
     |> check_constraint(:ends_at, name: :group_events_ends_after_start)
     |> check_constraint(:latitude, name: :group_events_place_check)
     |> check_constraint(:area, name: :group_events_shape_check)
+    |> unique_constraint(:app_key, name: :group_events_group_app_key_index)
     |> foreign_key_constraint(:place_group_id)
   end
 

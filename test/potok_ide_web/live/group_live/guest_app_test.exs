@@ -148,6 +148,9 @@ defmodule PotokIdeWeb.GroupLive.GuestAppTest do
           {"file_url", %{"id" => 1}},
           {"create_place", %{"lat" => 44.8, "lng" => 20.4}},
           {"open_map", %{"lat" => 44.8, "lng" => 20.4}},
+          {"save_event", %{"key" => "k", "event" => %{"title" => "T"}}},
+          {"cancel_event", %{"key" => "k"}},
+          {"set_event_reminders", %{"key" => "k", "minutes" => [60]}},
           {"update_description", %{"description" => "<p>moje</p>"}}
         ] do
       assert %{ok: false, error: "forbidden"} = call(view, method, params), method

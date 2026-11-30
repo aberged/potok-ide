@@ -444,6 +444,8 @@ An event can be one-off, all-day or repeat every day, week, month or year. You g
 
 You answer an event with Going, Maybe or Not going, and see who is coming. "Add to my calendar" takes it into a Google, Apple or Outlook calendar. A public event is seen outside the group too.
 
+A group's app can put its own events in the calendar and change them: Ordering puts in each round's order deadline, trip to the producer and handout. Such an event does not go into the chat, and it says that the group's app keeps it.
+
 ![My calendar](kalendar) ![An event: time, place, who is coming and reminders](dogadjaj) ![A new event](dogadjaj-forma)
 
 ## Polls {:#glasanja}
@@ -567,7 +569,7 @@ Some kinds of groups get a ready-made app:
 - **Form** has questions of many kinds, rules (who fills it in, once or more often, until when, anonymously), a summary of the answers, a quiz and attached files. In its settings, "When a response comes in", you switch on a process for every response: a post in the chat, a sub-group for the response and a decision by one role, with a reminder. Whoever holds that role decides right in the responses. For a process with more steps, [draw it](#nacrtaj-proces) in Potok.
 - **Polls** shows all of the group's polls in one place.
 - **Map** shows the sub-groups as pins, areas and routes.
-- **Ordering** keeps the rounds of a joint purchase: who orders what and how much, the packaging, who goes for the goods and what the trip costs, how much each one owes, and who picked up and paid.
+- **Ordering** keeps the rounds of a joint purchase: who orders what and how much, the packaging, who goes for the goods and what the trip costs, how much each one owes, and who picked up and paid. It puts each round in the group's calendar (the deadline, the trip and the handout, at their places on the map), with a reminder an hour before for those they concern: whoever ordered, whoever goes for the goods and, for the deadline, whoever has not ordered yet.
 - **Site** is the group's site, with menus, sections, articles and pages: [described below](#sajt).
 
 A group keeps the version of its app it was made with. When Potok has a newer one, Edit group, Description, says "Potok has a newer version of the app", and "Refresh to the newest" replaces only its code: answers, orders and the rest of its data stay. A Feed then refreshes the FeedCreator in `.feed` too. An app Potok does not know for one of its own is left alone.

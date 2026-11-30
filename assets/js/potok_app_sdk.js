@@ -968,6 +968,44 @@ const potok = {
     return call("open_map", {lat, lng, label: typeof label === "string" ? label : null})
   },
 
+  // Puts an event in the group's calendar under a key of the app's own (1 to 64
+  // letters, digits and `._:-`), or changes the one it keeps there, in the
+  // viewer's name: a new one needs the viewer's `create_events`, a change its
+  // author or `manage_events`. `event` is the whole event every time: `title`,
+  // `startsAt` and `endsAt` (ISO moments; without an end it lasts an hour; the
+  // end may equal the start, as a deadline does), `place` (words), `point`
+  // (`{lat, lng}` or null), `description` and `reminders` (the organizer's,
+  // minutes before the start: 0, 5, 15, 30, 60, 120, 1440, 2880 or 10080), and
+  // what it leaves out is cleared. A cancelled one comes back. It is never
+  // announced in the chat, and a change pushes nobody. Resolves to `{ok: true,
+  // id, created}`; `{ok: false, error: "invalid_event", fields}` names what the
+  // event refused.
+  saveEvent: (key, {title, startsAt, endsAt, place, point, description, reminders} = {}) =>
+    call("save_event", {
+      key,
+      event: {
+        title,
+        starts_at: startsAt,
+        ends_at: endsAt ?? null,
+        place: place ?? null,
+        point: point ? {lat: point.lat, lng: point.lng} : null,
+        description: description ?? null,
+        reminders: reminders ?? null,
+      },
+    }),
+
+  // Cancels the event the app keeps under `key`, telling nobody: it leaves the
+  // calendar, and a later `saveEvent` brings it back. Resolves to `{ok: true}`,
+  // also for one already cancelled; `not_found` when there is none.
+  cancelEvent: key => call("cancel_event", {key}),
+
+  // The viewer's own reminders for the event the app keeps under `key`, in
+  // place of the organizer's: minutes before the start, `[]` for none, or
+  // null to take the organizer's again. Each person sets their own, as they
+  // act: an app gives a reminder to those an event concerns.
+  setEventReminders: (key, minutes) =>
+    call("set_event_reminders", {key, minutes: Array.isArray(minutes) ? minutes : null}),
+
   // Adds the viewer's reaction to a group below this one, or takes it back, as a
   // click on a reaction does. Works for any viewer with `can_react` on that
   // group and counts as a write. Resolves to `{ok: true, reactions}`.

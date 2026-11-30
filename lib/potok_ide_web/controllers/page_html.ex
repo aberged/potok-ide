@@ -219,7 +219,7 @@ defmodule PotokIdeWeb.PageHTML do
         title: gettext("Calendar"),
         text:
           gettext(
-            "One-off, all-day and repeating events, the answers Going, Maybe or Not going, and reminders. My calendar gathers the events of all your groups, and you can export them to Google, Apple or Outlook. You give an event its place in words, as a group that stands on the map, or as a point, an area or a route you draw on the map, and one tap shows it on the map of groups."
+            "One-off, all-day and repeating events, the answers Going, Maybe or Not going, and reminders. My calendar gathers the events of all your groups, and you can export them to Google, Apple or Outlook. You give an event its place in words, as a group that stands on the map, or as a point, an area or a route you draw on the map, and one tap shows it on the map of groups. A group's app can put its own events in the calendar, as Ordering puts in each round's deadline, trip and handout, with a reminder for those they concern."
           )
       },
       %{

@@ -87,8 +87,10 @@ defmodule PotokIde.History.Tracked do
            excluded_dates reminder_minutes cancelled_at is_public place_group_id latitude
            longitude area route),
       marked: [],
+      # `app_key` is the handle an app finds its event by (`Events.AppEvents`):
+      # Potok's own, never changed once given.
       left_out: ~w(id group_id creator_id value_id reminded_through next_reminder_at sequence
-           inserted_at updated_at live_until)
+           inserted_at updated_at live_until app_key)
     }
   }
 

@@ -136,7 +136,7 @@ msgstr ""
 
 #: lib/potok_ide_web/live/group_live/show.ex:3163
 #: lib/potok_ide_web/live/group_live/show.ex:7604
-#: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:1251
+#: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:1260
 #: lib/potok_ide_web/live/group_live/show/components.ex:1554
 #: lib/potok_ide_web/live/group_live/show/create_group_tab.ex:125
 #: lib/potok_ide_web/live/group_live/show/create_group_tab.ex:195
@@ -636,7 +636,7 @@ msgstr ""
 
 #: lib/potok_ide_web/components/layouts/root.html.heex:187
 #: lib/potok_ide_web/live/account_live/settings.ex:509
-#: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:1327
+#: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:1336
 #: lib/potok_ide_web/live/group_live/show/create_group_tab.ex:171
 #: lib/potok_ide_web/live/group_live/show/edit_group_tab.ex:1114
 #: lib/potok_ide_web/live/group_live/show/group_deletion_dialog.ex:312
@@ -1045,8 +1045,8 @@ msgstr ""
 msgid "Could not update access request."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:474
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:2320
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:483
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:2427
 #, elixir-autogen, elixir-format
 msgid "Could not update group description."
 msgstr ""
@@ -1257,12 +1257,12 @@ msgstr ""
 msgid "You are already a group member."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:324
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:374
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:395
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:425
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:762
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:1598
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:333
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:383
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:404
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:434
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:771
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:1659
 #, elixir-autogen, elixir-format
 msgid "You must be a group member to access group data values."
 msgstr ""
@@ -1714,10 +1714,11 @@ msgstr ""
 msgid "Show password"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:1610
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:1710
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:2180
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:2413
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:1671
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:1771
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:1790
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:2287
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:2520
 #, elixir-autogen, elixir-format
 msgid "Too many changes in a short time. Try again shortly."
 msgstr ""
@@ -2223,7 +2224,7 @@ msgstr ""
 msgid "Roles of %{username}"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:1335
+#: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:1344
 #: lib/potok_ide_web/live/group_live/show/process_editor.ex:97
 #: lib/potok_ide_web/live/group_live/show/process_entities.ex:188
 #: lib/potok_ide_web/live/group_live/show/roles_tab.ex:225
@@ -2300,17 +2301,18 @@ msgid "Your roles in this group do not allow posting messages."
 msgstr ""
 
 #: lib/potok_ide_web/live/group_live/show.ex:7218
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:453
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:492
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:963
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:1136
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:1231
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:1471
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:1595
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:1686
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:1699
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:2026
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:2312
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:462
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:501
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:1024
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:1197
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:1292
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:1532
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:1656
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:1747
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:1760
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:1804
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:2133
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:2419
 #: lib/potok_ide_web/live/group_live/show/group_deletion_dialog.ex:393
 #: lib/potok_ide_web/live/group_live/show/group_deletion_dialog.ex:524
 #: lib/potok_ide_web/live/group_live/show/request_dialogs.ex:574
@@ -2507,7 +2509,7 @@ msgstr ""
 #: lib/potok_ide_web/controllers/page_html/public_group_page.html.heex:65
 #: lib/potok_ide_web/controllers/page_html/public_group_page.html.heex:66
 #: lib/potok_ide_web/live/group_live/guest_sheet.ex:117
-#: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:930
+#: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:939
 #: lib/potok_ide_web/live/group_live/show/create_menu.ex:692
 #: lib/potok_ide_web/live/group_live/show/group_deletion_dialog.ex:84
 #: lib/potok_ide_web/live/group_live/show/group_deletion_dialog.ex:343
@@ -2613,6 +2615,7 @@ msgstr ""
 msgid "Another description already uses the name of the current default."
 msgstr ""
 
+#: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:683
 #: lib/potok_ide_web/live/group_live/show/choice_menus.ex:44
 #: lib/potok_ide_web/live/group_live/show/components.ex:1238
 #: lib/potok_ide_web/live/group_live/show/edit_group_tab.ex:1397
@@ -2659,7 +2662,7 @@ msgstr ""
 msgid "Descriptions"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:792
+#: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:801
 #: lib/potok_ide_web/live/group_live/show/edit_group_tab.ex:791
 #: lib/potok_ide_web/live/group_live/show/processes_tab.ex:517
 #: lib/potok_ide_web/live/group_live/show/scheduling.ex:651
@@ -2850,31 +2853,31 @@ msgstr ""
 msgid "Add events to the calendar."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:771
+#: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:780
 #, elixir-autogen, elixir-format
 msgid "Add to my calendar"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:953
-#: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:1455
+#: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:962
+#: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:1464
 #: lib/potok_ide_web/live/group_live/show/event_card.ex:67
 #: lib/potok_ide_web/live/group_live/show/history_words.ex:485
 #, elixir-autogen, elixir-format
 msgid "All day"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:1304
+#: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:1313
 #, elixir-autogen, elixir-format
 msgid "Announce in the chat"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:692
+#: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:701
 #, elixir-autogen, elixir-format
 msgid "Are you coming?"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:961
-#: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:969
+#: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:970
+#: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:978
 #: lib/potok_ide_web/live/group_live/show/process_editor.ex:1789
 #, elixir-autogen, elixir-format
 msgid "At"
@@ -2894,32 +2897,32 @@ msgstr ""
 msgid "Calendar"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:821
+#: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:830
 #, elixir-autogen, elixir-format
 msgid "Cancel all occurrences"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:822
+#: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:831
 #, elixir-autogen, elixir-format
 msgid "Cancel event"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:812
+#: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:821
 #, elixir-autogen, elixir-format
 msgid "Cancel every occurrence of this event? Members will be told."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:799
+#: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:808
 #, elixir-autogen, elixir-format
 msgid "Cancel only this occurrence? Members will be told."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:813
+#: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:822
 #, elixir-autogen, elixir-format
 msgid "Cancel this event? Members will be told."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:804
+#: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:813
 #, elixir-autogen, elixir-format
 msgid "Cancel this occurrence"
 msgstr ""
@@ -2929,22 +2932,22 @@ msgstr ""
 msgid "Change and cancel events added by others."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:1474
+#: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:1483
 #, elixir-autogen, elixir-format
 msgid "Daily"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:1473
+#: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:1482
 #, elixir-autogen, elixir-format
 msgid "Does not repeat"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:934
+#: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:943
 #, elixir-autogen, elixir-format
 msgid "Edit event"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:964
+#: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:973
 #: lib/potok_ide_web/live/group_live/show/history_words.ex:487
 #, elixir-autogen, elixir-format
 msgid "Ends"
@@ -2962,43 +2965,43 @@ msgstr ""
 msgid "Event cancelled"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:1440
+#: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:1449
 #, elixir-autogen, elixir-format
 msgid "Events of every group you are a member of."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:1451
+#: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:1460
 #, elixir-autogen, elixir-format
 msgid "Events of this group and of its sub-groups you are in."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:1453
+#: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:1462
 #, elixir-autogen, elixir-format
 msgid "Events of this group."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:1481
+#: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:1490
 #, elixir-autogen, elixir-format
 msgid "Every how many days"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:1483
+#: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:1492
 #, elixir-autogen, elixir-format
 msgid "Every how many months"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:1482
+#: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:1491
 #, elixir-autogen, elixir-format
 msgid "Every how many weeks"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:1484
+#: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:1493
 #, elixir-autogen, elixir-format
 msgid "Every how many years"
 msgstr ""
 
 #: lib/potok_ide_web/live/activity_live/words.ex:199
-#: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:1486
+#: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:1495
 #, elixir-autogen, elixir-format
 msgid "Going"
 msgstr ""
@@ -3009,7 +3012,7 @@ msgid "Include sub-groups"
 msgstr ""
 
 #: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:609
-#: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:1054
+#: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:1063
 #, elixir-autogen, elixir-format
 msgid "Location"
 msgstr ""
@@ -3020,12 +3023,12 @@ msgid "Manage events"
 msgstr ""
 
 #: lib/potok_ide_web/live/activity_live/words.ex:200
-#: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:1487
+#: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:1496
 #, elixir-autogen, elixir-format
 msgid "Maybe"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:1289
+#: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:1298
 #, elixir-autogen, elixir-format
 msgid "Members can choose their own reminders."
 msgstr ""
@@ -3035,7 +3038,7 @@ msgstr ""
 msgid "Month"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:1476
+#: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:1485
 #, elixir-autogen, elixir-format
 msgid "Monthly"
 msgstr ""
@@ -3046,12 +3049,12 @@ msgstr ""
 msgid "My calendar"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:848
+#: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:857
 #, elixir-autogen, elixir-format
 msgid "My reminders"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:934
+#: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:943
 #, elixir-autogen, elixir-format
 msgid "New event"
 msgstr ""
@@ -3072,7 +3075,7 @@ msgid "No events this month."
 msgstr ""
 
 #: lib/potok_ide_web/live/activity_live/words.ex:201
-#: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:1488
+#: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:1497
 #, elixir-autogen, elixir-format
 msgid "Not going"
 msgstr ""
@@ -3082,7 +3085,7 @@ msgstr ""
 msgid "Open calendar tab"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:782
+#: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:791
 #, elixir-autogen, elixir-format
 msgid "Open in %{group}"
 msgstr ""
@@ -3097,24 +3100,24 @@ msgstr ""
 msgid "Previous month"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:1271
+#: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:1280
 #, elixir-autogen, elixir-format
 msgid "Reminders for members"
 msgstr ""
 
 #: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:588
-#: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:985
+#: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:994
 #: lib/potok_ide_web/live/group_live/show/history_words.ex:489
 #, elixir-autogen, elixir-format
 msgid "Repeats"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:875
+#: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:884
 #, elixir-autogen, elixir-format
 msgid "Save reminders"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:1332
+#: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:1341
 #, elixir-autogen, elixir-format
 msgid "Saving…"
 msgstr ""
@@ -3129,13 +3132,13 @@ msgstr ""
 msgid "Shown in your time zone; the event is in %{zone}."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:956
+#: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:965
 #: lib/potok_ide_web/live/group_live/show/history_words.ex:486
 #, elixir-autogen, elixir-format
 msgid "Starts"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:1316
+#: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:1325
 #, elixir-autogen, elixir-format
 msgid "Tell members if the time or place changes"
 msgstr ""
@@ -3172,12 +3175,12 @@ msgstr ""
 msgid "Time zone"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:979
+#: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:988
 #, elixir-autogen, elixir-format
 msgid "Times are in %{zone}, the event's time zone."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:948
+#: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:957
 #: lib/potok_ide_web/live/group_live/show/history_words.ex:435
 #: lib/potok_ide_web/live/group_live/show/processes_tab.ex:1016
 #: lib/potok_ide_web/live/group_live/show/templates_state.ex:72
@@ -3192,17 +3195,17 @@ msgstr ""
 msgid "Today"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:1046
+#: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:1055
 #, elixir-autogen, elixir-format
 msgid "Until (optional)"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:885
+#: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:894
 #, elixir-autogen, elixir-format
 msgid "Use the organizer's"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:1475
+#: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:1484
 #, elixir-autogen, elixir-format
 msgid "Weekly"
 msgstr ""
@@ -3213,7 +3216,7 @@ msgstr ""
 msgid "When"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:1477
+#: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:1486
 #, elixir-autogen, elixir-format
 msgid "Yearly"
 msgstr ""
@@ -3230,12 +3233,12 @@ msgstr ""
 msgid "You cannot change this event."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:852
+#: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:861
 #, elixir-autogen, elixir-format
 msgid "You chose your own reminders for this event."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:853
+#: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:862
 #, elixir-autogen, elixir-format
 msgid "You get the organizer's reminders."
 msgstr ""
@@ -3250,18 +3253,18 @@ msgstr ""
 msgid "Your reminders were saved."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:1490
+#: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:1499
 #, elixir-autogen, elixir-format
 msgid "Going:"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:1491
+#: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:1500
 #, elixir-autogen, elixir-format
 msgid "Maybe:"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:1003
-#: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:1024
+#: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:1012
+#: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:1033
 #, elixir-autogen, elixir-format
 msgid "Repeats on"
 msgstr ""
@@ -3784,12 +3787,12 @@ msgstr[1] ""
 msgid "Not a member"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:1437
+#: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:1446
 #, elixir-autogen, elixir-format
 msgid "Events of your groups and public events."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:1263
+#: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:1272
 #, elixir-autogen, elixir-format
 msgid "Every user sees it in their calendar and can answer it."
 msgstr ""
@@ -3804,13 +3807,13 @@ msgstr ""
 msgid "My groups"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:1445
+#: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:1454
 #, elixir-autogen, elixir-format
 msgid "No events are shown."
 msgstr ""
 
 #: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:555
-#: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:1261
+#: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:1270
 #: lib/potok_ide_web/live/group_live/show/event_card.ex:96
 #, elixir-autogen, elixir-format
 msgid "Public event"
@@ -3821,7 +3824,7 @@ msgstr ""
 msgid "Public events"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:1443
+#: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:1452
 #, elixir-autogen, elixir-format
 msgid "Public events of every group."
 msgstr ""
@@ -3831,7 +3834,7 @@ msgstr ""
 msgid "Publish events"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:855
+#: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:864
 #, elixir-autogen, elixir-format
 msgid "They come for the occurrences you answered Going or Maybe."
 msgstr ""
@@ -3841,7 +3844,7 @@ msgstr ""
 msgid "Turn on a filter above to see events."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:1448
+#: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:1457
 #, elixir-autogen, elixir-format
 msgid "Public events of this group."
 msgstr ""
@@ -3868,7 +3871,7 @@ msgid "Open link"
 msgstr ""
 
 #: lib/potok_ide_web/components/layouts/root.html.heex:172
-#: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:761
+#: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:770
 #: lib/potok_ide_web/live/group_live/show/group_menu.ex:126
 #, elixir-autogen, elixir-format
 msgid "Share"
@@ -4272,7 +4275,7 @@ msgstr ""
 
 #: lib/potok_ide_web/controllers/page_html.ex:221
 #, elixir-autogen, elixir-format
-msgid "One-off, all-day and repeating events, the answers Going, Maybe or Not going, and reminders. My calendar gathers the events of all your groups, and you can export them to Google, Apple or Outlook. You give an event its place in words, as a group that stands on the map, or as a point, an area or a route you draw on the map, and one tap shows it on the map of groups."
+msgid "One-off, all-day and repeating events, the answers Going, Maybe or Not going, and reminders. My calendar gathers the events of all your groups, and you can export them to Google, Apple or Outlook. You give an event its place in words, as a group that stands on the map, or as a point, an area or a route you draw on the map, and one tap shows it on the map of groups. A group's app can put its own events in the calendar, as Ordering puts in each round's deadline, trip and handout, with a reminder for those they concern."
 msgstr ""
 
 #: lib/potok_ide_web/controllers/page_html.ex:286
@@ -4318,7 +4321,7 @@ msgstr ""
 msgid "Its name, picture and a short part of its description also show outside Potok, to anyone with the link."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:1264
+#: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:1273
 #, elixir-autogen, elixir-format
 msgid "Its title, time, place and description also show outside Potok, to anyone with the link."
 msgstr ""
@@ -4558,8 +4561,8 @@ msgstr ""
 msgid "Copy"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:414
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:1656
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:423
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:1717
 #, elixir-autogen, elixir-format
 msgid "Could not save the data value."
 msgstr ""
@@ -4645,13 +4648,13 @@ msgstr ""
 msgid "Apps"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:1133
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:1731
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:2062
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:2103
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:2133
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:2168
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:2308
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:1194
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:1838
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:2169
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:2210
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:2240
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:2275
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:2415
 #, elixir-autogen, elixir-format
 msgid "Could not save the group."
 msgstr ""
@@ -4971,7 +4974,7 @@ msgstr ""
 msgid "You cannot send pictures in this group."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:1628
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:1689
 #, elixir-autogen, elixir-format
 msgid "A file is missing or does not fit."
 msgstr ""
@@ -4991,32 +4994,32 @@ msgstr ""
 msgid "Private files"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:1613
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:1674
 #, elixir-autogen, elixir-format
 msgid "That is too much to save."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:1634
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:1695
 #, elixir-autogen, elixir-format
 msgid "The group for private files is no longer closed."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:1631
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:1692
 #, elixir-autogen, elixir-format
 msgid "The group that keeps the files is gone."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:1607
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:1668
 #, elixir-autogen, elixir-format
 msgid "The scores are out, so the answer can no longer change."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:1601
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:1662
 #, elixir-autogen, elixir-format
 msgid "This no longer takes answers."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:1604
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:1665
 #, elixir-autogen, elixir-format
 msgid "You have already answered."
 msgstr ""
@@ -5053,14 +5056,14 @@ msgstr ""
 msgid "Too many requests in a short time. Try again in %{minutes} min."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:1653
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:1714
 #, elixir-autogen, elixir-format
 msgid "Counting took too long. Try narrowing it down."
 msgstr ""
 
 #: lib/potok_ide_web/live/group_live/guest_app.ex:180
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:2290
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:2426
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:2397
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:2533
 #, elixir-autogen, elixir-format
 msgid "Too many requests in a short time. Try again shortly."
 msgstr ""
@@ -5223,14 +5226,14 @@ msgstr ""
 msgid "Institution and culture"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:1225
+#: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:1234
 #: lib/potok_ide_web/live/group_live/show/edit_group_tab.ex:591
 #: lib/potok_ide_web/live/group_live/show/history_words.ex:455
 #, elixir-autogen, elixir-format
 msgid "Latitude"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:1235
+#: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:1244
 #: lib/potok_ide_web/live/group_live/show/edit_group_tab.ex:601
 #: lib/potok_ide_web/live/group_live/show/history_words.ex:456
 #, elixir-autogen, elixir-format
@@ -5263,7 +5266,7 @@ msgstr ""
 msgid "Music"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:1199
+#: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:1208
 #: lib/potok_ide_web/live/group_live/show/edit_group_tab.ex:614
 #, elixir-autogen, elixir-format
 msgid "My location"
@@ -5311,7 +5314,7 @@ msgstr ""
 msgid "Recommended"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:1209
+#: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:1218
 #: lib/potok_ide_web/live/group_live/show/edit_group_tab.ex:618
 #, elixir-autogen, elixir-format
 msgid "Remove location"
@@ -5357,7 +5360,7 @@ msgstr ""
 msgid "Sport"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:1168
+#: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:1177
 #: lib/potok_ide_web/live/group_live/show/edit_group_tab.ex:535
 #, elixir-autogen, elixir-format
 msgid "The map could not load. Type the coordinates instead."
@@ -5388,7 +5391,7 @@ msgstr ""
 msgid "Waste and recycling"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:1167
+#: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:1176
 #: lib/potok_ide_web/live/group_live/show/edit_group_tab.ex:534
 #, elixir-autogen, elixir-format
 msgid "Your location is not available."
@@ -6018,33 +6021,33 @@ msgctxt "decimal separator"
 msgid "."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:1083
+#: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:1092
 #, elixir-autogen, elixir-format
 msgid "A group you do not see"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:1209
+#: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:1218
 #, elixir-autogen, elixir-format
 msgid "Close the map"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:1361
+#: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:1370
 #: lib/potok_ide_web/live/profile_live/components.ex:835
 #, elixir-autogen, elixir-format
 msgid "Find a group"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:1346
+#: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:1355
 #, elixir-autogen, elixir-format
 msgid "Groups with a place"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:1408
+#: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:1417
 #, elixir-autogen, elixir-format
 msgid "No group by that name."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:1407
+#: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:1416
 #, elixir-autogen, elixir-format
 msgid "No group you see has a place yet."
 msgstr ""
@@ -6054,17 +6057,17 @@ msgstr ""
 msgid "Open the event"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:1117
+#: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:1126
 #, elixir-autogen, elixir-format
 msgid "Pick a location"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:1128
+#: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:1137
 #, elixir-autogen, elixir-format
 msgid "Pick on the map"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:1091
+#: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:1100
 #, elixir-autogen, elixir-format
 msgid "Remove the group"
 msgstr ""
@@ -6075,12 +6078,12 @@ msgstr ""
 msgid "Show on the map"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:1186
+#: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:1195
 #, elixir-autogen, elixir-format
 msgid "Tap the map to put the event's place, or drag the pin."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:1101
+#: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:1110
 #, elixir-autogen, elixir-format
 msgid "Those who do not see this group see only the text of the place."
 msgstr ""
@@ -6379,17 +6382,17 @@ msgid_plural "reached %{count} followers"
 msgstr[0] ""
 msgstr[1] ""
 
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:2128
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:2235
 #, elixir-autogen, elixir-format
 msgid "From 1 to %{count} groups at a time."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:1227
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:1288
 #, elixir-autogen, elixir-format
 msgid "Some of these groups were saved in between. Send them again."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:2295
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:2402
 #, elixir-autogen, elixir-format
 msgid "The map took too long. Zoom in and try again."
 msgstr ""
@@ -9519,17 +9522,17 @@ msgstr ""
 msgid "holds too many items"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:700
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:709
 #, elixir-autogen, elixir-format
 msgid "Only the group's members are asked by its processes."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:727
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:736
 #, elixir-autogen, elixir-format
 msgid "Only the group's members start its processes."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:2360
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:2467
 #, elixir-autogen, elixir-format
 msgid "Open the group's page to do that."
 msgstr ""
@@ -10737,12 +10740,12 @@ msgstr ""
 msgid "with **bold**, *italics* and links"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:1421
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:1482
 #, elixir-autogen, elixir-format
 msgid "The fields must be an object."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:1404
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:1465
 #, elixir-autogen, elixir-format
 msgid "This group has no such template."
 msgstr ""
@@ -15046,7 +15049,7 @@ msgstr ""
 msgid "Share this page's link"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:2009
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:2116
 #, elixir-autogen, elixir-format
 msgid "Someone else saved this in the meantime."
 msgstr ""
@@ -15076,7 +15079,7 @@ msgstr ""
 msgid "%{actor} publishes the group at the time they set for it."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:1919
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:2026
 #, elixir-autogen, elixir-format
 msgid "Pick a time ahead, within a year."
 msgstr ""
@@ -15299,4 +15302,20 @@ msgstr ""
 #: lib/potok_ide_web/live/group_live/show/kind_menu.ex:63
 #, elixir-autogen, elixir-format
 msgid "This group belongs to an app (it keeps its files, a feed's posts or a site's sections), so its kind stays."
+msgstr ""
+
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:1807
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:1811
+#, elixir-autogen, elixir-format
+msgid "Could not save the event."
+msgstr ""
+
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:1779
+#, elixir-autogen, elixir-format
+msgid "Only the group's members use its calendar."
+msgstr ""
+
+#: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:686
+#, elixir-autogen, elixir-format
+msgid "The group's app keeps this event and changes it when something changes there."
 msgstr ""

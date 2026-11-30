@@ -217,6 +217,7 @@ defmodule PotokIdeWeb.HelpGuides do
   def facts do
     {heavy_reads, _window} = RateLimit.limit(:app_heavy_read)
     {process_writes, _window} = RateLimit.limit(:process_step)
+    {event_writes, _window} = RateLimit.limit(:app_events)
 
     %{
       max_run: Engine.max_run(),
@@ -232,6 +233,7 @@ defmodule PotokIdeWeb.HelpGuides do
       outsider_values: AppData.outsider_values_per_minute(),
       children: AppApi.max_children_per_call(),
       heavy_reads: heavy_reads,
+      event_writes: event_writes,
       storage_kb: @storage_kb,
       personal_keys: AppProfileStore.max_keys(),
       personal_kb: div(AppProfileStore.max_value_bytes(), 1024),
@@ -309,6 +311,11 @@ defmodule PotokIdeWeb.HelpGuides do
       {"createPlace", "create_place"},
       {"openMap", "open_map"}
     ],
+    calendar: [
+      {"saveEvent", "save_event"},
+      {"cancelEvent", "cancel_event"},
+      {"setEventReminders", "set_event_reminders"}
+    ],
     processes: [
       {"listProcesses", "list_processes"},
       {"completeTask", "complete_task"},
@@ -356,7 +363,7 @@ defmodule PotokIdeWeb.HelpGuides do
 
   @example_uses ~w(
     insertValue listValues updateValue deleteValue onValues getConfig saveConfig
-    listRoles getGroup setNotifications openMap
+    listRoles getGroup setNotifications openMap saveEvent cancelEvent setEventReminders
   )
 
   @doc """
@@ -384,6 +391,7 @@ defmodule PotokIdeWeb.HelpGuides do
   defp family_title(:settings), do: dgettext("help_guides", "Settings and people")
   defp family_title(:groups), do: dgettext("help_guides", "Groups below")
   defp family_title(:map), do: dgettext("help_guides", "Map")
+  defp family_title(:calendar), do: dgettext("help_guides", "Calendar")
   defp family_title(:processes), do: dgettext("help_guides", "Processes")
   defp family_title(:polls), do: dgettext("help_guides", "Polls")
   defp family_title(:sharing), do: dgettext("help_guides", "Reactions, sharing, link")
@@ -466,6 +474,15 @@ defmodule PotokIdeWeb.HelpGuides do
           dgettext(
             "help_guides",
             "`summarizeValues` and `aggregateValues` read all of an app's values, so they are limited per viewer, together with `listWaiting`, `placeShapes` and `listPlaces`."
+          )
+      },
+      %{
+        id: "events",
+        mark: "#{facts.event_writes} / h",
+        text:
+          dgettext(
+            "help_guides",
+            "Events one person's apps add, change or cancel with `saveEvent` and `cancelEvent`, in all groups together."
           )
       },
       %{
