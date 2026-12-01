@@ -108,6 +108,7 @@ defmodule PotokIdeWeb.GroupLive.Show.AppApi do
 
   alias PotokIdeWeb.GroupLive.Show.{
     AppHost,
+    AppLive,
     Components,
     GroupSheet,
     PollForm,
@@ -144,6 +145,7 @@ defmodule PotokIdeWeb.GroupLive.Show.AppApi do
     list_waiting open_process_form list_startable open_process_start
     list_personal get_personal set_personal delete_personal
     save_event cancel_event set_event_reminders
+    join_live leave_live broadcast
   )
 
   # What a guest may call of those: reads, with a guest's sight (`Social`
@@ -499,6 +501,49 @@ defmodule PotokIdeWeb.GroupLive.Show.AppApi do
   defp run(method, _params, %{assigns: %{current_profile: nil}} = socket)
        when method in @refused_to_guests do
     {error("forbidden", gettext("Your roles in this group do not allow that.")), socket}
+  end
+
+  # The app's live room (`AppLive`): who else has it open, and messages that
+  # are never stored. Only on the group's page, where the room has a frame.
+  defp run(method, _params, socket)
+       when method in ~w(join_live leave_live broadcast) and
+              socket.assigns.app_host == "sheet" do
+    {error("unavailable", nil), socket}
+  end
+
+  defp run("join_live", _params, socket) do
+    case require_member(socket, gettext("Only the group's members join its apps' live rooms.")) do
+      :ok ->
+        socket = AppLive.join(socket)
+        {%{ok: true, profiles: AppLive.profiles(socket)}, socket}
+
+      {:error, reply} ->
+        {reply, socket}
+    end
+  end
+
+  defp run("leave_live", _params, socket) do
+    {%{ok: true}, AppLive.leave(socket)}
+  end
+
+  defp run("broadcast", params, socket) do
+    with :ok <-
+           require_member(socket, gettext("Only the group's members join its apps' live rooms.")),
+         {:ok, socket} <- AppLive.broadcast(socket, Map.get(params, "data")) do
+      {%{ok: true}, socket}
+    else
+      {:error, :rate_limited} ->
+        {error(
+           "rate_limited",
+           gettext("Too many messages in a short time. Try again shortly.")
+         ), socket}
+
+      {:error, :invalid_value} ->
+        {error("invalid_value", gettext("A message is a JSON object of at most 4 KB.")), socket}
+
+      {:error, reply} ->
+        {reply, socket}
+    end
   end
 
   # The app's personal memory, for the viewer alone (`AppProfileStore`).

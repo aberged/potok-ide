@@ -30,6 +30,9 @@ const sheetListeners = new Set()
 const linkListeners = new Set()
 // listener -> the collection it follows (null: all of them).
 const collectionListeners = new Map()
+// The app's live room: messages from the others, and who is in it.
+const broadcastListeners = new Set()
+const presenceListeners = new Set()
 // call id -> progress callback of a file on its way.
 const uploadProgress = new Map()
 
@@ -289,6 +292,8 @@ const SITE_EVENT_READERS = {
   children_changed: ["list_children", "list_subgroups", "list_places"],
   waiting_changed: ["list_waiting"],
   group_sheet_closed: ["show_group"],
+  broadcast: ["join_live"],
+  presence: ["join_live"],
 }
 
 const postToSites = (message, readers = null) => {
@@ -600,6 +605,16 @@ window.addEventListener("message", event => {
     return
   }
 
+  if (message.event === "broadcast") {
+    tellLive(broadcastListeners, message.message)
+    return
+  }
+
+  if (message.event === "presence") {
+    tellLive(presenceListeners, message.profiles || [])
+    return
+  }
+
   if (message.event === "app_value") {
     const change = message.change || {}
 
@@ -658,6 +673,16 @@ window.addEventListener("message", event => {
 })
 
 const toData = data => (typeof data === "string" ? data : JSON.stringify(data ?? {}))
+
+const tellLive = (listeners, payload) => {
+  listeners.forEach(listener => {
+    try {
+      listener(payload)
+    } catch (error) {
+      console.error(error)
+    }
+  })
+}
 
 const listParams = (options = {}) => ({
   limit: options.limit ?? null,
@@ -1178,6 +1203,40 @@ const potok = {
 
     newValueListeners.set(listener, options.scope === "group")
     return () => newValueListeners.delete(listener)
+  },
+
+  // The app's live room: the members who have this app of this group open
+  // and joined. Resolves to `{ok, profiles}`, everyone in the room now, the
+  // viewer too; from then on `onPresence` hears every change and
+  // `onBroadcast` what the others send. Members only, on the group's page.
+  joinLive: () =>
+    call("join_live").then(reply => {
+      if (reply?.ok) tellLive(presenceListeners, reply.profiles || [])
+      return reply
+    }),
+
+  leaveLive: () => call("leave_live"),
+
+  // Sends a JSON object (at most 4 KB) to everyone else in the room, at once
+  // and never stored. A page may send a few a second (`rate_limited` past that).
+  broadcast: data => call("broadcast", {data: toData(data)}),
+
+  // Calls `listener` with `{data, profile_id, username}` for every message
+  // another page sent to the room; `profile_id` is the sender's, set by Potok.
+  onBroadcast(listener) {
+    if (typeof listener !== "function") return () => {}
+
+    broadcastListeners.add(listener)
+    return () => broadcastListeners.delete(listener)
+  },
+
+  // Calls `listener` with everyone in the room (`[{profile_id, username,
+  // profile_picture_url}]`, one per profile) whenever someone comes or goes.
+  onPresence(listener) {
+    if (typeof listener !== "function") return () => {}
+
+    presenceListeners.add(listener)
+    return () => presenceListeners.delete(listener)
   },
 
   // What a map needs before its first pin: `tiles` (`url` with {z}, {x} and

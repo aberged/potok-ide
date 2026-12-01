@@ -1,6 +1,7 @@
 defmodule PotokIde.Presence do
   @moduledoc """
-  Tracks which profiles have a group page open.
+  Tracks which profiles have a group page open, and who is in an app's live
+  room (`GroupLive.Show.AppLive`).
 
   Viewers do not subscribe to a group's whole presence topic: in a busy group
   every join would reach every viewer, and each of them would re-read the
@@ -22,6 +23,15 @@ defmodule PotokIde.Presence do
   def init(_opts), do: {:ok, %{}}
 
   def handle_metas(topic, %{joins: joins, leaves: leaves}, presences, state) do
+    # A live room is small and its viewers follow it whole, on its
+    # `presence_diff`: it keeps no rows in `Online` and tells no key topic.
+    unless String.contains?(topic, ":app_live:"),
+      do: put_online(topic, joins, leaves, presences)
+
+    {:ok, state}
+  end
+
+  defp put_online(topic, joins, leaves, presences) do
     for key <- Enum.uniq(Map.keys(joins) ++ Map.keys(leaves)) do
       online? = Map.has_key?(presences, key)
 
@@ -33,8 +43,6 @@ defmodule PotokIde.Presence do
         {:presence_changed, topic, key, online?}
       )
     end
-
-    {:ok, state}
   end
 
   @doc "Whether `key` has at least one presence in `topic`."

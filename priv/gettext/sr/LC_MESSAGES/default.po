@@ -15368,3 +15368,19 @@ msgstr "Kalendar grupe koriste samo njeni članovi."
 #, elixir-autogen, elixir-format
 msgid "The group's app keeps this event and changes it when something changes there."
 msgstr "Ovaj događaj vodi aplikacija grupe i menja ga kad se u njoj nešto promeni."
+
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:504
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:520
+#, elixir-autogen, elixir-format
+msgid "Only the group's members join its apps' live rooms."
+msgstr "Samo članovi grupe ulaze u uživo sobe njenih aplikacija."
+
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:527
+#, elixir-autogen, elixir-format
+msgid "Too many messages in a short time. Try again shortly."
+msgstr "Previše poruka za kratko vreme. Pokušaj ponovo uskoro."
+
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:531
+#, elixir-autogen, elixir-format
+msgid "A message is a JSON object of at most 4 KB."
+msgstr "Poruka je JSON objekat od najviše 4 KB."

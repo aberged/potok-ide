@@ -2664,3 +2664,23 @@ msgstr ""
 #, elixir-autogen, elixir-format
 msgid "Its rounds also stand in the group's calendar, which Potok keeps: three events for each round, under keys made from the round's id (`saveEvent`), so the app keeps nothing more to find them again. A reminder an hour before is each person's own (`setEventReminders`), given as they order or offer to go."
 msgstr ""
+
+#: lib/potok_ide_web/help_guides.ex:400
+#, elixir-autogen, elixir-format
+msgid "Live room"
+msgstr ""
+
+#: lib/potok_ide_web/help_guides.ex:427
+#, elixir-autogen, elixir-format
+msgid "Messages in a row to an app's live room per open page, then the tokens fill up again in %{seconds} s, and the most one message holds. Nothing of them is stored."
+msgstr ""
+
+#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:754
+#, elixir-autogen, elixir-format
+msgid "`joinLive` puts the page in the app's live room: the members who have the same app of the group open. `broadcast` sends a message to the others in the room at once, through PubSub and without the database, so nothing of it stays, and `onBroadcast` hears it with its sender, whom the server names. `onPresence` says who is in the room, by Presence, which works across all the servers. The room is only for members, and only on the group's page: a page leaves it when its tab, its app or its viewer's membership changes."
+msgstr ""
+
+#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:513
+#, elixir-autogen, elixir-format
+msgid "Besides what is stored, the members who have the same app open can send each other messages in its live room. They reach the others at once, through Potok, and nothing of them is stored. For them Potok checks only that the sender is a member, not the rules of a collection, and a process never sees them."
+msgstr ""

@@ -43,7 +43,7 @@ defmodule PotokIdeWeb.HelpGuides do
     Profile
   }
 
-  alias PotokIdeWeb.GroupLive.Show.{AppApi, ProcessEditor, RolesTab}
+  alias PotokIdeWeb.GroupLive.Show.{AppApi, AppLive, ProcessEditor, RolesTab}
 
   @slugs ~w(procesi-i-aplikacije arhitektura-aplikacije prava-pristupa)
 
@@ -102,6 +102,7 @@ defmodule PotokIdeWeb.HelpGuides do
         lib/potok_ide_web/live/group_live/show/components.ex
         lib/potok_ide_web/live/group_live/show/app_api.ex
         lib/potok_ide_web/live/group_live/show/app_values.ex
+        lib/potok_ide_web/live/group_live/show/app_live.ex
         lib/potok_ide/social/app_data.ex
         lib/potok_ide/social/value_rules.ex
         lib/potok_ide/history.ex
@@ -112,6 +113,7 @@ defmodule PotokIdeWeb.HelpGuides do
         lib/potok_ide_web/live/group_live/show/components.ex
         lib/potok_ide_web/live/group_live/show/app_api.ex
         lib/potok_ide_web/live/group_live/show/app_values.ex
+        lib/potok_ide_web/live/group_live/show/app_live.ex
         lib/potok_ide/social/app_data.ex
         lib/potok_ide/social/value_rules.ex
         lib/potok_ide/history.ex
@@ -227,6 +229,9 @@ defmodule PotokIdeWeb.HelpGuides do
       process_writes: process_writes,
       write_burst: AppApi.write_burst(),
       write_window_s: div(AppApi.write_window_ms(), 1000),
+      live_burst: AppLive.live_burst(),
+      live_window_s: div(AppLive.live_window_ms(), 1000),
+      live_kb: div(AppLive.max_bytes(), 1024),
       value_kb: div(AppData.max_value_bytes(), 1024),
       config_kb: div(AppData.max_config_bytes(), 1024),
       versions: History.versions(),
@@ -327,6 +332,13 @@ defmodule PotokIdeWeb.HelpGuides do
       {"openProcessStart", "open_process_start"},
       {"onWaiting", nil}
     ],
+    live: [
+      {"joinLive", "join_live"},
+      {"leaveLive", "leave_live"},
+      {"broadcast", "broadcast"},
+      {"onBroadcast", nil},
+      {"onPresence", nil}
+    ],
     polls: [
       {"listPolls", "list_polls"},
       {"getPoll", "get_poll"},
@@ -393,6 +405,7 @@ defmodule PotokIdeWeb.HelpGuides do
   defp family_title(:map), do: dgettext("help_guides", "Map")
   defp family_title(:calendar), do: dgettext("help_guides", "Calendar")
   defp family_title(:processes), do: dgettext("help_guides", "Processes")
+  defp family_title(:live), do: dgettext("help_guides", "Live room")
   defp family_title(:polls), do: dgettext("help_guides", "Polls")
   defp family_title(:sharing), do: dgettext("help_guides", "Reactions, sharing, link")
   defp family_title(:personal), do: dgettext("help_guides", "Personal memory")
@@ -411,6 +424,16 @@ defmodule PotokIdeWeb.HelpGuides do
             "help_guides",
             "Writes in a row per open page, and then the tokens fill up again in %{seconds} s.",
             seconds: facts.write_window_s
+          )
+      },
+      %{
+        id: "live",
+        mark: "#{facts.live_burst} / #{facts.live_window_s} s · #{facts.live_kb} KB",
+        text:
+          dgettext(
+            "help_guides",
+            "Messages in a row to an app's live room per open page, then the tokens fill up again in %{seconds} s, and the most one message holds. Nothing of them is stored.",
+            seconds: facts.live_window_s
           )
       },
       %{

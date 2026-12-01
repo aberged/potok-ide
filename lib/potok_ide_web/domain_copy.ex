@@ -1731,6 +1731,15 @@ defmodule PotokIdeWeb.DomainCopy do
             )
         },
         %{
+          icon: "hero-signal",
+          title: dgettext("domain_map", "Knows who is there"),
+          text:
+            dgettext(
+              "domain_map",
+              "Members who have the same app open can send each other short messages that reach the others at once and are never saved, and the app sees which of them are there right now. That is how a game shows a move while it is being played."
+            )
+        },
+        %{
           icon: "hero-squares-2x2",
           title: dgettext("domain_map", "Sees the other apps"),
           text:

@@ -985,6 +985,9 @@ const APP_FRAME_METHODS = new Set([
   "save_event",
   "cancel_event",
   "set_event_reminders",
+  "join_live",
+  "leave_live",
+  "broadcast",
 ])
 
 // The app's personal memory (`PotokIde.Social.AppProfileStore`). A guest has
@@ -1246,6 +1249,16 @@ const GroupAppFrame = {
     // What waits for the viewer in the group's processes changed.
     this.handleEvent("app_waiting_changed", own(() => {
       this.post({potok: 1, event: "waiting_changed"})
+    }))
+
+    // The app's live room (`AppLive`): a message from another page, never
+    // stored, and who is in the room now.
+    this.handleEvent("app_broadcast", own(({message}) => {
+      this.post({potok: 1, event: "broadcast", message})
+    }))
+
+    this.handleEvent("app_presence", own(({profiles}) => {
+      this.post({potok: 1, event: "presence", profiles})
     }))
   },
 

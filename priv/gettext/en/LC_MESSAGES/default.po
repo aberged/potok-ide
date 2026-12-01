@@ -15319,3 +15319,19 @@ msgstr ""
 #, elixir-autogen, elixir-format
 msgid "The group's app keeps this event and changes it when something changes there."
 msgstr ""
+
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:504
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:520
+#, elixir-autogen, elixir-format
+msgid "Only the group's members join its apps' live rooms."
+msgstr ""
+
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:527
+#, elixir-autogen, elixir-format
+msgid "Too many messages in a short time. Try again shortly."
+msgstr ""
+
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:531
+#, elixir-autogen, elixir-format
+msgid "A message is a JSON object of at most 4 KB."
+msgstr ""

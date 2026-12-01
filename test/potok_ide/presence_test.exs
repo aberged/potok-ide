@@ -28,6 +28,19 @@ defmodule PotokIde.PresenceTest do
     refute Presence.online?(topic, 7)
   end
 
+  test "keeps no rows for an app's live room, whose viewers follow its whole topic" do
+    topic = "groups:#{System.unique_integer([:positive])}:app_live:"
+    :ok = Phoenix.PubSub.subscribe(PotokIde.PubSub, topic)
+    :ok = Phoenix.PubSub.subscribe(PotokIde.PubSub, Presence.key_topic(topic, "7"))
+
+    {:ok, _ref} = Presence.track(self(), topic, "7", %{username: "ana"})
+
+    assert_receive %Phoenix.Socket.Broadcast{event: "presence_diff", topic: ^topic}, 1_000
+    assert Map.has_key?(Presence.list(topic), "7")
+    refute_receive {:presence_changed, ^topic, "7", _online?}, 200
+    refute Presence.online?(topic, 7)
+  end
+
   test "does not tell the watchers of other keys" do
     topic = "presence-test:#{System.unique_integer([:positive])}"
     :ok = Phoenix.PubSub.subscribe(PotokIde.PubSub, Presence.key_topic(topic, "8"))

@@ -755,6 +755,14 @@
         )
       } />
     </p>
+    <p id="hg-live-room">
+      <.hg_text text={
+        dgettext(
+          "help_guides",
+          "`joinLive` puts the page in the app's live room: the members who have the same app of the group open. `broadcast` sends a message to the others in the room at once, through PubSub and without the database, so nothing of it stays, and `onBroadcast` hears it with its sender, whom the server names. `onPresence` says who is in the room, by Presence, which works across all the servers. The room is only for members, and only on the group's page: a page leaves it when its tab, its app or its viewer's membership changes."
+        )
+      } />
+    </p>
   </section>
 
   <section id="hg-limits" class="hg-section">

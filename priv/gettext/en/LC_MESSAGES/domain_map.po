@@ -3962,3 +3962,13 @@ msgstr ""
 #, elixir-autogen, elixir-format
 msgid "In the calendar it reaches only the events it keeps under its own keys, with the viewer's rights there, and of the reminders it sets only the viewer's own."
 msgstr ""
+
+#: lib/potok_ide_web/domain_copy.ex:1730
+#, elixir-autogen, elixir-format
+msgid "Knows who is there"
+msgstr ""
+
+#: lib/potok_ide_web/domain_copy.ex:1734
+#, elixir-autogen, elixir-format
+msgid "Members who have the same app open can send each other short messages that reach the others at once and are never saved, and the app sees which of them are there right now. That is how a game shows a move while it is being played."
+msgstr ""

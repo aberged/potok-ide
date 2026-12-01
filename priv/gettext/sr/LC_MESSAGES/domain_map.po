@@ -3967,3 +3967,13 @@ msgstr "Vodi događaje u kalendaru"
 #, elixir-autogen, elixir-format
 msgid "In the calendar it reaches only the events it keeps under its own keys, with the viewer's rights there, and of the reminders it sets only the viewer's own."
 msgstr "U kalendaru stiže samo do događaja koje vodi pod svojim ključevima, sa gledaočevim pravima u njemu, a od podsetnika podešava samo gledaočev."
+
+#: lib/potok_ide_web/domain_copy.ex:1730
+#, elixir-autogen, elixir-format
+msgid "Knows who is there"
+msgstr "Zna ko je tu"
+
+#: lib/potok_ide_web/domain_copy.ex:1734
+#, elixir-autogen, elixir-format
+msgid "Members who have the same app open can send each other short messages that reach the others at once and are never saved, and the app sees which of them are there right now. That is how a game shows a move while it is being played."
+msgstr "Članovi koji imaju istu aplikaciju otvorenu mogu da šalju jedni drugima kratke poruke koje stižu ostalima odmah i nikad se ne čuvaju, a aplikacija vidi ko je od njih upravo tu. Tako igra prikazuje potez dok se igra."

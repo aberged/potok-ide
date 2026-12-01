@@ -20,6 +20,8 @@ config :potok_ide, read_marker_delay_ms: 0
 # every third of a second, so a test that runs into the limit meets it at
 # the same write however slow the machine is.
 config :potok_ide, app_write_window_ms: :timer.hours(1)
+# The tokens of an app's live room fill up as slowly, so a test meets the limit.
+config :potok_ide, app_live_window_ms: :timer.hours(1)
 
 # A guest's app asks on every call whether guests still read the description.
 config :potok_ide, guest_recheck_ms: 0

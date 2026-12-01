@@ -98,6 +98,7 @@ defmodule PotokIdeWeb.GroupLive.Show do
   alias PotokIdeWeb.GroupLive.Show.{
     AppApi,
     AppHost,
+    AppLive,
     AppValues,
     Components,
     CreateMenu,
@@ -1256,6 +1257,12 @@ defmodule PotokIdeWeb.GroupLive.Show do
 
   @impl true
   def handle_params(params, uri, socket) do
+    # A new tab or app puts the page in or out of an app's live room.
+    {:noreply, socket} = handle_route(params, uri, socket)
+    {:noreply, AppLive.sync(socket)}
+  end
+
+  defp handle_route(params, uri, socket) do
     asked = params["as"]
 
     case socket.assigns.access_preview do
@@ -3687,6 +3694,13 @@ defmodule PotokIdeWeb.GroupLive.Show do
 
   def handle_info({:data_value_created, _group_id, _value}, socket), do: {:noreply, socket}
 
+  # An app's live room (`AppLive`): a message from another page, and who is in it.
+  def handle_info({:app_live, topic, message}, socket),
+    do: {:noreply, AppLive.deliver(socket, topic, message)}
+
+  def handle_info(%Phoenix.Socket.Broadcast{event: "presence_diff", topic: topic}, socket),
+    do: {:noreply, AppLive.presence_changed(socket, topic)}
+
   def handle_info({:app_value, group_id, event, payload}, socket)
       when socket.assigns.group.id == group_id do
     socket = AppValues.announce(socket, event, payload)
@@ -5896,6 +5910,7 @@ defmodule PotokIdeWeb.GroupLive.Show do
       :active_alt_description,
       resolve_alt_description(visible, group, socket.assigns.description_param)
     )
+    |> AppLive.sync()
   end
 
   defp resolve_alt_description(_visible, _group, "default"), do: nil
@@ -7110,6 +7125,7 @@ defmodule PotokIdeWeb.GroupLive.Show do
         |> assign(:access, shown)
         |> assign(:is_member, shown.member?)
         |> assign(:direct_blocked_id, nil)
+        |> AppLive.sync()
 
       :ended ->
         socket
@@ -7128,6 +7144,8 @@ defmodule PotokIdeWeb.GroupLive.Show do
     |> assign(:access, access)
     |> assign(:is_member, access.member?)
     |> assign(:direct_blocked_id, direct_blocked_id(socket, access, group))
+    # A member who leaves (or is removed) leaves the app's live room too.
+    |> AppLive.sync()
   end
 
   # In a direct conversation closed by a block, the other member when the
