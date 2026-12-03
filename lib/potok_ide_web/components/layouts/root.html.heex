@@ -87,6 +87,30 @@
           requestAnimationFrame(() => requestAnimationFrame(() => next?.focus({ preventScroll: true })));
         });
 
+        // The top bar and a group's header, folded away from a group's page to
+        // give its content the whole screen; remembered like the column above.
+        const showGroupBars = (state) => {
+          if (state === "hidden") {
+            document.documentElement.setAttribute("data-group-bars", "hidden");
+          } else {
+            document.documentElement.removeAttribute("data-group-bars");
+          }
+        };
+        try {
+          showGroupBars(localStorage.getItem("potok:group-bars"));
+        } catch (_error) {}
+        window.addEventListener("storage", (e) => e.key === "potok:group-bars" && showGroupBars(e.newValue));
+        window.addEventListener("phx:toggle-group-bars", () => {
+          const state = document.documentElement.dataset.groupBars === "hidden" ? "shown" : "hidden";
+          const next = document.getElementById(state === "hidden" ? "group-bars-show" : "group-bars-hide");
+
+          try {
+            localStorage.setItem("potok:group-bars", state);
+          } catch (_error) {}
+          showGroupBars(state);
+          requestAnimationFrame(() => requestAnimationFrame(() => next?.focus({ preventScroll: true })));
+        });
+
         // The button pressed disappears with the change, so the focus moves to
         // the one that undoes it, a frame later: the buttons fade in.
         window.addEventListener("phx:toggle-sidebar", () => {

@@ -203,6 +203,10 @@ The button with lines, on the left of the group's header, opens your groups as a
 
 ![Your groups on a phone: pinned groups, the tree of folders and the search](tvoje-grupe)
 
+The tab with an arrow pointing up, in the middle below the group's header, hides the top bar and the header, so the group's content gets the whole screen: the chat, the files or the group's app. While they are hidden, the same tab stands at the top of the screen with an arrow pointing down and brings them back. The device remembers it, in every group, until you bring them back, and other pages always have the top bar.
+
+![A group without the top bars: the tab at the top brings them back](bez-traka)
+
 On the Sub-groups tab, the left arrow at the top left goes one level up: it opens the sub-groups of the group this one sits in, in the same view, as a list or as folders.
 
 A group's description can be a text, a page from a template or an app. Under it are the reactions to the group and the group's place on the map.

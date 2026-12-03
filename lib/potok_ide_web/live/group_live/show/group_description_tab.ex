@@ -89,10 +89,15 @@ defmodule PotokIdeWeb.GroupLive.Show.GroupDescriptionTab do
 
     ~H"""
     <div class="flex min-h-0 flex-1 flex-col px-2">
+      <%!-- On a group's page a phone's chips reach the middle, so they start
+           below the tab that hangs from the header (`#group-bars-hide`). --%>
       <div
         :if={@location && (@location.within != [] or @location.map_path)}
         id={"#{@prefix}-location"}
-        class="flex shrink-0 flex-wrap items-center gap-1.5 px-1 pb-2 pt-1"
+        class={[
+          "flex shrink-0 flex-wrap items-center gap-1.5 px-1 pb-2 pt-1",
+          @prefix == "group" && "max-sm:pt-7"
+        ]}
       >
         <span
           :if={@location.route_length}

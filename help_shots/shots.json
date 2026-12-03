@@ -487,6 +487,17 @@
     "steps": [{ "pause": 2500 }]
   },
   {
+    "name": "bez-traka",
+    "as": "ana",
+    "url": "/groups/{groups.news}",
+    "steps": [
+      { "pause": 2500 },
+      { "click": "#group-bars-hide" },
+      { "wait": "#group-bars-show" },
+      { "pause": 500 }
+    ]
+  },
+  {
     "name": "forma",
     "as": "ana",
     "url": "/groups/{groups.coop_orders}",

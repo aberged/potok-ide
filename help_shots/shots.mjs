@@ -114,10 +114,13 @@ async function context(name, worker) {
 
   const context = await browser.newContext({ ...phone, serviceWorkers: worker ? "allow" : "block" })
 
-  // The app reads the theme from storage, and stays light without it.
+  // The app reads the theme from storage, and stays light without it. The bars
+  // a picture folds away (`bez-traka`) come back on the next page, since a
+  // person's profile goes on to their next picture.
   await context.addInitScript(() => {
     try {
       localStorage.setItem("phx:theme", "light")
+      localStorage.removeItem("potok:group-bars")
     } catch {}
   })
 

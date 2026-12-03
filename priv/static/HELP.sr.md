@@ -209,6 +209,10 @@ Dugme sa linijama, levo u zaglavlju grupe, otvara tvoje grupe kao stablo foldera
 
 ![Tvoje grupe na telefonu: prikačene grupe, stablo foldera i pretraga](tvoje-grupe)
 
+Jezičak sa strelicom nagore, na sredini ispod zaglavlja grupe, sklanja gornju traku i zaglavlje, pa sadržaj grupe dobija ceo ekran: razgovor, fajlovi ili aplikacija grupe. Dok su sklonjene, isti jezičak stoji na vrhu ekrana sa strelicom nadole i vraća ih. Uređaj to pamti, u svim grupama, dok ih ne vratiš, a ostale strane uvek imaju gornju traku.
+
+![Grupa bez gornjih traka: jezičak na vrhu ih vraća](bez-traka)
+
 Na kartici Podgrupe, strelica ulevo, gore levo, vodi jedan nivo iznad: otvara podgrupe grupe u kojoj ova stoji, u istom prikazu, kao spisak ili kao fascikle.
 
 Opis grupe može biti tekst, stranica iz šablona ili aplikacija. Ispod njega su reakcije na grupu i mesto grupe na mapi.

@@ -46,7 +46,8 @@ defmodule PotokIdeWeb.Layouts do
 
   attr :collapse_nav, :boolean,
     default: false,
-    doc: "drops the top bar on short screens, for pages with a header of their own to go back by"
+    doc:
+      "drops the top bar on short screens and while the page's bars are folded away (`group-bars-hidden:`), for pages with a header of their own to go back by"
 
   attr :group_sidebar, :boolean,
     default: false,
@@ -74,7 +75,7 @@ defmodule PotokIdeWeb.Layouts do
       <div class="drawer-content flex h-[var(--app-visual-height,100dvh)] min-w-0 flex-col overflow-hidden pt-(--app-safe-area-top) pr-(--app-safe-area-right) pb-(--app-safe-area-bottom) pl-(--app-safe-area-left) keyboard-open:pb-0">
         <nav class={[
           "relative z-100 shrink-0 keyboard-open:hidden",
-          @collapse_nav && "cramped:hidden"
+          @collapse_nav && "cramped:hidden group-bars-hidden:hidden"
         ]}>
           <div class="mx-auto flex items-center justify-between gap-3 border-b border-base-300/70 bg-base-100/85 px-2 py-1.5 backdrop-blur sm:rounded-[2rem] sm:border sm:px-5 sm:py-3 sm:shadow-lg sm:shadow-primary/5">
             <%!-- Opens the menu over the page on a phone. It comes first: the help pictures press it. --%>

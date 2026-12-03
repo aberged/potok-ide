@@ -215,6 +215,12 @@
 @custom-variant group-sidebar-shown (&:where(:root:not([data-group-sidebar="hidden"]) *));
 @custom-variant group-sidebar-hidden (&:where(:root[data-group-sidebar="hidden"] *));
 
+/* A group's page with its bars folded away, so its content has the whole
+   screen: the top bar and the group's header (`data-group-bars="hidden"` on
+   <html>, kept per device by the script in root.html.heex). The top bar folds
+   only on pages that pass `collapse_nav` to `Layouts.app`. */
+@custom-variant group-bars-hidden (&:where(:root[data-group-bars="hidden"] *));
+
 /* The hidden menu folds to nothing. Outside the layers, since daisyUI's drawer
    sets the transition of its side in the utilities layer, with a stronger
    selector. Folding, it turns invisible only at the end, so no link takes the

@@ -261,7 +261,7 @@ defmodule PotokIdeWeb.GroupLive.Show do
            the avatar stay inside the row. --%>
           <div
             id="group-header"
-            class="@container relative z-50 shrink-0 border-b border-base-300/70 bg-base-100/85 backdrop-blur sm:mt-1 sm:rounded-4xl sm:border sm:px-3 sm:py-1.5 sm:shadow-lg sm:shadow-primary/5"
+            class="@container relative z-50 shrink-0 border-b border-base-300/70 bg-base-100/85 backdrop-blur group-bars-hidden:hidden sm:mt-1 sm:rounded-4xl sm:border sm:px-3 sm:py-1.5 sm:shadow-lg sm:shadow-primary/5"
           >
             <div class="flex flex-wrap items-center gap-x-1 px-1 sm:gap-x-2 sm:px-0">
               <button
@@ -700,6 +700,37 @@ defmodule PotokIdeWeb.GroupLive.Show do
                 </GroupMenu.items>
               </Layouts.drop_down_menu>
             </div>
+
+            <%!-- Folds the top bar and this header away, so the content has the
+             whole screen (`group-bars-hidden:`, kept per device by root.html.heex).
+             It hangs from the middle of the lower edge, on every width, below
+             the sections a phone puts in the header's last row. --%>
+            <button
+              id="group-bars-hide"
+              type="button"
+              phx-click={JS.dispatch("phx:toggle-group-bars")}
+              aria-label={gettext("Hide the top bars")}
+              title={gettext("Hide the top bars")}
+              class={["absolute left-1/2 top-full -translate-x-1/2", group_bars_tab_class()]}
+            >
+              <.icon name="hero-chevron-up" class="size-4" />
+            </button>
+          </div>
+
+          <%!-- While the bars are folded away, the same tab hangs from the top
+           and brings them back. It stands where the header stood, under the
+           banner of a preview, and takes no height. --%>
+          <div class="relative z-50 hidden h-0 shrink-0 group-bars-hidden:block">
+            <button
+              id="group-bars-show"
+              type="button"
+              phx-click={JS.dispatch("phx:toggle-group-bars")}
+              aria-label={gettext("Show the top bars")}
+              title={gettext("Show the top bars")}
+              class={["absolute left-1/2 top-0 -translate-x-1/2", group_bars_tab_class()]}
+            >
+              <.icon name="hero-chevron-down" class="size-4" />
+            </button>
           </div>
 
           <%!-- The root's own pages lead back to its overview from here. --%>
@@ -708,7 +739,7 @@ defmodule PotokIdeWeb.GroupLive.Show do
             path={@group_path}
             group={@group}
             current_profile={@current_profile}
-            class="shrink-0 px-4 py-2 text-sm"
+            class="shrink-0 px-4 py-2 text-sm group-bars-hidden:hidden"
           />
 
           <div class="flex min-h-0 flex-1 flex-col overflow-clip">
@@ -7791,6 +7822,13 @@ defmodule PotokIdeWeb.GroupLive.Show do
       "relative -my-1 inline-flex cursor-pointer items-center justify-center rounded-full p-1 transition duration-150 hover:bg-base-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40",
       active? && "ring-1 ring-base-content/30"
     ]
+  end
+
+  # The tab that folds the bars away and the one that brings them back: both
+  # hang from an edge above them. Solid, not blurred: a blur inside the blurred
+  # header shows only the header.
+  defp group_bars_tab_class do
+    "inline-flex h-6 w-12 items-center justify-center rounded-b-2xl border-x border-b border-base-300/70 bg-base-100 text-base-content/60 shadow-sm transition duration-150 hover:bg-base-200 hover:text-base-content focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 active:scale-95"
   end
 
   defp normalize_select_nil(attrs, key) when is_binary(key) do

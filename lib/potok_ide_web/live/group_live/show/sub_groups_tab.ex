@@ -102,12 +102,14 @@ defmodule PotokIdeWeb.GroupLive.Show.SubGroupsTab do
     >
       <%!-- The controls fold into one button when they cover the list. The
            browser remembers the choice (`.CollapsibleFilters`) and patches
-           keep what the hook set. --%>
+           keep what the hook set. They reach the middle of the row on almost
+           every width (a phone's fill it), so they start below the tab that
+           hangs from the header (`#group-bars-hide`). --%>
       <div
         id="group-children-filters"
         phx-hook=".CollapsibleFilters"
         phx-mounted={JS.ignore_attributes(["data-collapsed"])}
-        class="group/filters relative z-45 flex shrink-0 items-start justify-end gap-2 px-2 pb-1"
+        class="group/filters relative z-45 flex shrink-0 items-start justify-end gap-2 px-2 pt-7 pb-1"
       >
         <%!-- One level up, to the parent's sub-groups in this same view. It
              is no filter, so it stays when the bar is folded. --%>
