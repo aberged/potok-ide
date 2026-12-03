@@ -96,7 +96,7 @@ defmodule PotokIdeWeb.GroupLive.Show.GroupDescriptionTab do
         id={"#{@prefix}-location"}
         class={[
           "flex shrink-0 flex-wrap items-center gap-1.5 px-1 pb-2 pt-1",
-          @prefix == "group" && "max-sm:pt-7"
+          @prefix == "group" && "max-sm:pt-5"
         ]}
       >
         <span

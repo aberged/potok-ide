@@ -109,7 +109,7 @@ defmodule PotokIdeWeb.GroupLive.Show.SubGroupsTab do
         id="group-children-filters"
         phx-hook=".CollapsibleFilters"
         phx-mounted={JS.ignore_attributes(["data-collapsed"])}
-        class="group/filters relative z-45 flex shrink-0 items-start justify-end gap-2 px-2 pt-7 pb-1"
+        class="group/filters relative z-45 flex shrink-0 items-start justify-end gap-2 px-2 pt-4 pb-1"
       >
         <%!-- One level up, to the parent's sub-groups in this same view. It
              is no filter, so it stays when the bar is folded. --%>

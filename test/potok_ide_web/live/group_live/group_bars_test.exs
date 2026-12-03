@@ -39,7 +39,7 @@ defmodule PotokIdeWeb.GroupLive.GroupBarsTest do
     assert has_element?(lv, "#group-bars-show")
 
     # The filters reach the middle of the row: they start below the hanging tab.
-    assert has_element?(lv, "#group-children-filters[class~='pt-7']")
+    assert has_element?(lv, "#group-children-filters[class~='pt-4']")
   end
 
   test "other pages keep their top bar whatever the device remembers", ctx do
