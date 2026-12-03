@@ -7828,7 +7828,7 @@ defmodule PotokIdeWeb.GroupLive.Show do
   # hang from an edge above them. Solid, not blurred: a blur inside the blurred
   # header shows only the header.
   defp group_bars_tab_class do
-    "inline-flex h-6 w-12 items-center justify-center rounded-b-2xl border-x border-b border-base-300/70 bg-base-100 text-base-content/60 shadow-sm transition duration-150 hover:bg-base-200 hover:text-base-content focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 active:scale-95"
+    "inline-flex w-12 items-center justify-center rounded-b-2xl border-x border-b border-base-300/70 bg-base-100 text-base-content/60 shadow-sm transition duration-150 hover:bg-base-200 hover:text-base-content focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 active:scale-95"
   end
 
   defp normalize_select_nil(attrs, key) when is_binary(key) do
