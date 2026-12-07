@@ -19,9 +19,9 @@ defmodule PotokIdeWeb.OperatorLive.Index do
 
   use PotokIdeWeb, :live_view
 
-  alias PotokIde.Operators.Health
+  alias PotokIde.Operators.{Health, Stats}
   alias PotokIdeWeb.GroupLive.Show.CalendarState
-  alias PotokIdeWeb.OperatorLive.HealthTab
+  alias PotokIdeWeb.OperatorLive.{HealthTab, NumbersTab}
   alias PotokIdeWeb.ProfileAuth
 
   @tabs ~w(health numbers reports measures)
@@ -86,6 +86,8 @@ defmodule PotokIdeWeb.OperatorLive.Index do
           <%= case @tab do %>
             <% "health" -> %>
               <HealthTab.health health={@health} locale={@current_locale} zone={@time_zone} />
+            <% "numbers" -> %>
+              <NumbersTab.numbers stats={@stats} locale={@current_locale} zone={@time_zone} />
             <% _other -> %>
               <p class="rounded-2xl border border-dashed border-base-300 p-6 text-sm text-base-content/60">
                 {tab_label(@tab)}
@@ -104,7 +106,7 @@ defmodule PotokIdeWeb.OperatorLive.Index do
      |> put_private(:previous_current_profile, socket.assigns.current_profile)
      |> assign(:page_title, gettext("Supervision"))
      |> assign(:time_zone, CalendarState.connect_time_zone(socket))
-     |> assign(health: nil, tab: nil)
+     |> assign(health: nil, stats: nil, tab: nil)
      |> ProfileAuth.sync_profile_subscription()}
   end
 
@@ -159,6 +161,8 @@ defmodule PotokIdeWeb.OperatorLive.Index do
     |> assign(:health, Health.snapshot())
     |> put_private(:health_timer, Process.send_after(self(), :health, @health_every))
   end
+
+  defp read(socket, "numbers"), do: assign(socket, :stats, Stats.overview())
 
   defp read(socket, _tab), do: socket
 

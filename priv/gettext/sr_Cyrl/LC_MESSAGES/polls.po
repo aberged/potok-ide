@@ -769,7 +769,7 @@ msgstr "Гласа тамо где то дозвољавају правила г
 #: lib/potok_ide/polls/export.ex:47
 #, elixir-autogen, elixir-format
 msgid "Voted at (UTC)"
-msgstr "Време гласа (УТЦ)"
+msgstr "Време гласа (UTC)"
 
 #: lib/potok_ide_web/live/group_live/show/poll_card.ex:573
 #, elixir-autogen, elixir-format

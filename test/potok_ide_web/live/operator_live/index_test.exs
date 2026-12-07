@@ -105,6 +105,19 @@ defmodule PotokIdeWeb.OperatorLive.IndexTest do
       refute has_element?(view, "#operator-health-nodes")
     end
 
+    test "the numbers section shows the totals and a chart per measure", %{conn: conn} do
+      {:ok, view, _html} = live(conn, ~p"/nadzor?tab=numbers")
+
+      assert has_element?(view, "#operator-total-accounts")
+      assert has_element?(view, "#operator-active-week")
+
+      for chart <- ~w(accounts groups messages) do
+        assert has_element?(view, "#operator-chart-#{chart} svg title")
+      end
+
+      assert has_element?(view, "#operator-days-table tbody tr")
+    end
+
     test "the menu leads there for system administrators only", %{conn: conn} do
       {:ok, view, _html} = live(conn, ~p"/nadzor")
       assert has_element?(view, "#app-operator-link")
