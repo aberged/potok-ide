@@ -1,7 +1,9 @@
 defmodule PotokIdeWeb.Router do
   use PotokIdeWeb, :router
 
+  import Phoenix.LiveDashboard.Router
   import PotokIdeWeb.AccountAuth
+  import PotokIdeWeb.OperatorAuth, only: [require_operator: 2]
 
   pipeline :browser do
     plug :accepts, ["html"]
@@ -44,6 +46,12 @@ defmodule PotokIdeWeb.Router do
 
   pipeline :require_unauthenticated_account do
     plug :redirect_if_account_is_authenticated
+  end
+
+  # The system administrators' pages (`PotokIde.Operators`): 404 for anyone
+  # else, after `:require_authenticated_account` sent a guest to log in.
+  pipeline :operators_only do
+    plug :require_operator
   end
 
   # Before `:require_authenticated_account`: a guest at the link of a public
@@ -106,6 +114,41 @@ defmodule PotokIdeWeb.Router do
     post "/troskovi/racuni", HostingCostController, :save_invoice
   end
 
+  # Supervising Potok, for its system administrators only (`PotokIde.Operators`):
+  # logging in comes first, then anyone else gets 404. They act with their
+  # current profile, whose name the log of measures and a group's history
+  # show, hence a live_session of its own that requires one.
+  scope "/nadzor", PotokIdeWeb do
+    pipe_through [:browser, :require_authenticated_account, :operators_only]
+
+    live_session :operator,
+      on_mount: [
+        {PotokIdeWeb.Locale, :mount_locale},
+        {PotokIdeWeb.AccountAuth, :require_authenticated},
+        {PotokIdeWeb.ProfileAuth, :mount_current_profile},
+        {PotokIdeWeb.ProfileAuth, :require_profile},
+        {PotokIdeWeb.OperatorAuth, :require_operator}
+      ] do
+      live "/", OperatorLive.Index, :index
+    end
+  end
+
+  # Phoenix's own view of the running system, read-only: nothing can be
+  # stopped from it (`allow_destructive_actions` stays off), and it shows no
+  # process's state, so no one's messages.
+  scope "/nadzor" do
+    pipe_through [:browser, :require_authenticated_account, :operators_only]
+
+    live_dashboard "/dashboard",
+      metrics: PotokIdeWeb.Telemetry,
+      live_session_name: :operator_dashboard,
+      on_mount: [
+        {PotokIdeWeb.Locale, :mount_locale},
+        {PotokIdeWeb.AccountAuth, :require_authenticated},
+        {PotokIdeWeb.OperatorAuth, :require_operator}
+      ]
+  end
+
   # The service worker takes these posts (`priv/static/sw.js`); this is for
   # when no worker controls the page yet.
   scope "/", PotokIdeWeb do
@@ -145,15 +188,9 @@ defmodule PotokIdeWeb.Router do
   #   pipe_through :api
   # end
 
-  # Enable LiveDashboard and Swoosh mailbox preview in development
+  # LiveDashboard with no log-in and the Swoosh mailbox, in development only;
+  # on the server it is `/nadzor/dashboard`, for system administrators.
   if Application.compile_env(:potok_ide, :dev_routes) do
-    # If you want to use the LiveDashboard in production, you should put
-    # it behind authentication and allow only admins to access it.
-    # If your application does not have an admins-only section yet,
-    # you can use Plug.BasicAuth to set up some basic authentication
-    # as long as you are also using SSL (which you should anyway).
-    import Phoenix.LiveDashboard.Router
-
     scope "/dev" do
       pipe_through :browser
 

@@ -1,8 +1,12 @@
 defmodule PotokIde.Operators do
   @moduledoc """
-  The people who run Potok itself, named by the emails of their accounts in
-  `OPERATOR_EMAILS` (comma separated). For now they only copy Fly's invoices
-  onto `/troskovi` (`PotokIde.HostingCosts`); in groups they are like anyone.
+  The people who run Potok itself, its system administrators, named by the
+  emails of their accounts in `OPERATOR_EMAILS` (comma separated). Nothing in
+  the app makes one: whoever holds the servers names them there.
+
+  They supervise Potok at `/nadzor` (`PotokIdeWeb.OperatorLive.Index`) and
+  copy Fly's invoices onto `/troskovi` (`PotokIde.HostingCosts`). In groups
+  they are like anyone: they open no private group.
   """
 
   alias PotokIde.Accounts.Scope

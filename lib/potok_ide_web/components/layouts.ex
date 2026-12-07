@@ -436,6 +436,17 @@ defmodule PotokIdeWeb.Layouts do
                   >
                     {gettext("Costs")}
                   </.sidebar_link>
+                  <.sidebar_link
+                    :if={PotokIde.Operators.operator?(@current_scope)}
+                    id="app-operator-link"
+                    icon="hero-shield-check"
+                    navigate={~p"/nadzor"}
+                    data-nav-link
+                    data-nav-target="/nadzor"
+                    data-nav-match="prefix"
+                  >
+                    {gettext("Supervision")}
+                  </.sidebar_link>
                 </div>
               </div>
 
