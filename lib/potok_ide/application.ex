@@ -39,6 +39,9 @@ defmodule PotokIde.Application do
         {Phoenix.PubSub, name: PotokIde.PubSub, pool_size: 4},
         PotokIde.Presence.Online,
         PotokIde.Presence,
+        # The read markers of the pages, written together (after the endpoint
+        # on the way down, so what the pages held is written).
+        PotokIde.Social.ReadMarkers,
         PotokIde.Events.ReminderScheduler,
         PotokIde.Polls.Scheduler,
         PotokIde.Processes.Scheduler,

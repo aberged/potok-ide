@@ -36,6 +36,7 @@ defmodule PotokIdeWeb.GroupLive.Show do
   alias PotokIde.Notices
   alias PotokIde.Polls.Effects
   alias PotokIde.Social.GroupRequests
+  alias PotokIde.Social.ReadMarkers
   alias PotokIde.RateLimit
   alias PotokIde.Storage
   alias PotokIde.Tags
@@ -1182,11 +1183,14 @@ defmodule PotokIdeWeb.GroupLive.Show do
          |> assign(:group_muted_unread_counts, %{})
          |> assign(:loaded_children, [])
          |> assign(:unloaded_shortcut_targets, [])
-         |> assign(:pending_refresh, MapSet.new())
-         |> assign(:refresh_due_at, nil)
+         # What waits for the next refresh is kept out of the assigns: no
+         # template reads it, and a change of an assign draws the page again,
+         # which every broadcast in a busy group would do for nothing.
+         |> put_private(:pending_refresh, MapSet.new())
+         |> put_private(:refresh_due_at, nil)
          |> assign(:unread_overview, nil)
-         |> assign(:pending_unread_values, [])
-         |> assign(:child_preview_ids, MapSet.new())
+         |> put_private(:pending_unread_values, [])
+         |> put_private(:child_preview_ids, MapSet.new())
          |> assign(:app_api_bucket, AppApi.new_bucket())
          |> assign(:child_pending_join_request_counts, %{})
          |> assign(:group_unread_counts, %{})
@@ -3895,13 +3899,22 @@ defmodule PotokIdeWeb.GroupLive.Show do
      |> schedule_refresh(:child_previews)}
   end
 
+  # A value in the chat on screen is already read (`insert_created_value/2`
+  # marked it), so it counts nowhere and waits for no refresh: only its row
+  # in the sidebar moves. It is the page's own group, never one of its
+  # loaded sub-groups. In a busy group this is every post for every viewer.
   def handle_info({:group_value_unread, unread}, socket) do
-    {:noreply,
-     socket
-     |> note_child_last_value(unread.group_id, unread[:preview], unread.inserted_at)
-     |> GroupSidebar.noted(unread.group_id, unread[:preview], unread.inserted_at)
-     |> update(:pending_unread_values, &[unread | &1])
-     |> schedule_refresh(:unread_values)}
+    if shown_chat_value?(socket, unread) do
+      {:noreply,
+       GroupSidebar.noted(socket, unread.group_id, unread[:preview], unread.inserted_at)}
+    else
+      {:noreply,
+       socket
+       |> note_child_last_value(unread.group_id, unread[:preview], unread.inserted_at)
+       |> GroupSidebar.noted(unread.group_id, unread[:preview], unread.inserted_at)
+       |> put_private(:pending_unread_values, [unread | pending_unread_values(socket)])
+       |> schedule_refresh(:unread_values)}
+    end
   end
 
   def handle_info({:group_last_value_changed, group_id, preview, last_value_at}, socket) do
@@ -4049,7 +4062,7 @@ defmodule PotokIdeWeb.GroupLive.Show do
   # A value posted in a big group fans out `group_updated` / unread broadcasts
   # to every member; collecting them for a moment turns a burst into one reload.
   defp schedule_refresh(socket, kind) do
-    socket = update(socket, :pending_refresh, &MapSet.put(&1, kind))
+    socket = put_private(socket, :pending_refresh, MapSet.put(pending_refresh(socket), kind))
 
     case refresh_debounce_ms() do
       0 -> flush_refresh(socket)
@@ -4063,15 +4076,18 @@ defmodule PotokIdeWeb.GroupLive.Show do
   defp schedule_flush(socket, delay) do
     due_at = System.monotonic_time(:millisecond) + delay
 
-    case socket.assigns.refresh_due_at do
+    case socket.private[:refresh_due_at] do
       planned when is_integer(planned) and planned <= due_at ->
         socket
 
       _planned ->
         Process.send_after(self(), :flush_refresh, delay)
-        assign(socket, :refresh_due_at, due_at)
+        put_private(socket, :refresh_due_at, due_at)
     end
   end
+
+  defp pending_refresh(socket), do: socket.private[:pending_refresh] || MapSet.new()
+  defp pending_unread_values(socket), do: socket.private[:pending_unread_values] || []
 
   defp refresh_debounce_ms, do: @refresh_debounce_ms
 
@@ -4096,12 +4112,12 @@ defmodule PotokIdeWeb.GroupLive.Show do
   # `:unread_values` are values posted since the last count, added without a
   # query; a reload or a recount counts them anyway.
   defp flush_refresh(socket) do
-    pending = socket.assigns.pending_refresh
+    pending = pending_refresh(socket)
 
     socket =
       socket
-      |> assign(:pending_refresh, MapSet.new())
-      |> assign(:refresh_due_at, nil)
+      |> put_private(:pending_refresh, MapSet.new())
+      |> put_private(:refresh_due_at, nil)
 
     # On their own, as `cond` takes one branch and any kind can come with these.
     socket =
@@ -4184,15 +4200,18 @@ defmodule PotokIdeWeb.GroupLive.Show do
             &%{&1 | last_value: preview, last_value_at: last_value_at}
           )
         end)
-        |> update(:child_preview_ids, &MapSet.put(&1, group_id))
+        |> put_private(:child_preview_ids, MapSet.put(child_preview_ids(socket), group_id))
     end
   end
 
   # The rows go where the newest value puts them now, as `add_unread_values/1`
   # moves them.
-  defp stream_child_previews(%{assigns: %{child_preview_ids: ids}} = socket) do
+  defp child_preview_ids(socket), do: socket.private[:child_preview_ids] || MapSet.new()
+
+  defp stream_child_previews(socket) do
+    ids = child_preview_ids(socket)
     %{group: group, active_tab: active_tab, loaded_children: loaded_children} = socket.assigns
-    socket = assign(socket, :child_preview_ids, MapSet.new())
+    socket = put_private(socket, :child_preview_ids, MapSet.new())
 
     cond do
       MapSet.size(ids) == 0 or not needs_children?(group, active_tab) or
@@ -4345,7 +4364,7 @@ defmodule PotokIdeWeb.GroupLive.Show do
   defp put_unread_overview(socket, overview) do
     socket
     |> assign(:unread_overview, overview)
-    |> assign(:pending_unread_values, [])
+    |> put_private(:pending_unread_values, [])
   end
 
   # Values others posted since the last count, one more unread each. They are
@@ -4356,10 +4375,11 @@ defmodule PotokIdeWeb.GroupLive.Show do
     do: refresh_unread_counts_or_retry(socket)
 
   defp add_unread_values(socket) do
-    %{unread_overview: overview, pending_unread_values: pending} = socket.assigns
+    overview = socket.assigns.unread_overview
+    pending = pending_unread_values(socket)
     member_ids = ProfileAuth.unread_groups(socket)
     muted_ids = ProfileAuth.muted_groups(socket)
-    socket = assign(socket, :pending_unread_values, [])
+    socket = put_private(socket, :pending_unread_values, [])
 
     pending
     |> Enum.reverse()
@@ -4386,14 +4406,18 @@ defmodule PotokIdeWeb.GroupLive.Show do
 
   defp uncount_removed_value(socket, group_id, value_id, creator_id) do
     overview = socket.assigns.unread_overview
-    pending = Map.get(socket.assigns, :pending_unread_values, [])
+    pending = pending_unread_values(socket)
 
     cond do
       match?(%{id: ^creator_id}, socket.assigns.current_profile) ->
         socket
 
       Enum.any?(pending, &(&1.value_id == value_id)) ->
-        assign(socket, :pending_unread_values, Enum.reject(pending, &(&1.value_id == value_id)))
+        put_private(
+          socket,
+          :pending_unread_values,
+          Enum.reject(pending, &(&1.value_id == value_id))
+        )
 
       is_nil(overview) ->
         socket
@@ -7382,17 +7406,20 @@ defmodule PotokIdeWeb.GroupLive.Show do
         socket
 
       value_id ->
-        _ =
-          Social.mark_group_values_read(
-            socket.assigns.current_profile,
-            socket.assigns.group,
-            value_id
-          )
+        write_read_marker(socket.assigns.current_profile, socket.assigns.group, value_id)
 
         socket
         |> put_private(:read_marker_value_id, nil)
         |> PushClear.chat(socket.assigns.group.id)
     end
+  end
+
+  # The pages of a busy group write their markers together, a moment later
+  # (`ReadMarkers`); the test config, which writes at once, writes it here.
+  defp write_read_marker(profile, group, value_id) do
+    if @read_marker_delay_ms == 0,
+      do: _ = Social.mark_group_values_read(profile, group, value_id),
+      else: ReadMarkers.mark(profile.id, group.id, value_id)
   end
 
   # Only members have unread counts, so only they get a marker; someone

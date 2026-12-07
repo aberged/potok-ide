@@ -8604,6 +8604,75 @@ defmodule PotokIde.Social do
   end
 
   @doc """
+  Moves many read markers at once, as `mark_group_values_read/3` moves one:
+  `{profile_id, group_id, value_id, origin}`, each pair at most once. A marker
+  that moved is told to the profile's other pages, skipping `origin`, the
+  page that read. What `PotokIde.Social.ReadMarkers` collected from the
+  pages; a group or profile deleted meanwhile is skipped.
+  """
+  def write_read_markers([]), do: :ok
+
+  def write_read_markers(marks) when is_list(marks) do
+    origins =
+      Map.new(marks, fn {profile_id, group_id, _value_id, origin} ->
+        {{profile_id, group_id}, origin}
+      end)
+
+    marks
+    |> Enum.sort()
+    |> Enum.chunk_every(1_000)
+    |> Enum.flat_map(&upsert_group_value_reads/1)
+    |> Enum.each(fn {profile_id, group_id} ->
+      Phoenix.PubSub.broadcast_from(
+        PotokIde.PubSub,
+        Map.fetch!(origins, {profile_id, group_id}),
+        profile_topic(profile_id),
+        {:group_unread_counts_updated, profile_id, group_id}
+      )
+    end)
+  end
+
+  # One statement for the chunk; the pairs that moved come back. Should one
+  # row fail (its group deleted after the join below), each is written alone.
+  defp upsert_group_value_reads(marks) do
+    now = DateTime.utc_now() |> DateTime.truncate(:second)
+
+    sql = """
+    INSERT INTO group_value_reads (profile_id, group_id, last_read_value_id, inserted_at, updated_at)
+    SELECT m.profile_id, m.group_id, m.value_id, $4, $4
+    FROM unnest($1::bigint[], $2::bigint[], $3::bigint[]) AS m(profile_id, group_id, value_id)
+    JOIN groups g ON g.id = m.group_id
+    JOIN profiles p ON p.id = m.profile_id
+    ON CONFLICT (profile_id, group_id)
+    DO UPDATE SET
+      last_read_value_id = EXCLUDED.last_read_value_id,
+      updated_at = EXCLUDED.updated_at
+    WHERE COALESCE(group_value_reads.last_read_value_id, 0) < EXCLUDED.last_read_value_id
+    RETURNING profile_id, group_id
+    """
+
+    params = [
+      Enum.map(marks, &elem(&1, 0)),
+      Enum.map(marks, &elem(&1, 1)),
+      Enum.map(marks, &elem(&1, 2)),
+      now
+    ]
+
+    case Repo.query(sql, params, cache_statement: "social_upsert_group_value_reads") do
+      {:ok, %{rows: rows}} ->
+        Enum.map(rows, fn [profile_id, group_id] -> {profile_id, group_id} end)
+
+      {:error, _reason} ->
+        Enum.flat_map(marks, fn {profile_id, group_id, value_id, _origin} ->
+          case upsert_group_value_read(Repo, profile_id, group_id, value_id) do
+            {:ok, :updated} -> [{profile_id, group_id}]
+            _unchanged_or_gone -> []
+          end
+        end)
+    end
+  end
+
+  @doc """
   Where the profile stopped reading `group`: the first chat value after its
   read marker and how many chat values there are from it on, as
   `%{value_id: id, count: n}`. Nil when nothing is unread, and without a
