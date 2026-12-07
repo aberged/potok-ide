@@ -1218,7 +1218,8 @@ const potok = {
   leaveLive: () => call("leave_live"),
 
   // Sends a JSON object (at most 4 KB) to everyone else in the room, at once
-  // and never stored. A page may send a few a second (`rate_limited` past that).
+  // and never stored. A page sends 60 in a row, refilled over 1 s, so a game
+  // may send one every frame (`rate_limited` past that).
   broadcast: data => call("broadcast", {data: toData(data)}),
 
   // Calls `listener` with `{data, profile_id, username}` for every message

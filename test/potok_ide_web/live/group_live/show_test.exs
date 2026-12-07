@@ -2328,6 +2328,9 @@ defmodule PotokIdeWeb.GroupLive.ShowTest do
 
       assert has_element?(lv, "#group-panel-description #group-app-frame iframe[sandbox]")
       refute has_element?(lv, "#group-app-frame iframe[sandbox*='allow-same-origin']")
+      # A game may fill the screen and lock the mouse pointer.
+      assert has_element?(lv, "#group-app-frame iframe[allowfullscreen]")
+      assert has_element?(lv, "#group-app-frame iframe[sandbox~='allow-pointer-lock']")
       refute has_element?(lv, "#group-panel-description .rich-content")
 
       assert has_element?(lv, "#group-app-frame[data-storage-key='potok-app:#{group.id}']")

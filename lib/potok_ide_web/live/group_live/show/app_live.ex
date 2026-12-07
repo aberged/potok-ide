@@ -25,9 +25,9 @@ defmodule PotokIdeWeb.GroupLive.Show.AppLive do
   alias PotokIdeWeb.GroupLive.Show.{AppApi, AppHost}
 
   # Messages a page sends in a row before it waits, and the time in which it
-  # may send that many again: an app may stream a few a second.
-  @live_burst 40
-  @live_window_ms Application.compile_env(:potok_ide, :app_live_window_ms, 2_000)
+  # may send that many again: a game may send one every frame.
+  @live_burst 60
+  @live_window_ms Application.compile_env(:potok_ide, :app_live_window_ms, 1_000)
 
   # The biggest message, as JSON.
   @max_bytes 4_096
@@ -141,16 +141,23 @@ defmodule PotokIdeWeb.GroupLive.Show.AppLive do
     end
   end
 
+  # The tokens are kept out of the assigns: a change there would draw the whole
+  # group page again after every message, though nothing on it changed.
   defp take_token(socket) do
     now = System.monotonic_time(:millisecond)
 
     %{tokens: tokens, refilled_at: refilled_at} =
-      Map.get(socket.assigns, :app_live_bucket) || %{tokens: @live_burst, refilled_at: now}
+      socket.private[:app_live_bucket] || %{tokens: @live_burst, refilled_at: now}
 
     tokens = min(@live_burst, tokens + (now - refilled_at) * @live_burst / @live_window_ms)
 
     if tokens >= 1,
-      do: {:ok, assign(socket, :app_live_bucket, %{tokens: tokens - 1, refilled_at: now})},
+      do:
+        {:ok,
+         Phoenix.LiveView.put_private(socket, :app_live_bucket, %{
+           tokens: tokens - 1,
+           refilled_at: now
+         })},
       else: {:error, :rate_limited}
   end
 

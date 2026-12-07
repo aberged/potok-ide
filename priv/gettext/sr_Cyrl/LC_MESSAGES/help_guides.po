@@ -2684,3 +2684,8 @@ msgstr "`joinLive` ставља страницу у уживо собу апли
 #, elixir-autogen, elixir-format
 msgid "Besides what is stored, the members who have the same app open can send each other messages in its live room. They reach the others at once, through Potok, and nothing of them is stored. For them Potok checks only that the sender is a member, not the rules of a collection, and a process never sees them."
 msgstr "Осим онога што се чува, чланови који имају исту апликацију отворену могу да шаљу једни другима поруке у њеној уживо соби. Оне одмах стижу осталима, кроз Поток, и ништа од њих се не чува. За њих Поток проверава само да је пошиљалац члан, не правила колекције, а процес их никад не види."
+
+#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:223
+#, elixir-autogen, elixir-format
+msgid "The frame may also fill the whole screen and lock the mouse pointer, which games need. In Potok's phone app the full screen is not available, so there you fold the bars away with the tab under the group's header."
+msgstr "Оквир сме и да заузме цео екран и да закључа показивач миша, што треба играма. У Потоковој апликацији за телефон цео екран није доступан, па тамо траке склониш језичком испод заглавља групе."

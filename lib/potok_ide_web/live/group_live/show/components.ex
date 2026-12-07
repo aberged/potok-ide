@@ -1490,10 +1490,14 @@ defmodule PotokIdeWeb.GroupLive.Show.Components do
       data-picker={AppHost.picker_id(@host)}
       class={["flex min-h-0 flex-1 flex-col", @class]}
     >
+      <%!-- A game may fill the screen and lock the mouse pointer. The phone
+           app's WebView refuses the full screen (Capacitor closes it at once,
+           iOS has it off): there the viewer folds the bars away with the tab. --%>
       <iframe
         id={"#{@id}-iframe"}
         title={gettext("Group app")}
-        sandbox="allow-scripts allow-forms allow-popups allow-popups-to-escape-sandbox allow-modals allow-downloads"
+        sandbox="allow-scripts allow-forms allow-popups allow-popups-to-escape-sandbox allow-modals allow-downloads allow-pointer-lock"
+        allowfullscreen
         referrerpolicy="no-referrer"
         srcdoc={@srcdoc}
         class="min-h-0 w-full flex-1 border-0 bg-transparent"
