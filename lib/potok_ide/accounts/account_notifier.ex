@@ -4,6 +4,7 @@ defmodule PotokIde.Accounts.AccountNotifier do
 
   alias PotokIde.Mailer
   alias PotokIde.Accounts.Account
+  alias PotokIde.Operators.Health
   alias PotokIdeWeb.AccountEmails
 
   # Delivers the email using the application mailer.
@@ -18,11 +19,13 @@ defmodule PotokIde.Accounts.AccountNotifier do
 
     with {:ok, delivery_config} <- Mailer.delivery_config(),
          {:ok, _metadata} <- Mailer.deliver(email, delivery_config) do
+      Health.email_delivered(:sent)
       {:ok, email}
     else
       error ->
         Logger.error("Email delivery failed for #{inspect(subject)}: #{inspect(error)}")
         Mailer.delivery_failed()
+        Health.email_delivered(:failed)
         error
     end
   end

@@ -1593,6 +1593,7 @@ msgid "Stored Push Subscriptions"
 msgstr ""
 
 #: lib/potok_ide_web/live/account_live/settings.ex:779
+#: lib/potok_ide_web/live/operator_live/health_tab.ex:233
 #, elixir-autogen, elixir-format
 msgid "Unknown"
 msgstr ""
@@ -2355,6 +2356,7 @@ msgstr ""
 #: lib/potok_ide_web/live/group_live/show/access_catalog.ex:150
 #: lib/potok_ide_web/live/group_live/show/files_tab.ex:29
 #: lib/potok_ide_web/live/group_live/show/group_menu.ex:48
+#: lib/potok_ide_web/live/operator_live/health_tab.ex:147
 #, elixir-autogen, elixir-format
 msgid "Files"
 msgstr ""
@@ -3659,7 +3661,7 @@ msgstr ""
 
 #: lib/potok_ide_web/live/group_live/show/access_tab.ex:233
 #: lib/potok_ide_web/live/group_live/show/components.ex:588
-#: lib/potok_ide_web/live/operator_live/index.ex:54
+#: lib/potok_ide_web/live/operator_live/index.ex:60
 #, elixir-autogen, elixir-format
 msgid "Sections"
 msgstr ""
@@ -5203,7 +5205,7 @@ msgstr ""
 msgid "Group picture"
 msgstr ""
 
-#: lib/potok_ide_web/live/operator_live/index.ex:134
+#: lib/potok_ide_web/live/operator_live/index.ex:167
 #: lib/potok_ide_web/pin_icons.ex:173
 #, elixir-autogen, elixir-format
 msgid "Health"
@@ -6260,6 +6262,7 @@ msgstr ""
 
 #: lib/potok_ide_web/live/group_live/show.ex:600
 #: lib/potok_ide_web/live/notice_live/index.ex:153
+#: lib/potok_ide_web/live/operator_live/health_tab.ex:99
 #, elixir-autogen, elixir-format
 msgid "Push notifications"
 msgstr ""
@@ -6567,6 +6570,7 @@ msgstr ""
 #: lib/potok_ide_web/live/group_live/show/history_tab.ex:214
 #: lib/potok_ide_web/live/group_live/show/members_tab.ex:486
 #: lib/potok_ide_web/live/group_live/show/processes_tab.ex:54
+#: lib/potok_ide_web/live/operator_live/health_tab.ex:48
 #, elixir-autogen, elixir-format
 msgid "Processes"
 msgstr ""
@@ -15351,29 +15355,209 @@ msgstr ""
 msgid "Show the top bars"
 msgstr ""
 
-#: lib/potok_ide_web/live/operator_live/index.ex:137
+#: lib/potok_ide_web/live/operator_live/index.ex:170
 #, elixir-autogen, elixir-format
 msgid "Measures"
 msgstr ""
 
-#: lib/potok_ide_web/live/operator_live/index.ex:135
+#: lib/potok_ide_web/live/operator_live/index.ex:168
 #, elixir-autogen, elixir-format
 msgid "Numbers"
 msgstr ""
 
-#: lib/potok_ide_web/live/operator_live/index.ex:45
+#: lib/potok_ide_web/live/operator_live/index.ex:51
 #, elixir-autogen, elixir-format
 msgid "Only system administrators see this page. They act as the profile %{name}, and every measure they take is public."
 msgstr ""
 
-#: lib/potok_ide_web/live/operator_live/index.ex:136
+#: lib/potok_ide_web/live/operator_live/index.ex:169
 #, elixir-autogen, elixir-format
 msgid "Reports"
 msgstr ""
 
 #: lib/potok_ide_web/components/layouts.ex:448
-#: lib/potok_ide_web/live/operator_live/index.ex:43
-#: lib/potok_ide_web/live/operator_live/index.ex:94
+#: lib/potok_ide_web/live/operator_live/index.ex:49
+#: lib/potok_ide_web/live/operator_live/index.ex:105
 #, elixir-autogen, elixir-format
 msgid "Supervision"
+msgstr ""
+
+#: lib/potok_ide_web/live/operator_live/format.ex:56
+#, elixir-autogen, elixir-format
+msgid "%{time} ago"
+msgstr ""
+
+#: lib/potok_ide_web/live/operator_live/health_tab.ex:176
+#, elixir-autogen, elixir-format
+msgid "All costs"
+msgstr ""
+
+#: lib/potok_ide_web/live/operator_live/health_tab.ex:59
+#, elixir-autogen, elixir-format
+msgid "Background work"
+msgstr ""
+
+#: lib/potok_ide_web/live/operator_live/health_tab.ex:232
+#, elixir-autogen, elixir-format
+msgid "Browsers"
+msgstr ""
+
+#: lib/potok_ide_web/live/operator_live/health_tab.ex:155
+#, elixir-autogen, elixir-format
+msgid "Costs this month"
+msgstr ""
+
+#: lib/potok_ide_web/live/operator_live/health_tab.ex:226
+#, elixir-autogen, elixir-format
+msgid "Could not be read just now."
+msgstr ""
+
+#: lib/potok_ide_web/live/operator_live/health_tab.ex:149
+#, elixir-autogen, elixir-format
+msgid "Database"
+msgstr ""
+
+#: lib/potok_ide_web/live/operator_live/health_tab.ex:101
+#, elixir-autogen, elixir-format
+msgid "Devices"
+msgstr ""
+
+#: lib/potok_ide_web/live/operator_live/health_tab.ex:44
+#, elixir-autogen, elixir-format
+msgid "Does not answer"
+msgstr ""
+
+#: lib/potok_ide_web/live/operator_live/health_tab.ex:128
+#, elixir-autogen, elixir-format
+msgid "Emails"
+msgstr ""
+
+#: lib/potok_ide_web/live/operator_live/health_tab.ex:134
+#, elixir-autogen, elixir-format
+msgid "Failed"
+msgstr ""
+
+#: lib/potok_ide_web/live/operator_live/health_tab.ex:109
+#, elixir-autogen, elixir-format
+msgid "Failed in the last day"
+msgstr ""
+
+#: lib/potok_ide_web/live/operator_live/health_tab.ex:74
+#, elixir-autogen, elixir-format
+msgid "Given up"
+msgstr ""
+
+#: lib/potok_ide_web/live/operator_live/health_tab.ex:162
+#, elixir-autogen, elixir-format
+msgid "Heading for"
+msgstr ""
+
+#: lib/potok_ide_web/live/operator_live/health_tab.ex:140
+#, elixir-autogen, elixir-format
+msgid "Last failure"
+msgstr ""
+
+#: lib/potok_ide_web/live/operator_live/health_tab.ex:120
+#, elixir-autogen, elixir-format
+msgid "Last one arrived"
+msgstr ""
+
+#: lib/potok_ide_web/live/operator_live/health_tab.ex:47
+#, elixir-autogen, elixir-format
+msgid "Memory"
+msgstr ""
+
+#: lib/potok_ide_web/live/operator_live/health_tab.ex:80
+#, elixir-autogen, elixir-format
+msgid "No jobs in the last day."
+msgstr ""
+
+#: lib/potok_ide_web/live/operator_live/health_tab.ex:54
+#, elixir-autogen, elixir-format
+msgid "On group pages now"
+msgstr ""
+
+#: lib/potok_ide_web/live/operator_live/health_tab.ex:166
+#, elixir-autogen, elixir-format
+msgid "Potok does not estimate its costs on this server."
+msgstr ""
+
+#: lib/potok_ide_web/live/operator_live/health_tab.ex:28
+#, elixir-autogen, elixir-format
+msgid "Read at %{time}, again every 10 seconds."
+msgstr ""
+
+#: lib/potok_ide_web/live/operator_live/health_tab.ex:50
+#, elixir-autogen, elixir-format
+msgid "Run queue"
+msgstr ""
+
+#: lib/potok_ide_web/live/operator_live/health_tab.ex:67
+#, elixir-autogen, elixir-format
+msgid "Running"
+msgstr ""
+
+#: lib/potok_ide_web/live/operator_live/health_tab.ex:46
+#, elixir-autogen, elixir-format
+msgid "Running for"
+msgstr ""
+
+#: lib/potok_ide_web/live/operator_live/health_tab.ex:132
+#, elixir-autogen, elixir-format
+msgid "Sent"
+msgstr ""
+
+#: lib/potok_ide_web/live/operator_live/health_tab.ex:40
+#, elixir-autogen, elixir-format
+msgid "Servers"
+msgstr ""
+
+#: lib/potok_ide_web/live/operator_live/health_tab.ex:130
+#, elixir-autogen, elixir-format
+msgid "Since each server started."
+msgstr ""
+
+#: lib/potok_ide_web/live/operator_live/health_tab.ex:158
+#, elixir-autogen, elixir-format
+msgid "So far"
+msgstr ""
+
+#: lib/potok_ide_web/live/operator_live/health_tab.ex:93
+#, elixir-autogen, elixir-format
+msgid "Steps of processes late by"
+msgstr ""
+
+#: lib/potok_ide_web/live/operator_live/health_tab.ex:145
+#, elixir-autogen, elixir-format
+msgid "Storage"
+msgstr ""
+
+#: lib/potok_ide_web/live/operator_live/health_tab.ex:84
+#, elixir-autogen, elixir-format
+msgid "The oldest waits for"
+msgstr ""
+
+#: lib/potok_ide_web/live/operator_live/health_tab.ex:148
+#, elixir-autogen, elixir-format
+msgid "Their size"
+msgstr ""
+
+#: lib/potok_ide_web/live/operator_live/health_tab.ex:69
+#, elixir-autogen, elixir-format
+msgid "To try again"
+msgstr ""
+
+#: lib/potok_ide_web/live/operator_live/health_tab.ex:64
+#, elixir-autogen, elixir-format
+msgid "Waiting"
+msgstr ""
+
+#: lib/potok_ide_web/live/operator_live/format.ex:55
+#, elixir-autogen, elixir-format
+msgid "just now"
+msgstr ""
+
+#: lib/potok_ide_web/live/operator_live/health_tab.ex:115
+#, elixir-autogen, elixir-format
+msgid "no reason given"
 msgstr ""

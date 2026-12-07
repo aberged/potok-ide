@@ -87,6 +87,24 @@ defmodule PotokIdeWeb.OperatorLive.IndexTest do
       assert has_element?(view, "#operator-health")
     end
 
+    test "the health section shows its cards once connected", %{conn: conn} do
+      {:ok, view, _html} = live(conn, ~p"/nadzor")
+
+      for card <- ~w(nodes jobs push emails storage costs) do
+        assert has_element?(view, "#operator-health-#{card}")
+      end
+
+      assert has_element?(view, ~s|#operator-dashboard-link[href="/nadzor/dashboard"]|)
+
+      # It reads itself again on its timer, and stops in another section.
+      send(view.pid, :health)
+      assert has_element?(view, "#operator-health-taken")
+
+      view |> element("#operator-tab-numbers") |> render_click()
+      send(view.pid, :health)
+      refute has_element?(view, "#operator-health-nodes")
+    end
+
     test "the menu leads there for system administrators only", %{conn: conn} do
       {:ok, view, _html} = live(conn, ~p"/nadzor")
       assert has_element?(view, "#app-operator-link")

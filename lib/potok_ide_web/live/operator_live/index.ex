@@ -19,9 +19,15 @@ defmodule PotokIdeWeb.OperatorLive.Index do
 
   use PotokIdeWeb, :live_view
 
+  alias PotokIde.Operators.Health
+  alias PotokIdeWeb.GroupLive.Show.CalendarState
+  alias PotokIdeWeb.OperatorLive.HealthTab
   alias PotokIdeWeb.ProfileAuth
 
   @tabs ~w(health numbers reports measures)
+
+  # How often the health section reads itself again while it is open.
+  @health_every :timer.seconds(10)
 
   @impl true
   def render(assigns) do
@@ -77,9 +83,14 @@ defmodule PotokIdeWeb.OperatorLive.Index do
         </nav>
 
         <section id={"operator-#{@tab}"} aria-labelledby={"operator-tab-#{@tab}"}>
-          <p class="rounded-2xl border border-dashed border-base-300 p-6 text-sm text-base-content/60">
-            {tab_label(@tab)}
-          </p>
+          <%= case @tab do %>
+            <% "health" -> %>
+              <HealthTab.health health={@health} locale={@current_locale} zone={@time_zone} />
+            <% _other -> %>
+              <p class="rounded-2xl border border-dashed border-base-300 p-6 text-sm text-base-content/60">
+                {tab_label(@tab)}
+              </p>
+          <% end %>
         </section>
       </.page_container>
     </Layouts.app>
@@ -92,13 +103,15 @@ defmodule PotokIdeWeb.OperatorLive.Index do
      socket
      |> put_private(:previous_current_profile, socket.assigns.current_profile)
      |> assign(:page_title, gettext("Supervision"))
+     |> assign(:time_zone, CalendarState.connect_time_zone(socket))
+     |> assign(health: nil, tab: nil)
      |> ProfileAuth.sync_profile_subscription()}
   end
 
   @impl true
   def handle_params(params, _uri, socket) do
     tab = if params["tab"] in @tabs, do: params["tab"], else: "health"
-    {:noreply, assign(socket, :tab, tab)}
+    {:noreply, socket |> assign(:tab, tab) |> load(tab)}
   end
 
   # Being a system administrator goes with the account, so another profile
@@ -126,8 +139,28 @@ defmodule PotokIdeWeb.OperatorLive.Index do
     )
   end
 
-  # The profile's other messages concern the header, which `ProfileAuth` keeps.
+  def handle_info(:health, %{assigns: %{tab: "health"}} = socket),
+    do: {:noreply, load(socket, "health")}
+
+  # The profile's other messages concern the header, which `ProfileAuth` keeps;
+  # a late `:health` finds another section open and stops.
   def handle_info(_message, socket), do: {:noreply, socket}
+
+  # What a section shows is read once the page is connected; the health
+  # section again every ten seconds while it stays open.
+  defp load(socket, tab) do
+    if connected?(socket), do: read(socket, tab), else: socket
+  end
+
+  defp read(socket, "health") do
+    if timer = socket.private[:health_timer], do: Process.cancel_timer(timer)
+
+    socket
+    |> assign(:health, Health.snapshot())
+    |> put_private(:health_timer, Process.send_after(self(), :health, @health_every))
+  end
+
+  defp read(socket, _tab), do: socket
 
   defp tabs, do: @tabs
 

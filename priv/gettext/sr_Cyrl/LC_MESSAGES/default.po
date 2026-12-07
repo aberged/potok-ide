@@ -1586,6 +1586,7 @@ msgid "Stored Push Subscriptions"
 msgstr "Сачуване пуш претплате"
 
 #: lib/potok_ide_web/live/account_live/settings.ex:779
+#: lib/potok_ide_web/live/operator_live/health_tab.ex:233
 #, elixir-autogen, elixir-format
 msgid "Unknown"
 msgstr "Непознато"
@@ -2350,6 +2351,7 @@ msgstr "Качење фајлова уз поруке."
 #: lib/potok_ide_web/live/group_live/show/access_catalog.ex:150
 #: lib/potok_ide_web/live/group_live/show/files_tab.ex:29
 #: lib/potok_ide_web/live/group_live/show/group_menu.ex:48
+#: lib/potok_ide_web/live/operator_live/health_tab.ex:147
 #, elixir-autogen, elixir-format
 msgid "Files"
 msgstr "Фајлови"
@@ -3655,7 +3657,7 @@ msgstr "Отвара се прво"
 
 #: lib/potok_ide_web/live/group_live/show/access_tab.ex:233
 #: lib/potok_ide_web/live/group_live/show/components.ex:588
-#: lib/potok_ide_web/live/operator_live/index.ex:54
+#: lib/potok_ide_web/live/operator_live/index.ex:60
 #, elixir-autogen, elixir-format
 msgid "Sections"
 msgstr "Одељци"
@@ -5203,7 +5205,7 @@ msgstr "Храна и пиће"
 msgid "Group picture"
 msgstr "Слика групе"
 
-#: lib/potok_ide_web/live/operator_live/index.ex:134
+#: lib/potok_ide_web/live/operator_live/index.ex:167
 #: lib/potok_ide_web/pin_icons.ex:173
 #, elixir-autogen, elixir-format
 msgid "Health"
@@ -6265,6 +6267,7 @@ msgstr "Пуш нотификације су искључене за сва об
 
 #: lib/potok_ide_web/live/group_live/show.ex:600
 #: lib/potok_ide_web/live/notice_live/index.ex:153
+#: lib/potok_ide_web/live/operator_live/health_tab.ex:99
 #, elixir-autogen, elixir-format
 msgid "Push notifications"
 msgstr "Пуш нотификације"
@@ -6576,6 +6579,7 @@ msgstr "Процес"
 #: lib/potok_ide_web/live/group_live/show/history_tab.ex:214
 #: lib/potok_ide_web/live/group_live/show/members_tab.ex:486
 #: lib/potok_ide_web/live/group_live/show/processes_tab.ex:54
+#: lib/potok_ide_web/live/operator_live/health_tab.ex:48
 #, elixir-autogen, elixir-format
 msgid "Processes"
 msgstr "Процеси"
@@ -15400,29 +15404,209 @@ msgstr "Сакриј горње траке"
 msgid "Show the top bars"
 msgstr "Прикажи горње траке"
 
-#: lib/potok_ide_web/live/operator_live/index.ex:137
+#: lib/potok_ide_web/live/operator_live/index.ex:170
 #, elixir-autogen, elixir-format
 msgid "Measures"
 msgstr "Мере"
 
-#: lib/potok_ide_web/live/operator_live/index.ex:135
+#: lib/potok_ide_web/live/operator_live/index.ex:168
 #, elixir-autogen, elixir-format
 msgid "Numbers"
 msgstr "Бројке"
 
-#: lib/potok_ide_web/live/operator_live/index.ex:45
+#: lib/potok_ide_web/live/operator_live/index.ex:51
 #, elixir-autogen, elixir-format
 msgid "Only system administrators see this page. They act as the profile %{name}, and every measure they take is public."
 msgstr "Ову страницу виде само администратори система. Раде као профил %{name}, а свака мера коју предузму је јавна."
 
-#: lib/potok_ide_web/live/operator_live/index.ex:136
+#: lib/potok_ide_web/live/operator_live/index.ex:169
 #, elixir-autogen, elixir-format
 msgid "Reports"
 msgstr "Пријаве"
 
 #: lib/potok_ide_web/components/layouts.ex:448
-#: lib/potok_ide_web/live/operator_live/index.ex:43
-#: lib/potok_ide_web/live/operator_live/index.ex:94
+#: lib/potok_ide_web/live/operator_live/index.ex:49
+#: lib/potok_ide_web/live/operator_live/index.ex:105
 #, elixir-autogen, elixir-format
 msgid "Supervision"
 msgstr "Надзор"
+
+#: lib/potok_ide_web/live/operator_live/format.ex:56
+#, elixir-autogen, elixir-format
+msgid "%{time} ago"
+msgstr "пре %{time}"
+
+#: lib/potok_ide_web/live/operator_live/health_tab.ex:176
+#, elixir-autogen, elixir-format
+msgid "All costs"
+msgstr "Сви трошкови"
+
+#: lib/potok_ide_web/live/operator_live/health_tab.ex:59
+#, elixir-autogen, elixir-format
+msgid "Background work"
+msgstr "Рад у позадини"
+
+#: lib/potok_ide_web/live/operator_live/health_tab.ex:232
+#, elixir-autogen, elixir-format
+msgid "Browsers"
+msgstr "Прегледачи"
+
+#: lib/potok_ide_web/live/operator_live/health_tab.ex:155
+#, elixir-autogen, elixir-format
+msgid "Costs this month"
+msgstr "Трошкови овог месеца"
+
+#: lib/potok_ide_web/live/operator_live/health_tab.ex:226
+#, elixir-autogen, elixir-format
+msgid "Could not be read just now."
+msgstr "Тренутно не може да се прочита."
+
+#: lib/potok_ide_web/live/operator_live/health_tab.ex:149
+#, elixir-autogen, elixir-format
+msgid "Database"
+msgstr "База података"
+
+#: lib/potok_ide_web/live/operator_live/health_tab.ex:101
+#, elixir-autogen, elixir-format
+msgid "Devices"
+msgstr "Уређаји"
+
+#: lib/potok_ide_web/live/operator_live/health_tab.ex:44
+#, elixir-autogen, elixir-format
+msgid "Does not answer"
+msgstr "Не одговара"
+
+#: lib/potok_ide_web/live/operator_live/health_tab.ex:128
+#, elixir-autogen, elixir-format
+msgid "Emails"
+msgstr "Имејлови"
+
+#: lib/potok_ide_web/live/operator_live/health_tab.ex:134
+#, elixir-autogen, elixir-format
+msgid "Failed"
+msgstr "Није успело"
+
+#: lib/potok_ide_web/live/operator_live/health_tab.ex:109
+#, elixir-autogen, elixir-format
+msgid "Failed in the last day"
+msgstr "Није успело у последњих дан"
+
+#: lib/potok_ide_web/live/operator_live/health_tab.ex:74
+#, elixir-autogen, elixir-format
+msgid "Given up"
+msgstr "Одустато"
+
+#: lib/potok_ide_web/live/operator_live/health_tab.ex:162
+#, elixir-autogen, elixir-format
+msgid "Heading for"
+msgstr "Иде ка"
+
+#: lib/potok_ide_web/live/operator_live/health_tab.ex:140
+#, elixir-autogen, elixir-format
+msgid "Last failure"
+msgstr "Последњи неуспех"
+
+#: lib/potok_ide_web/live/operator_live/health_tab.ex:120
+#, elixir-autogen, elixir-format
+msgid "Last one arrived"
+msgstr "Последње стигло"
+
+#: lib/potok_ide_web/live/operator_live/health_tab.ex:47
+#, elixir-autogen, elixir-format
+msgid "Memory"
+msgstr "Меморија"
+
+#: lib/potok_ide_web/live/operator_live/health_tab.ex:80
+#, elixir-autogen, elixir-format
+msgid "No jobs in the last day."
+msgstr "У последњих дан није било послова."
+
+#: lib/potok_ide_web/live/operator_live/health_tab.ex:54
+#, elixir-autogen, elixir-format
+msgid "On group pages now"
+msgstr "Сада на страницама група"
+
+#: lib/potok_ide_web/live/operator_live/health_tab.ex:166
+#, elixir-autogen, elixir-format
+msgid "Potok does not estimate its costs on this server."
+msgstr "На овом серверу Поток не процењује своје трошкове."
+
+#: lib/potok_ide_web/live/operator_live/health_tab.ex:28
+#, elixir-autogen, elixir-format
+msgid "Read at %{time}, again every 10 seconds."
+msgstr "Прочитано у %{time}, поново на сваких 10 секунди."
+
+#: lib/potok_ide_web/live/operator_live/health_tab.ex:50
+#, elixir-autogen, elixir-format
+msgid "Run queue"
+msgstr "Ред за извршавање"
+
+#: lib/potok_ide_web/live/operator_live/health_tab.ex:67
+#, elixir-autogen, elixir-format
+msgid "Running"
+msgstr "Ради"
+
+#: lib/potok_ide_web/live/operator_live/health_tab.ex:46
+#, elixir-autogen, elixir-format
+msgid "Running for"
+msgstr "Ради већ"
+
+#: lib/potok_ide_web/live/operator_live/health_tab.ex:132
+#, elixir-autogen, elixir-format
+msgid "Sent"
+msgstr "Послато"
+
+#: lib/potok_ide_web/live/operator_live/health_tab.ex:40
+#, elixir-autogen, elixir-format
+msgid "Servers"
+msgstr "Сервери"
+
+#: lib/potok_ide_web/live/operator_live/health_tab.ex:130
+#, elixir-autogen, elixir-format
+msgid "Since each server started."
+msgstr "Од кад је сваки сервер покренут."
+
+#: lib/potok_ide_web/live/operator_live/health_tab.ex:158
+#, elixir-autogen, elixir-format
+msgid "So far"
+msgstr "До сада"
+
+#: lib/potok_ide_web/live/operator_live/health_tab.ex:93
+#, elixir-autogen, elixir-format
+msgid "Steps of processes late by"
+msgstr "Кораци процеса касне"
+
+#: lib/potok_ide_web/live/operator_live/health_tab.ex:145
+#, elixir-autogen, elixir-format
+msgid "Storage"
+msgstr "Простор"
+
+#: lib/potok_ide_web/live/operator_live/health_tab.ex:84
+#, elixir-autogen, elixir-format
+msgid "The oldest waits for"
+msgstr "Најстарији чека"
+
+#: lib/potok_ide_web/live/operator_live/health_tab.ex:148
+#, elixir-autogen, elixir-format
+msgid "Their size"
+msgstr "Њихова величина"
+
+#: lib/potok_ide_web/live/operator_live/health_tab.ex:69
+#, elixir-autogen, elixir-format
+msgid "To try again"
+msgstr "За поновни покушај"
+
+#: lib/potok_ide_web/live/operator_live/health_tab.ex:64
+#, elixir-autogen, elixir-format
+msgid "Waiting"
+msgstr "Чека"
+
+#: lib/potok_ide_web/live/operator_live/format.ex:55
+#, elixir-autogen, elixir-format
+msgid "just now"
+msgstr "управо сада"
+
+#: lib/potok_ide_web/live/operator_live/health_tab.ex:115
+#, elixir-autogen, elixir-format
+msgid "no reason given"
+msgstr "разлог није наведен"
