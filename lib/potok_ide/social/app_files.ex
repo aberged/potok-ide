@@ -53,6 +53,10 @@ defmodule PotokIde.Social.AppFiles do
   def groups(%Value{data: %{"files" => files}}) when is_map(files), do: files
   def groups(_config), do: %{}
 
+  # The ids of those groups: where every file of the app is, so a query of
+  # its files reads only theirs and not those of every app.
+  defp group_ids(config), do: config |> groups() |> Map.values() |> Enum.filter(&is_integer/1)
+
   @doc """
   Makes the app's file groups that are missing, as an editor who may make
   sub-groups, and records them in the config, which must exist: under the
@@ -178,7 +182,7 @@ defmodule PotokIde.Social.AppFiles do
     with :ok <- writable(rule, group, access, profile, now),
          %{} <- spec || {:error, :invalid_files},
          :ok <- fits_spec(spec, file),
-         :ok <- room_for(group, alt, file.size),
+         :ok <- room_for(config, group, alt, file.size),
          :ok <- outsider_room(profile, group, access),
          {:ok, file_group} <- file_group(groups(config), group, spec["target"]) do
       {:ok,
@@ -210,7 +214,7 @@ defmodule PotokIde.Social.AppFiles do
         {:error, :invalid_files}
 
       true ->
-        with :ok <- room_for(group, alt, file.size),
+        with :ok <- room_for(config, group, alt, file.size),
              {:ok, file_group} <- file_group(groups(config), group, "public") do
           {:ok,
            %{
@@ -267,7 +271,7 @@ defmodule PotokIde.Social.AppFiles do
         {:error, :invalid_files}
 
       true ->
-        with :ok <- room_for(group, alt, file.size),
+        with :ok <- room_for(config, group, alt, file.size),
              {:ok, file_group} <- file_group(groups(config), group, "public") do
           {:ok,
            %{
@@ -300,17 +304,23 @@ defmodule PotokIde.Social.AppFiles do
   end
 
   # All the files of one app together, as a form takes a gigabyte by default.
-  defp room_for(group, alt, size) do
+  defp room_for(config, group, alt, size) do
     used =
-      from(a in ValueAttachment,
-        join: v in Value,
-        on: v.id == a.value_id,
-        where:
-          v.collection == @files and
-            fragment("? @> ?", v.data, type(^app_tag(group, alt), :map)),
-        select: type(coalesce(sum(a.byte_size), 0), :integer)
-      )
-      |> Repo.one()
+      case group_ids(config) do
+        [] ->
+          0
+
+        file_group_ids ->
+          from(a in ValueAttachment,
+            join: v in Value,
+            on: v.id == a.value_id,
+            where:
+              v.group_id in ^file_group_ids and v.collection == @files and
+                fragment("? @> ?", v.data, type(^app_tag(group, alt), :map)),
+            select: type(coalesce(sum(a.byte_size), 0), :integer)
+          )
+          |> Repo.one()
+      end
 
     if used + size <= @max_app_bytes, do: :ok, else: {:error, :too_large}
   end
@@ -323,7 +333,8 @@ defmodule PotokIde.Social.AppFiles do
     sent =
       from(v in Value,
         where:
-          v.collection == @files and v.creator_id == ^profile_id and v.inserted_at >= ^since and
+          v.creator_id == ^profile_id and v.is_data and v.inserted_at >= ^since and
+            v.collection == @files and
             fragment("? @> ?", v.data, type(^%{"app" => group.id}, :map)),
         select: count()
       )
@@ -404,7 +415,7 @@ defmodule PotokIde.Social.AppFiles do
     if Enum.any?(named, fn {_slot, id} -> is_nil(id) end), do: Repo.rollback(:invalid_files)
 
     ids = Enum.map(named, &elem(&1, 1))
-    file_group_ids = config |> groups() |> Map.values() |> Enum.filter(&is_integer/1)
+    file_group_ids = group_ids(config)
 
     found =
       from(a in ValueAttachment,
@@ -459,17 +470,26 @@ defmodule PotokIde.Social.AppFiles do
 
   @doc """
   As `claim/2` after a change: files the value no longer names are deleted.
+  Only the file groups of `config` are read, where its files are: it runs on
+  every change of a value, inside the transaction that holds its row.
   Returns the storage keys to delete once the transaction is through.
   """
-  def reclaim(file_value_ids, %Value{id: value_id} = value) do
+  def reclaim(config, file_value_ids, %Value{id: value_id} = value) do
     claim(file_value_ids, value)
 
-    from(v in Value,
-      where:
-        v.collection == @files and v.id not in ^file_value_ids and
-          fragment("? @> ?", v.data, type(^%{"response" => value_id}, :map))
-    )
-    |> delete_files()
+    case group_ids(config) do
+      [] ->
+        []
+
+      file_group_ids ->
+        from(v in Value,
+          where:
+            v.group_id in ^file_group_ids and v.collection == @files and
+              v.id not in ^file_value_ids and
+              fragment("? @> ?", v.data, type(^%{"response" => value_id}, :map))
+        )
+        |> delete_files()
+    end
   end
 
   @doc """
@@ -479,7 +499,7 @@ defmodule PotokIde.Social.AppFiles do
   def delete_for_values(_config, []), do: []
 
   def delete_for_values(config, ids) when is_list(ids) do
-    case config |> groups() |> Map.values() |> Enum.filter(&is_integer/1) do
+    case group_ids(config) do
       [] ->
         []
 

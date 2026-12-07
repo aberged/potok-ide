@@ -221,6 +221,44 @@ defmodule PotokIde.Social.AppFilesTest do
     assert Repo.get!(Value, second.value_id).data["response"] == value.id
   end
 
+  test "an app's gigabyte counts its own files, not another app's", ctx do
+    other =
+      group_with_members!(ctx.owner, [], %{
+        "uses_api" => true,
+        "description" => "<p>other</p>",
+        "description_format" => :html,
+        "home_page" => :description
+      })
+
+    {:ok, _config} = AppData.save_config(ctx.owner, other, nil, %{"rules" => %{}}, 0)
+    {:ok, _files} = AppFiles.ensure_groups(ctx.owner, other, nil)
+    {:ok, upload} = AppFiles.prepare_image(ctx.owner, other, nil, file(%{type: "image/png"}))
+
+    {:ok, big} =
+      AppFiles.store(ctx.owner, upload, %{
+        storage_key: "g#{upload.file_group_id}/#{Ecto.UUID.generate()}",
+        filename: "big.png",
+        content_type: "image/png",
+        byte_size: 500
+      })
+
+    gigabyte = 1024 * 1024 * 1024
+
+    grow = fn attachment ->
+      Repo.update_all(where(ValueAttachment, id: ^attachment.id), set: [byte_size: gigabyte])
+    end
+
+    grow.(big)
+
+    assert {:ok, _upload} =
+             AppFiles.prepare(ctx.member, ctx.group, nil, "responses", "cv", file())
+
+    grow.(send_file!(ctx, ctx.member))
+
+    assert {:error, :too_large} =
+             AppFiles.prepare(ctx.member, ctx.group, nil, "responses", "cv", file())
+  end
+
   test "a picture of the app goes to the public group and is kept", ctx do
     {:ok, upload} =
       AppFiles.prepare_image(ctx.owner, ctx.group, nil, %{

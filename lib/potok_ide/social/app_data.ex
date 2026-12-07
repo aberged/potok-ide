@@ -379,7 +379,7 @@ defmodule PotokIde.Social.AppData do
           |> Ecto.Changeset.optimistic_lock(:lock_version)
           |> Repo.update!()
 
-        dropped = AppFiles.reclaim(files, updated)
+        dropped = AppFiles.reclaim(config, files, updated)
         {%{updated | creator: profile}, rule, dropped}
       end)
       |> case do
