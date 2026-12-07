@@ -20,14 +20,25 @@ defmodule PotokIdeWeb.GroupLive.ShareLinkTest do
     |> live(path)
   end
 
-  defp shared_link(lv, selector) do
+  defp attribute(lv, selector, name) do
     lv
     |> element(selector)
     |> render()
     |> LazyHTML.from_fragment()
-    |> LazyHTML.attribute("data-share-link")
+    |> LazyHTML.attribute(name)
     |> List.first()
   end
+
+  # As the browser copies the link button in (`.ValueActions`): the template's
+  # address, then the value's group and the value.
+  defp shared_value_link(lv, value) do
+    assert has_element?(lv, value_action(value.id, "link"))
+    base = attribute(lv, "#value-action-link", "data-share-link")
+    group_id = attribute(lv, "#value-actions-#{value.id}", "data-group")
+    "#{base}/#{group_id}/values?value=#{value.id}"
+  end
+
+  defp shared_link(lv, selector), do: attribute(lv, selector, "data-share-link")
 
   defp event_path(group, event), do: ~p"/groups/#{group.id}/calendar?#{[event: event.id]}"
 
@@ -68,7 +79,7 @@ defmodule PotokIdeWeb.GroupLive.ShareLinkTest do
 
       {:ok, lv, _html} = live_as(account, ~p"/groups/#{group.id}/values")
 
-      assert shared_link(lv, "#value-link-#{value.id}") == message_link(group, value)
+      assert shared_value_link(lv, value) == message_link(group, value)
     end
 
     test "a reader of an open chat may take it too", %{owner: owner} do
@@ -81,7 +92,7 @@ defmodule PotokIdeWeb.GroupLive.ShareLinkTest do
 
       {:ok, lv, _html} = live_as(reader, ~p"/groups/#{group.id}/values")
 
-      assert shared_link(lv, "#value-link-#{value.id}") == message_link(group, value)
+      assert shared_value_link(lv, value) == message_link(group, value)
     end
 
     test "in a thread it names the thread", %{account: account, owner: owner} do
@@ -92,7 +103,7 @@ defmodule PotokIdeWeb.GroupLive.ShareLinkTest do
 
       {:ok, lv, _html} = live_as(account, ~p"/groups/#{thread.id}/values")
 
-      assert shared_link(lv, "#value-link-#{value.id}") == message_link(thread, value)
+      assert shared_value_link(lv, value) == message_link(thread, value)
     end
 
     test "not while it is being edited", %{account: account, owner: owner} do
@@ -100,9 +111,9 @@ defmodule PotokIdeWeb.GroupLive.ShareLinkTest do
       {:ok, value} = Social.create_value(owner, group, %{"content" => "tema"})
 
       {:ok, lv, _html} = live_as(account, ~p"/groups/#{group.id}/values")
-      lv |> element("#value-edit-#{value.id}") |> render_click()
+      click_value_action(lv, value.id, "edit")
 
-      refute has_element?(lv, "#value-link-#{value.id}")
+      refute has_element?(lv, value_action(value.id, "link"))
     end
   end
 

@@ -50,7 +50,7 @@ defmodule PotokIdeWeb.GroupLive.TagsTest do
       {:ok, member_lv, _html} = live_as(ctx.member_account, ~p"/groups/#{group.id}/values")
       {:ok, owner_lv, _html} = live_as(ctx.owner_account, ~p"/groups/#{group.id}/values")
 
-      member_lv |> element("#value-tags-#{value.id}") |> render_click()
+      click_value_action(member_lv, value.id, "tags")
 
       assert has_element?(member_lv, "#tag-editor-item", "Plans for spring")
       # Members without manage_tags add private tags only.
@@ -75,7 +75,7 @@ defmodule PotokIdeWeb.GroupLive.TagsTest do
       {:ok, member_lv, _html} = live_as(ctx.member_account, ~p"/groups/#{group.id}/values")
       {:ok, owner_lv, _html} = live_as(ctx.owner_account, ~p"/groups/#{group.id}/values")
 
-      owner_lv |> element("#value-tags-#{value.id}") |> render_click()
+      click_value_action(owner_lv, value.id, "tags")
       assert has_element?(owner_lv, "#tag-editor-visibility")
 
       add_tag(owner_lv, "news", "public")
@@ -105,7 +105,7 @@ defmodule PotokIdeWeb.GroupLive.TagsTest do
       {:ok, _tag} = Tags.add_tag(member, :value, other.id, "ideas", :private)
       {:ok, lv, _html} = live_as(ctx.member_account, ~p"/groups/#{group.id}/values")
 
-      lv |> element("#value-tags-#{value.id}") |> render_click()
+      click_value_action(lv, value.id, "tags")
       lv |> form("#tag-editor-form", tag: %{name: "ide"}) |> render_change()
       lv |> element("#tag-editor-suggestion-0", "ideas") |> render_click()
 
@@ -117,7 +117,7 @@ defmodule PotokIdeWeb.GroupLive.TagsTest do
     test "an invalid name is refused with a message", ctx do
       {:ok, lv, _html} = live_as(ctx.member_account, ~p"/groups/#{ctx.group.id}/values")
 
-      lv |> element("#value-tags-#{ctx.value.id}") |> render_click()
+      click_value_action(lv, ctx.value.id, "tags")
       add_tag(lv, "a/b")
 
       # In the dialog, which covers the flash messages.

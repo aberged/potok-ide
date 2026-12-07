@@ -132,7 +132,7 @@ defmodule PotokIdeWeb.GroupLive.OpenChatTest do
       value = value!(ctx.member, ctx.group, "the question")
       view = open(ctx.conn, ctx.visitor_account, ctx.group)
 
-      view |> element("#value-reply-#{value.id}") |> render_click()
+      click_value_action(view, value.id, "reply")
       assert has_element?(view, "#group-value-reply-preview", "the question")
 
       send_message(view, "the answer")
@@ -149,7 +149,7 @@ defmodule PotokIdeWeb.GroupLive.OpenChatTest do
       value = value!(ctx.member, ctx.group, "hi")
       view = open(ctx.conn, ctx.visitor_account, ctx.group)
 
-      assert has_element?(view, "#value-react-#{value.id}")
+      assert has_element?(view, value_action(value.id, "react"))
 
       render_hook(view, "toggle_reaction", %{"id" => value.id, "emoji" => "👍"})
 
@@ -168,8 +168,8 @@ defmodule PotokIdeWeb.GroupLive.OpenChatTest do
       other = value!(ctx.member, ctx.group, "other")
       view = open(ctx.conn, ctx.visitor_account, ctx.group)
 
-      refute has_element?(view, "#value-thread-#{other.id}")
-      refute has_element?(view, "#value-tags-#{other.id}")
+      refute has_element?(view, value_action(other.id, "thread"))
+      refute has_element?(view, value_action(other.id, "tags"))
 
       assert has_element?(
                view,
@@ -282,7 +282,7 @@ defmodule PotokIdeWeb.GroupLive.OpenChatTest do
 
       assert has_element?(view, "#value-event-hidden-#{ctx.value.id}")
       refute has_element?(view, "#value-#{ctx.value.id}", ctx.event.title)
-      refute has_element?(view, "#value-reply-#{ctx.value.id}")
+      refute has_element?(view, value_action(ctx.value.id, "reply"))
     end
 
     test "shows to a member", ctx do
@@ -332,11 +332,11 @@ defmodule PotokIdeWeb.GroupLive.OpenChatTest do
       owners = value!(ctx.owner, ctx.group, "hi")
 
       owner_view = open(ctx.conn, ctx.owner_account, ctx.group)
-      assert has_element?(owner_view, "#value-block-#{visitors.id}")
-      refute has_element?(owner_view, "#value-block-#{owners.id}")
+      assert has_element?(owner_view, value_action(visitors.id, "block"))
+      refute has_element?(owner_view, value_action(owners.id, "block"))
 
       member_view = open(ctx.conn, ctx.member_account, ctx.group)
-      refute has_element?(member_view, "#value-block-#{visitors.id}")
+      refute has_element?(member_view, value_action(visitors.id, "block"))
     end
 
     test "is not offered while the chat is not open", ctx do
@@ -346,7 +346,7 @@ defmodule PotokIdeWeb.GroupLive.OpenChatTest do
 
       view = open(ctx.conn, ctx.owner_account, closed)
 
-      refute has_element?(view, "#value-block-#{value.id}")
+      refute has_element?(view, value_action(value.id, "block"))
     end
 
     test "stops writing on the open page, and shows in Members", ctx do
@@ -356,7 +356,7 @@ defmodule PotokIdeWeb.GroupLive.OpenChatTest do
       assert has_element?(visitor_view, "#group-value-form")
 
       owner_view = open(ctx.conn, ctx.owner_account, ctx.group)
-      owner_view |> element("#value-block-#{value.id}") |> render_click()
+      click_value_action(owner_view, value.id, "block")
 
       render(visitor_view)
       _ = :sys.get_state(visitor_view.pid)
@@ -374,7 +374,7 @@ defmodule PotokIdeWeb.GroupLive.OpenChatTest do
       value = value!(ctx.member, ctx.group, "hi")
       view = open(ctx.conn, ctx.owner_account, ctx.group)
 
-      view |> element("#value-block-#{value.id}") |> render_click()
+      click_value_action(view, value.id, "block")
 
       refute Social.member_of_group?(ctx.member, ctx.group)
     end

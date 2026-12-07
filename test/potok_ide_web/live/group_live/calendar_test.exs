@@ -129,7 +129,7 @@ defmodule PotokIdeWeb.GroupLive.CalendarTest do
 
     {:ok, chat, _html} = live_as(ctx.owner_account, ~p"/groups/#{ctx.group.id}/values")
     assert has_element?(chat, "#value-event-card-#{event.value_id}")
-    refute has_element?(chat, "#value-edit-#{event.value_id}")
+    refute has_element?(chat, value_action(event.value_id, "edit"))
   end
 
   test "a weekly event repeats on the chosen weekdays", ctx do

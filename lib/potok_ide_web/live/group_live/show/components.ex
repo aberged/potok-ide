@@ -2024,6 +2024,188 @@ defmodule PotokIdeWeb.GroupLive.Show.Components do
 
   defp blank_text?(text), do: is_nil(text) or String.trim(text) == ""
 
+  @doc """
+  The buttons of a value's actions, once for the whole chat: each value sends
+  only which of them it takes (`data-actions` of `value_message/1`), and the
+  `.ValueActions` hook copies those in, with the value's id, author and link.
+  Drawn for every value, they were ~4 KB of its ~6 KB, sent to every viewer
+  with each new message, edit and reaction. Hidden, and not inside the
+  stream, so patches never touch the copies.
+  """
+  def value_actions_template(assigns) do
+    ~H"""
+    <div id="value-actions-template" hidden>
+      <.icon_button
+        id="value-action-reply"
+        type="button"
+        phx-click="start_reply_value"
+        data-value-action="reply"
+        icon="hero-arrow-uturn-left"
+        label={gettext("Reply")}
+        size="xs"
+      />
+      <%!-- Once the thread exists, the footer pill opens it instead. --%>
+      <.icon_button
+        id="value-action-thread"
+        type="button"
+        phx-click="open_value_thread"
+        data-value-action="thread"
+        icon="hero-chat-bubble-left-right"
+        label={gettext("Reply in thread")}
+        size="xs"
+        class="phx-click-loading:pointer-events-none phx-click-loading:animate-pulse"
+      />
+      <%!-- Opens the page's single emoji picker (`ReactionPicker` hook in the values tab). --%>
+      <.icon_button
+        id="value-action-react"
+        type="button"
+        data-reaction-trigger
+        data-value-action="react"
+        aria-haspopup="dialog"
+        icon="hero-face-smile"
+        label={gettext("Add reaction")}
+        size="xs"
+      />
+      <TagComponents.tag_button
+        id="value-action-tags"
+        kind={:value}
+        item_id={0}
+        data-value-action="tags"
+      />
+      <%!-- Opens the chat at the value, for whoever may read it; shared or
+           copied on the click itself (`longpress.js`). The hook adds the
+           group and the value to this. --%>
+      <.icon_button
+        id="value-action-link"
+        type="button"
+        data-share-link={url(~p"/groups")}
+        data-value-action="link"
+        icon="hero-link"
+        label={gettext("Message link")}
+        size="xs"
+      />
+      <.icon_button
+        id="value-action-edit"
+        type="button"
+        phx-click="start_edit_value"
+        data-value-action="edit"
+        icon="hero-pencil-square"
+        label={gettext("Edit message")}
+        size="xs"
+      />
+      <%!-- The hook puts the author's name in place of `%{username}`. --%>
+      <.icon_button
+        id="value-action-block"
+        type="button"
+        phx-click="block_value_author"
+        data-value-action="block"
+        data-confirm={
+          gettext("Block %{username} in this group? A member is also removed from it.",
+            username: "%{username}"
+          )
+        }
+        icon="hero-no-symbol"
+        label={gettext("Block in this group")}
+        variant="danger"
+        size="xs"
+      />
+      <%!-- Goes to the group's admins (`ValueReports`), through a dialog. --%>
+      <.icon_button
+        id="value-action-report"
+        type="button"
+        phx-click="report_value_open"
+        data-value-action="report"
+        icon="hero-flag"
+        label={gettext("Report to admins")}
+        size="xs"
+      />
+      <.icon_button
+        id="value-action-block-profile"
+        type="button"
+        phx-click="block_value_profile"
+        data-value-action="block-profile"
+        data-confirm={
+          gettext(
+            "Block %{username}? Neither of you will write in this conversation any more.",
+            username: "%{username}"
+          )
+        }
+        icon="hero-no-symbol"
+        label={gettext("Block profile")}
+        variant="danger"
+        size="xs"
+      />
+      <.icon_button
+        id="value-action-delete"
+        type="button"
+        phx-click="delete_value"
+        data-value-action="delete"
+        data-confirm={gettext("Are you sure you want to delete this message?")}
+        icon="hero-trash"
+        label={gettext("Delete message")}
+        variant="danger"
+        size="xs"
+      />
+      <%!-- A poll's message, `data-poll` on its actions. --%>
+      <.icon_button
+        id="value-action-delete-poll"
+        type="button"
+        phx-click="delete_value"
+        data-value-action="delete"
+        data-confirm={
+          dgettext("polls", "Delete this message? The poll goes with it, with all its votes.")
+        }
+        icon="hero-trash"
+        label={gettext("Delete message")}
+        variant="danger"
+        size="xs"
+      />
+    </div>
+    <script :type={Phoenix.LiveView.ColocatedHook} name=".ValueActions">
+      // The buttons a value takes, copied from `#value-actions-template` as the
+      // server would have drawn them: the ids, `phx-value-id` and the rest that
+      // tests, `ValueSheet`, `ReactionPicker` and `longpress.js` read. The box
+      // is ignored by patches but for its `data-` attributes, so `updated`
+      // copies again when what the value takes changed (editing it).
+      export default {
+        mounted() { this.fill() },
+        updated() { if (this.el.dataset.actions !== this.filled) this.fill() },
+        fill() {
+          const template = document.getElementById("value-actions-template")
+          const value = this.el.closest("[data-value-id]")
+          if (!template || !value) return
+
+          const id = value.dataset.valueId
+          const author = value.dataset.author || ""
+          const actions = (this.el.dataset.actions || "").split(" ").filter(Boolean)
+
+          const buttons = actions.flatMap(action => {
+            const source = template.querySelector(
+              `#value-action-${action === "delete" && this.el.hasAttribute("data-poll") ? "delete-poll" : action}`
+            )
+            if (!source) return []
+
+            const button = source.cloneNode(true)
+            button.id = `value-${action}-${id}`
+            if (button.hasAttribute("phx-click")) button.setAttribute("phx-value-id", id)
+            if (button.hasAttribute("data-reaction-trigger")) button.dataset.valueId = id
+            if (button.dataset.shareLink) {
+              button.dataset.shareLink = `${button.dataset.shareLink}/${this.el.dataset.group}/values?value=${id}`
+            }
+            if (button.dataset.confirm) {
+              button.dataset.confirm = button.dataset.confirm.replaceAll("%{username}", author)
+            }
+            return [button]
+          })
+
+          this.el.replaceChildren(...buttons)
+          this.filled = this.el.dataset.actions
+        }
+      }
+    </script>
+    """
+  end
+
   attr :value, :map, required: true
   attr :dom_id, :string, required: true
   attr :current_profile, :map, default: nil
@@ -2050,6 +2232,27 @@ defmodule PotokIdeWeb.GroupLive.Show.Components do
   attr :unread_divider, :integer,
     default: nil,
     doc: "the count of unread values from this one on, when the divider stands above it"
+
+  # The actions a value takes, in the order its box shows them. Everyone who
+  # sees the value may take its link, but not while editing it; an event's or
+  # a poll's card is changed where it lives.
+  defp value_actions(assigns) do
+    [
+      {"reply", assigns.can_reply and not assigns.editing?},
+      {"thread", assigns.can_thread and is_nil(assigns.thread)},
+      {"react", assigns.can_react},
+      {"tags", assigns.can_tag},
+      {"link", not assigns.editing?},
+      {"edit",
+       assigns.mine? and not assigns.editing? and is_nil(assigns.event) and not assigns.poll?},
+      {"block", assigns.can_block?},
+      {"report", assigns.can_report?},
+      {"block-profile", assigns.can_block_profile?},
+      {"delete", assigns.can_delete?}
+    ]
+    |> Enum.filter(&elem(&1, 1))
+    |> Enum.map(&elem(&1, 0))
+  end
 
   def value_message(assigns) do
     assigns = hide_members_events(assigns)
@@ -2087,6 +2290,8 @@ defmodule PotokIdeWeb.GroupLive.Show.Components do
       |> assign(:event, value_event(assigns.value))
       |> assign(:poll?, match?(%Value{poll: %Poll{}}, assigns.value))
       |> assign_value_attachments(assigns.value)
+
+    assigns = assign(assigns, :value_actions, value_actions(assigns))
 
     # A short text keeps the time on its last line; anything else ends with it.
     assigns =
@@ -2245,156 +2450,20 @@ defmodule PotokIdeWeb.GroupLive.Show.Components do
       >
         <%!-- The value's actions: under the mouse or the keyboard's focus. Touch
              screens never show them, and a long press lists them in the
-             `ValueSheet`, which clicks these same buttons. --%>
-        <%!-- On others' messages it stands clear of the author's name above
-             the bubble, which opens their card. --%>
-        <%!-- Everyone who sees the value may take its link, but not while editing it. --%>
+             `ValueSheet`, which clicks these same buttons. The `.ValueActions`
+             hook copies them in from `value_actions_template/1`; the value
+             sends only their names. On others' messages the box stands clear
+             of the author's name above the bubble, which opens their card. --%>
         <div
-          :if={
-            !@editing? or @can_react or @can_reply or @can_thread or @can_tag or @can_delete? or
-              @can_block? or @can_report? or @can_block_profile?
-          }
+          :if={@value_actions != []}
           id={"value-actions-#{@value.id}"}
-          class={[
-            "pointer-events-none absolute -top-4 z-10 flex w-max items-center gap-0.5 rounded-full border border-base-300 bg-base-100 p-0.5 text-base-content opacity-0 shadow-md transition-opacity duration-100",
-            "group-hover/value:pointer-events-auto group-hover/value:opacity-100 focus-within:pointer-events-auto focus-within:opacity-100",
-            if(@mine?, do: "right-1", else: "left-[max(8.5rem,calc(100%-12.5rem))]")
-          ]}
+          phx-update="ignore"
+          phx-hook=".ValueActions"
+          data-actions={Enum.join(@value_actions, " ")}
+          data-group={@value.group_id}
+          data-poll={@poll? && "true"}
+          class="pointer-events-none absolute -top-4 z-10 flex w-max items-center gap-0.5 rounded-full border border-base-300 bg-base-100 p-0.5 text-base-content opacity-0 shadow-md transition-opacity duration-100 group-hover/value:pointer-events-auto group-hover/value:opacity-100 focus-within:pointer-events-auto focus-within:opacity-100 left-[max(8.5rem,calc(100%-12.5rem))] group-[.chat-end]/value:right-1 group-[.chat-end]/value:left-auto"
         >
-          <.icon_button
-            :if={@can_reply and !@editing?}
-            id={"value-reply-#{@value.id}"}
-            type="button"
-            phx-click="start_reply_value"
-            phx-value-id={@value.id}
-            data-value-action="reply"
-            icon="hero-arrow-uturn-left"
-            label={gettext("Reply")}
-            size="xs"
-          />
-          <%!-- Once the thread exists, the footer pill opens it instead. --%>
-          <.icon_button
-            :if={@can_thread and is_nil(@thread)}
-            id={"value-thread-#{@value.id}"}
-            type="button"
-            phx-click="open_value_thread"
-            phx-value-id={@value.id}
-            data-value-action="thread"
-            icon="hero-chat-bubble-left-right"
-            label={gettext("Reply in thread")}
-            size="xs"
-            class="phx-click-loading:pointer-events-none phx-click-loading:animate-pulse"
-          />
-          <%!-- Opens the page's single emoji picker (`ReactionPicker` hook in the values tab). --%>
-          <.icon_button
-            :if={@can_react}
-            id={"value-react-#{@value.id}"}
-            type="button"
-            data-reaction-trigger
-            data-value-id={@value.id}
-            data-value-action="react"
-            aria-haspopup="dialog"
-            icon="hero-face-smile"
-            label={gettext("Add reaction")}
-            size="xs"
-          />
-          <TagComponents.tag_button
-            :if={@can_tag}
-            id={"value-tags-#{@value.id}"}
-            kind={:value}
-            item_id={@value.id}
-            data-value-action="tags"
-          />
-          <%!-- Opens the chat at this value, for whoever may read it; shared or
-               copied on the click itself (`longpress.js`). --%>
-          <.icon_button
-            :if={!@editing?}
-            id={"value-link-#{@value.id}"}
-            type="button"
-            data-share-link={url(~p"/groups/#{@value.group_id}/values?#{[value: @value.id]}")}
-            data-value-action="link"
-            icon="hero-link"
-            label={gettext("Message link")}
-            size="xs"
-          />
-          <%!-- An event's or a poll's card is changed where it lives. --%>
-          <.icon_button
-            :if={@mine? and !@editing? and is_nil(@event) and !@poll?}
-            id={"value-edit-#{@value.id}"}
-            type="button"
-            phx-click="start_edit_value"
-            phx-value-id={@value.id}
-            data-value-action="edit"
-            icon="hero-pencil-square"
-            label={gettext("Edit message")}
-            size="xs"
-          />
-          <.icon_button
-            :if={@can_block?}
-            id={"value-block-#{@value.id}"}
-            type="button"
-            phx-click="block_value_author"
-            phx-value-id={@value.id}
-            data-value-action="block"
-            data-confirm={
-              gettext("Block %{username} in this group? A member is also removed from it.",
-                username: Profile.display_name(@value.creator)
-              )
-            }
-            icon="hero-no-symbol"
-            label={gettext("Block in this group")}
-            variant="danger"
-            size="xs"
-          />
-          <%!-- Goes to the group's admins (`ValueReports`), through a dialog. --%>
-          <.icon_button
-            :if={@can_report?}
-            id={"value-report-#{@value.id}"}
-            type="button"
-            phx-click="report_value_open"
-            phx-value-id={@value.id}
-            data-value-action="report"
-            icon="hero-flag"
-            label={gettext("Report to admins")}
-            size="xs"
-          />
-          <.icon_button
-            :if={@can_block_profile?}
-            id={"value-block-profile-#{@value.id}"}
-            type="button"
-            phx-click="block_value_profile"
-            phx-value-id={@value.id}
-            data-value-action="block-profile"
-            data-confirm={
-              gettext(
-                "Block %{username}? Neither of you will write in this conversation any more.",
-                username: Profile.display_name(@value.creator)
-              )
-            }
-            icon="hero-no-symbol"
-            label={gettext("Block profile")}
-            variant="danger"
-            size="xs"
-          />
-          <.icon_button
-            :if={@can_delete?}
-            id={"value-delete-#{@value.id}"}
-            type="button"
-            phx-click="delete_value"
-            phx-value-id={@value.id}
-            data-value-action="delete"
-            data-confirm={
-              if(@poll?,
-                do:
-                  dgettext("polls", "Delete this message? The poll goes with it, with all its votes."),
-                else: gettext("Are you sure you want to delete this message?")
-              )
-            }
-            icon="hero-trash"
-            label={gettext("Delete message")}
-            variant="danger"
-            size="xs"
-          />
         </div>
 
         <%!-- `.ValuesFeed` jumps to the replied-to value, or asks the server to load the chat around it. --%>

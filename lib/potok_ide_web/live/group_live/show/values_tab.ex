@@ -142,6 +142,8 @@ defmodule PotokIdeWeb.GroupLive.Show.ValuesTab do
               </.button>
             </div>
 
+            <Components.value_actions_template />
+
             <div id="group-values-list" class="flex flex-col" phx-update="stream">
               <div
                 id="group-values-empty"

@@ -170,7 +170,7 @@ defmodule PotokIdeWeb.GroupLive.SchedulingTest do
     test "takes the reply and the files along", ctx do
       {:ok, question} = Social.create_value(ctx.reader, ctx.group, %{"content" => "question"})
       lv = chat(ctx.author_account, ctx.group)
-      lv |> element("#value-reply-#{question.id}") |> render_click()
+      click_value_action(lv, question.id, "reply")
       pick_time(lv)
 
       upload =
@@ -415,7 +415,7 @@ defmodule PotokIdeWeb.GroupLive.SchedulingTest do
     test "a message being edited has no time to pick", ctx do
       {:ok, value} = Social.create_value(ctx.author, ctx.group, %{"content" => "sent"})
       lv = chat(ctx.author_account, ctx.group)
-      lv |> element("#value-edit-#{value.id}") |> render_click()
+      click_value_action(lv, value.id, "edit")
       render_hook(lv, "schedule_open", %{})
 
       refute has_element?(lv, "#schedule-dialog")

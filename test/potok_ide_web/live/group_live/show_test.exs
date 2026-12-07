@@ -3058,14 +3058,14 @@ defmodule PotokIdeWeb.GroupLive.ShowTest do
 
       assert has_element?(lv, "#value-#{value.id}")
 
+      assert has_element?(lv, value_action(value.id, "delete"))
+
       assert has_element?(
                lv,
-               "#value-delete-#{value.id}[data-confirm='Are you sure you want to delete this message?']"
+               "#value-action-delete[data-confirm='Are you sure you want to delete this message?']"
              )
 
-      lv
-      |> element("#value-delete-#{value.id}")
-      |> render_click()
+      click_value_action(lv, value.id, "delete")
 
       refute has_element?(lv, "#value-#{value.id}")
       assert render(lv) =~ "No messages yet. Start the conversation below."
@@ -3097,11 +3097,9 @@ defmodule PotokIdeWeb.GroupLive.ShowTest do
         |> log_in_account(account)
         |> live(~p"/groups/#{group.id}/values")
 
-      assert has_element?(lv, "#value-edit-#{value.id}")
+      assert has_element?(lv, value_action(value.id, "edit"))
 
-      lv
-      |> element("#value-edit-#{value.id}")
-      |> render_click()
+      click_value_action(lv, value.id, "edit")
 
       assert has_element?(lv, "#edit-value-form-#{value.id}")
       refute has_element?(lv, "#group-value-form")
@@ -3141,7 +3139,7 @@ defmodule PotokIdeWeb.GroupLive.ShowTest do
       refute has_element?(reader_lv, "#value-edited-#{edited.id}")
 
       {:ok, _} = Social.toggle_value_reaction(reader, group, reacted, "👍")
-      author_lv |> element("#value-edit-#{edited.id}") |> render_click()
+      click_value_action(author_lv, edited.id, "edit")
 
       author_lv
       |> form("#edit-value-form-#{edited.id}", value: %{content: "after the edit"})
@@ -3169,7 +3167,7 @@ defmodule PotokIdeWeb.GroupLive.ShowTest do
 
       {:ok, lv, _html} = conn |> log_in_account(account) |> live(~p"/groups/#{group.id}/values")
 
-      lv |> element("#value-edit-#{value.id}") |> render_click()
+      click_value_action(lv, value.id, "edit")
 
       assert has_element?(lv, "#group-value-mentions #edit-value-form-#{value.id}")
       assert has_element?(lv, "#group-value-edit-bar", "the words so far")
@@ -3228,12 +3226,21 @@ defmodule PotokIdeWeb.GroupLive.ShowTest do
       assert has_element?(lv, "#value-#{theirs.id} .chat-image")
       assert has_element?(lv, "#value-#{theirs.id} .chat-header", "marks-other")
 
-      # The menu of a value lists its buttons, so they decide what it offers.
+      # The menu of a value lists its buttons, so they decide what it offers:
+      # those its actions name, copied in from the template.
       assert has_element?(lv, "#value-sheet[phx-hook=ValueSheet]")
-      assert has_element?(lv, ~s(#value-#{mine.id} [data-value-action="edit"]))
-      assert has_element?(lv, ~s(#value-#{mine.id} [data-value-action="delete"]))
-      assert has_element?(lv, ~s(#value-#{theirs.id} [data-value-action="reply"]))
-      refute has_element?(lv, ~s(#value-#{theirs.id} [data-value-action="edit"]))
+      assert has_element?(lv, "#value-#{mine.id} #{value_action(mine.id, "edit")}")
+      assert has_element?(lv, "#value-#{mine.id} #{value_action(mine.id, "delete")}")
+      assert has_element?(lv, "#value-#{theirs.id} #{value_action(theirs.id, "reply")}")
+      refute has_element?(lv, value_action(theirs.id, "edit"))
+
+      for action <-
+            ~w(reply thread react tags link edit block report block-profile delete delete-poll) do
+        assert has_element?(
+                 lv,
+                 "#value-actions-template #value-action-#{action}[data-value-action]"
+               )
+      end
     end
 
     test "shows the new value composer again after cancelling an edit", %{conn: conn} do
@@ -3264,9 +3271,7 @@ defmodule PotokIdeWeb.GroupLive.ShowTest do
 
       assert has_element?(lv, "#group-value-form")
 
-      lv
-      |> element("#value-edit-#{value.id}")
-      |> render_click()
+      click_value_action(lv, value.id, "edit")
 
       assert has_element?(lv, "#edit-value-form-#{value.id}")
       refute has_element?(lv, "#group-value-form")
@@ -3398,7 +3403,13 @@ defmodule PotokIdeWeb.GroupLive.ShowTest do
       lv: lv,
       value: value
     } do
-      assert has_element?(lv, "#value-react-#{value.id}[data-reaction-trigger]")
+      assert has_element?(lv, value_action(value.id, "react"))
+
+      assert has_element?(
+               lv,
+               "#value-actions-template #value-action-react[data-reaction-trigger]"
+             )
+
       assert has_element?(lv, "#reaction-picker[phx-hook='ReactionPicker'][data-i18n]")
       assert has_element?(lv, "#reaction-picker[data-data-source^='/emoji/en']")
       refute has_element?(lv, "#value-reactions-#{value.id}")
@@ -3413,7 +3424,7 @@ defmodule PotokIdeWeb.GroupLive.ShowTest do
                "#group-value-form #group-value-emoji[data-emoji-insert='group-value-content'][aria-controls='reaction-picker']"
              )
 
-      lv |> element("#value-edit-#{value.id}") |> render_click()
+      click_value_action(lv, value.id, "edit")
 
       assert has_element?(
                lv,
@@ -3440,7 +3451,7 @@ defmodule PotokIdeWeb.GroupLive.ShowTest do
 
       {:ok, lv, _html} = conn |> log_in_account(account) |> live(~p"/groups/#{group.id}/values")
 
-      refute has_element?(lv, "#value-react-#{value.id}")
+      refute has_element?(lv, value_action(value.id, "react"))
       assert has_element?(lv, "#group-value-emoji[data-emoji-insert='group-value-content']")
       assert has_element?(lv, "#reaction-picker[phx-hook='ReactionPicker']")
 
@@ -3811,9 +3822,7 @@ defmodule PotokIdeWeb.GroupLive.ShowTest do
     end
 
     test "an inline reply quotes the replied-to value", %{lv: lv, group: group, value: value} do
-      lv
-      |> element("#value-reply-#{value.id}")
-      |> render_click()
+      click_value_action(lv, value.id, "reply")
 
       assert_push_event(lv, "value_composer_focus", %{})
       assert has_element?(lv, "#group-value-reply-preview", "reply-live-mate")
@@ -3833,9 +3842,7 @@ defmodule PotokIdeWeb.GroupLive.ShowTest do
     end
 
     test "cancelling the reply posts a plain value", %{lv: lv, group: group, value: value} do
-      lv
-      |> element("#value-reply-#{value.id}")
-      |> render_click()
+      click_value_action(lv, value.id, "reply")
 
       lv
       |> element("#group-value-reply-cancel")
@@ -3868,9 +3875,7 @@ defmodule PotokIdeWeb.GroupLive.ShowTest do
       value: value
     } do
       assert {:error, {:live_redirect, %{to: to}}} =
-               lv
-               |> element("#value-thread-#{value.id}")
-               |> render_click()
+               click_value_action(lv, value.id, "thread")
 
       %{thread: thread} = Social.get_value_for_display(value.id)
       assert to == ~p"/groups/#{thread.id}/values"
@@ -3902,7 +3907,7 @@ defmodule PotokIdeWeb.GroupLive.ShowTest do
       {:ok, thread} = Social.get_or_create_value_thread(profile, group, value, %{"name" => "t"})
 
       assert has_element?(lv, "#value-thread-link-#{value.id}")
-      refute has_element?(lv, "#value-thread-#{value.id}")
+      refute has_element?(lv, value_action(value.id, "thread"))
 
       assert {:error, {:live_redirect, %{to: to}}} =
                lv
@@ -4265,8 +4270,8 @@ defmodule PotokIdeWeb.GroupLive.ShowTest do
         |> log_in_account(account)
         |> live(~p"/groups/#{direct.id}/values")
 
-      assert has_element?(direct_lv, "#value-reply-#{direct_value.id}")
-      refute has_element?(direct_lv, "#value-thread-#{direct_value.id}")
+      assert has_element?(direct_lv, value_action(direct_value.id, "reply"))
+      refute has_element?(direct_lv, value_action(direct_value.id, "thread"))
     end
   end
 

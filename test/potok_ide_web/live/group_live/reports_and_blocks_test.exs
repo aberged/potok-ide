@@ -55,10 +55,10 @@ defmodule PotokIdeWeb.GroupLive.ReportsAndBlocksTest do
 
       {:ok, lv, _html} = live_as(conn, ctx.reporter_account, ~p"/groups/#{ctx.group.id}/values")
 
-      assert has_element?(lv, "#value-report-#{theirs.id}")
-      refute has_element?(lv, "#value-report-#{mine.id}")
+      assert has_element?(lv, value_action(theirs.id, "report"))
+      refute has_element?(lv, value_action(mine.id, "report"))
 
-      lv |> element("#value-report-#{theirs.id}") |> render_click()
+      click_value_action(lv, theirs.id, "report")
       assert has_element?(lv, "#report-value-dialog #report-value-quote", "ružno")
 
       lv
@@ -69,7 +69,7 @@ defmodule PotokIdeWeb.GroupLive.ReportsAndBlocksTest do
       assert [%ValueReport{reason: :spam, note: "reklama"}] = Repo.all(ValueReport)
 
       # A second try only says it is with the admins already.
-      lv |> element("#value-report-#{theirs.id}") |> render_click()
+      click_value_action(lv, theirs.id, "report")
       refute has_element?(lv, "#report-value-dialog")
     end
 
@@ -79,8 +79,8 @@ defmodule PotokIdeWeb.GroupLive.ReportsAndBlocksTest do
 
       {:ok, lv, _html} = live_as(conn, ctx.reporter_account, ~p"/groups/#{direct.id}/values")
 
-      refute has_element?(lv, "#value-report-#{value.id}")
-      assert has_element?(lv, "#value-block-profile-#{value.id}")
+      refute has_element?(lv, value_action(value.id, "report"))
+      assert has_element?(lv, value_action(value.id, "block-profile"))
     end
   end
 
@@ -163,7 +163,7 @@ defmodule PotokIdeWeb.GroupLive.ReportsAndBlocksTest do
       value = say(ctx.author, direct, "zdravo")
 
       {:ok, lv, _html} = live_as(conn, ctx.reporter_account, ~p"/groups/#{direct.id}/values")
-      lv |> element("#value-block-profile-#{value.id}") |> render_click()
+      click_value_action(lv, value.id, "block-profile")
 
       render(lv)
       _ = :sys.get_state(lv.pid)

@@ -112,4 +112,27 @@ defmodule PotokIdeWeb.ConnCase do
 
     view
   end
+
+  @doc """
+  The selector of a chat value's `action` ("reply", "edit", "delete"…), there
+  while the value takes it. A value sends only the names of its actions; the
+  browser copies the buttons in from `#value-actions-template`
+  (`Components.value_actions_template/1`), which a test has no script for.
+  """
+  def value_action(value_id, action), do: "#value-actions-#{value_id}[data-actions~='#{action}']"
+
+  @doc """
+  Clicks `action` of a chat value as its copied button would: the template's
+  button with the value's id. Fails when the value does not take it. Returns
+  what `render_click/2` does.
+  """
+  def click_value_action(view, value_id, action) do
+    unless Phoenix.LiveViewTest.has_element?(view, value_action(value_id, action)) do
+      raise ArgumentError, "value #{value_id} does not take the action #{inspect(action)}"
+    end
+
+    view
+    |> Phoenix.LiveViewTest.element("#value-action-#{action}")
+    |> Phoenix.LiveViewTest.render_click(%{"id" => to_string(value_id)})
+  end
 end

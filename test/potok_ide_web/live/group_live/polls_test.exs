@@ -67,8 +67,8 @@ defmodule PotokIdeWeb.GroupLive.PollsTest do
       poll = announced!(ctx.owner, ctx.group)
       lv = chat(ctx.owner_account, ctx.group)
 
-      refute has_element?(lv, "#value-edit-#{poll.value_id}")
-      assert has_element?(lv, "#value-delete-#{poll.value_id}")
+      refute has_element?(lv, value_action(poll.value_id, "edit"))
+      assert has_element?(lv, value_action(poll.value_id, "delete"))
     end
 
     test "says who sees the votes", ctx do
