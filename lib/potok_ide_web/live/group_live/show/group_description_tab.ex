@@ -85,7 +85,7 @@ defmodule PotokIdeWeb.GroupLive.Show.GroupDescriptionTab do
       |> assign(:prefix, if(assigns.host == "sheet", do: "sheet", else: "group"))
       |> assign(:source, source)
       |> assign(:column, description_column(source))
-      |> assign(:empty_description_image_src, empty_description_image_src(assigns.group))
+      |> assign(:empty_description_image, empty_description_image(assigns.group))
 
     ~H"""
     <div class="flex min-h-0 flex-1 flex-col px-2">
@@ -196,7 +196,8 @@ defmodule PotokIdeWeb.GroupLive.Show.GroupDescriptionTab do
           <div class="text-center opacity-85 overflow-hidden rounded-4xl">
             <img
               class="pointer-events-none inline-block align-bottom"
-              src={@empty_description_image_src}
+              src={@empty_description_image.src}
+              srcset={@empty_description_image.srcset}
               alt={gettext("Group description illustration")}
               width="400"
               height="400"
@@ -335,12 +336,16 @@ defmodule PotokIdeWeb.GroupLive.Show.GroupDescriptionTab do
   defp blank_description?(description), do: is_nil(description) or String.trim(description) == ""
 
   # Picked per group instead of at random, so re-renders never swap the image.
-  defp empty_description_image_src(group) do
+  # The animations are WebP, as wide as they show for a plain screen and as
+  # drawn for a sharp one: the GIFs they were made from weighed 330-720 KB.
+  defp empty_description_image(group) do
     case rem(group.id || 0, 4) do
-      0 -> ~p"/images/social-media.gif"
-      1 -> ~p"/images/mark-rotating.svg"
-      2 -> ~p"/images/pencil.gif"
-      _ -> ~p"/images/idea.gif"
+      0 -> animation(~p"/images/social-media-400.webp", ~p"/images/social-media-640.webp")
+      1 -> %{src: ~p"/images/mark-rotating.svg", srcset: nil}
+      2 -> animation(~p"/images/pencil-400.webp", ~p"/images/pencil-640.webp")
+      _ -> animation(~p"/images/idea-400.webp", ~p"/images/idea-640.webp")
     end
   end
+
+  defp animation(plain, sharp), do: %{src: plain, srcset: "#{plain} 1x, #{sharp} 2x"}
 end

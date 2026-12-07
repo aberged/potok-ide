@@ -182,6 +182,19 @@ defmodule PotokIdeWeb.GroupLive.ShowTest do
         |> live(~p"/groups/#{group.id}/not-a-tab")
 
       assert has_element?(lv, "#group-description-empty")
+
+      # Its illustration, and the sharper one a dense screen takes, are there.
+      image =
+        lv |> element("#group-description-empty img") |> render() |> LazyHTML.from_fragment()
+
+      srcset = image |> LazyHTML.attribute("srcset") |> List.first()
+
+      paths =
+        LazyHTML.attribute(image, "src") ++
+          if(srcset, do: Regex.scan(~r{(/images/\S+)}, srcset, capture: :all_but_first), else: [])
+
+      for path <- List.flatten(paths),
+          do: assert(File.exists?(Path.join("priv/static", path)), "#{path} is missing")
     end
 
     test "opens the values tab by default when home_page is chat", %{conn: conn} do
