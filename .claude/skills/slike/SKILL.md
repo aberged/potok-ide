@@ -102,6 +102,22 @@ before? This is the only check there is.
   mix pictures taken elsewhere into the same set.
 - A name must match in `shots.json`, in `HELP.*.md` and in the tutorials; one
   picture may stand on several pages.
+- After a restart the old `world.json` survives until the compile ends. Wait
+  for the "The help world is at" line, not for the file.
+- Announcements in `world.exs` need `Gettext.put_locale("sr")` before they are
+  written. A backdated message needs its `value_id` backdated too, and then
+  `groups.last_value_at` computed again.
+- Git Bash rewrites an argument like `/groups/...` given to node into a Windows
+  path: `MSYS_NO_PATHCONV=1` (`System.cmd` from `make.exs` is not affected).
+- Chrome's `--disable-spell-checking` does nothing. Set `el.spellcheck = false`
+  before typing. Date inputs follow the OS locale, not the page's.
+- In the roles list the last entry is always "Svi": select a role by its text
+  (`li:has-text('savet')`), not by `:last-child`. Reminder chips are sr-only
+  checkboxes: click the label.
+- Forma's sticky header hides what `frameShow` scrolls to the top.
+- `world.exs` is not in the formatter's inputs. Do not run `mix format` on it.
+- Pictures taken just after midnight show this morning's messages next to
+  notices from a few minutes ago.
 
 ## 7. Finish
 

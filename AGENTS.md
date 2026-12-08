@@ -4,7 +4,7 @@ This is a web application written using the Phoenix web framework.
 
 - Use `mix precommit` alias when you are done with all changes and fix any pending issues
 - Use the already included and available `:req` (`Req`) library for HTTP requests, **avoid** `:httpoison`, `:tesla`, and `:httpc`. Req is included by default and is the preferred HTTP client for Phoenix apps
-- The long chores have a skill each in `.claude/skills/`, with the order of work, the commands and what a test does and does not see: `slike` (the help page's pictures), `strane` (the landing page, the domain map, the help and `/stack`), `app-build` (a new build of a preset's app) and `istorija` (what a change owes a group's history). Read the one that fits before you start.
+- The long chores have a skill each in `.claude/skills/`, with the order of work, the commands and what a test does and does not see: `slike` (the help page's pictures), `strane` (the landing page, the domain map, the help and `/stack`), `app-build` (a new build of a preset's app), `istorija` (what a change owes a group's history), `deploy` (a release to Fly), `provera` (the test database, full runs, the app on :4010 for browser checks, the Android WebView) and `opterecenje` (the stress test in `load_test/`). Read the one that fits before you start.
 
 ### Landing page, domain map and help
 
@@ -25,6 +25,20 @@ Triggers keep what changes in a group (`PotokIde.History`, `History.Tracked`, mi
 - **A write to a followed table** goes through `History.signed/2`, `History.transaction/2`, `History.update/2` or `History.delete/3` with `actor:`, or `via:` when nobody did it. `HISTORY_STRICT=1 mix test` fails every unsigned write (tests that write straight to the database aside).
 - **A new column** of a followed table is either kept (the list in `Tracked` and in a new migration that replaces the trigger) or named there as left out; a test fails until it is. Never follow votes, members, profiles or accounts, and never keep a secret or a message's text.
 - **Who may read it** is `History.Reader`: a new kind of thing gets its rule there, and a leak test in `test/potok_ide/history/reading_test.exs`.
+
+### Notes on the code
+
+[docs/notes/](docs/notes/README.md) holds what the code cannot say by itself, one file per area: how a feature works, why it is shaped that way, and the traps found in it. Read the area's note before changing it. Lasting knowledge found while working (a rule and its reason, a trap and the way around it) goes into that note in the same change, not into an agent's private memory. Notes describe the code as it is now: no dates, releases, commit hashes or who decided what, and nothing private (addresses, ids of real accounts or groups, secrets).
+
+### Traps when editing here
+
+- **Line endings.** `.gitattributes` makes text files LF (`*.bat` CRLF). A file written as CRLF makes the HEEx formatter turn blank lines into whitespace-only lines and join others, and it never converges. Never write repository files with Python in text mode (`open()` without `newline=""`, `Path.read_text`/`write_text`): use bytes or the editor tools. Count CRs in binary mode, because Git Bash's `grep $'\r'` matches every line. To repair a mangled file, start again from `git show HEAD:<path>` and replay the edit, then `mix format`. After `mix format`, `git diff --stat` should show no more lines than your own edits.
+- **Shells on Windows.** Git Bash eats backslashes in heredocs and arguments: put a script that holds a `\` into a file and run it from there. Nothing may stand in front of a heredoc in a one-liner (a bare `cat > file` waits on stdin forever). Python needs `PYTHONUTF8=1`, or `python -I -X utf8` (with `-I` the env var is ignored). In PowerShell 5.1 a commit message with double quotes breaks `git commit -m`: use `git commit -F <file>`. Elixir refuses bidi characters in source: build them as `<<0x202E::utf8>>`.
+- **Gettext.** Fuzzy entries are compiled and shown, even in `en`, so a fuzzy match from `mix gettext.extract --merge` puts the wrong text in the UI. After every merge grep plain `fuzzy` (the flag sits at the end of the line) in `en`, `sr` and `sr_Cyrl`, clear it, write the `sr` text, then `mix potok.sr_cyrl`. A changed msgid is safest replaced by hand in the `.pot` and every `.po`. A script that rewrites `.po` files keys on (msgctxt, msgid), never msgid alone. `mix potok.sr_cyrl` spells a foreign word letter by letter unless it is in the task's `@words`: read the Cyrillic line of every new sentence.
+- **HEEx and CSS.** The formatter is not idempotent for `<span> · {@x}</span>` (a multi-byte character before an interpolation gains a space on every run): put the separator into the expression, `{" · " <> @x}`. Inside `~H`, `@name` is always an assign, never a module attribute, and the mistake only fails when the page is drawn. `JS.push/2` takes a `%JS{}` first and the event second. Heroicon classes exist only for names written out in the source: a `hero-*` name built at runtime renders as an empty box. daisyUI's component rules sit in Tailwind's utilities layer, so an override inside `@layer components` loses whatever its specificity: put it outside the layers, or inside the utilities layer under `:where()`, as `app.css` does.
+- **Regexes.** Erlang's PCRE has old Unicode tables: `\p{C}` matches many newer emoji. Never classify emoji by Unicode category.
+- **Migrations.** A migration that already ran on a dev database never runs again there. Once anyone may have run it, add a new migration instead of editing it.
+- **A shared tree.** Other sessions may edit the same working tree and run tests on the same database. Before trusting a run, compare `git status` with your own files, or work in a worktree. The `provera` skill has the details for tests.
 
 ### Phoenix v1.8 guidelines
 

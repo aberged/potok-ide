@@ -74,6 +74,45 @@ beside the others in
 [test/potok_ide/history/reading_test.exs](test/potok_ide/history/reading_test.exs):
 an outsider, a member who should not see it, and the one who should.
 
+## How it works, and its traps
+
+- **Why triggers:** writes happen in some 150 places with no single choke
+  point, and the state on a day must have no holes.
+- **A signature travels** as the transaction-local setting
+  `set_config('potok.history', json, true)`. It is local because a pooled
+  connection is someone else's next. After a local set, the setting reads `''`
+  on that connection, not NULL.
+- **Other calls:** `History.off/1` writes with no history (account deletion,
+  writes that only follow a recorded one). `History.also/2` signs without
+  opening a transaction. `History.record!/5` writes a change the triggers
+  cannot see (an app moving). All changes under the outermost signature share
+  one `op_id`.
+- A burst of changes by one person to one thing stays one row for 5 minutes.
+  One act on many records is one row with `count` (`History.bulk_timeout/0`).
+- **Old versions:** 200 full versions are kept per thing (`History.versions/0`),
+  and the hourly `History.thin/1` empties older ones. Admins may empty old
+  versions (`may_empty?/3`); that the change happened stays.
+- History begins at `AddHistoryTriggers`, and `History.since/0` clamps `?at=`
+  to that. The state on a day rebuilds neither messages nor members.
+- A snapshot query must ask for the **first** change after T, or things changed
+  and then deleted fall out of the past.
+- A kind change parks the old description, and its old versions become
+  editors-only (`History.close_description/2`). `History.move_app/4` refiles
+  record and process history along with the app.
+- Foreign-key cascades run with `fire_triggers` off, so the triggers they set
+  off fire at depth 1: `pg_trigger_depth()` cannot tell a cascade apart.
+- **A trigger migration** is short transactions with `lock_timeout` 5 s and
+  `@disable_ddl_transaction`, because creating a trigger blocks writes to its
+  table.
+- Triggers are only as fast as the statistics: a benchmark on fresh tables
+  without `ANALYZE` takes minutes.
+- A `pg_restore` of a logical dump can lose the history triggers on `groups`
+  whose WHEN clause compares `area`/`route`: the restore's empty search_path
+  cannot find `geometry = geometry`. After such a restore, check that every
+  history trigger exists.
+- To edit a history migration in a test database: drop `group_changes`, delete
+  its versions from `schema_migrations`, then migrate.
+
 ## Finish
 
 ```sh

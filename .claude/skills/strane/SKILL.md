@@ -67,6 +67,109 @@ English say the same thing.
   copy is the user's own wording — keep it and write new sentences in the same
   voice.
 
+### Rules and traps per page
+
+**Translations, all pages.**
+- Never "fix" the Serbian copy on your own. Point out a problem (a pronoun that
+  no longer agrees) and offer a change.
+- Legal texts (terms, privacy policy) stay formal "vi". Plural address stays
+  plural ("vas dvoje").
+- Where "ti" would need a gendered past participle ("prijavljen si"), rephrase
+  neutrally ("Odjava je uspela.").
+- In Cyrillic the name is Поток. The logo stays Latin.
+- The privacy policy is edited in `priv/static/PRIVACY_POLICY.sr.md`, and the
+  task writes the `.sr_Cyrl.md`. `PageController` reads all three files at
+  compile time, so the Cyrillic file must exist before anything compiles.
+- A commit that only moves lines leaves `.po` references stale, and
+  `gettext.extract --check-up-to-date` fails on that alone. `--merge` fixes it.
+- After new copy, read the generated Cyrillic vocabulary. "Push" came out as
+  "Пусх" and no check caught it.
+
+**Landing.**
+- The landing and the three log-in LiveViews use `Layouts.guest`,
+  `Layouts.guest_card` and `Layouts.mark` instead of `Layouts.app`. That is a
+  deliberate exception. Styles are the `.lp-*` rules under `.landing`.
+- `#landing-join` must stay, because `Layouts.guest_card` links to it.
+- `#landing-domain` is the last section, so the page ends on the domain link.
+  A test pins the order.
+- The hero lead's msgid is also the default `meta description` and
+  `og:description` in `layouts.ex`. A new lead changes how shared links look.
+- The bottom button leads to log-in. Registration needs a signed-in account,
+  so a guest would only get an error.
+
+**Domain map.**
+- `/domain` is a controller page, so a visitor holds no LiveView process.
+  `PotokIde.DomainMap` reads Ecto reflection and the Postgres catalog at
+  runtime and caches it until restart.
+- The page describes attributes and never names them: `DomainCopy.map/1`
+  turns columns, indexes and checks into words on the server, and a test fails
+  when a raw name shows up. The only code it shows is what visitors see as it
+  is: the roles `admin` and `everyone`.
+- Its words: the account is the identity, a profile is its face, and a group
+  holds "vrednosti" (`Value`: messages and app data alike). On the map the node
+  is "Vrednost", while the app's screens say "poruka" for a chat item. The app
+  says "uloge" and "tagovi", never "role" or "oznake". Serbian avoids foreign
+  words the transliteration would mangle ("razgovor", "veb").
+- Links inside texts are written `<Value>tekst</Value>`, and the task leaves
+  them alone.
+- The apps section says only members read and save values. `list_values` and
+  the push in `announce_new_data_value` are the only two ways a value reaches a
+  viewer, so a new way must keep that rule or the page is wrong.
+- A column named like an enum value reads as that value on the page (the ballot
+  column is `by_holder`, not `each_holder`, for that reason).
+- The page leaves out any check whose definition holds `= ANY (` (an `IN`
+  list): spell modes out with `OR` when a check should show.
+- Key column labels must fit 27 characters in every language
+  (`domain_copy_test.exs`).
+- Reworded msgids come back fuzzy from a merge (see AGENTS.md). While a new
+  `domain_map.*` is uncommitted, delete those files before extracting.
+
+**The three guides.**
+- The pages in Potok are the only source. Edit the templates, never generate
+  them again from anything.
+- The permission calculator ([help_access.js](assets/js/help_access.js)) holds
+  no rule: the server works out every case with `Access.from_facts/2`, and the
+  script only looks it up.
+- HEEx counts braces inside `{...}` even in a string, so a label like
+  `"roles: {organize: [admin],"` breaks the template. Write it as `<%= "..." %>`.
+- A diagram label that holds code takes the code as a binding (`%{c1}`), or
+  `mix potok.sr_cyrl` spells it in Cyrillic.
+- `LazyHTML.text/1` joins neighbouring elements with nothing between them.
+  Strip tags to spaces before checking words.
+- The app's write window is 3600 s in test config. A :4010 server shows
+  "30 / 3600 s" where production shows "30 / 10 s".
+
+**Help.**
+- `priv/static/HELP.*.md` and `priv/static/help/<slug>.*.md` become HTML at
+  compile time: `HelpMarkdown` walks Earmark's AST with a tag allowlist and
+  raises on raw HTML, and `HelpDoc` keeps the result.
+- Headings are written `## X {:#id}`. Pictures are written
+  `![caption](name)`, sized from `priv/static/images/help/manifest.json`.
+- No sanitizer runs, on purpose: `HtmlSanitizeEx.html5` strips
+  `figure`/`figcaption`/`loading`.
+- `sw.js` does not cache `/images/help/`, because their number would push
+  `offline.html` out of the cache.
+
+**/stack.**
+- `mix potok.sync_reminder` does not name `/stack` on purpose: nearly every
+  change would fire it, and the page rarely follows one.
+  [stack_copy_test.exs](test/potok_ide_web/stack_copy_test.exs) holds the
+  claims a test can check.
+- No benchmark numbers: they come from a laptop and would read as promises.
+- Inflected names take a hyphen ("Elixir-u", "BEAM-u"), so `@kept` needs no
+  suffixes.
+- Words: "kanal" for a PubSub topic ("tema" reads as a color theme),
+  "kompajler" (not "prevodilac", which clashes with translations),
+  "nadzornik" for a supervisor.
+
+**/origin.**
+- `priv/static/ORIGIN.sr.md` is the owner's own text. `PageController` renders
+  it at compile time with Earmark `escape: false`, so a `<span lang=en>` with an
+  unquoted attribute survives (quotes would become typographic ones).
+- English visitors get the Latin text with a note.
+- Site names and `<span lang=en>...</span>` stay Latin in Cyrillic.
+  Brand names (Viber, WhatsApp, ...) are respelled through `@words`.
+
 ## 4. Pictures
 
 A screen that moved makes its pictures wrong. That is `/slike` — do it in the

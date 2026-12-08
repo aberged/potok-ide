@@ -68,6 +68,31 @@ limit, a new method), then:
   SDK's methods against the page, and reads the limits from the code.
 - `mix test test/potok_ide_web/app_frame_methods_test.exs test/potok_ide_web/help_guides_test.exs`
 
+## Traps
+
+- **How a copy is recognised.** [AppBuilds](lib/potok_ide/social/app_builds.ex)
+  looks first for `<meta name="potok-app" content="<repo>">` in the build's
+  body, then for its fingerprint (`AppBuilds.Fingerprint`: sha256 without the
+  tag, CRLF turned into LF, trimmed). An HTML comment next to the tag in the
+  app's `index.html` goes into the build and changes the fingerprint: keep only
+  the tag.
+- **Do not commit a rebuild that changes nothing users see** (a CSS colour
+  rounded, a dependency bump). Every group of that kind would be offered an
+  "Osveži na najnoviju" that does nothing.
+- `sync_apps` copies every `dist`. Before committing, check with
+  `git status priv/apps` that the other apps' copies did not drift (a stale
+  `dist`, CSS leaked from a dev mock), and restore those from git.
+- **A new app preset** also needs `@keys` and `@apps` in
+  [group_presets.ex](lib/potok_ide/social/group_presets.ex), `@files` and
+  `@presets` in `AppBuilds`, a kind picture from `priv/kinds/build.sh`, and a
+  kind in `@kinds` of [group_pins.ex](lib/potok_ide/social/group_pins.ex)
+  (otherwise `PinIcons.kind_look/1` crashes).
+- The app repositories keep their own copies of the template's `potok.ts` and
+  `potok-dev.ts`, so an SDK change reaches an app only when its copies are
+  updated.
+- Before calling an app's commit lost, `git fetch` and look at `origin/main`
+  of its repository: other sessions push there too.
+
 ## 5. Finish
 
 ```sh
