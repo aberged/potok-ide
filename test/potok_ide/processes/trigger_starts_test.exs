@@ -106,6 +106,30 @@ defmodule PotokIde.Processes.TriggerStartsTest do
       post!(ctx.member, ctx.group, "kvar")
       assert runs(row) == []
     end
+
+    test "that its pattern finds starts a run with what the groups caught", ctx do
+      row = drawn!(ctx, "message", %{"words" => "", "pattern" => "(?<sprat>\\d+)\\. sprat"})
+
+      post!(ctx.member, ctx.group, "Curi voda na 3. spratu")
+      post!(ctx.member, ctx.group, "Curi voda u podrumu")
+
+      assert [%ValueProcess{data: data}] = runs(row)
+
+      assert data == %{
+               "text" => "Curi voda na 3. spratu",
+               "author" => ctx.member.username,
+               "match" => "3. sprat",
+               "sprat" => "3"
+             }
+    end
+
+    test "started by a word, hands the pattern's fields empty", ctx do
+      row = drawn!(ctx, "message", %{"words" => "kvar", "pattern" => "stan (?<broj>\\d+)"})
+
+      post!(ctx.member, ctx.group, "Kvar na liftu")
+
+      assert [%ValueProcess{data: %{"match" => "", "broj" => ""}}] = runs(row)
+    end
   end
 
   describe "a sub-group" do

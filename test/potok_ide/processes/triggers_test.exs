@@ -193,4 +193,82 @@ defmodule PotokIde.Processes.TriggersTest do
       refute Triggers.matches_message?(config, message("Molim @drugi", ["drugi"]), keys)
     end
   end
+
+  describe "a message's pattern" do
+    test "a message may start on a pattern alone, kept as written" do
+      assert {:ok, %{"words" => [], "role" => nil, "pattern" => "stan (?<broj>\\d+) "}} =
+               Triggers.normalize("message", %{"words" => "", "pattern" => "stan (?<broj>\\d+) "})
+
+      assert {:ok, config} = Triggers.normalize("message", %{"words" => "kvar", "pattern" => " "})
+      refute Map.has_key?(config, "pattern")
+
+      assert {:error, {"words", :empty}} =
+               Triggers.normalize("message", %{"words" => "", "pattern" => ""})
+    end
+
+    test "refuses a broken, too long or reserved-group pattern" do
+      assert {:error, {"pattern", {:invalid, _at}}} =
+               Triggers.normalize("message", %{"pattern" => "stan ("})
+
+      assert {:error, {"pattern", :too_long}} =
+               Triggers.normalize("message", %{"pattern" => String.duplicate("a", 301)})
+
+      for name <- ~w(text author match from and) do
+        assert {:error, {"pattern", :reserved}} =
+                 Triggers.normalize("message", %{"pattern" => "(?<#{name}>a)"}),
+               name
+      end
+
+      many = Enum.map_join(1..11, "", &"(?<g#{&1}>a)")
+
+      assert {:error, {"pattern", :too_many}} =
+               Triggers.normalize("message", %{"pattern" => many})
+    end
+
+    test "its named groups and what it found become fields of the start" do
+      config = %{"words" => [], "role" => nil, "pattern" => "stan (?<broj>\\d+)"}
+
+      assert Triggers.fields("message", config) == ~w(text author match broj)
+      assert Triggers.fields("message", %{"words" => ["kvar"], "role" => nil}) == ~w(text author)
+
+      assert {:record, fields, false} = Triggers.entry("message", config)
+      assert Map.keys(fields) |> Enum.sort() == ~w(author broj match text)
+    end
+
+    test "any of a word, the pattern and the role starts it" do
+      config = %{"words" => ["kvar"], "role" => "key-savet", "pattern" => "stan (?<broj>\\d+)"}
+      keys = %{"savet" => "key-savet"}
+
+      check = Triggers.message_check(config, message("Curi u Stan 12"), keys)
+      assert %{words: [], role?: false, pattern: {:match, "Stan 12", %{"broj" => "12"}}} = check
+      assert Triggers.starts?(check)
+
+      assert Triggers.message_fields(config, check) == %{"match" => "Stan 12", "broj" => "12"}
+
+      check = Triggers.message_check(config, message("Kvar na liftu"), keys)
+      assert %{words: ["kvar"], pattern: :nomatch} = check
+      assert Triggers.starts?(check)
+      assert Triggers.message_fields(config, check) == %{"match" => "", "broj" => ""}
+
+      refute Triggers.starts?(Triggers.message_check(config, message("Sve je u redu"), keys))
+    end
+
+    test "reads the message as written: nothing is folded" do
+      config = %{"words" => [], "role" => nil, "pattern" => "kuca|sprat"}
+      refute Triggers.matches_message?(config, message("Kuća na trećem"), %{})
+      refute Triggers.matches_message?(config, message("Трећи спрат"), %{})
+      assert Triggers.matches_message?(config, message("KUCA"), %{})
+    end
+
+    test "a pattern that takes too long starts nothing by itself" do
+      config = %{"words" => ["kvar"], "role" => nil, "pattern" => "(a+)+$"}
+      text = String.duplicate("a", 5_000) <> "b"
+
+      check = Triggers.message_check(config, message(text), %{})
+      assert %{pattern: :limit} = check
+      refute Triggers.starts?(check)
+
+      assert Triggers.starts?(Triggers.message_check(config, message("kvar " <> text), %{}))
+    end
+  end
 end

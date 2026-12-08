@@ -622,6 +622,30 @@ defmodule PotokIde.Processes.ExpressionsTest do
       assert List.last(chat(ctx.group)) == "Stan 7"
     end
 
+    test "on a message names the groups of its pattern, and nothing else", ctx do
+      attrs = %{
+        "trigger" => "message",
+        "trigger_config" => %{"words" => "", "pattern" => "stan (?<broj>\\d+)"},
+        "name" => "Proces"
+      }
+
+      assert {:ok, row} =
+               DrawnProcesses.create(
+                 ctx.owner,
+                 ctx.group,
+                 Map.put(attrs, "graph", chain([message("p", "{{start.broj}}: {{start.match}}")]))
+               )
+
+      assert %{"fields" => %{"broj" => %{"type" => "text"}}} = row.graph["entry"]
+
+      assert {:error, {:invalid_graph, "nodes.1.text", {:unknown_attribute, "nema"}}} =
+               DrawnProcesses.create(
+                 ctx.owner,
+                 ctx.group,
+                 Map.put(attrs, "graph", chain([message("p", "{{start.nema}}")]))
+               )
+    end
+
     test "is refused when a pattern does not read", ctx do
       assert {:error, {:invalid_graph, "flows.1.condition", {:pattern, {:invalid, _at}}}} =
                DrawnProcesses.create(ctx.owner, ctx.group, %{

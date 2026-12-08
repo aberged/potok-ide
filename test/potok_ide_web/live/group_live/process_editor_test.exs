@@ -239,6 +239,49 @@ defmodule PotokIdeWeb.GroupLive.ProcessEditorTest do
     assert row.trigger_config == %{"words" => ["kvar", "curi"], "role" => nil}
   end
 
+  test "a message trigger takes a pattern, whose groups become fields of the start", ctx do
+    {:ok, lv, _html} =
+      live_as(ctx.owner_account, ~p"/groups/#{ctx.group.id}/processes?process=new")
+
+    lv |> form("#process-editor-meta", %{"meta" => %{"trigger" => "message"}}) |> render_change()
+    render_hook(canvas(lv), "process_editor_select", %{"node" => "start"})
+    assert has_element?(lv, "#process-trigger-pattern")
+
+    lv
+    |> form("#process-trigger-form", %{"trigger" => %{"words" => "", "pattern" => "stan ("}})
+    |> render_change()
+
+    assert has_element?(lv, "#process-editor-error", "The pattern cannot be read")
+
+    lv
+    |> form("#process-trigger-form", %{
+      "trigger" => %{"words" => "kvar", "pattern" => "stan (?<broj>\\d+)"}
+    })
+    |> render_change()
+
+    refute has_element?(lv, "#process-editor-error")
+
+    assert has_element?(
+             lv,
+             "#process-outline-start",
+             "A message with: kvar, /stan (?<broj>\\d+)/"
+           )
+
+    render_hook(canvas(lv), "process_editor_select", %{})
+    assert has_element?(lv, "#process-data-entry", "start.broj")
+    assert has_element?(lv, "#process-data-entry", "start.match")
+
+    lv |> element("#process-editor-save") |> render_click()
+
+    assert [%AppProcess{trigger: "message"} = row] = drawn(ctx.group)
+
+    assert row.trigger_config == %{
+             "words" => ["kvar"],
+             "role" => nil,
+             "pattern" => "stan (?<broj>\\d+)"
+           }
+  end
+
   test "a process started by hand gets a Start button and a form", ctx do
     {:ok, row} =
       DrawnProcesses.create(ctx.owner, ctx.group, %{

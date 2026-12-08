@@ -478,8 +478,9 @@ defmodule PotokIdeWeb.GroupLive.Show.ProcessEditorState do
         do: parse_id(params["returns"]),
         else: editor[:return_entity]
 
+    # A message's pattern names fields too.
     fields =
-      if editor.trigger in ~w(process signal),
+      if editor.trigger in ~w(message process signal),
         do: trigger_fields(socket.assigns.group, editor.trigger, config),
         else: editor.fields
 
@@ -880,8 +881,13 @@ defmodule PotokIdeWeb.GroupLive.Show.ProcessEditorState do
 
   # The trigger's settings from its form, kept as typed until a save
   # normalizes them (`Triggers.normalize/2`); the time zone stays.
-  defp trigger_params("message", params, _config),
-    do: %{"words" => params["words"] || "", "role" => blank_nil(params["role"])}
+  defp trigger_params("message", params, _config) do
+    %{
+      "words" => params["words"] || "",
+      "pattern" => params["pattern"] || "",
+      "role" => blank_nil(params["role"])
+    }
+  end
 
   defp trigger_params("subgroup", params, _config), do: %{"placed" => params["placed"] == "true"}
 
@@ -1040,7 +1046,7 @@ defmodule PotokIdeWeb.GroupLive.Show.ProcessEditorState do
 
   @doc false
   # The first settings of a trigger: a schedule in the editor's time zone.
-  def default_config("message", _socket), do: %{"words" => "", "role" => nil}
+  def default_config("message", _socket), do: %{"words" => "", "pattern" => "", "role" => nil}
   def default_config("subgroup", _socket), do: %{"placed" => false}
   def default_config("manual", _socket), do: %{"roles" => ["everyone"]}
   def default_config("process", _socket), do: %{"fields" => []}
@@ -2667,7 +2673,19 @@ defmodule PotokIdeWeb.GroupLive.Show.ProcessEditorState do
   defp pattern_text(_empty), do: gettext("The pattern is empty.")
 
   defp trigger_reason(:empty, "words"),
-    do: gettext("Type a word, or pick a role a message mentions.")
+    do: gettext("Type a word or a pattern, or pick a role a message mentions.")
+
+  defp trigger_reason(:reserved, "pattern"),
+    do:
+      gettext(
+        "Name the pattern's groups with letters, digits and _; %{names} and the process's own words are taken.",
+        names: "text, author, match"
+      )
+
+  defp trigger_reason(:too_many, "pattern"), do: gettext("A pattern names at most 10 groups.")
+
+  defp trigger_reason(reason, field) when field in ["pattern", "name_pattern"],
+    do: pattern_text(reason)
 
   defp trigger_reason(:too_many, "words"), do: gettext("At most 10 words.")
 
@@ -2717,8 +2735,10 @@ defmodule PotokIdeWeb.GroupLive.Show.ProcessEditorState do
   @doc "A trigger with its settings in words."
   def trigger_summary("value", _config, _collection, _roles), do: gettext("A value comes in")
 
-  def trigger_summary("message", %{"words" => words, "role" => role}, _collection, roles) do
-    words = Enum.join(words, ", ")
+  # A pattern goes with the words, between slashes.
+  def trigger_summary("message", %{"words" => words, "role" => role} = config, _collection, roles) do
+    pattern = if config["pattern"], do: ["/" <> config["pattern"] <> "/"], else: []
+    words = Enum.join(words ++ pattern, ", ")
     role = role && Map.get(roles, role, role)
 
     cond do

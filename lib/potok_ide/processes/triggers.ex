@@ -6,9 +6,10 @@ defmodule PotokIde.Processes.Triggers do
   - `"value"`: a new value of an app's collection, as for an app's own
     process. It has no settings: the collection says it all.
   - `"message"`: a chat message a person writes in the group, not a reply in
-    a thread, that holds one of `words` (whole words, in any case) or
-    mentions the `role`. One of the two is required, or every message would
-    start it.
+    a thread, that holds one of `words` (whole words, in any case), in which
+    the regular expression `pattern` finds something (`Processes.Pattern`,
+    on the text as written), or that mentions the `role`. One of the three
+    is required, or every message would start it.
   - `"subgroup"`: a sub-group made in the group one at a time (a form, a
     preset, a place on the map, an app's `createChild`), with a place on the
     map when `placed`. Records, threads, an app's file groups and what a
@@ -31,16 +32,20 @@ defmodule PotokIde.Processes.Triggers do
   Each gives its texts and conditions fields (`fields/2`): a message's
   `text`, a sub-group's `name`, the `title` of a form, a scheduled `date`,
   the fields a call hands over and the name of the process that called
-  (`from`).
+  (`from`). A message's pattern adds what it found (`match`) and what each
+  of its named groups caught: `(?<broj>\\d+)` gives `broj`.
   """
 
   alias PotokIde.Events.Recurrence
-  alias PotokIde.Processes.Types
+  alias PotokIde.Processes.{Pattern, Types}
   alias PotokIde.Social.Value
 
   @triggers ~w(value message subgroup schedule manual process signal)
   # Those whose process may take an entity.
   @typed ~w(value manual process signal)
+  # What a message hands its run, before the named groups of its pattern.
+  @message_fields ~w(text author match)
+  @max_groups 10
   @max_words 10
   @max_fields 10
   @field_format ~r/^[\p{L}\p{Nd}_-]{1,40}$/u
@@ -61,12 +66,16 @@ defmodule PotokIde.Processes.Triggers do
   """
   def normalize("value", _config), do: {:ok, %{}}
 
+  # The pattern is kept only where there is one, as written.
   def normalize("message", config) when is_map(config) do
     with {:ok, words} <- words(config["words"]),
-         {:ok, role} <- optional_key(config["role"], "role") do
-      if words == [] and role == nil,
-        do: {:error, {"words", :empty}},
-        else: {:ok, %{"words" => words, "role" => role}}
+         {:ok, role} <- optional_key(config["role"], "role"),
+         {:ok, pattern} <- message_pattern(config["pattern"]) do
+      cond do
+        words == [] and role == nil and pattern == nil -> {:error, {"words", :empty}}
+        pattern == nil -> {:ok, %{"words" => words, "role" => role}}
+        true -> {:ok, %{"words" => words, "role" => role, "pattern" => pattern}}
+      end
     end
   end
 
@@ -129,7 +138,14 @@ defmodule PotokIde.Processes.Triggers do
   `{{field}}`.
   """
   def fields(trigger, config \\ %{})
-  def fields("message", _config), do: ~w(text author)
+
+  def fields("message", config) do
+    case message_names(config) do
+      nil -> ~w(text author)
+      names -> @message_fields ++ names
+    end
+  end
+
   def fields("subgroup", _config), do: ~w(name description author)
   def fields("schedule", _config), do: ~w(date time)
   def fields("manual", _config), do: ~w(title text author)
@@ -177,26 +193,100 @@ defmodule PotokIde.Processes.Triggers do
 
   @doc """
   Whether a chat message sets the process going: one of its words in the
-  text, or its role mentioned. `role_keys` maps the lowercase role names a
-  message mentions to the group's role keys.
+  text, its pattern finding something, or its role mentioned. `role_keys`
+  maps the lowercase role names a message mentions to the group's role keys
+  (`mention_keys/1`).
   """
-  def matches_message?(%{"words" => words, "role" => role}, %Value{} = value, role_keys) do
-    text = String.downcase(value.content || "")
-    tokens = MapSet.new(Regex.scan(~r/[\p{L}\p{Nd}]+/u, text) |> List.flatten())
-
-    word? = Enum.any?(words, &MapSet.member?(tokens, &1))
-
-    role? =
-      is_binary(role) and
-        Enum.any?(
-          get_in(value.mentions || %{}, ["roles"]) || [],
-          &(Map.get(role_keys, &1) == role)
-        )
-
-    word? or role?
-  end
+  def matches_message?(config, %Value{} = value, role_keys) when is_map(config),
+    do: config |> message_check(value, role_keys) |> starts?()
 
   def matches_message?(_config, _value, _role_keys), do: false
+
+  @doc """
+  What of a message's trigger a chat message holds: the `words` it has, in
+  the order the settings list them, whether it mentions the role (`role?`),
+  and what the pattern found: `:none` without a pattern, `:nomatch`,
+  `:limit` when the search ran out of time, or `{:match, whole, named}`.
+  """
+  def message_check(config, %Value{} = value, role_keys) when is_map(config) do
+    text = value.content || ""
+    tokens = MapSet.new(Regex.scan(~r/[\p{L}\p{Nd}]+/u, String.downcase(text)) |> List.flatten())
+    role = config["role"]
+
+    %{
+      words: Enum.filter(List.wrap(config["words"]), &MapSet.member?(tokens, &1)),
+      role?:
+        is_binary(role) and
+          Enum.any?(
+            get_in(value.mentions || %{}, ["roles"]) || [],
+            &(Map.get(role_keys, &1) == role)
+          ),
+      pattern: found(config["pattern"], text)
+    }
+  end
+
+  defp found(source, text) do
+    case written(source) do
+      nil ->
+        :none
+
+      source ->
+        case Pattern.compile(source) do
+          {:ok, pattern} -> Pattern.run(pattern, text)
+          {:error, _reason} -> :none
+        end
+    end
+  end
+
+  # A pattern that is there, or nil.
+  defp written(source) when is_binary(source),
+    do: if(String.trim(source) == "", do: nil, else: source)
+
+  defp written(_none), do: nil
+
+  @doc """
+  Whether what `message_check/3` found starts the process. A pattern that
+  ran out of time finds nothing, so only a word or the role starts it then.
+  """
+  def starts?(%{words: words, role?: role?, pattern: pattern}),
+    do: words != [] or role? or match?({:match, _whole, _named}, pattern)
+
+  @doc """
+  What a message's pattern hands the run beside its text and author: the
+  whole `match` and each named group, empty when the run started by a word
+  or the role and the pattern found nothing; nothing without a pattern.
+  """
+  def message_fields(config, %{pattern: pattern}) do
+    case message_names(config) do
+      nil ->
+        %{}
+
+      names ->
+        case pattern do
+          {:match, whole, named} ->
+            names |> Map.new(&{&1, Map.get(named, &1, "")}) |> Map.put("match", whole)
+
+          _nothing ->
+            Map.new(["match" | names], &{&1, ""})
+        end
+    end
+  end
+
+  @doc "The group's role keys by the lowercase names a message mentions them with."
+  def mention_keys(manifest),
+    do: Map.new(if(manifest, do: manifest.roles, else: []), &{String.downcase(&1.name), &1.key})
+
+  # The names of a message pattern's groups, or nil without a pattern.
+  defp message_names(%{"pattern" => source}) do
+    with source when is_binary(source) <- written(source) do
+      case Pattern.compile(source) do
+        {:ok, %Pattern{names: names}} -> names
+        {:error, _reason} -> []
+      end
+    end
+  end
+
+  defp message_names(_config), do: nil
 
   # ---------
   # Schedules
@@ -273,6 +363,43 @@ defmodule PotokIde.Processes.Triggers do
   end
 
   defp words(_words), do: {:error, {"words", :invalid}}
+
+  # A message's pattern, kept as written, whose named groups become fields
+  # of the run: names a process may use, none of those a message always
+  # hands over, and not too many of them.
+  defp message_pattern(source) do
+    case pattern(source, "pattern") do
+      {:ok, %Pattern{names: names, source: source}} ->
+        cond do
+          length(names) > @max_groups ->
+            {:error, {"pattern", :too_many}}
+
+          Enum.any?(names, &(not Types.name?(&1) or &1 in @message_fields)) ->
+            {:error, {"pattern", :reserved}}
+
+          true ->
+            {:ok, source}
+        end
+
+      other ->
+        other
+    end
+  end
+
+  # A pattern as `Pattern` reads it, nil when there is none, or why it
+  # cannot be one: `:too_long` or `{:invalid, at}` at `path`.
+  defp pattern(source, path) do
+    case written(source) do
+      nil ->
+        if is_nil(source) or is_binary(source), do: {:ok, nil}, else: {:error, {path, :invalid}}
+
+      source ->
+        case Pattern.compile(source) do
+          {:ok, pattern} -> {:ok, pattern}
+          {:error, reason} -> {:error, {path, reason}}
+        end
+    end
+  end
 
   # The names of the fields a process takes from the one that calls it.
   defp field_names(nil), do: {:ok, []}

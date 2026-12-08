@@ -258,9 +258,10 @@ defmodule PotokIde.Processes.Engine do
 
   @doc """
   Starts the processes drawn in `group` on chat messages that `value`, just
-  written by a person, sets going (`Triggers.matches_message?/3`), in the
-  transaction that writes it. A reply in a thread, the root's chat and what
-  a process writes start nothing. Returns the instances.
+  written by a person, sets going (`Triggers.message_check/3`), in the
+  transaction that writes it, each with the text, its author and what the
+  pattern found. A reply in a thread, the root's chat and what a process
+  writes start nothing. Returns the instances.
   """
   def start_on_message(
         %Value{parent_id: nil} = value,
@@ -272,18 +273,18 @@ defmodule PotokIde.Processes.Engine do
         []
 
       processes ->
-        manifest = Access.effective_manifest(group)
-
-        role_keys =
-          Map.new(if(manifest, do: manifest.roles, else: []), &{String.downcase(&1.name), &1.key})
+        role_keys = group |> Access.effective_manifest() |> Triggers.mention_keys()
 
         for process <- processes,
-            Triggers.matches_message?(process.trigger_config, value, role_keys) do
-          start_drawn_on(process,
-            value_id: value.id,
-            started_by: author.id,
-            data: %{"text" => value.content || "", "author" => author.username}
-          )
+            check <- [Triggers.message_check(process.trigger_config, value, role_keys)],
+            Triggers.starts?(check) do
+          data =
+            Map.merge(
+              %{"text" => value.content || "", "author" => author.username},
+              Triggers.message_fields(process.trigger_config, check)
+            )
+
+          start_drawn_on(process, value_id: value.id, started_by: author.id, data: data)
         end
     end
   end

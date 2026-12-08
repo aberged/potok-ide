@@ -10,7 +10,7 @@ defmodule PotokIdeWeb.GroupLive.Show.ProcessEditor do
 
   use PotokIdeWeb, :html
 
-  alias PotokIde.Processes.{Graph, GraphEdit, Triggers, Types}
+  alias PotokIde.Processes.{Graph, GraphEdit, Pattern, Triggers, Types}
   alias PotokIdeWeb.GroupLive.Show.{ProcessEditorState, ProcessEntities}
 
   attr :editor, :map, required: true
@@ -1707,6 +1707,20 @@ defmodule PotokIdeWeb.GroupLive.Show.ProcessEditor do
               phx-debounce="400"
             />
             <.input
+              type="text"
+              id="process-trigger-pattern"
+              name="trigger[pattern]"
+              value={@config["pattern"] || ""}
+              label={gettext("Or a pattern")}
+              placeholder={code_example(gettext("`flat (?<number>\\d+)`"))}
+              maxlength={Pattern.max_length()}
+              autocomplete="off"
+              autocapitalize="off"
+              spellcheck="false"
+              class="w-full input font-mono text-sm"
+              phx-debounce="400"
+            />
+            <.input
               type="select"
               id="process-trigger-role"
               name="trigger[role]"
@@ -1716,7 +1730,14 @@ defmodule PotokIdeWeb.GroupLive.Show.ProcessEditor do
             />
             <p class="text-xs text-base-content/60">
               {gettext(
-                "A message a person writes in the group's chat starts it when it holds one of these words or mentions the role. Replies in threads do not count."
+                "A message a person writes in the group's chat starts it when it holds one of these words, the pattern finds something in it, or it mentions the role. Replies in threads do not count."
+              )}
+            </p>
+            <p id="process-trigger-pattern-hint" class="text-xs text-base-content/60">
+              {gettext(
+                "The pattern reads the message as written, in any letter case. A group such as %{group} becomes the field %{field} of the start.",
+                group: code_example(gettext("`(?<number>\\d+)`")),
+                field: code_example(gettext("`start.number`"))
               )}
             </p>
           <% "subgroup" -> %>
@@ -2104,6 +2125,10 @@ defmodule PotokIdeWeb.GroupLive.Show.ProcessEditor do
   defp words_value(words) when is_binary(words), do: words
   defp words_value(_words), do: ""
 
+  # An example of code in a translated text sits between backticks, which
+  # keep the Cyrillic translation from spelling it out; shown without them.
+  defp code_example(text), do: String.trim(text, "`")
+
   defp trigger_options(%{apps: []}), do: PotokIde.Processes.Triggers.all() -- ["value"]
   defp trigger_options(_editor), do: PotokIde.Processes.Triggers.all()
 
@@ -2115,8 +2140,7 @@ defmodule PotokIdeWeb.GroupLive.Show.ProcessEditor do
   defp trigger_icon("signal"), do: "hero-signal"
   defp trigger_icon(_value), do: "hero-inbox-arrow-down"
 
-  defp trigger_hint("message"),
-    do: gettext("A message with one of the words starts the process here.")
+  defp trigger_hint("message"), do: gettext("A message as set below starts the process here.")
 
   defp trigger_hint("subgroup"), do: gettext("A new sub-group starts the process here.")
   defp trigger_hint("schedule"), do: gettext("The process starts here at the set time.")
