@@ -4469,11 +4469,18 @@ defmodule PotokIde.Social do
   Deletes a reported value for an admin who handles its report
   (`ValueReports.delete_value/2`), who may lack the role in a thread it is
   in. A decision stays, as with `delete_value/2`.
+
+  Given a value and a signature, it deletes it as whoever the signature
+  names: a system administrator's measure (`PotokIde.Operators.Measures`)
+  says so with `via: :operator`.
   """
-  def moderate_value(%Profile{} = admin, %Value{} = value) do
+  def moderate_value(%Profile{} = admin, %Value{} = value),
+    do: moderate_value(value, actor: admin)
+
+  def moderate_value(%Value{} = value, signature) when is_list(signature) do
     if carries_decision?(value),
       do: {:error, :decision},
-      else: remove_value(value, actor: admin)
+      else: remove_value(value, signature)
   end
 
   defp carries_decision?(%Value{id: value_id}) do

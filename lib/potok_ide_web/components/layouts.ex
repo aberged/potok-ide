@@ -437,6 +437,15 @@ defmodule PotokIdeWeb.Layouts do
                     {gettext("Costs")}
                   </.sidebar_link>
                   <.sidebar_link
+                    :if={@current_scope}
+                    id="app-measures-link"
+                    icon="hero-scale"
+                    href={~p"/mere"}
+                    data-drawer-close
+                  >
+                    {gettext("Measures")}
+                  </.sidebar_link>
+                  <.sidebar_link
                     :if={PotokIde.Operators.operator?(@current_scope)}
                     id="app-operator-link"
                     icon="hero-shield-check"

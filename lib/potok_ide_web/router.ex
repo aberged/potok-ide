@@ -107,11 +107,14 @@ defmodule PotokIdeWeb.Router do
 
   # What Potok costs, for accounts only: a guest logs in and comes back to it.
   # An operator copies a Fly invoice there; anyone else posting gets 404.
+  # The public log of the system administrators' measures is for accounts
+  # too, as the Terms promise it to those who use Potok.
   scope "/", PotokIdeWeb do
     pipe_through [:browser, :require_authenticated_account]
 
     get "/troskovi", HostingCostController, :index
     post "/troskovi/racuni", HostingCostController, :save_invoice
+    get "/mere", MeasureController, :index
   end
 
   # Supervising Potok, for its system administrators only (`PotokIde.Operators`):

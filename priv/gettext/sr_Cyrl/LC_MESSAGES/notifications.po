@@ -46,12 +46,12 @@ msgstr "%{name} дели профил %{profile} с тобом"
 msgid "Open Potok to review this shared profile invitation."
 msgstr "Отвори Поток и погледај позивницу за дељени профил."
 
-#: lib/potok_ide/accounts.ex:327
+#: lib/potok_ide/accounts.ex:338
 #, elixir-autogen, elixir-format
 msgid "Potok notifications are active"
 msgstr "Поток обавештења су укључена"
 
-#: lib/potok_ide/accounts.ex:328
+#: lib/potok_ide/accounts.ex:339
 #, elixir-autogen, elixir-format
 msgid "Push notifications are enabled for your account."
 msgstr "Пуш обавештења су укључена за твој налог."

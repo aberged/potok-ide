@@ -52,6 +52,17 @@ defmodule PotokIde.Accounts do
   end
 
   @doc """
+  Whether a system administrator suspended the account
+  (`PotokIde.Operators.Measures.suspend/6`) and the suspension holds: it
+  has no session then, and signs in neither by password nor by link.
+  """
+  def suspended?(%Account{suspended_at: nil}), do: false
+  def suspended?(%Account{suspended_until: nil}), do: true
+
+  def suspended?(%Account{suspended_until: until}),
+    do: DateTime.compare(until, DateTime.utc_now()) == :gt
+
+  @doc """
   Gets a single account.
 
   Raises `Ecto.NoResultsError` if the Account does not exist.
@@ -532,11 +543,26 @@ defmodule PotokIde.Accounts do
      This cannot happen in the default implementation but may be the
      source of security pitfalls. See the "Mixing magic link and password registration" section of
      `mix help phx.gen.auth`.
+
+  A suspended account (`suspended?/1`) is not logged in:
+  `{:error, {:suspended, account}}`, and its link stays unused.
   """
   def login_account_by_magic_link(token) do
     {:ok, query} = AccountToken.verify_magic_link_token_query(token)
 
     case Repo.one(query) do
+      {%Account{} = account, _token} = found ->
+        if suspended?(account),
+          do: {:error, {:suspended, account}},
+          else: login_by_magic_link(found)
+
+      nil ->
+        {:error, :not_found}
+    end
+  end
+
+  defp login_by_magic_link(found) do
+    case found do
       # Prevent session fixation attacks by disallowing magic links for unconfirmed users with password
       {%Account{confirmed_at: nil, hashed_password: hash}, _token} when not is_nil(hash) ->
         raise """
@@ -555,9 +581,6 @@ defmodule PotokIde.Accounts do
       {account, token} ->
         Repo.delete!(token)
         {:ok, {account, []}}
-
-      nil ->
-        {:error, :not_found}
     end
   end
 

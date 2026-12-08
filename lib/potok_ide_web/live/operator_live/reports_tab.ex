@@ -10,6 +10,7 @@ defmodule PotokIdeWeb.OperatorLive.ReportsTab do
 
   use PotokIdeWeb, :html
 
+  alias PotokIde.Operators.Measures
   alias PotokIde.Social.{Profile, Value, ValueReports}
   alias PotokIdeWeb.GroupLive.Show.Components
 
@@ -99,6 +100,44 @@ defmodule PotokIdeWeb.OperatorLive.ReportsTab do
           >
             <.icon name="hero-arrow-top-right-on-square" class="size-4" />
             <span>{gettext("Open")}</span>
+          </.button>
+          <.button
+            id={"operator-report-#{report.id}-remove-value"}
+            type="button"
+            phx-click="measure_open"
+            phx-value-kind="remove_value"
+            phx-value-id={report.value_id}
+            variant="danger"
+            size="sm"
+          >
+            <.icon name="hero-trash" class="size-4" />
+            <span>{gettext("Remove message")}</span>
+          </.button>
+          <.button
+            :if={match?(%Profile{kind: :person}, report.value.creator)}
+            id={"operator-report-#{report.id}-suspend"}
+            type="button"
+            phx-click="measure_open"
+            phx-value-kind="suspend"
+            phx-value-id={report.value.creator_id}
+            variant="secondary"
+            size="sm"
+          >
+            <.icon name="hero-no-symbol" class="size-4" />
+            <span>{gettext("Suspend the author's account")}</span>
+          </.button>
+          <.button
+            :if={Measures.group_removable?(report.value.group)}
+            id={"operator-report-#{report.id}-remove-group"}
+            type="button"
+            phx-click="measure_open"
+            phx-value-kind="remove_group"
+            phx-value-id={report.value.group_id}
+            variant="secondary"
+            size="sm"
+          >
+            <.icon name="hero-trash" class="size-4" />
+            <span>{gettext("Remove group")}</span>
           </.button>
           <.button
             id={"operator-report-#{report.id}-dismiss"}

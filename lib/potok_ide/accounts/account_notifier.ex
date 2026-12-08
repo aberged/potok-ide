@@ -48,6 +48,14 @@ defmodule PotokIde.Accounts.AccountNotifier do
   end
 
   @doc """
+  Deliver a system administrator's measure to an account it concerns
+  (`PotokIde.Operators.Measures`).
+  """
+  def deliver_measure(%Account{} = account, measure) when is_map(measure) do
+    deliver(account.email, AccountEmails.measure(Map.put(measure, :to, account.email)))
+  end
+
+  @doc """
   Deliver the last email of a deleted account, to the address it had.
   """
   def deliver_account_deleted(email) when is_binary(email) do

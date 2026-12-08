@@ -4,6 +4,7 @@ defmodule PotokIdeWeb.AccountSessionController do
   alias PotokIde.Accounts
   alias PotokIde.RateLimit
   alias PotokIdeWeb.AccountAuth
+  alias PotokIdeWeb.OperatorRules
   alias PotokIdeWeb.RateLimited
 
   def create(conn, %{"_action" => "confirmed"} = params) do
@@ -32,6 +33,11 @@ defmodule PotokIdeWeb.AccountSessionController do
         conn
         |> put_flash(:info, info)
         |> AccountAuth.log_in_account(account, account_params, opts)
+
+      {:error, {:suspended, account}} ->
+        conn
+        |> put_flash(:error, OperatorRules.suspended_message(account))
+        |> redirect(to: ~p"/accounts/log-in")
 
       _ ->
         conn
@@ -68,7 +74,9 @@ defmodule PotokIdeWeb.AccountSessionController do
   def magic_link(conn, %{"account" => %{"email" => email}}) when is_binary(email) do
     with :ok <- RateLimit.hit(:magic_link_ip, RateLimit.ip_key(conn.remote_ip)),
          :ok <- RateLimit.hit(:magic_link_email, RateLimit.email_key(email)) do
-      if account = Accounts.get_account_by_email(email) do
+      # A suspended account gets no link, and the answer is the same.
+      with %{} = account <- Accounts.get_account_by_email(email),
+           false <- Accounts.suspended?(account) do
         Accounts.deliver_login_instructions(account, &url(~p"/accounts/log-in/#{&1}"))
       end
 
@@ -133,18 +141,29 @@ defmodule PotokIdeWeb.AccountSessionController do
   defp password_log_in(conn, account_params, info, on_failure) do
     %{"email" => email, "password" => password} = account_params
 
-    if account = Accounts.get_account_by_email_and_password(email, password) do
-      conn
-      |> put_flash(:info, info)
-      |> AccountAuth.log_in_account(account, account_params)
-    else
-      on_failure.()
+    account = Accounts.get_account_by_email_and_password(email, password)
 
-      # In order to prevent user enumeration attacks, don't disclose whether the email is registered.
-      conn
-      |> put_flash(:error, gettext("Invalid email or password"))
-      |> put_flash(:email, String.slice(email, 0, 160))
-      |> redirect(to: ~p"/accounts/log-in")
+    cond do
+      # Only whoever knows the password learns of the suspension.
+      account && Accounts.suspended?(account) ->
+        conn
+        |> put_flash(:error, OperatorRules.suspended_message(account))
+        |> put_flash(:email, String.slice(email, 0, 160))
+        |> redirect(to: ~p"/accounts/log-in")
+
+      account ->
+        conn
+        |> put_flash(:info, info)
+        |> AccountAuth.log_in_account(account, account_params)
+
+      true ->
+        on_failure.()
+
+        # In order to prevent user enumeration attacks, don't disclose whether the email is registered.
+        conn
+        |> put_flash(:error, gettext("Invalid email or password"))
+        |> put_flash(:email, String.slice(email, 0, 160))
+        |> redirect(to: ~p"/accounts/log-in")
     end
   end
 end

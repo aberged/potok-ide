@@ -1,0 +1,92 @@
+<Layouts.guest
+  flash={@flash}
+  current_locale={@current_locale}
+  available_locales={@available_locales}
+  about_link={true}
+  current_scope={@current_scope}
+>
+  <div id="measures" class="dm mx-auto w-full max-w-3xl px-5 pb-16 sm:px-8">
+    <header class="st-top">
+      <.link id="measures-terms-link" href={~p"/terms"} class="st-back group">
+        <.icon
+          name="hero-arrow-left"
+          class="size-4 transition-transform duration-200 group-hover:-translate-x-0.5"
+        />
+        {gettext("Terms of use")}
+      </.link>
+      <h1 class="font-brand">{gettext("Measures of the system administrators")}</h1>
+      <p>{lead()}</p>
+    </header>
+
+    <p
+      :if={@rows == []}
+      id="measures-empty"
+      class="rounded-3xl border border-base-300/70 bg-base-100 px-5 py-4 text-base-content/70"
+    >
+      {gettext("No measure has been taken yet.")}
+    </p>
+
+    <ol
+      :if={@rows != []}
+      id="measures-list"
+      class="divide-y divide-base-300/60 overflow-hidden rounded-3xl border border-base-300/70 bg-base-100"
+    >
+      <li
+        :for={row <- @rows}
+        id={"measure-#{row.id}"}
+        class="grid gap-1 px-5 py-4 sm:grid-cols-[11rem_minmax(0,1fr)] sm:gap-6"
+      >
+        <p class="text-sm text-base-content/60">{date_text(row.at, @current_locale)}</p>
+        <div class="min-w-0 space-y-0.5">
+          <p class="font-semibold">
+            {PotokIdeWeb.OperatorRules.kind(row.kind)}
+            <span :if={target(row)} class="font-normal text-base-content/75">
+              · {target(row)}
+            </span>
+          </p>
+          <p :if={row.rule} class="text-sm text-base-content/75">
+            {gettext("Rule: %{rule}", rule: PotokIdeWeb.OperatorRules.rule(row.rule))}
+          </p>
+          <p class="text-sm text-base-content/60">
+            {gettext("Taken by")}
+            <%= if row.actor do %>
+              <.link
+                navigate={~p"/u/#{row.actor.username}"}
+                class="font-medium text-primary hover:underline"
+              >
+                {actor_name(row.actor)}
+              </.link>
+            <% else %>
+              {actor_name(nil)}
+            <% end %>
+          </p>
+        </div>
+      </li>
+    </ol>
+
+    <nav
+      :if={@page > 1 or @more?}
+      id="measures-pages"
+      aria-label={gettext("Pages")}
+      class="mt-5 flex items-center justify-between gap-3 text-sm font-medium"
+    >
+      <.link
+        :if={@page > 1}
+        id="measures-newer"
+        href={~p"/mere?#{[strana: @page - 1]}"}
+        class="text-primary hover:underline"
+      >
+        ← {gettext("Newer")}
+      </.link>
+      <span :if={@page == 1}></span>
+      <.link
+        :if={@more?}
+        id="measures-older"
+        href={~p"/mere?#{[strana: @page + 1]}"}
+        class="text-primary hover:underline"
+      >
+        {gettext("Older")} →
+      </.link>
+    </nav>
+  </div>
+</Layouts.guest>

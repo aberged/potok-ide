@@ -71,10 +71,16 @@ defmodule PotokIde.Accounts.AccountToken do
   not expired (after @session_validity_in_days).
   """
   def verify_session_token_query(token) do
+    now = DateTime.utc_now(:second)
+
     query =
       from token in by_token_and_context_query(token, "session"),
         join: account in assoc(token, :account),
         where: token.inserted_at > ago(@session_validity_in_days, "day"),
+        # A suspended account has no session (`Accounts.suspended?/1`).
+        where:
+          is_nil(account.suspended_at) or
+            (not is_nil(account.suspended_until) and account.suspended_until <= ^now),
         select: {%{account | authenticated_at: token.authenticated_at}, token.inserted_at}
 
     {:ok, query}

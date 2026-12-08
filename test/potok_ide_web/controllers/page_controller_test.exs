@@ -88,7 +88,7 @@ defmodule PotokIdeWeb.PageControllerTest do
       end
 
       assert Enum.count(LazyHTML.query(document, "#domain-chips [data-domain]")) == 11
-      assert Enum.count(LazyHTML.query(document, "#domain-mechanisms article")) == 53
+      assert Enum.count(LazyHTML.query(document, "#domain-mechanisms article")) == 54
       assert Enum.count(LazyHTML.query(document, "#domain-apps-capabilities article")) == 22
       assert Enum.count(LazyHTML.query(document, "#domain-apps-limits li")) == 13
       assert Enum.count(LazyHTML.query(document, "#domain-caption [data-caption]")) == 3
@@ -111,7 +111,7 @@ defmodule PotokIdeWeb.PageControllerTest do
     test "hands the diagram its data", %{conn: conn} do
       data = conn |> domain_page() |> map_data()
 
-      assert map_size(data["entities"]) == 54
+      assert map_size(data["entities"]) == 55
       assert data["counts"]["keys"] == Enum.count(data["edges"], &(&1["kind"] == "key"))
       assert data["counts"]["soft"] == 20
 

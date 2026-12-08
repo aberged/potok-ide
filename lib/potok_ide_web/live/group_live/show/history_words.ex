@@ -130,6 +130,17 @@ defmodule PotokIdeWeb.GroupLive.Show.HistoryWords do
     end
   end
 
+  defp sentence(
+         %GroupChange{subject_type: "sub_group", op: :deleted, cause: %{"via" => "operator"}} =
+           row,
+         names
+       ) do
+    gettext("%{actor}, a system administrator, removes the sub-group “%{name}”.",
+      actor: @mark,
+      name: name(row, names)
+    )
+  end
+
   defp sentence(%GroupChange{subject_type: "sub_group", op: op} = row, names) do
     words = [actor: @mark, name: name(row, names)]
 
@@ -274,6 +285,23 @@ defmodule PotokIdeWeb.GroupLive.Show.HistoryWords do
 
   defp sentence(%GroupChange{subject_type: "message", op: :changed}, _names),
     do: gettext("%{actor} edits a message.", actor: @mark)
+
+  # A system administrator's measure (`PotokIde.Operators.Measures`).
+  defp sentence(
+         %GroupChange{subject_type: "message", cause: %{"via" => "operator"}} = row,
+         _names
+       ) do
+    case row.creator do
+      %Profile{} = author ->
+        gettext("%{actor}, a system administrator, removes a message by %{author}.",
+          actor: @mark,
+          author: Profile.display_name(author)
+        )
+
+      _unknown ->
+        gettext("%{actor}, a system administrator, removes a message.", actor: @mark)
+    end
+  end
 
   defp sentence(%GroupChange{subject_type: "message"} = row, _names) do
     words = [actor: @mark]

@@ -1,8 +1,9 @@
 defmodule PotokIdeWeb.AccountEmails do
   @moduledoc """
   The emails about an account: the sign-in link, the invitation that opens a
-  new account, the confirmation of a new address, and the link that deletes the
-  account with the goodbye after it. Each returns its subject
+  new account, the confirmation of a new address, the link that deletes the
+  account with the goodbye after it, and a system administrator's measure.
+  Each returns its subject
   with an HTML and a plain-text body, in the current Gettext locale.
   """
   use Phoenix.Component
@@ -13,6 +14,7 @@ defmodule PotokIdeWeb.AccountEmails do
 
   alias PotokIde.Accounts.AccountToken
   alias PotokIde.Social.GroupInvitation
+  alias PotokIdeWeb.OperatorRules
 
   @doc """
   The sign-in link of a confirmed account.
@@ -389,6 +391,124 @@ defmodule PotokIdeWeb.AccountEmails do
     <.layout to={@to} title={@title} eyebrow={@eyebrow} preheader={@preheader}>
       <.paragraph>{@lead}</.paragraph>
       <.note>{@again}</.note>
+    </.layout>
+    """
+  end
+
+  @doc """
+  A system administrator's measure (`PotokIde.Operators.Measures`), to whom
+  it concerns: what was done, under which rule of the Terms, the note, and
+  that a reply to this email asks for the decision to be looked at again.
+  """
+  def measure(%{to: to, kind: kind} = measure) do
+    {title, lead} = measure_words(measure)
+
+    assigns = %{
+      to: to,
+      eyebrow: gettext("System administrators"),
+      title: title,
+      lead: lead,
+      excerpt:
+        if(measure[:excerpt] not in [nil, ""],
+          do: gettext("The message began: “%{excerpt}”", excerpt: measure.excerpt)
+        ),
+      note: if(measure[:note], do: gettext("Their note: %{note}", note: measure.note)),
+      log:
+        if(kind != "lift",
+          do:
+            gettext(
+              "The measure is in Potok's public log, with the rule, but without your name or what was removed."
+            )
+        ),
+      appeal:
+        if(kind != "lift",
+          do:
+            gettext(
+              "If you think it is a mistake, reply to this email and the decision will be looked at again."
+            )
+        ),
+      url: url(~p"/terms"),
+      action: gettext("Read the Terms of use"),
+      sign_in: if(kind == "lift", do: url(~p"/accounts/log-in"))
+    }
+
+    %{
+      subject: title,
+      html: to_html(measure_html(assigns)),
+      text:
+        to_text([
+          title,
+          lead,
+          assigns.excerpt,
+          assigns.note,
+          assigns.log,
+          assigns.appeal,
+          if(assigns.sign_in,
+            do: gettext("Sign in to Potok") <> ":
+" <> assigns.sign_in,
+            else: assigns.action <> ":
+" <> assigns.url
+          )
+        ])
+    }
+  end
+
+  defp measure_words(%{kind: "remove_value"} = measure) do
+    {gettext("Your message is removed"),
+     gettext(
+       "Potok's system administrators removed your message in “%{group}” under the rule “%{rule}” of the Terms of use.",
+       group: measure.group_name,
+       rule: OperatorRules.rule(measure.rule)
+     )}
+  end
+
+  defp measure_words(%{kind: "remove_group"} = measure) do
+    {gettext("The group “%{group}” is removed", group: measure.group_name),
+     gettext(
+       "Potok's system administrators removed the group “%{group}”, where you are an admin, with everything below it, under the rule “%{rule}” of the Terms of use.",
+       group: measure.group_name,
+       rule: OperatorRules.rule(measure.rule)
+     )}
+  end
+
+  defp measure_words(%{kind: "suspend", until: nil} = measure) do
+    {gettext("Your Potok account is suspended"),
+     gettext(
+       "Potok's system administrators suspended your account for good, under the rule “%{rule}” of the Terms of use. Every device of yours is signed out, and your messages in groups stay where they are.",
+       rule: OperatorRules.rule(measure.rule)
+     )}
+  end
+
+  defp measure_words(%{kind: "suspend"} = measure) do
+    {gettext("Your Potok account is suspended"),
+     gettext(
+       "Potok's system administrators suspended your account until %{until}, under the rule “%{rule}” of the Terms of use. Every device of yours is signed out, and your messages in groups stay where they are.",
+       until: OperatorRules.until(measure.until),
+       rule: OperatorRules.rule(measure.rule)
+     )}
+  end
+
+  defp measure_words(%{kind: "lift"}) do
+    {gettext("Your Potok account works again"),
+     gettext(
+       "Potok's system administrators lifted the suspension of your account: you can sign in again."
+     )}
+  end
+
+  defp measure_html(assigns) do
+    ~H"""
+    <.layout to={@to} title={@title} eyebrow={@eyebrow} preheader={@lead}>
+      <.paragraph>{@lead}</.paragraph>
+      <.paragraph :if={@excerpt}>{@excerpt}</.paragraph>
+      <.paragraph :if={@note}>{@note}</.paragraph>
+      <.note :if={@log}>{@log}</.note>
+      <.note :if={@appeal}>{@appeal}</.note>
+      <%= if @sign_in do %>
+        <.button href={@sign_in}>{gettext("Sign in to Potok")}</.button>
+        <.fallback url={@sign_in} />
+      <% else %>
+        <.button href={@url}>{@action}</.button>
+      <% end %>
     </.layout>
     """
   end

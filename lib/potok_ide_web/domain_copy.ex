@@ -136,6 +136,8 @@ defmodule PotokIdeWeb.DomainCopy do
 
   defp own_field("Account", "current_profile_id"), do: dgettext("domain_map", "current profile")
   defp own_field("Account", "default_profile_id"), do: dgettext("domain_map", "default profile")
+  defp own_field("Account", "suspended_at"), do: dgettext("domain_map", "suspended at")
+  defp own_field("Account", "suspended_until"), do: dgettext("domain_map", "suspended until")
 
   defp own_field("AccountToken", "token"), do: dgettext("domain_map", "token")
   defp own_field("AccountToken", "context"), do: dgettext("domain_map", "purpose")
@@ -583,6 +585,30 @@ defmodule PotokIdeWeb.DomainCopy do
   defp own_field("ValueReport", "operator_dismissed_by_id"),
     do: dgettext("domain_map", "system admin who dismissed")
 
+  defp own_field("Measure", "kind"), do: dgettext("domain_map", "which measure")
+  defp own_field("Measure", "rule"), do: dgettext("domain_map", "rule of the Terms")
+  defp own_field("Measure", "note"), do: dgettext("domain_map", "note to whom it concerns")
+  defp own_field("Measure", "actor_profile_id"), do: dgettext("domain_map", "who took it")
+
+  defp own_field("Measure", "actor_account_id"),
+    do: dgettext("domain_map", "account that took it")
+
+  defp own_field("Measure", "target_profile_id"),
+    do: dgettext("domain_map", "whom it concerns")
+
+  defp own_field("Measure", "value_id"), do: dgettext("domain_map", "removed message")
+  defp own_field("Measure", "group_id"), do: dgettext("domain_map", "group")
+  defp own_field("Measure", "group_name"), do: dgettext("domain_map", "group's name then")
+
+  defp own_field("Measure", "group_public"),
+    do: dgettext("domain_map", "was the group public")
+
+  defp own_field("Measure", "accounts_count"),
+    do: dgettext("domain_map", "how many accounts")
+
+  defp own_field("Measure", "suspended_until"),
+    do: dgettext("domain_map", "suspended until")
+
   defp own_field("GroupShortcut", "parent_id"), do: dgettext("domain_map", "group it stands in")
 
   defp own_field("ScheduledPublication", "publish_at"),
@@ -864,13 +890,14 @@ defmodule PotokIdeWeb.DomainCopy do
   def entity_name("GroupAccessChange"), do: dgettext("domain_map", "Change of access")
   def entity_name("RunEvent"), do: dgettext("domain_map", "Step of a run")
   def entity_name("GroupChange"), do: dgettext("domain_map", "Change in a group")
+  def entity_name("Measure"), do: dgettext("domain_map", "Measure")
   def entity_name("CostHour"), do: dgettext("domain_map", "Hour of costs")
   def entity_name("Invoice"), do: dgettext("domain_map", "Invoice")
 
   defp entity_description("Account", _edges) do
     dgettext(
       "domain_map",
-      "A person's identity: the email and password they log in with. It takes no part in groups, where a profile acts. An account remembers which profile it is using now, which one it falls back to, and which profile invited it."
+      "A person's identity: the email and password they log in with. It takes no part in groups, where a profile acts. An account remembers which profile it is using now, which one it falls back to, and which profile invited it. A system administrator may suspend it, until a time or for good: it then has no session and does not log in."
     )
   end
 
@@ -1219,6 +1246,13 @@ defmodule PotokIdeWeb.DomainCopy do
     dgettext(
       "domain_map",
       "One thing a run of a process did: it started, passed a step, waited, was answered by a person, woke, failed, was taken up again, was cancelled or ended, and when. The database writes it as the run moves. It keeps the step's name as it was drawn then, and for 30 days what the step made of the run's variables. A run goes with its value; its trace stays with the group."
+    )
+  end
+
+  defp entity_description("Measure", _edges) do
+    dgettext(
+      "domain_map",
+      "A measure one of Potok's system administrators took by the Terms: a message or a group removed, the accounts of a profile suspended, or a suspension lifted. It names the rule, who took it and when, with a note that goes by email to the people it concerns. Every account reads the log without the note, the message or the suspended person; what was removed stays only as its id and the group's name as it was."
     )
   end
 
@@ -2130,6 +2164,14 @@ defmodule PotokIdeWeb.DomainCopy do
           dgettext(
             "domain_map",
             "A <Profile>profile</Profile> may block another one: a <ProfileBlock>profile block</ProfileBlock>. While either of the two has blocked the other, both stay members of their direct conversation and read what was written, but hold no permission there, so nobody writes, reacts or edits, and neither opens a new one. Only the one who blocked lifts it, from the card of the other profile or from the conversation itself. Whoever reads a chat may report a <Value>value</Value> someone else wrote: a <ValueReport>report</ValueReport>, once, with a reason. It goes to those who hold `admin` in the <Group>group</Group>; for a thread, in the group it hangs from, and when a group has no admin, in the nearest one above it that has. They get a push and find it under Requests, and they delete the value, also in a thread where they hold no role, or dismiss the report. The reporter may send it to Potok's system administrators too, and it goes to them anyway when no group up the chain has an admin; they see the value and the reason, never who reported it, and each side dismisses it only for itself. A direct conversation has no reports: its member blocks instead. Neither is written in a group's history, and a deleted account takes its blocks and reports along."
+          )
+      },
+      %{
+        title: dgettext("domain_map", "A system administrator's measure is public"),
+        text:
+          dgettext(
+            "domain_map",
+            "Potok's system administrators are named by the emails of their <Account>accounts</Account> on the server; nothing in the app makes one. They resolve the <ValueReport>reports</ValueReport> sent to them and take the measures of the Terms: they remove a <Value>value</Value>, or a <Group>group</Group> with everything below it, or suspend the accounts that hold a <Profile>profile</Profile>, for some days or for good, which ends their sessions and forgets their devices. Each is a <Measure>measure</Measure> that names its rule, with a note that goes by email to the people it concerns. Every account reads the log, without the note, the message or the suspended person, and the name of a private group never shows there. They act as their own profile, which the group's history names, and they open no private group: one is reached only through a report from it."
           )
       },
       %{

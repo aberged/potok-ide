@@ -8,6 +8,10 @@ defmodule PotokIde.Accounts.Account do
     field :hashed_password, :string, redact: true
     field :confirmed_at, :utc_datetime
     field :authenticated_at, :utc_datetime, virtual: true
+    # Set by a system administrator's measure (`PotokIde.Operators.Measures`):
+    # until `suspended_until`, or for good when it is nil (`Accounts.suspended?/1`).
+    field :suspended_at, :utc_datetime
+    field :suspended_until, :utc_datetime
 
     belongs_to :invited_by, PotokIde.Social.Profile
     belongs_to :current_profile, PotokIde.Social.Profile

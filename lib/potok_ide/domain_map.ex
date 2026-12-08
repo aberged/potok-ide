@@ -88,7 +88,8 @@ defmodule PotokIde.DomainMap do
        PotokIde.Social.GroupRoleRequest,
        PotokIde.Social.GroupRequestDecision,
        PotokIde.Social.GroupAccessChange,
-       PotokIde.History.GroupChange
+       PotokIde.History.GroupChange,
+       PotokIde.Operators.Measure
      ]},
     {"hosting", [PotokIde.HostingCosts.CostHour, PotokIde.HostingCosts.Invoice]}
   ]

@@ -109,6 +109,8 @@ const TABLES = {
     GroupChange: [COLUMN[2], 1076],
     // Reports wait for admins under Requests.
     ValueReport: [COLUMN[2], 1148],
+    // The system administrators' measures, beside the reports they resolve.
+    Measure: [COLUMN[1], 1148],
     ScheduledValue: [COLUMN[3], 716],
     RunEvent: [COLUMN[4], 716],
   },

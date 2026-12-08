@@ -16,6 +16,10 @@ defmodule PotokIde.Social.GroupDeletion do
   still has one below it. A deletion that stops on the way leaves a smaller
   tree that is whole, and the next one goes on from there. Its pages all go
   to the parent of the top, which stays.
+
+  A system administrator deletes a group as a measure of the Terms
+  (`delete_by_operator/2`): the whole tree goes, with no admin asked, and
+  the group's history says who did it and how (`via: :operator`).
   """
 
   import Ecto.Query
@@ -160,15 +164,42 @@ defmodule PotokIde.Social.GroupDeletion do
           group.is_root -> {:error, :cannot_delete_root_group}
           not Social.member_of_group?(profile, group) -> {:error, :not_a_group_member}
           not Access.admin?(profile, group) -> {:error, :not_permitted}
-          true -> delete_tree(profile, group, with_subgroups?, on_progress, 1, 0)
+          true -> delete_tree(as_admin(profile), group, with_subgroups?, on_progress, 1, 0)
         end
     end
   end
 
-  defp delete_tree(profile, top, with_subgroups?, on_progress, pass, done) do
+  @doc """
+  Deletes `group` with everything below it as `operator`, a system
+  administrator (`PotokIde.Operators.Measures.remove_group/5`, which asks
+  that first), signed `via: :operator`. Root never goes:
+  `{:error, :cannot_delete_root_group}`. Returns as `delete/3`.
+  """
+  @spec delete_by_operator(Profile.t(), Group.t()) ::
+          {:ok, %{group: Group.t(), deleted: non_neg_integer()}} | {:error, term()}
+  def delete_by_operator(%Profile{} = operator, %Group{} = group) do
+    case Repo.get(Group, group.id) do
+      nil ->
+        {:error, :not_found}
+
+      %Group{is_root: true} ->
+        {:error, :cannot_delete_root_group}
+
+      %Group{} = group ->
+        authority = %{may?: fn _group -> true end, signature: [actor: operator, via: :operator]}
+        delete_tree(authority, group, true, fn _done, _total -> :ok end, 1, 0)
+    end
+  end
+
+  # Who deletes, and what they may: an admin deletes the groups they are an
+  # admin of.
+  defp as_admin(profile),
+    do: %{may?: &admin?(profile, &1), signature: [actor: profile]}
+
+  defp delete_tree(authority, top, with_subgroups?, on_progress, pass, done) do
     nodes = tree(top)
     subgroups = for %{kind: :subgroup, group: subgroup} <- nodes, do: subgroup
-    blocking = Enum.reject(subgroups, &admin?(profile, &1))
+    blocking = Enum.reject(subgroups, authority.may?)
 
     cond do
       subgroups != [] and not with_subgroups? ->
@@ -186,7 +217,7 @@ defmodule PotokIde.Social.GroupDeletion do
           nodes
           |> Enum.sort_by(& &1.depth, :desc)
           |> Enum.reduce_while({:ok, done}, fn node, {:ok, done} ->
-            case remove(profile, top, node) do
+            case remove(authority, top, node) do
               :ok ->
                 on_progress.(done + 1, total)
                 {:cont, {:ok, done + 1}}
@@ -205,7 +236,7 @@ defmodule PotokIde.Social.GroupDeletion do
             {:ok, %{group: top, deleted: done}}
 
           {:error, :group_has_children, done} when pass < @passes ->
-            delete_tree(profile, top, with_subgroups?, on_progress, pass + 1, done)
+            delete_tree(authority, top, with_subgroups?, on_progress, pass + 1, done)
 
           {:error, reason, _done} ->
             {:error, reason}
@@ -215,15 +246,15 @@ defmodule PotokIde.Social.GroupDeletion do
 
   # The top and the sub-groups ask for an admin again; a part goes with its
   # group. One somebody else took away meanwhile is done with.
-  defp remove(profile, top, %{group: group, kind: kind}) do
+  defp remove(authority, top, %{group: group, kind: kind}) do
     cond do
-      kind in [:top, :subgroup] and not admin?(profile, group) ->
+      kind in [:top, :subgroup] and not authority.may?.(group) ->
         if Repo.exists?(from(g in Group, where: g.id == ^group.id, select: 1)),
           do: {:error, {:blocked, [group]}},
           else: :ok
 
       true ->
-        case Social.remove_group(group, [actor: profile], redirect_id: top.parent_id) do
+        case Social.remove_group(group, authority.signature, redirect_id: top.parent_id) do
           {:ok, _deleted} -> :ok
           {:error, :not_found} -> :ok
           {:error, reason} -> {:error, reason}

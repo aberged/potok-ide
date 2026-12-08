@@ -384,6 +384,75 @@ defmodule PotokIdeWeb.AccountSessionControllerTest do
     end
   end
 
+  # A system administrator's measure (`PotokIde.Operators.Measures`).
+  describe "a suspended account" do
+    setup %{account: account} do
+      until = DateTime.add(DateTime.utc_now(:second), 7, :day)
+
+      account =
+        account
+        |> set_password()
+        |> Ecto.Changeset.change(suspended_at: DateTime.utc_now(:second), suspended_until: until)
+        |> Repo.update!()
+
+      %{account: account, until: until}
+    end
+
+    test "does not log in by password, and hears until when", %{
+      conn: conn,
+      account: account,
+      until: until
+    } do
+      conn = post(conn, ~p"/accounts/log-in", password_params(account.email))
+
+      refute get_session(conn, :account_token)
+      assert redirected_to(conn) == ~p"/accounts/log-in"
+
+      assert Phoenix.Flash.get(conn.assigns.flash, :error) =~
+               PotokIdeWeb.OperatorRules.until(until)
+    end
+
+    test "a wrong password tells nothing of it", %{conn: conn, account: account} do
+      conn = post(conn, ~p"/accounts/log-in", password_params(account.email, "wrong password"))
+
+      refute get_session(conn, :account_token)
+      assert Phoenix.Flash.get(conn.assigns.flash, :error) == "Invalid email or password"
+    end
+
+    test "gets no sign-in link, and the answer is the same", %{conn: conn, account: account} do
+      before = login_tokens(account)
+
+      conn = post(conn, ~p"/accounts/log-in/magic-link", magic_link_params(account.email))
+
+      assert Phoenix.Flash.get(conn.assigns.flash, :info) =~ "If your email is in our system"
+      assert login_tokens(account) == before
+    end
+
+    test "does not log in by a link it got before", %{conn: conn, account: account} do
+      {token, _hashed_token} = generate_account_magic_link_token(account)
+
+      conn = post(conn, ~p"/accounts/log-in", %{"account" => %{"token" => token}})
+
+      refute get_session(conn, :account_token)
+      assert redirected_to(conn) == ~p"/accounts/log-in"
+      assert Phoenix.Flash.get(conn.assigns.flash, :error)
+      # The link stays unused, for when the suspension ends.
+      assert login_tokens(account) == 1
+    end
+
+    test "for good, says so with no date", %{conn: conn, account: account} do
+      account |> Ecto.Changeset.change(suspended_until: nil) |> Repo.update!()
+
+      conn = post(conn, ~p"/accounts/log-in", password_params(account.email))
+
+      refute get_session(conn, :account_token)
+      message = Phoenix.Flash.get(conn.assigns.flash, :error)
+      assert message
+      refute message =~ "UTC"
+      refute message == "Invalid email or password"
+    end
+  end
+
   defp password_params(email, password \\ valid_account_password()),
     do: %{"account" => %{"email" => email, "password" => password}}
 

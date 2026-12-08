@@ -10,8 +10,9 @@ defmodule PotokIdeWeb.OperatorLive.IndexTest do
   import PotokIde.AccountsFixtures
   import PotokIde.EventsFixtures
 
-  alias PotokIde.Social
-  alias PotokIde.Social.ValueReports
+  alias PotokIde.{Accounts, Repo, Social}
+  alias PotokIde.Operators.Measure
+  alias PotokIde.Social.{Value, ValueReports}
 
   defp unique, do: System.unique_integer([:positive])
 
@@ -166,6 +167,93 @@ defmodule PotokIdeWeb.OperatorLive.IndexTest do
       assert has_element?(view, "#operator-report-#{report.id}")
     end
 
+    test "a report's message is removed by a measure that names a rule", %{conn: conn} do
+      {_account, author} = account_with_profile!("autor#{unique()}")
+      {_account, reporter} = account_with_profile!("prijavio#{unique()}")
+      group = group_with_members!(author, [reporter])
+
+      {:ok, value} =
+        Social.create_value(author, group, %{
+          "content" => "nezakonito",
+          "content_format" => "markdown"
+        })
+
+      {:ok, report} =
+        ValueReports.report(reporter, value, %{"reason" => "abuse", "to_operators" => "true"})
+
+      {:ok, view, _html} = live(conn, ~p"/nadzor?tab=reports")
+      assert has_element?(view, "#operator-report-#{report.id}-suspend")
+      assert has_element?(view, "#operator-report-#{report.id}-remove-group")
+
+      view |> element("#operator-report-#{report.id}-remove-value") |> render_click()
+      assert has_element?(view, "#measure-dialog #measure-target", "nezakonito")
+
+      # A rule of the Terms is a must; the dialog says so itself.
+      view
+      |> form("#measure-form", measure: %{rule: "", note: "Bez pravila"})
+      |> render_submit()
+
+      assert has_element?(view, "#measure-error")
+      assert Repo.get(Value, value.id)
+
+      view
+      |> form("#measure-form", measure: %{rule: "harassment", note: "Ne preti."})
+      |> render_submit()
+
+      refute has_element?(view, "#measure-dialog")
+      refute has_element?(view, "#operator-report-#{report.id}")
+      refute Repo.get(Value, value.id)
+
+      measure = Repo.one!(Measure)
+      view |> element("#operator-tab-measures") |> render_click()
+      assert has_element?(view, "#operator-action-#{measure.id}", "Ne preti.")
+    end
+
+    test "finds a person, suspends their account and lifts it", %{conn: conn} do
+      {target_account, target} = account_with_profile!("meta#{unique()}")
+
+      {:ok, view, _html} = live(conn, ~p"/nadzor?tab=measures")
+      assert has_element?(view, "#operator-suspensions-empty")
+      assert has_element?(view, "#operator-log-empty")
+
+      view |> form("#operator-find-form", query: "@#{target.username}") |> render_submit()
+      assert has_element?(view, "#operator-find-result", target.username)
+
+      view |> element("#operator-find-suspend") |> render_click()
+      assert has_element?(view, "#measure-dialog #measure-duration")
+
+      view
+      |> form("#measure-form", measure: %{rule: "spam_fraud", duration: "permanent", note: ""})
+      |> render_submit()
+
+      refute has_element?(view, "#measure-dialog")
+      assert Accounts.suspended?(Accounts.get_account!(target_account.id))
+
+      measure = Repo.one!(Measure)
+      assert has_element?(view, "#operator-suspension-#{measure.id}", target.username)
+
+      view |> element("#operator-suspension-#{measure.id}-lift") |> render_click()
+      refute has_element?(view, "#measure-rule")
+      view |> form("#measure-form", measure: %{note: "Greška."}) |> render_submit()
+
+      refute Accounts.suspended?(Accounts.get_account!(target_account.id))
+      assert has_element?(view, "#operator-suspensions-empty")
+    end
+
+    test "a private group is not found by its link", %{conn: conn} do
+      {_account, owner} = account_with_profile!("vlasnik#{unique()}")
+      private = group_with_members!(owner, [])
+      public = group_with_members!(owner, [], %{"is_public" => true})
+
+      {:ok, view, _html} = live(conn, ~p"/nadzor?tab=measures")
+
+      view |> form("#operator-find-form", query: "/groups/#{private.id}") |> render_submit()
+      assert has_element?(view, "#operator-find-empty")
+
+      view |> form("#operator-find-form", query: "/groups/#{public.id}") |> render_submit()
+      assert has_element?(view, "#operator-find-remove-group")
+    end
+
     test "the menu leads there for system administrators only", %{conn: conn} do
       {:ok, view, _html} = live(conn, ~p"/nadzor")
       assert has_element?(view, "#app-operator-link")
@@ -173,6 +261,7 @@ defmodule PotokIdeWeb.OperatorLive.IndexTest do
       {account, _profile} = with_profile(account_fixture())
       {:ok, view, _html} = build_conn() |> log_in_account(account) |> live(~p"/profiles")
       refute has_element?(view, "#app-operator-link")
+      assert has_element?(view, ~s|#app-measures-link[href="/mere"]|)
     end
   end
 end
