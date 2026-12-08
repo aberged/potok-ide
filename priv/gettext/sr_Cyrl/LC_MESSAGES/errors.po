@@ -307,3 +307,6 @@ msgstr "има ред који није линк"
 
 msgid "pick at least one group"
 msgstr "изабери бар једну групу"
+
+msgid "is not a pattern Potok can read"
+msgstr "није регуларни израз који Поток може да прочита"

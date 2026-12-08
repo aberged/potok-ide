@@ -272,6 +272,24 @@ defmodule PotokIdeWeb.GroupLive.Show.ProcessEntities do
         prompt={gettext("Pick an entity")}
         options={for entity <- @others, do: {entity.name, entity.id}}
       />
+      <div :if={@type == "text"}>
+        <.input
+          field={@attribute[:format]}
+          id={"entity-attribute-#{@attribute.index}-format"}
+          type="text"
+          label={gettext("Answer format, a pattern (optional)")}
+          placeholder="\d{3}-\d{4}"
+          maxlength={PotokIde.Processes.Pattern.max_length()}
+          autocomplete="off"
+          autocapitalize="off"
+          spellcheck="false"
+          class="w-full input font-mono text-sm"
+          phx-debounce="300"
+        />
+        <p class="-mt-1 text-xs text-base-content/60">
+          {gettext("The whole answer must fit it, in any letter case.")}
+        </p>
+      </div>
       <div class="-mb-2 flex flex-wrap gap-x-5">
         <.input field={@attribute[:list]} type="checkbox" label={gettext("A list of them")} />
         <.input field={@attribute[:required]} type="checkbox" label={gettext("Must be filled in")} />

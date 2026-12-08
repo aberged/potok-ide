@@ -387,6 +387,39 @@ defmodule PotokIdeWeb.GroupLive.ProcessesTabTest do
       assert has_element?(lv, "#group-entities-list", "Prijava kvara")
     end
 
+    test "a text may ask for an answer format, and one that does not read is shown", ctx do
+      {:ok, lv, _html} = live_as(ctx.owner_account, ~p"/groups/#{ctx.group.id}/processes")
+      lv |> element("#group-entity-new") |> render_click()
+      assert has_element?(lv, "#entity-attribute-0-format")
+
+      lv
+      |> form("#entity-form")
+      |> render_change(%{
+        "entity" => %{"attributes" => %{"0" => %{"name" => "sprat", "type" => "number"}}}
+      })
+
+      refute has_element?(lv, "#entity-attribute-0-format")
+
+      submit = fn format ->
+        lv
+        |> form("#entity-form")
+        |> render_submit(%{
+          "entity" => %{
+            "name" => "Stan",
+            "attributes" => %{"0" => %{"name" => "telefon", "type" => "text", "format" => format}}
+          }
+        })
+      end
+
+      submit.("(\\d+")
+      assert has_element?(lv, "#entity-dialog", "is not a pattern Potok can read")
+      assert GroupEntities.list(ctx.group) == []
+
+      submit.("\\d{3}-\\d{4}")
+      refute has_element?(lv, "#entity-dialog")
+      assert [%{attributes: [%{format: "\\d{3}-\\d{4}"}]}] = GroupEntities.list(ctx.group)
+    end
+
     test "what is wrong shows in the form", ctx do
       {:ok, lv, _html} = live_as(ctx.owner_account, ~p"/groups/#{ctx.group.id}/processes")
       lv |> element("#group-entity-new") |> render_click()

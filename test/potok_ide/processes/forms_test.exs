@@ -392,6 +392,29 @@ defmodule PotokIde.Processes.FormsTest do
       assert {:error, :not_waiting} = fill(ctx, ctx.member, run, %{"naslov" => "Opet"})
     end
 
+    test "refuses a typed answer that lacks the form its text asks for", ctx do
+      entity = GroupEntities.get(ctx.group, ctx.kvar)
+
+      {:ok, _entity} =
+        GroupEntities.update(ctx.group, access(ctx, ctx.owner), entity, %{
+          "attributes" => [
+            %{"name" => "naslov", "type" => "text", "required" => true, "format" => "stan \\d+"},
+            %{"name" => "sprat", "type" => "number"}
+          ]
+        })
+
+      row =
+        draw!(ctx, chain([form("prijava", ctx.kvar), message("poruka", "{{prijava.naslov}}")]))
+
+      run = reported!(ctx, row)
+
+      assert {:error, {:invalid_field, "naslov", :format}} =
+               fill(ctx, ctx.member, run, %{"naslov" => "lift u stanu 4"})
+
+      assert {:ok, _presented} = fill(ctx, ctx.member, run, %{"naslov" => " Stan 4 "})
+      assert Engine.run(run.id).results["prijava"]["naslov"] == "Stan 4"
+    end
+
     test "of a role waits for its people", ctx do
       row =
         draw!(

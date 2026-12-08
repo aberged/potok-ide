@@ -2,14 +2,16 @@ defmodule PotokIde.Processes.GroupEntity.Attribute do
   @moduledoc """
   One attribute of an entity (`PotokIde.Processes.GroupEntity`): its name and
   the type of what it holds (`PotokIde.Processes.Types`), whether it is a
-  list, and whether a value of the entity must have it.
+  list, and whether a value of the entity must have it. A text may ask for
+  a `format`, a regular expression the whole of what a person types for it
+  must fit (`PotokIde.Processes.Pattern.full/1`).
   """
 
   use Ecto.Schema
 
   import Ecto.Changeset
 
-  alias PotokIde.Processes.Types
+  alias PotokIde.Processes.{Pattern, Types}
 
   @max_options 30
   @max_option 60
@@ -25,6 +27,8 @@ defmodule PotokIde.Processes.GroupEntity.Attribute do
     field :options, {:array, :string}, default: []
     # The entity an `entity` holds, one of the same group.
     field :entity_id, :integer
+    # The form a `text` a person types must have, as a regular expression.
+    field :format, :string
   end
 
   @doc """
@@ -33,7 +37,7 @@ defmodule PotokIde.Processes.GroupEntity.Attribute do
   """
   def changeset(attribute, attrs, entity_ids) do
     attribute
-    |> cast(split_options(attrs), [:name, :type, :list, :required, :options, :entity_id])
+    |> cast(split_options(attrs), [:name, :type, :list, :required, :options, :entity_id, :format])
     |> update_change(:name, &String.trim/1)
     |> validate_required([:name, :type])
     |> validate_change(:name, fn :name, name ->
@@ -42,6 +46,7 @@ defmodule PotokIde.Processes.GroupEntity.Attribute do
     |> validate_inclusion(:type, Types.kinds())
     |> options()
     |> entity(entity_ids)
+    |> format()
   end
 
   defp name_error(name) do
@@ -86,6 +91,32 @@ defmodule PotokIde.Processes.GroupEntity.Attribute do
       end
     else
       put_change(changeset, :options, [])
+    end
+  end
+
+  # Only a text asks for a form, and one Potok can read; a blank one asks
+  # for nothing. The answers it is held to are trimmed, so it is too.
+  defp format(changeset) do
+    format =
+      with text when is_binary(text) <- get_field(changeset, :format), do: String.trim(text)
+
+    cond do
+      get_field(changeset, :type) != "text" or format in [nil, ""] ->
+        put_change(changeset, :format, nil)
+
+      String.length(format) > Pattern.max_length() ->
+        add_error(changeset, :format, "should be at most %{count} character(s)",
+          count: Pattern.max_length(),
+          validation: :length,
+          kind: :max,
+          type: :string
+        )
+
+      match?({:ok, _pattern}, Pattern.full(format)) ->
+        put_change(changeset, :format, format)
+
+      true ->
+        add_error(changeset, :format, "is not a pattern Potok can read")
     end
   end
 

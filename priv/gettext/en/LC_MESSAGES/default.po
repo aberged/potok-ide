@@ -947,7 +947,7 @@ msgid "Sending invitation..."
 msgstr ""
 
 #: lib/potok_ide_web/live/group_live/show/notices_tab.ex:122
-#: lib/potok_ide_web/live/group_live/show/process_form.ex:322
+#: lib/potok_ide_web/live/group_live/show/process_form.ex:323
 #: lib/potok_ide_web/live/group_live/show/report_dialog.ex:151
 #: lib/potok_ide_web/live/group_live/show/request_dialogs.ex:234
 #: lib/potok_ide_web/live/profile_live/edit.ex:111
@@ -2532,7 +2532,7 @@ msgstr ""
 #: lib/potok_ide_web/live/group_live/show/process_editor.ex:934
 #: lib/potok_ide_web/live/group_live/show/process_editor.ex:2294
 #: lib/potok_ide_web/live/group_live/show/process_entities.ex:119
-#: lib/potok_ide_web/live/group_live/show/process_form.ex:257
+#: lib/potok_ide_web/live/group_live/show/process_form.ex:258
 #: lib/potok_ide_web/live/group_live/show/processes_tab.ex:716
 #: lib/potok_ide_web/live/group_live/show/processes_tab.ex:984
 #: lib/potok_ide_web/live/group_live/show/report_dialog.ex:52
@@ -7290,7 +7290,7 @@ msgstr ""
 
 #: lib/potok_ide_web/live/group_live/show/history_words.ex:497
 #: lib/potok_ide_web/live/group_live/show/process_editor.ex:1060
-#: lib/potok_ide_web/live/group_live/show/process_entities.ex:338
+#: lib/potok_ide_web/live/group_live/show/process_entities.ex:356
 #: lib/potok_ide_web/live/group_live/show/processes_tab.ex:1025
 #: lib/potok_ide_web/live/group_live/show/templates_state.ex:73
 #, elixir-autogen, elixir-format
@@ -8084,7 +8084,7 @@ msgid "Keeps a value, or adds to a count, that every process of the group reads.
 msgstr ""
 
 #: lib/potok_ide_web/live/group_live/show/process_editor.ex:1429
-#: lib/potok_ide_web/live/group_live/show/process_entities.ex:339
+#: lib/potok_ide_web/live/group_live/show/process_entities.ex:357
 #, elixir-autogen, elixir-format
 msgid "Number"
 msgstr ""
@@ -8336,7 +8336,7 @@ msgstr ""
 msgid "A group has at most 50 entities."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/process_entities.ex:276
+#: lib/potok_ide_web/live/group_live/show/process_entities.ex:294
 #, elixir-autogen, elixir-format
 msgid "A list of them"
 msgstr ""
@@ -8346,7 +8346,7 @@ msgstr ""
 msgid "Add an attribute"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/process_entities.ex:336
+#: lib/potok_ide_web/live/group_live/show/process_entities.ex:354
 #, elixir-autogen, elixir-format
 msgid "Another entity"
 msgstr ""
@@ -8363,18 +8363,18 @@ msgstr ""
 msgid "Change the entity"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/process_entities.ex:343
+#: lib/potok_ide_web/live/group_live/show/process_entities.ex:361
 #, elixir-autogen, elixir-format
 msgid "Choice from a list"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/process_entities.ex:341
+#: lib/potok_ide_web/live/group_live/show/process_entities.ex:359
 #: lib/potok_ide_web/live/group_live/show/templates_card.ex:467
 #, elixir-autogen, elixir-format
 msgid "Date"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/process_entities.ex:342
+#: lib/potok_ide_web/live/group_live/show/process_entities.ex:360
 #: lib/potok_ide_web/live/group_live/show/scheduling.ex:483
 #: lib/potok_ide_web/live/group_live/show/scheduling.ex:729
 #, elixir-autogen, elixir-format
@@ -8402,7 +8402,7 @@ msgstr ""
 msgid "It is held by %{names}. Take it out of there first."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/process_entities.ex:277
+#: lib/potok_ide_web/live/group_live/show/process_entities.ex:295
 #, elixir-autogen, elixir-format
 msgid "Must be filled in"
 msgstr ""
@@ -8437,7 +8437,7 @@ msgstr ""
 msgid "Remove the attribute"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/process_entities.ex:358
+#: lib/potok_ide_web/live/group_live/show/process_entities.ex:376
 #, elixir-autogen, elixir-format
 msgid "Someone changed this entity in the meantime. Close it and open it again."
 msgstr ""
@@ -8488,29 +8488,29 @@ msgstr ""
 msgid "Which entity"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/process_entities.ex:340
+#: lib/potok_ide_web/live/group_live/show/process_entities.ex:358
 #, elixir-autogen, elixir-format
 msgid "Yes or no"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/process_entities.ex:328
+#: lib/potok_ide_web/live/group_live/show/process_entities.ex:346
 #, elixir-autogen, elixir-format
 msgid "choice"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/process_entities.ex:326
+#: lib/potok_ide_web/live/group_live/show/process_entities.ex:344
 #, elixir-autogen, elixir-format
 msgid "date"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/process_entities.ex:327
+#: lib/potok_ide_web/live/group_live/show/process_entities.ex:345
 #, elixir-autogen, elixir-format
 msgid "date and time"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/process_entities.ex:290
-#: lib/potok_ide_web/live/group_live/show/process_entities.ex:310
-#: lib/potok_ide_web/live/group_live/show/process_entities.ex:329
+#: lib/potok_ide_web/live/group_live/show/process_entities.ex:308
+#: lib/potok_ide_web/live/group_live/show/process_entities.ex:328
+#: lib/potok_ide_web/live/group_live/show/process_entities.ex:347
 #, elixir-autogen, elixir-format
 msgid "entity"
 msgstr ""
@@ -8520,8 +8520,8 @@ msgstr ""
 msgid "floor"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/process_entities.ex:297
-#: lib/potok_ide_web/live/group_live/show/process_entities.ex:305
+#: lib/potok_ide_web/live/group_live/show/process_entities.ex:315
+#: lib/potok_ide_web/live/group_live/show/process_entities.ex:323
 #, elixir-autogen, elixir-format
 msgid "list of %{type}"
 msgstr ""
@@ -8532,17 +8532,17 @@ msgstr ""
 msgid "low, medium, high"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/process_entities.ex:324
+#: lib/potok_ide_web/live/group_live/show/process_entities.ex:342
 #, elixir-autogen, elixir-format
 msgid "number"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/process_entities.ex:323
+#: lib/potok_ide_web/live/group_live/show/process_entities.ex:341
 #, elixir-autogen, elixir-format
 msgid "text"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/process_entities.ex:325
+#: lib/potok_ide_web/live/group_live/show/process_entities.ex:343
 #, elixir-autogen, elixir-format
 msgid "yes or no"
 msgstr ""
@@ -8869,12 +8869,12 @@ msgstr ""
 msgid "an entity got what is none"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/process_entities.ex:320
+#: lib/potok_ide_web/live/group_live/show/process_entities.ex:338
 #, elixir-autogen, elixir-format
 msgid "anything"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/process_entities.ex:315
+#: lib/potok_ide_web/live/group_live/show/process_entities.ex:333
 #, elixir-autogen, elixir-format
 msgid "fields"
 msgstr ""
@@ -9020,7 +9020,7 @@ msgstr ""
 msgid "Whatever was put in it"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/process_form.ex:211
+#: lib/potok_ide_web/live/group_live/show/process_form.ex:212
 #, elixir-autogen, elixir-format
 msgid "is not right"
 msgstr ""
@@ -9261,18 +9261,18 @@ msgstr ""
 msgid "Fill in"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/process_form.ex:316
+#: lib/potok_ide_web/live/group_live/show/process_form.ex:317
 #: lib/potok_ide_web/live/group_live/show/request_dialogs.ex:571
 #, elixir-autogen, elixir-format
 msgid "Later"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/process_form.ex:305
+#: lib/potok_ide_web/live/group_live/show/process_form.ex:306
 #, elixir-autogen, elixir-format
 msgid "Not now? It waits for you on the Processes tab, under Waiting for you."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/process_form.ex:326
+#: lib/potok_ide_web/live/group_live/show/process_form.ex:327
 #, elixir-autogen, elixir-format
 msgid "Send"
 msgstr ""
@@ -16304,4 +16304,19 @@ msgstr ""
 #: lib/potok_ide_web/live/group_live/show/process_editor.ex:1762
 #, elixir-autogen, elixir-format
 msgid "`^Flat \\d+`"
+msgstr ""
+
+#: lib/potok_ide_web/live/group_live/show/process_entities.ex:280
+#, elixir-autogen, elixir-format
+msgid "Answer format, a pattern (optional)"
+msgstr ""
+
+#: lib/potok_ide_web/live/group_live/show/process_entities.ex:290
+#, elixir-autogen, elixir-format
+msgid "The whole answer must fit it, in any letter case."
+msgstr ""
+
+#: lib/potok_ide_web/live/group_live/show/process_form.ex:211
+#, elixir-autogen, elixir-format
+msgid "does not have the asked form"
 msgstr ""

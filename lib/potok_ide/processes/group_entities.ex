@@ -124,9 +124,12 @@ defmodule PotokIde.Processes.GroupEntities do
             "required" => attribute.required
           }
 
+          # A format only where there is one, so drawings saved before it
+          # existed keep the same definition.
           case attribute.type do
             "choice" -> Map.put(base, "options", attribute.options)
             "entity" -> Map.put(base, "entity", attribute.entity_id)
+            "text" when is_binary(attribute.format) -> Map.put(base, "format", attribute.format)
             _plain -> base
           end
         end)

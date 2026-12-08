@@ -217,6 +217,39 @@ defmodule PotokIde.Processes.TypesTest do
                {:ok, %{"naslov" => " ", "sprat" => nil, "stan" => nil, "slike" => nil}}
     end
 
+    test "holds a typed text to its format only when told to, the whole of it" do
+      entities = %{
+        "7" => %{
+          "name" => "Prijava",
+          "attributes" => [
+            %{"name" => "telefon", "type" => "text", "format" => "\\d{3}-\\d{4}"},
+            %{"name" => "stanovi", "type" => "text", "list" => true, "format" => "stan \\d+"},
+            %{"name" => "stan", "type" => "entity", "entity" => 8}
+          ]
+        },
+        "8" => %{
+          "name" => "Stan",
+          "attributes" => [%{"name" => "oznaka", "type" => "text", "format" => "[a-z]\\d"}]
+        }
+      }
+
+      cast = &Types.cast(&1, {:entity, 7}, entities, format: true)
+
+      assert {:ok, %{"telefon" => " 123-4567 ", "stanovi" => ["Stan 3", " ", "STAN 12"]}} =
+               cast.(%{"telefon" => " 123-4567 ", "stanovi" => ["Stan 3", " ", "STAN 12"]})
+
+      # The whole answer, not a part of it.
+      assert cast.(%{"telefon" => "tel 123-4567"}) == {:error, {:format, "telefon"}}
+      # An item of a list by its own place, blanks counted.
+      assert cast.(%{"stanovi" => ["stan 1", "", "lift"]}) == {:error, {:format, "stanovi.2"}}
+      assert cast.(%{"stan" => %{"oznaka" => "B12"}}) == {:error, {:format, "stan.oznaka"}}
+      # Nothing typed asks for nothing.
+      assert {:ok, %{"telefon" => "  "}} = cast.(%{"telefon" => "  "})
+
+      assert {:ok, %{"telefon" => "tel 123-4567"}} =
+               Types.cast(%{"telefon" => "tel 123-4567"}, {:entity, 7}, entities)
+    end
+
     test "keeps what an open record holds beside its fields" do
       type = {:record, %{"outcome" => :text}, true}
 

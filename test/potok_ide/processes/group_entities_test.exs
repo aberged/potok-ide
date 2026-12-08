@@ -133,6 +133,40 @@ defmodule PotokIde.Processes.GroupEntitiesTest do
     assert [%{options: []}] = entity.attributes
   end
 
+  test "a text may ask for a format Potok can read, and only a text keeps one", ctx do
+    assert {:error, changeset} =
+             GroupEntities.create(ctx.group, ctx.editor, %{
+               "name" => "Kvar",
+               "attributes" => [attribute("stan", "text", %{"format" => "(\\d+"})]
+             })
+
+    assert [%{errors: [format: {"is not a pattern Potok can read", _}]}] =
+             changeset.changes.attributes
+
+    # Wrapped whole, this one would read; alone it does not.
+    assert {:error, _changeset} =
+             GroupEntities.create(ctx.group, ctx.editor, %{
+               "name" => "Kvar",
+               "attributes" => [attribute("stan", "text", %{"format" => "a)(b"})]
+             })
+
+    entity =
+      create!(ctx, "Kvar", [
+        attribute("stan", "text", %{"format" => " \\d{3}-\\d{4} "}),
+        attribute("napomena", "text", %{"format" => "  "}),
+        attribute("sprat", "number", %{"format" => "\\d+"})
+      ])
+
+    assert [%{format: "\\d{3}-\\d{4}"}, %{format: nil}, %{format: nil}] = entity.attributes
+
+    # Only a text that asks for a format says so in what a drawing keeps,
+    # so drawings saved before formats existed stay as they were.
+    assert [with_format, without, number] = GroupEntities.definition(entity)["attributes"]
+    assert with_format["format"] == "\\d{3}-\\d{4}"
+    refute Map.has_key?(without, "format")
+    refute Map.has_key?(number, "format")
+  end
+
   test "an attribute holds another entity of the group", ctx do
     stan = create!(ctx, "Stan", [attribute("broj", "number")])
 

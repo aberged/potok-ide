@@ -38,6 +38,8 @@ defmodule PotokIde.Processes.Types do
   dates. `text/2` is how a value reads in a text.
   """
 
+  alias PotokIde.Processes.Pattern
+
   @kinds ~w(text number boolean date datetime choice entity)
   @name_format ~r/^[\p{L}_][\p{L}\p{Nd}_]{0,39}$/u
   # What a run always gets beside its fields, and the words of a condition.
@@ -226,6 +228,9 @@ defmodule PotokIde.Processes.Types do
   - `:zone` reads a time without an offset (a form's `2026-11-16T14:30`) as
     local to it; UTC otherwise.
   - `required: true` refuses an entity that lacks a required attribute.
+  - `format: true` refuses a text attribute, or an item of one that is a
+    list, that does not have the form its `format` asks for (`:format`).
+    Only what a person types is held to it: a form, a Start button.
   """
   def cast(value, type, entities \\ %{}, opts \\ []), do: cast(value, type, entities, opts, "")
 
@@ -332,14 +337,12 @@ defmodule PotokIde.Processes.Types do
         Enum.reduce_while(attributes, {:ok, %{}}, fn %{"name" => name} = attribute, {:ok, acc} ->
           at = join(path, name)
 
-          case cast(Map.get(value, name), of(attribute), entities, opts, at) do
-            {:ok, held} ->
-              if blank?(held) and attribute["required"] == true and opts[:required] == true,
-                do: {:halt, {:error, {:required, at}}},
-                else: {:cont, {:ok, Map.put(acc, name, held)}}
-
-            error ->
-              {:halt, error}
+          with {:ok, held} <- cast(Map.get(value, name), of(attribute), entities, opts, at),
+               :ok <- required(held, attribute, opts, at),
+               :ok <- formed(held, attribute, opts, at) do
+            {:cont, {:ok, Map.put(acc, name, held)}}
+          else
+            error -> {:halt, error}
           end
         end)
     end
@@ -358,6 +361,39 @@ defmodule PotokIde.Processes.Types do
   end
 
   defp cast(_value, type, _entities, _opts, path), do: {:error, {mismatch(type), path}}
+
+  defp required(held, %{"required" => true}, opts, at) do
+    if blank?(held) and opts[:required] == true, do: {:error, {:required, at}}, else: :ok
+  end
+
+  defp required(_held, _attribute, _opts, _at), do: :ok
+
+  # The form a text a person typed must have: the whole of it, or each item
+  # of a list, whose place the error names; blanks are not asked.
+  defp formed(held, %{"format" => source} = attribute, opts, at) when is_binary(source) do
+    typed =
+      for {item, n} <- Enum.with_index(List.wrap(held)),
+          is_binary(item),
+          text <- [String.trim(item)],
+          text != "",
+          do: {text, n}
+
+    if opts[:format] == true and typed != [],
+      do: fits(source, typed, attribute["list"] == true, at),
+      else: :ok
+  end
+
+  defp formed(_held, _attribute, _opts, _at), do: :ok
+
+  defp fits(source, typed, list?, at) do
+    with {:ok, pattern} <- Pattern.full(source),
+         :ok <- Pattern.fits(pattern, Enum.map(typed, &elem(&1, 0))) do
+      :ok
+    else
+      {:unfit, i} when list? -> {:error, {:format, join(at, typed |> Enum.at(i) |> elem(1))}}
+      _unfit_limit_or_unread -> {:error, {:format, at}}
+    end
+  end
 
   defp mismatch(:date), do: :not_a_date
   defp mismatch(:datetime), do: :not_a_datetime

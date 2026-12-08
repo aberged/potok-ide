@@ -162,6 +162,34 @@ defmodule PotokIdeWeb.GroupLive.ProcessFormTest do
     refute has_element?(lv, "#process-form-dialog")
   end
 
+  test "says which answer lacks the form its text asks for", ctx do
+    {:ok, _entity} =
+      GroupEntities.update(
+        ctx.group,
+        Access.for_profile(ctx.owner, ctx.group),
+        GroupEntities.get(ctx.group, ctx.kvar),
+        %{
+          "attributes" => [
+            %{"name" => "naslov", "type" => "text", "required" => true, "format" => "stan \\d+"}
+          ]
+        }
+      )
+
+    row = draw!(ctx, [form_step("prijava", ctx.kvar)])
+    {:ok, lv, _html} = live_as(ctx.member_account, ~p"/groups/#{ctx.group.id}/values")
+    report!(ctx, row)
+
+    lv
+    |> form("#process-form", %{"answers" => %{"naslov" => "lift"}})
+    |> render_submit()
+
+    assert has_element?(lv, "#process-form-error", "naslov: does not have the asked form.")
+    assert has_element?(lv, "#process-form-field-naslov.input-error")
+
+    lv |> form("#process-form", %{"answers" => %{"naslov" => "Stan 7"}}) |> render_submit()
+    refute has_element?(lv, "#process-form-dialog")
+  end
+
   test "says what its process put first, and starts with what the message said", ctx do
     row =
       draw!(ctx, [

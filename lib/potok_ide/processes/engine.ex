@@ -1801,7 +1801,7 @@ defmodule PotokIde.Processes.Engine do
 
     zone = if is_binary(zone), do: zone, else: "Etc/UTC"
 
-    case Types.cast(given, {:entity, id}, types, required: true, zone: zone) do
+    case Types.cast(given, {:entity, id}, types, required: true, format: true, zone: zone) do
       {:ok, value} -> {:ok, Types.dump(value)}
       {:error, {reason, name}} -> {:error, {:invalid_field, name, reason}}
     end

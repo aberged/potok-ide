@@ -208,6 +208,7 @@ defmodule PotokIdeWeb.GroupLive.Show.ProcessForm do
   def field_problem(:not_a_datetime), do: gettext("takes a date and a time")
   def field_problem(:not_an_option), do: gettext("takes one of its choices")
   def field_problem(:too_many_items), do: gettext("holds too many items")
+  def field_problem(:format), do: gettext("does not have the asked form")
   def field_problem(_reason), do: gettext("is not right")
 
   attr :state, :map, default: nil, doc: "the `@process_form` assign"

@@ -939,7 +939,7 @@ msgid "Sending invitation..."
 msgstr "Слање позивнице..."
 
 #: lib/potok_ide_web/live/group_live/show/notices_tab.ex:122
-#: lib/potok_ide_web/live/group_live/show/process_form.ex:322
+#: lib/potok_ide_web/live/group_live/show/process_form.ex:323
 #: lib/potok_ide_web/live/group_live/show/report_dialog.ex:151
 #: lib/potok_ide_web/live/group_live/show/request_dialogs.ex:234
 #: lib/potok_ide_web/live/profile_live/edit.ex:111
@@ -2528,7 +2528,7 @@ msgstr "Подгрупе групе %{name}"
 #: lib/potok_ide_web/live/group_live/show/process_editor.ex:934
 #: lib/potok_ide_web/live/group_live/show/process_editor.ex:2294
 #: lib/potok_ide_web/live/group_live/show/process_entities.ex:119
-#: lib/potok_ide_web/live/group_live/show/process_form.ex:257
+#: lib/potok_ide_web/live/group_live/show/process_form.ex:258
 #: lib/potok_ide_web/live/group_live/show/processes_tab.ex:716
 #: lib/potok_ide_web/live/group_live/show/processes_tab.ex:984
 #: lib/potok_ide_web/live/group_live/show/report_dialog.ex:52
@@ -7304,7 +7304,7 @@ msgstr "Додирни корак или стрелицу да видиш шта
 
 #: lib/potok_ide_web/live/group_live/show/history_words.ex:497
 #: lib/potok_ide_web/live/group_live/show/process_editor.ex:1060
-#: lib/potok_ide_web/live/group_live/show/process_entities.ex:338
+#: lib/potok_ide_web/live/group_live/show/process_entities.ex:356
 #: lib/potok_ide_web/live/group_live/show/processes_tab.ex:1025
 #: lib/potok_ide_web/live/group_live/show/templates_state.ex:73
 #, elixir-autogen, elixir-format
@@ -8098,7 +8098,7 @@ msgid "Keeps a value, or adds to a count, that every process of the group reads.
 msgstr "Чува вредност, или додаје на бројач, коју чита сваки процес групе."
 
 #: lib/potok_ide_web/live/group_live/show/process_editor.ex:1429
-#: lib/potok_ide_web/live/group_live/show/process_entities.ex:339
+#: lib/potok_ide_web/live/group_live/show/process_entities.ex:357
 #, elixir-autogen, elixir-format
 msgid "Number"
 msgstr "Број"
@@ -8350,7 +8350,7 @@ msgstr "у групи %{name}"
 msgid "A group has at most 50 entities."
 msgstr "Група има највише 50 ентитета."
 
-#: lib/potok_ide_web/live/group_live/show/process_entities.ex:276
+#: lib/potok_ide_web/live/group_live/show/process_entities.ex:294
 #, elixir-autogen, elixir-format
 msgid "A list of them"
 msgstr "Листа вредности"
@@ -8360,7 +8360,7 @@ msgstr "Листа вредности"
 msgid "Add an attribute"
 msgstr "Додај атрибут"
 
-#: lib/potok_ide_web/live/group_live/show/process_entities.ex:336
+#: lib/potok_ide_web/live/group_live/show/process_entities.ex:354
 #, elixir-autogen, elixir-format
 msgid "Another entity"
 msgstr "Други ентитет"
@@ -8377,18 +8377,18 @@ msgstr "Атрибути"
 msgid "Change the entity"
 msgstr "Измени ентитет"
 
-#: lib/potok_ide_web/live/group_live/show/process_entities.ex:343
+#: lib/potok_ide_web/live/group_live/show/process_entities.ex:361
 #, elixir-autogen, elixir-format
 msgid "Choice from a list"
 msgstr "Избор из листе"
 
-#: lib/potok_ide_web/live/group_live/show/process_entities.ex:341
+#: lib/potok_ide_web/live/group_live/show/process_entities.ex:359
 #: lib/potok_ide_web/live/group_live/show/templates_card.ex:467
 #, elixir-autogen, elixir-format
 msgid "Date"
 msgstr "Датум"
 
-#: lib/potok_ide_web/live/group_live/show/process_entities.ex:342
+#: lib/potok_ide_web/live/group_live/show/process_entities.ex:360
 #: lib/potok_ide_web/live/group_live/show/scheduling.ex:483
 #: lib/potok_ide_web/live/group_live/show/scheduling.ex:729
 #, elixir-autogen, elixir-format
@@ -8416,7 +8416,7 @@ msgstr "Пријава квара"
 msgid "It is held by %{names}. Take it out of there first."
 msgstr "Садржи га %{names}. Прво га уклони одатле."
 
-#: lib/potok_ide_web/live/group_live/show/process_entities.ex:277
+#: lib/potok_ide_web/live/group_live/show/process_entities.ex:295
 #, elixir-autogen, elixir-format
 msgid "Must be filled in"
 msgstr "Мора бити попуњен"
@@ -8451,7 +8451,7 @@ msgstr "Изабери ентитет"
 msgid "Remove the attribute"
 msgstr "Уклони атрибут"
 
-#: lib/potok_ide_web/live/group_live/show/process_entities.ex:358
+#: lib/potok_ide_web/live/group_live/show/process_entities.ex:376
 #, elixir-autogen, elixir-format
 msgid "Someone changed this entity in the meantime. Close it and open it again."
 msgstr "Неко је у међувремену изменио овај ентитет. Затвори га и отвори поново."
@@ -8502,29 +8502,29 @@ msgstr "Како изгледају подаци процеса: име и ат�
 msgid "Which entity"
 msgstr "Који ентитет"
 
-#: lib/potok_ide_web/live/group_live/show/process_entities.ex:340
+#: lib/potok_ide_web/live/group_live/show/process_entities.ex:358
 #, elixir-autogen, elixir-format
 msgid "Yes or no"
 msgstr "Да или не"
 
-#: lib/potok_ide_web/live/group_live/show/process_entities.ex:328
+#: lib/potok_ide_web/live/group_live/show/process_entities.ex:346
 #, elixir-autogen, elixir-format
 msgid "choice"
 msgstr "избор"
 
-#: lib/potok_ide_web/live/group_live/show/process_entities.ex:326
+#: lib/potok_ide_web/live/group_live/show/process_entities.ex:344
 #, elixir-autogen, elixir-format
 msgid "date"
 msgstr "датум"
 
-#: lib/potok_ide_web/live/group_live/show/process_entities.ex:327
+#: lib/potok_ide_web/live/group_live/show/process_entities.ex:345
 #, elixir-autogen, elixir-format
 msgid "date and time"
 msgstr "датум и време"
 
-#: lib/potok_ide_web/live/group_live/show/process_entities.ex:290
-#: lib/potok_ide_web/live/group_live/show/process_entities.ex:310
-#: lib/potok_ide_web/live/group_live/show/process_entities.ex:329
+#: lib/potok_ide_web/live/group_live/show/process_entities.ex:308
+#: lib/potok_ide_web/live/group_live/show/process_entities.ex:328
+#: lib/potok_ide_web/live/group_live/show/process_entities.ex:347
 #, elixir-autogen, elixir-format
 msgid "entity"
 msgstr "ентитет"
@@ -8534,8 +8534,8 @@ msgstr "ентитет"
 msgid "floor"
 msgstr "спрат"
 
-#: lib/potok_ide_web/live/group_live/show/process_entities.ex:297
-#: lib/potok_ide_web/live/group_live/show/process_entities.ex:305
+#: lib/potok_ide_web/live/group_live/show/process_entities.ex:315
+#: lib/potok_ide_web/live/group_live/show/process_entities.ex:323
 #, elixir-autogen, elixir-format
 msgid "list of %{type}"
 msgstr "листа: %{type}"
@@ -8546,17 +8546,17 @@ msgstr "листа: %{type}"
 msgid "low, medium, high"
 msgstr "низак, средњи, висок"
 
-#: lib/potok_ide_web/live/group_live/show/process_entities.ex:324
+#: lib/potok_ide_web/live/group_live/show/process_entities.ex:342
 #, elixir-autogen, elixir-format
 msgid "number"
 msgstr "број"
 
-#: lib/potok_ide_web/live/group_live/show/process_entities.ex:323
+#: lib/potok_ide_web/live/group_live/show/process_entities.ex:341
 #, elixir-autogen, elixir-format
 msgid "text"
 msgstr "текст"
 
-#: lib/potok_ide_web/live/group_live/show/process_entities.ex:325
+#: lib/potok_ide_web/live/group_live/show/process_entities.ex:343
 #, elixir-autogen, elixir-format
 msgid "yes or no"
 msgstr "да или не"
@@ -8883,12 +8883,12 @@ msgstr "да или не је добило нешто друго"
 msgid "an entity got what is none"
 msgstr "ентитет је добио нешто што то није"
 
-#: lib/potok_ide_web/live/group_live/show/process_entities.ex:320
+#: lib/potok_ide_web/live/group_live/show/process_entities.ex:338
 #, elixir-autogen, elixir-format
 msgid "anything"
 msgstr "било шта"
 
-#: lib/potok_ide_web/live/group_live/show/process_entities.ex:315
+#: lib/potok_ide_web/live/group_live/show/process_entities.ex:333
 #, elixir-autogen, elixir-format
 msgid "fields"
 msgstr "поља"
@@ -9034,7 +9034,7 @@ msgstr "Шта сигнал носи"
 msgid "Whatever was put in it"
 msgstr "Шта год је у њега стављено"
 
-#: lib/potok_ide_web/live/group_live/show/process_form.ex:211
+#: lib/potok_ide_web/live/group_live/show/process_form.ex:212
 #, elixir-autogen, elixir-format
 msgid "is not right"
 msgstr "није исправно"
@@ -9275,18 +9275,18 @@ msgstr "ко је покренуо процес"
 msgid "Fill in"
 msgstr "Попуни"
 
-#: lib/potok_ide_web/live/group_live/show/process_form.ex:316
+#: lib/potok_ide_web/live/group_live/show/process_form.ex:317
 #: lib/potok_ide_web/live/group_live/show/request_dialogs.ex:571
 #, elixir-autogen, elixir-format
 msgid "Later"
 msgstr "Касније"
 
-#: lib/potok_ide_web/live/group_live/show/process_form.ex:305
+#: lib/potok_ide_web/live/group_live/show/process_form.ex:306
 #, elixir-autogen, elixir-format
 msgid "Not now? It waits for you on the Processes tab, under Waiting for you."
 msgstr "Не сад? Чека те на картици Процеси, под Чека тебе."
 
-#: lib/potok_ide_web/live/group_live/show/process_form.ex:326
+#: lib/potok_ide_web/live/group_live/show/process_form.ex:327
 #, elixir-autogen, elixir-format
 msgid "Send"
 msgstr "Пошаљи"
@@ -16357,3 +16357,18 @@ msgstr "Само подгрупе чије име одговара регула�
 #, elixir-autogen, elixir-format
 msgid "`^Flat \\d+`"
 msgstr "`^Stan \\d+`"
+
+#: lib/potok_ide_web/live/group_live/show/process_entities.ex:280
+#, elixir-autogen, elixir-format
+msgid "Answer format, a pattern (optional)"
+msgstr "Облик одговора, регуларни израз (није обавезно)"
+
+#: lib/potok_ide_web/live/group_live/show/process_entities.ex:290
+#, elixir-autogen, elixir-format
+msgid "The whole answer must fit it, in any letter case."
+msgstr "Цео одговор мора да му одговара, без обзира на велика и мала слова."
+
+#: lib/potok_ide_web/live/group_live/show/process_form.ex:211
+#, elixir-autogen, elixir-format
+msgid "does not have the asked form"
+msgstr "није у траженом облику"

@@ -696,6 +696,27 @@ defmodule PotokIde.Processes.TypedTriggersTest do
              ]
     end
 
+    test "a process started by hand holds a typed text to its format", ctx do
+      {:ok, _entity} =
+        GroupEntities.update(ctx.group, ctx.access, GroupEntities.get(ctx.group, ctx.kvar), %{
+          "attributes" => [
+            %{"name" => "naslov", "type" => "text", "required" => true, "format" => "[a-z]+"},
+            %{"name" => "sprat", "type" => "number"}
+          ]
+        })
+
+      row =
+        draw!(ctx, chain([message("poruka", "{{start.naslov}}")]), %{
+          "entry_entity_id" => ctx.kvar
+        })
+
+      assert {:error, {:invalid_field, "naslov", :format}} =
+               DrawnProcesses.start(ctx.owner, ctx.group, row.id, %{"naslov" => "Lift 2"})
+
+      assert %ValueProcess{status: :done} = start!(ctx, row, %{"naslov" => "LIFT"})
+      assert chat(ctx.group) == ["LIFT"]
+    end
+
     test "a signal carries its entity to those who wait for it and those it starts", ctx do
       waiting_process =
         draw!(

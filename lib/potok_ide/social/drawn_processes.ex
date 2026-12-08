@@ -625,7 +625,7 @@ defmodule PotokIde.Social.DrawnProcesses do
   its roles (the app's editors always may): with a `title` and a `text` its
   texts read, or, for a process that takes an entity, with a value for each
   of its attributes, read as the attribute's type (a time without an offset
-  in `attrs["time_zone"]`). At most
+  in `attrs["time_zone"]`) and in the form a text's `format` asks for. At most
   #{elem(PotokIde.RateLimit.limit(:process_manual_start), 0)} an hour per person and
   process. Returns `{:ok, instance}` or `{:error, reason}`: `:not_found`,
   `:invalid_title`, `:invalid_text`, `{:invalid_field, name, reason}`,
@@ -684,7 +684,11 @@ defmodule PotokIde.Social.DrawnProcesses do
     names = for attribute <- Types.attributes(types, id) || [], do: attribute["name"]
     zone = if is_binary(attrs["time_zone"]), do: attrs["time_zone"], else: "Etc/UTC"
 
-    case Types.cast(Map.take(attrs, names), {:entity, id}, types, required: true, zone: zone) do
+    case Types.cast(Map.take(attrs, names), {:entity, id}, types,
+           required: true,
+           format: true,
+           zone: zone
+         ) do
       {:ok, value} -> {:ok, Types.dump(value)}
       {:error, {reason, name}} -> {:error, {:invalid_field, name, reason}}
     end

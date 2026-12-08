@@ -307,3 +307,6 @@ msgstr "ima red koji nije link"
 
 msgid "pick at least one group"
 msgstr "izaberi bar jednu grupu"
+
+msgid "is not a pattern Potok can read"
+msgstr "nije regularni izraz koji Potok može da pročita"
