@@ -183,6 +183,8 @@ A resident need not even look for a button: it is enough to write "kvar" in the 
 
 As soon as a resident sends a message with the word "kvar", the form opens for them. The title already holds the text of their message, so they only check it, and the floor takes a number only. When they tap **Send**, the process goes on and says in the chat what was reported.
 
+The process may also read the floor itself. On the start step, under **Or a pattern**, type `(?<sprat>\d+)\. sprat`, and in the form, under **Already filled in**, by `sprat` type `number(start.sprat)`: the pattern catches a text, and the floor takes a number. The message `Curi voda na 3. spratu` then starts the process even without the word "kvar", and the form opens with floor 3 already filled in. Under **A sample message** you see that before you save. When a message does not say the floor, the field stays empty and the form asks for it.
+
 If they close the form with **Later**, it waits for them. The building's header then has a **Waiting for you** mark with a number: it leads to the Processes tab, where **Fill in** opens the form. Outside the building the hand in the top bar counts it, and on the **Requests** page, under the **Processes** tab, the form opens with one tap. You see the same mark when a decision waits for you.
 
 ![The Waiting for you mark in the building's header](zgrada-ceka-tebe)

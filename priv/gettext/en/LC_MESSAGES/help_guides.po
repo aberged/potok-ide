@@ -2151,11 +2151,6 @@ msgstr ""
 msgid "trigger: a new sub-group · step: makes one"
 msgstr ""
 
-#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:255
-#, elixir-autogen, elixir-format
-msgid "trigger: a word or a role · step: writes"
-msgstr ""
-
 #: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:199
 #, elixir-autogen, elixir-format
 msgid "types for processes; shared counters"
@@ -2703,4 +2698,9 @@ msgstr ""
 #: lib/potok_ide_web/controllers/page_html/help_access.html.heex:984
 #, elixir-autogen, elixir-format
 msgid "Takes the measures of the Terms"
+msgstr ""
+
+#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:255
+#, elixir-autogen, elixir-format
+msgid "trigger: a word, a pattern or a role · step: writes"
 msgstr ""

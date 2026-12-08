@@ -2151,11 +2151,6 @@ msgstr "okidač, za crtež ili pravilo aplikacije"
 msgid "trigger: a new sub-group · step: makes one"
 msgstr "okidač: nova podgrupa · korak: pravi"
 
-#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:255
-#, elixir-autogen, elixir-format
-msgid "trigger: a word or a role · step: writes"
-msgstr "okidač: reč ili uloga · korak: piše"
-
 #: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:199
 #, elixir-autogen, elixir-format
 msgid "types for processes; shared counters"
@@ -2704,3 +2699,8 @@ msgstr "Administratori sistema Potoka, koje određuju imejlovi njihovih naloga n
 #, elixir-autogen, elixir-format
 msgid "Takes the measures of the Terms"
 msgstr "Preduzima mere iz Uslova"
+
+#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:255
+#, elixir-autogen, elixir-format
+msgid "trigger: a word, a pattern or a role · step: writes"
+msgstr "okidač: reč, regularni izraz ili uloga · korak: piše"

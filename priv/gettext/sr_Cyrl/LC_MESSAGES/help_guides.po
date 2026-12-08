@@ -2151,11 +2151,6 @@ msgstr "окидач, за цртеж или правило апликације
 msgid "trigger: a new sub-group · step: makes one"
 msgstr "окидач: нова подгрупа · корак: прави"
 
-#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:255
-#, elixir-autogen, elixir-format
-msgid "trigger: a word or a role · step: writes"
-msgstr "окидач: реч или улога · корак: пише"
-
 #: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:199
 #, elixir-autogen, elixir-format
 msgid "types for processes; shared counters"
@@ -2704,3 +2699,8 @@ msgstr "Администратори система Потока, које од�
 #, elixir-autogen, elixir-format
 msgid "Takes the measures of the Terms"
 msgstr "Предузима мере из Услова"
+
+#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:255
+#, elixir-autogen, elixir-format
+msgid "trigger: a word, a pattern or a role · step: writes"
+msgstr "окидач: реч, регуларни израз или улога · корак: пише"
