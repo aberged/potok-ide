@@ -43,9 +43,10 @@ defmodule PotokIde.Processes.PatternTest do
     end
 
     test "names where a broken pattern stops, in characters" do
-      assert {:error, {:invalid, at}} = Pattern.compile("šđ(?<x")
-      assert at == 6
-      assert {:error, {:invalid, _at}} = Pattern.compile("(")
+      assert {:error, {:invalid, 2}} = Pattern.compile("šđ)x")
+      # What never came is missed at the last character, not past it.
+      assert {:error, {:invalid, 5}} = Pattern.compile("šđ(?<x")
+      assert {:error, {:invalid, 0}} = Pattern.compile("(")
       assert {:error, {:invalid, _at}} = Pattern.compile("a)(b")
     end
 

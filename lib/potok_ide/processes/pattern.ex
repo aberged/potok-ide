@@ -60,7 +60,8 @@ defmodule PotokIde.Processes.Pattern do
   @doc """
   The pattern written in `source`, or why it cannot be one: `:empty`,
   `:too_long`, or `{:invalid, at}` with the place of the character where
-  it stops making sense, counted from 0. Settings at its very start
+  it stops making sense, counted from 0: its last one when what is missing
+  comes after it, as a `)` that never closes. Settings at its very start
   (`(*UTF8)`, `(*LIMIT_MATCH=…)`) are refused: Potok sets them.
   """
   def compile(source) when is_binary(source) do
@@ -107,16 +108,20 @@ defmodule PotokIde.Processes.Pattern do
          {:match, caught} <- :re.run("", re, [{:capture, :all, :index} | @limits]) do
       {:ok, length(caught) - 2}
     else
-      _odd -> {:error, {:invalid, String.length(source)}}
+      _odd -> {:error, {:invalid, last(source)}}
     end
   end
 
-  # PCRE names a place in bytes; the editor counts characters.
+  # PCRE names a place in bytes, past the end for what never came; the
+  # editor counts characters, and points at one that is there.
   defp place(source, byte_at) do
     source
     |> binary_part(0, min(max(byte_at, 0), byte_size(source)))
     |> String.length()
+    |> min(last(source))
   end
+
+  defp last(source), do: max(String.length(source) - 1, 0)
 
   # ---------
   # Searching

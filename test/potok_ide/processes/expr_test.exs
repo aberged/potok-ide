@@ -294,7 +294,7 @@ defmodule PotokIde.Processes.ExprTest do
     test "takes a pattern only written between quotes, and reads it then" do
       assert check(~S|matches(ime, ime)|) == {:error, {:not_a_pattern, "matches"}}
       assert check(~S|extract(ime, "a" & "b")|) == {:error, {:not_a_pattern, "extract"}}
-      assert check(~S|matches(ime, "(")|) == {:error, {:pattern, {:invalid, 1}}}
+      assert check(~S|matches(ime, "(")|) == {:error, {:pattern, {:invalid, 0}}}
       assert check(~S|matches(ime, "")|) == {:error, {:pattern, :empty}}
 
       long = String.duplicate("a", 301)
