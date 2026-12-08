@@ -185,7 +185,7 @@ A group never loses its last admin: if you are the only admin of a group that ha
 
 The home page has two tabs, two icons at the top left: one-to-one conversations (two people) and groups (three people). Each group shows its unread messages, its newest message, its numbers of members and sub-groups, and its tags. Past 99 unread it says 99+. When you join a group you can read its earlier messages, but they do not count as unread: the ones that come after do. A lock means the group is private, and a globe that it is public. The groups you pinned stand at the top of the Groups tab, in a strip above the list, with the number of unread messages in everything below them, so one tap takes you to them.
 
-Above the list are the filters: public groups you are not a member of, threads, groups you are a member of, created or follow, the kind of group and a search by name. The groups you follow stay on the list even when you hide public groups. The search finds a group even when you type without diacritics, in Latin or in Cyrillic. Groups can be shown as a list or as folders.
+Above the list are the filters: public groups you are not a member of, threads, groups you are a member of, created, follow or where there is something new, the kind of group and a search by name. The groups you follow stay on the list even when you hide public groups. “Where there is something new” keeps the groups with unread messages, something that waits for you, requests you decide or unread notices, in them or below them; silenced groups do not count. A group you read leaves the list, and the filter stays picked when you come back from a group. The search finds a group even when you type without diacritics, in Latin or in Cyrillic. Groups can be shown as a list or as folders.
 
 The home page also has My calendar, with the events of all your groups, the Map of groups and My polls.
 
@@ -535,7 +535,7 @@ Electing admins is switched off only by a decision of a poll: in Edit group → 
 
 ## Map and places {:#mapa}
 
-The map of groups on the home page shows every group with a place that you may see. Groups close together gather into a circle with a number. You narrow it with the same filters as the list, plus time and pin, and its layers turn places, areas and routes on and off. On the map, the search by name starts at the third letter. Tapping a pin opens the group's card.
+The map of groups on the home page shows every group with a place that you may see. Groups close together gather into a circle with a number. You narrow it with the same filters as the list, except the news, plus time and pin, and its layers turn places, areas and routes on and off. On the map, the search by name starts at the third letter. Tapping a pin opens the group's card.
 
 ![The map of groups, with the local community's area](mapa-grupa) ![A group's card on the map](mapa-kartica)
 

@@ -1001,7 +1001,7 @@ defmodule PotokIdeWeb.GroupLive.Show.RootMapState do
   def handle_event("root_map_relation", %{"relation" => relation}, socket) do
     cond do
       relation == "" -> put_filter(socket, :relation, nil)
-      relation in Social.child_group_relations() -> put_filter(socket, :relation, relation)
+      relation in Social.map_relations() -> put_filter(socket, :relation, relation)
       true -> {:noreply, socket}
     end
   end

@@ -252,8 +252,8 @@ defmodule PotokIdeWeb.GroupLive.Show.SubGroupsTab do
               choices={ChoiceMenus.relation_choices()}
               selected={@relation}
               idle_label={gettext("All groups")}
-              title={gettext("Show the sub-groups you are in, created or follow")}
-              label={gettext("Membership, authorship and following")}
+              title={gettext("Show the sub-groups you are in, created, follow or with something new")}
+              label={gettext("Membership, authorship, following and news")}
             />
             <ChoiceMenus.choice_toggle
               id="group-children-preset"
@@ -355,6 +355,8 @@ defmodule PotokIdeWeb.GroupLive.Show.SubGroupsTab do
           <%= cond do %>
             <% @searching? -> %>
               {gettext("No sub-groups match your search.")}
+            <% @relation == "news" and is_nil(@preset) -> %>
+              {gettext("Nothing new: everything is read and nothing waits for you.")}
             <% @narrowed? -> %>
               {gettext("No sub-groups match the filters.")}
             <% !@show_thread_sub_groups and @thread_sub_groups_count > 0 -> %>
@@ -510,7 +512,7 @@ defmodule PotokIdeWeb.GroupLive.Show.SubGroupsTab do
           selected={@relation}
           event="filter_children_relation"
           param="relation"
-          label={gettext("Membership, authorship and following")}
+          label={gettext("Membership, authorship, following and news")}
         />
         <ChoiceMenus.choice_menu
           id="group-children-preset"

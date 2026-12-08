@@ -1879,6 +1879,97 @@ defmodule PotokIde.SocialTest do
       assert sorted.(folders.(parent.id)) == sorted.([followed, joined])
     end
 
+    test "relation: news keeps the groups with something new at or below them" do
+      {_account, owner} = EventsFixtures.account_with_profile!("news-owner")
+      {_account, viewer} = EventsFixtures.account_with_profile!("news-viewer")
+      {_account, asker} = EventsFixtures.account_with_profile!("news-asker")
+      parent = EventsFixtures.group_with_members!(owner, [viewer])
+      public = %{:parent => parent, "is_public" => true}
+
+      post = fn group ->
+        {:ok, _value} = Social.create_value(owner, group, %{"content" => "novo"})
+      end
+
+      # A message the viewer has not read, a level down.
+      outer = EventsFixtures.group_with_members!(owner, [viewer], %{parent: parent})
+      inner = EventsFixtures.group_with_members!(owner, [viewer], %{parent: outer})
+      post.(inner)
+
+      # Silenced with a message unread, and read to the newest.
+      quiet = EventsFixtures.group_with_members!(owner, [viewer], %{parent: parent})
+      post.(quiet)
+      {:ok, _until} = Social.set_group_mute(viewer, quiet, "forever")
+      read = EventsFixtures.group_with_members!(owner, [viewer], %{parent: parent})
+      post.(read)
+      Social.read_group_chat(viewer, read)
+
+      # A request to join the viewer decides as the admin, and one it may not.
+      {:ok, asked} =
+        Social.create_group(viewer, parent, %{
+          "name" => "news-asked",
+          "description" => "",
+          "description_format" => :markdown,
+          "is_public" => true
+        })
+
+      not_mine = EventsFixtures.group_with_members!(owner, [viewer], public)
+      {:ok, _request} = Social.request_group_access(asker, asked)
+      {:ok, _request} = Social.request_group_access(asker, not_mine)
+
+      # Followed, not joined, with a notice unread.
+      noticed = EventsFixtures.group_with_members!(owner, [], public)
+      {:ok, _follow} = Notices.follow(viewer, noticed)
+
+      {:ok, _notice} =
+        Notices.send_notice(owner, noticed, Social.Access.for_profile(owner, noticed), %{
+          "body" => "Važno"
+        })
+
+      calm = EventsFixtures.group_with_members!(owner, [viewer], %{parent: parent})
+
+      sorted = &Enum.sort(Enum.map(&1, fn group -> group.id end))
+      ids = &sorted.(Social.list_child_groups_for_profile(parent, &1, relation: "news"))
+
+      assert ids.(viewer) == sorted.([outer, asked, noticed])
+      assert Social.count_child_groups_for_profile(parent, viewer, relation: "news") == 3
+
+      assert Enum.sort(Social.list_child_group_ids_for_profile(parent, viewer, relation: "news")) ==
+               sorted.([outer, asked, noticed])
+
+      assert {found, false} =
+               Social.search_sub_group_folders(parent, viewer, nil, relation: "news")
+
+      assert sorted.(found) == sorted.([outer, inner, asked, noticed])
+
+      # The owner wrote the messages and the notice, and decides the other request.
+      assert ids.(owner) == [not_mine.id]
+
+      # A page passes the groups it worked out, what waits for the viewer among them.
+      news_ids =
+        Social.news_group_ids(
+          Social.unread_overview(viewer),
+          %{calm.id => 1},
+          Social.news_extra_group_ids(viewer, requests?: false)
+        )
+
+      assert sorted.(
+               Social.list_child_groups_for_profile(parent, viewer,
+                 relation: "news",
+                 news_ids: news_ids
+               )
+             ) == sorted.([outer, noticed, calm])
+
+      # Read, they go.
+      Social.read_group_chat(viewer, inner)
+      1 = Notices.mark_group_read(viewer, noticed)
+      assert ids.(viewer) == [asked.id]
+
+      assert {[%{id: id}], false} =
+               Social.search_sub_group_folders(parent, viewer, nil, relation: "news")
+
+      assert id == asked.id
+    end
+
     test "returns only child groups where the profile is a member" do
       account = account_fixture()
       other_account = account_fixture()

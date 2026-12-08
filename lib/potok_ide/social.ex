@@ -5919,7 +5919,7 @@ defmodule PotokIde.Social do
     |> maybe_preload_group_members()
   end
 
-  @child_group_relations ~w(member creator follower)
+  @child_group_relations ~w(member creator follower news)
 
   @doc """
   Child groups of `group` the profile can see, most active first. Options:
@@ -5928,7 +5928,9 @@ defmodule PotokIde.Social do
   `:search` on the name, `:preset` for the groups of one kind (a key of
   `GroupPresets.filter_keys/0`, by what `GroupPresets.shown/1` gives),
   `:relation` for the groups the profile is a member of (`"member"`, also by
-  inheritance), made (`"creator"`) or follows (`"follower"`), `public: false`
+  inheritance), made (`"creator"`), follows (`"follower"`) or with something
+  new at or below them (`"news"`, `news_group_ids/3`, which `:news_ids`
+  passes in when the caller has it), `public: false`
   to leave out the public groups the profile is not in, but those it follows
   and those with one of its memberships or followed groups below them, and
   `:limit` / `:offset`.
@@ -5953,7 +5955,7 @@ defmodule PotokIde.Social do
       Repo.query!(
         "#{visible_children_sql(public?)} SELECT COUNT(*) FROM visible_children",
         visible_children_params(group, profile, opts),
-        cache_statement: "social_count_child_groups_#{public?}"
+        cache_statement: "social_count_child_groups_v2_#{public?}"
       )
 
     count
@@ -7059,7 +7061,7 @@ defmodule PotokIde.Social do
     %{rows: rows} =
       Repo.query!(sql, ordered_child_groups_params(group, profile, opts, limit, offset),
         cache_statement:
-          "social_child_groups_#{count?}_#{limit != nil}_#{offset != nil}_#{public?}"
+          "social_child_groups_v2_#{count?}_#{limit != nil}_#{offset != nil}_#{public?}"
       )
 
     {groups, rest} =
@@ -7165,24 +7167,26 @@ defmodule PotokIde.Social do
       Repo.query!(
         ordered_child_group_ids_query(limit, offset, public?),
         ordered_child_groups_params(group, profile, opts, limit, offset),
-        cache_statement: "social_child_group_ids_#{limit != nil}_#{offset != nil}_#{public?}"
+        cache_statement: "social_child_group_ids_v2_#{limit != nil}_#{offset != nil}_#{public?}"
       )
 
     Enum.map(rows, fn [group_id] -> group_id end)
   end
 
   defp ordered_child_groups_params(group, profile, opts, limit, offset) do
+    overview = opts[:unread_overview] || unread_overview(profile)
+
     # Only children with something unread below them sort by it; the counts
     # come from the overview instead of a walk down every child's sub-tree.
     # Every group with something unread goes, not only the sub-groups: a
     # shortcut's row is its target's, wherever that one stands.
     {unread_ids, unread_counts} =
-      (opts[:unread_overview] || unread_overview(profile)).groups
+      overview.groups
       |> Enum.filter(fn {_id, info} -> info.subtree > 0 end)
       |> Enum.map(fn {id, info} -> {id, info.subtree} end)
       |> Enum.unzip()
 
-    visible_children_params(group, profile, opts)
+    visible_children_params(group, profile, Keyword.put(opts, :unread_overview, overview))
     |> Kernel.++([unread_ids, unread_counts])
     |> maybe_append_query_param(limit)
     |> maybe_append_query_param(offset)
@@ -7202,7 +7206,8 @@ defmodule PotokIde.Social do
   # The `WITH` head that defines `visible_children`: the sub-groups of $1 that
   # profile $2 can see, its memberships plus the public ones, filtered by $3
   # (direct), $4 (name search), $5 (thread), $7 (kind) and $8 (member,
-  # creator or follower). Without `public?`, only the public ones it follows
+  # creator, follower or news, whose groups come as the ids $9, empty for the
+  # others). Without `public?`, only the public ones it follows
   # or on the way to a membership or a follow further down (`member_paths`).
   # The root adds the detached groups, $6
   # (`detached_group_ids/1`, empty elsewhere), which $5 leaves alone as
@@ -7221,7 +7226,8 @@ defmodule PotokIde.Social do
         " OR ($8 = 'member' AND EXISTS (" <>
         "SELECT 1 FROM group_memberships rm WHERE rm.group_id = g.id AND rm.profile_id = $2))" <>
         " OR ($8 = 'follower' AND EXISTS (" <>
-        "SELECT 1 FROM group_follows rf WHERE rf.group_id = g.id AND rf.profile_id = $2)))"
+        "SELECT 1 FROM group_follows rf WHERE rf.group_id = g.id AND rf.profile_id = $2))" <>
+        " OR ($8 = 'news' AND g.id = ANY($9::bigint[])))"
 
     filters = "#{own_filters} AND ($5::boolean IS NULL OR (g.parent_value_id IS NOT NULL) = $5)"
     public_filter = if public?, do: "", else: " AND g.id IN (SELECT id FROM member_paths)"
@@ -7307,9 +7313,15 @@ defmodule PotokIde.Social do
 
   @doc """
   What `:relation` takes in the sub-group lists: the profile's memberships,
-  its own groups or the groups it follows.
+  its own groups, the groups it follows or those with something new for it.
   """
   def child_group_relations, do: @child_group_relations
+
+  @doc """
+  What the root's map narrows by of `child_group_relations/0`: all but the
+  news, which change with every value read.
+  """
+  def map_relations, do: @child_group_relations -- ["news"]
 
   defp normalize_relation_filter(relation) do
     if relation in @child_group_relations, do: relation
@@ -7338,6 +7350,8 @@ defmodule PotokIde.Social do
   defp public_children?(opts), do: Keyword.get(opts, :public, true) != false
 
   defp visible_children_params(%Group{} = group, %Profile{} = profile, opts) do
+    relation = normalize_relation_filter(opts[:relation])
+
     [
       group.id,
       profile.id,
@@ -7346,8 +7360,96 @@ defmodule PotokIde.Social do
       normalize_boolean_filter(opts[:is_thread]),
       if(group.is_root, do: detached_group_ids(profile), else: []),
       normalize_preset_filter(opts[:preset]),
-      normalize_relation_filter(opts[:relation])
+      relation,
+      news_ids_param(profile, relation, opts)
     ]
+  end
+
+  # The groups `relation: "news"` keeps, as a list for an array parameter:
+  # those the caller passed as `:news_ids`, or worked out here.
+  defp news_ids_param(profile, "news", opts) do
+    case opts[:news_ids] do
+      nil ->
+        profile
+        |> news_group_ids_for(opts[:unread_overview])
+        |> MapSet.to_list()
+
+      ids ->
+        Enum.to_list(ids)
+    end
+  end
+
+  defp news_ids_param(_profile, _relation, _opts), do: []
+
+  defp news_group_ids_for(nil, _overview), do: MapSet.new()
+
+  defp news_group_ids_for(%Profile{} = profile, overview) do
+    news_group_ids(
+      overview || unread_overview(profile),
+      waiting_overview(profile),
+      news_extra_group_ids(profile)
+    )
+  end
+
+  @doc """
+  The groups with something new for the profile at or below them, as the
+  sub-groups lists show them (`unread_overview/1`): unread values, silenced
+  groups aside, what waits for it in processes (`waiting_overview/1`) and
+  `news_extra_group_ids/2`, the requests it decides and the notices it has
+  not read. A page passes what it keeps up to date; `relation: "news"` keeps
+  these groups.
+  """
+  def news_group_ids(%{groups: unread}, waiting, extra) do
+    for({id, %{subtree: count}} when count > 0 <- unread, into: MapSet.new(), do: id)
+    |> MapSet.union(MapSet.new(Map.keys(waiting || %{})))
+    |> MapSet.union(extra || MapSet.new())
+  end
+
+  @doc """
+  The groups with requests the profile may decide (to join, not in a vote,
+  and for roles: `count_pending_group_join_requests/1`) or notices it has not
+  read, with the groups above them, as the sub-groups lists show them: what
+  `news_group_ids/3` adds to the counts a page keeps live. A group it no
+  longer sees is left out. `requests?: false` skips the requests, for a page
+  whose bar shows none waiting.
+  """
+  def news_extra_group_ids(profile, opts \\ [])
+
+  def news_extra_group_ids(nil, _opts), do: MapSet.new()
+
+  def news_extra_group_ids(%Profile{id: profile_id} = profile, opts) do
+    requests = if Keyword.get(opts, :requests?, true), do: decidable_request_group_ids(profile)
+
+    case Enum.uniq(List.wrap(requests) ++ Notices.unread_group_ids(profile)) do
+      [] ->
+        MapSet.new()
+
+      seeds ->
+        groups = profile_id |> group_chain(seeds) |> hang_from_root()
+        seeds |> Enum.flat_map(&self_and_ancestor_ids(&1, groups)) |> MapSet.new()
+    end
+  end
+
+  # The groups with requests waiting that the profile may decide, as their
+  # rows' badges count them (`manage_join_requests`).
+  defp decidable_request_group_ids(%Profile{id: profile_id} = profile) do
+    from(r in subquery(waiting_requests_query()),
+      join: gm in GroupMembership,
+      on: gm.group_id == r.group_id and gm.profile_id == ^profile_id,
+      distinct: true,
+      select: r.group_id
+    )
+    |> Repo.all()
+    |> case do
+      [] ->
+        []
+
+      group_ids ->
+        from(g in Group, where: g.id in ^group_ids)
+        |> Repo.all()
+        |> approvable_group_ids(profile)
+        |> MapSet.to_list()
+    end
   end
 
   @doc """
@@ -7373,7 +7475,7 @@ defmodule PotokIde.Social do
   defp ordered_child_group_ids_query(limit, offset, public?),
     do: ordered_child_groups_query("vc.id", limit, offset, public?)
 
-  # Unread counts arrive as $9 / $10; the newest chat value comes from
+  # Unread counts arrive as $10 / $11; the newest chat value comes from
   # `groups.last_value_at`, kept up to date by `create_value/4` and
   # `delete_value/2`. `sort_child_groups/2` sorts the same way in memory.
   defp ordered_child_groups_query(select, limit, offset, public?) do
@@ -7381,7 +7483,7 @@ defmodule PotokIde.Social do
     #{visible_children_sql(public?)}
     SELECT #{select}
     FROM visible_children vc
-    LEFT JOIN UNNEST($9::bigint[], $10::bigint[]) AS uc(group_id, unread_count)
+    LEFT JOIN UNNEST($10::bigint[], $11::bigint[]) AS uc(group_id, unread_count)
       ON uc.group_id = vc.id
     ORDER BY
       COALESCE(uc.unread_count, 0) DESC,
@@ -7398,16 +7500,16 @@ defmodule PotokIde.Social do
     |> Enum.join()
   end
 
-  # $1..$10 are the filters and unread counts of `ordered_child_group_ids_query/3`.
-  defp maybe_add_limit_sql(parts, limit) when is_integer(limit), do: parts ++ [" LIMIT $11"]
+  # $1..$11 are the filters and unread counts of `ordered_child_group_ids_query/3`.
+  defp maybe_add_limit_sql(parts, limit) when is_integer(limit), do: parts ++ [" LIMIT $12"]
   defp maybe_add_limit_sql(parts, _limit), do: parts
 
   defp maybe_add_offset_sql(parts, limit, offset)
        when is_integer(limit) and is_integer(offset),
-       do: parts ++ [" OFFSET $12"]
+       do: parts ++ [" OFFSET $13"]
 
   defp maybe_add_offset_sql(parts, nil, offset) when is_integer(offset),
-    do: parts ++ [" OFFSET $11"]
+    do: parts ++ [" OFFSET $12"]
 
   defp maybe_add_offset_sql(parts, _limit, _offset), do: parts
 
@@ -7988,7 +8090,8 @@ defmodule PotokIde.Social do
   matches; `{folders, truncated?}` tells whether it cut either. Takes the
   options of `list_sub_group_folders/3`, where threads leave out what is
   below them too, and `:preset` and `:relation`, which keep the matches of
-  one kind, or the profile's memberships, own groups or followed groups, as in
+  one kind, or the profile's memberships, own groups, followed groups or
+  groups with something new (with `:news_ids`), as in
   `list_child_groups_for_profile/3`: with either, `search` may be nil.
   """
   def search_sub_group_folders(%Group{} = group, profile, search, opts \\ []) do
@@ -8002,6 +8105,10 @@ defmodule PotokIde.Social do
       do: {[], false},
       else: run_sub_group_search(group, profile, filters, opts)
   end
+
+  # The news walk only through the groups with something new and the groups
+  # above them, $11, so a big tree is never cut before reaching them.
+  @news_walk_sql " AND ($10::text IS DISTINCT FROM 'news' OR g.id = ANY($11::bigint[]))"
 
   defp run_sub_group_search(group, profile, filters, opts) do
     records? = Keyword.get(opts, :records?, true)
@@ -8018,14 +8125,14 @@ defmodule PotokIde.Social do
       SELECT g.id, g.parent_id, g.name, g.name_folded, g.parent_value_id, g.is_public,
         #{kind} AS kind, g.creator_id, ARRAY[g.id] AS path
       FROM groups g
-      WHERE g.parent_id = $1 AND #{visible}
+      WHERE g.parent_id = $1 AND #{visible}#{@news_walk_sql}
 
       UNION ALL
 
       SELECT g.id, $1::bigint, g.name, g.name_folded, g.parent_value_id, g.is_public, #{kind},
         g.creator_id, ARRAY[g.id]
       FROM groups g
-      WHERE g.id = ANY($8::bigint[]) AND g.is_direct = FALSE#{record_filter_sql("g", records?)}
+      WHERE g.id = ANY($8::bigint[]) AND g.is_direct = FALSE#{record_filter_sql("g", records?)}#{@news_walk_sql}
 
       UNION ALL
 
@@ -8033,7 +8140,7 @@ defmodule PotokIde.Social do
         g.creator_id, t.path || g.id
       FROM tree t
       JOIN groups g ON g.parent_id = t.id
-      WHERE #{visible}
+      WHERE #{visible}#{@news_walk_sql}
     ),
     walked AS (SELECT * FROM tree LIMIT $3::integer + 1),
     matches AS (
@@ -8042,7 +8149,8 @@ defmodule PotokIde.Social do
         AND ($9::text IS NULL OR w.kind = $9)
         AND ($10::text IS NULL OR ($10 = 'creator' AND w.creator_id = $5)
           OR ($10 = 'member' AND w.id IN (SELECT group_id FROM mine))
-          OR ($10 = 'follower' AND w.id IN (SELECT group_id FROM followed)))
+          OR ($10 = 'follower' AND w.id IN (SELECT group_id FROM followed))
+          OR ($10 = 'news' AND w.id = ANY($11::bigint[])))
       LIMIT $4::integer + 1
     ),
     shown AS (
@@ -8074,7 +8182,8 @@ defmodule PotokIde.Social do
       Keyword.get(opts, :public?, true),
       detached_ids_below(profile, [group.id], records?),
       filters.preset,
-      filters.relation
+      filters.relation,
+      news_ids_param(profile, filters.relation, opts)
     ]
 
     # Postgres would compile the walk (seconds on a big tree: 2.3 s for a
@@ -8083,7 +8192,9 @@ defmodule PotokIde.Social do
     Repo.with_statement_timeout(
       @sub_group_search_timeout_ms,
       fn ->
-        Repo.query!(sql, params, cache_statement: "social_search_sub_group_folders_#{records?}")
+        Repo.query!(sql, params,
+          cache_statement: "social_search_sub_group_folders_v2_#{records?}"
+        )
       end,
       jit: false
     )

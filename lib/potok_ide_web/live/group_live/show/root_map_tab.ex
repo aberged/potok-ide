@@ -77,7 +77,7 @@ defmodule PotokIdeWeb.GroupLive.Show.RootMapTab do
 
         <ChoiceMenus.choice_toggle
           id="root-map-relation"
-          choices={ChoiceMenus.relation_choices()}
+          choices={ChoiceMenus.relation_choices(news?: false)}
           selected={@filters.relation}
           idle_label={gettext("All groups")}
           title={gettext("Show the groups you are in, created or follow")}
@@ -483,7 +483,7 @@ defmodule PotokIdeWeb.GroupLive.Show.RootMapTab do
 
       <ChoiceMenus.choice_menu
         id="root-map-relation"
-        choices={ChoiceMenus.relation_choices()}
+        choices={ChoiceMenus.relation_choices(news?: false)}
         selected={@filters.relation}
         event="root_map_relation"
         param="relation"

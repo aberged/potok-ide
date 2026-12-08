@@ -783,7 +783,14 @@ defmodule PotokIdeWeb.GroupLive.Show do
                 thread_sub_groups_unread_count={@thread_sub_groups_unread_count}
                 show_public_sub_groups={@show_public_sub_groups}
                 sub_groups_view={@sub_groups_view}
-                parent={parent_sub_groups(@group, @group_path, @sub_groups_view, @current_profile)}
+                parent={
+                  parent_sub_groups(
+                    @group,
+                    @group_path,
+                    [sub_groups_view: @sub_groups_view, relation: @children_relation],
+                    @current_profile
+                  )
+                }
                 tree={@sub_group_tree}
                 row_menu={@group_row_menu}
               >
@@ -1203,7 +1210,14 @@ defmodule PotokIdeWeb.GroupLive.Show do
          |> assign(:group_waiting_counts, %{})
          |> assign(:children_search_query, "")
          |> assign(:children_preset, nil)
-         |> assign(:children_relation, nil)
+         # Read here, as the tab's first load comes before `handle_params`:
+         # a list loaded without it would keep its rows in the stream.
+         |> assign(
+           :children_relation,
+           route_relation(params, group, active_tab, sub_groups_kind, nil)
+         )
+         |> assign(:children_news_extra, nil)
+         |> assign(:children_news_ids, nil)
          |> assign(:show_thread_sub_groups, connect_show_threads?(socket))
          |> assign(:show_public_sub_groups, connect_show_public_groups?(socket))
          |> assign(:thread_sub_groups_count, 0)
@@ -1325,6 +1339,16 @@ defmodule PotokIdeWeb.GroupLive.Show do
       normalize_sub_groups_kind(Map.get(params, "sub_groups_kind"), socket.assigns.group)
 
     sub_groups_view = normalize_sub_groups_view(Map.get(params, "view"), sub_groups_kind)
+
+    relation =
+      route_relation(
+        params,
+        socket.assigns.group,
+        active_tab,
+        sub_groups_kind,
+        socket.assigns.children_relation
+      )
+
     description_param = Map.get(params, "d")
     members_role = members_role_param(Map.get(params, "role"), active_tab, socket.assigns.access)
     socket = assign(socket, :share_id, parse_share_id(Map.get(params, "share")))
@@ -1342,6 +1366,7 @@ defmodule PotokIdeWeb.GroupLive.Show do
          |> assign(:value_search, nil)
          |> assign(:sub_groups_kind, sub_groups_kind)
          |> assign(:sub_groups_view, sub_groups_view)
+         |> put_children_relation(relation)
          |> assign(:children_pagination, default_pagination(@children_page_size))
          |> put_members_role(members_role)
          |> maybe_reload_edit_group_form(active_tab)
@@ -1376,10 +1401,12 @@ defmodule PotokIdeWeb.GroupLive.Show do
          |> put_members_role(members_role)
          |> maybe_load_members(socket.assigns.group, active_tab)}
 
-      sub_groups_view != socket.assigns.sub_groups_view ->
+      sub_groups_view != socket.assigns.sub_groups_view or
+          relation != socket.assigns.children_relation ->
         {:noreply,
          socket
          |> assign(:sub_groups_view, sub_groups_view)
+         |> put_children_relation(relation)
          |> assign(:children_pagination, default_pagination(@children_page_size))
          |> reload_children()}
 
@@ -1883,7 +1910,8 @@ defmodule PotokIdeWeb.GroupLive.Show do
            socket.assigns.group,
            normalize_active_tab("group_home", socket.assigns.group, socket.assigns.access),
            sub_groups_kind: socket.assigns.sub_groups_kind,
-           sub_groups_view: socket.assigns.sub_groups_view
+           sub_groups_view: socket.assigns.sub_groups_view,
+           relation: socket.assigns.children_relation
          )
      )}
   end
@@ -1897,21 +1925,15 @@ defmodule PotokIdeWeb.GroupLive.Show do
            socket.assigns.group,
            normalize_active_tab(tab, socket.assigns.group, socket.assigns.access),
            sub_groups_kind: socket.assigns.sub_groups_kind,
-           sub_groups_view: socket.assigns.sub_groups_view
+           sub_groups_view: socket.assigns.sub_groups_view,
+           relation: socket.assigns.children_relation
          )
      )}
   end
 
   def handle_event("set_sub_groups_view", %{"view" => view}, socket)
       when view in ["list", "tree"] do
-    {:noreply,
-     push_patch(socket,
-       to:
-         group_tab_path(socket.assigns.group, socket.assigns.active_tab,
-           sub_groups_kind: socket.assigns.sub_groups_kind,
-           sub_groups_view: view
-         )
-     )}
+    {:noreply, push_patch(socket, to: children_path(socket, sub_groups_view: view))}
   end
 
   def handle_event("load_more_children", _params, socket) do
@@ -1984,19 +2006,17 @@ defmodule PotokIdeWeb.GroupLive.Show do
 
   def handle_event("filter_children_preset", _params, socket), do: {:noreply, socket}
 
-  # The viewer's memberships ("member"), its own groups ("creator"), or all
-  # (""). It holds as long as the kind does.
+  # The viewer's memberships ("member"), its own groups ("creator"), the
+  # groups it follows ("follower"), those with something new ("news"), or all
+  # (""). It goes into the address (`route_relation/4` reads it), so going
+  # back to the list finds it again.
   def handle_event("filter_children_relation", %{"relation" => relation}, socket) do
     next_relation = if relation in Social.child_group_relations(), do: relation
 
     if next_relation == socket.assigns.children_relation do
       {:noreply, socket}
     else
-      {:noreply,
-       socket
-       |> assign(:children_relation, next_relation)
-       |> assign(:children_pagination, default_pagination(@children_page_size))
-       |> reload_children()}
+      {:noreply, push_patch(socket, to: children_path(socket, relation: next_relation))}
     end
   end
 
@@ -2004,12 +2024,14 @@ defmodule PotokIdeWeb.GroupLive.Show do
 
   # Takes off the kind and the membership filters; the search keeps its own reset.
   def handle_event("clear_children_filters", _params, socket) do
-    {:noreply,
-     socket
-     |> assign(:children_preset, nil)
-     |> assign(:children_relation, nil)
-     |> assign(:children_pagination, default_pagination(@children_page_size))
-     |> reload_children()}
+    socket =
+      socket
+      |> assign(:children_preset, nil)
+      |> assign(:children_pagination, default_pagination(@children_page_size))
+
+    if socket.assigns.children_relation,
+      do: {:noreply, push_patch(socket, to: children_path(socket, relation: nil))},
+      else: {:noreply, reload_children(socket)}
   end
 
   # The browser keeps the choice for the next pages (`show_threads` in app.js).
@@ -2049,14 +2071,7 @@ defmodule PotokIdeWeb.GroupLive.Show do
     if next_kind == socket.assigns.sub_groups_kind do
       {:noreply, socket}
     else
-      {:noreply,
-       push_patch(socket,
-         to:
-           group_tab_path(socket.assigns.group, socket.assigns.active_tab,
-             sub_groups_kind: next_kind,
-             sub_groups_view: socket.assigns.sub_groups_view
-           )
-       )}
+      {:noreply, push_patch(socket, to: children_path(socket, sub_groups_kind: next_kind))}
     end
   end
 
@@ -3714,7 +3729,7 @@ defmodule PotokIdeWeb.GroupLive.Show do
 
   def handle_info({:notices, message}, socket) do
     {:noreply, socket} = NoticesState.handle_profile_message(message, socket)
-    {:noreply, follows_changed(socket, message)}
+    {:noreply, socket |> follows_changed(message) |> notices_changed(message)}
   end
 
   def handle_info({:processes, message}, socket),
@@ -3827,8 +3842,10 @@ defmodule PotokIdeWeb.GroupLive.Show do
   def handle_info({:pending_invitations_count_updated, _profile_id, _count}, socket),
     do: {:noreply, socket}
 
+  # The requests the viewer decides changed: the news among the sub-groups
+  # count them.
   def handle_info({:profile_group_join_requests_updated, _profile_id}, socket),
-    do: {:noreply, socket}
+    do: {:noreply, news_changed(socket)}
 
   # What waits for the viewer in some group's processes changed: the rows of
   # the groups it stands in show it again.
@@ -4375,6 +4392,7 @@ defmodule PotokIdeWeb.GroupLive.Show do
     |> assign(:root_group_unread_count, overview.total)
     |> assign_group_unread_counts(overview)
     |> maybe_push_root_group_unread_count()
+    |> maybe_refresh_news()
   end
 
   # A fresh count holds every value broadcast before it, so the ones still
@@ -4419,6 +4437,7 @@ defmodule PotokIdeWeb.GroupLive.Show do
         |> assign(:root_group_unread_count, overview.total)
         |> assign_group_unread_counts(overview)
         |> maybe_push_root_group_unread_count()
+        |> maybe_refresh_news()
     end
   end
 
@@ -4454,6 +4473,7 @@ defmodule PotokIdeWeb.GroupLive.Show do
             |> assign_group_unread_counts(overview)
             |> restream_recounted_children(previous_counts)
             |> maybe_push_root_group_unread_count()
+            |> maybe_refresh_news()
         end
     end
   end
@@ -4654,6 +4674,7 @@ defmodule PotokIdeWeb.GroupLive.Show do
       socket
       |> assign(:group_waiting_counts, counts)
       |> sidebar_counted(previous != counts)
+      |> maybe_refresh_news()
 
     socket.assigns.loaded_children
     |> Enum.filter(&(Map.get(previous, &1.id, 0) != Map.get(counts, &1.id, 0)))
@@ -6392,7 +6413,7 @@ defmodule PotokIdeWeb.GroupLive.Show do
     Social.list_child_groups_for_profile(
       socket.assigns.group,
       socket.assigns.current_profile,
-      Keyword.merge(opts, children_filters(socket))
+      children_query_opts(socket, opts)
     )
   end
 
@@ -6401,7 +6422,7 @@ defmodule PotokIdeWeb.GroupLive.Show do
     Social.list_child_groups_page_for_profile(
       socket.assigns.group,
       socket.assigns.current_profile,
-      Keyword.merge(opts, children_filters(socket))
+      children_query_opts(socket, opts)
     )
   end
 
@@ -6409,9 +6430,77 @@ defmodule PotokIdeWeb.GroupLive.Show do
     Social.list_child_group_ids_for_profile(
       socket.assigns.group,
       socket.assigns.current_profile,
-      Keyword.merge(opts, children_filters(socket))
+      children_query_opts(socket, opts)
     )
   end
+
+  # The filters, and with the news the groups that have some now: from the
+  # counts the page keeps live, the overview in `opts` when it is newer.
+  defp children_query_opts(socket, opts) do
+    opts = Keyword.merge(opts, children_filters(socket))
+
+    if opts[:relation] == "news",
+      do: Keyword.put(opts, :news_ids, children_news_ids(socket, opts[:unread_overview])),
+      else: opts
+  end
+
+  # The groups with something new at or below them (`Social.news_group_ids/3`).
+  defp children_news_ids(socket, overview \\ nil) do
+    Social.news_group_ids(
+      overview || socket.assigns.unread_overview || %{groups: %{}},
+      socket.assigns.group_waiting_counts,
+      socket.assigns.children_news_extra
+    )
+  end
+
+  # The news read the requests and notices once, until news of them comes
+  # (`news_changed/1`); the unread values and what waits come from the counts
+  # the page keeps. The groups the list was loaded with are kept, so a count
+  # that changes them loads it again (`maybe_refresh_news/1`). The bar's hand
+  # counts the requests, so where it shows nothing there are none to read.
+  defp put_children_news(socket) do
+    case children_narrowing(socket.assigns, :children_relation) do
+      "news" ->
+        socket =
+          if socket.assigns.children_news_extra do
+            socket
+          else
+            assign(
+              socket,
+              :children_news_extra,
+              Social.news_extra_group_ids(socket.assigns.current_profile,
+                requests?: socket.assigns[:pending_group_join_requests_count] not in [nil, 0]
+              )
+            )
+          end
+
+        assign(socket, :children_news_ids, children_news_ids(socket))
+
+      _other ->
+        assign(socket, children_news_extra: nil, children_news_ids: nil)
+    end
+  end
+
+  # A count changed the groups with something new: the list follows, in
+  # either view, after the page's usual pause.
+  defp maybe_refresh_news(%{assigns: %{children_news_ids: %MapSet{} = loaded}} = socket) do
+    news_ids = children_news_ids(socket)
+
+    if news_ids == loaded or not needs_children?(socket.assigns.group, socket.assigns.active_tab),
+      do: socket,
+      else: socket |> assign(:children_news_ids, news_ids) |> schedule_refresh(:children)
+  end
+
+  defp maybe_refresh_news(socket), do: socket
+
+  # A request or a notice came or went: the news read them again.
+  defp news_changed(%{assigns: %{children_news_ids: %MapSet{}}} = socket) do
+    socket
+    |> assign(:children_news_extra, nil)
+    |> schedule_refresh(:children)
+  end
+
+  defp news_changed(socket), do: socket
 
   # Threads start hidden; the browser sends the viewer's last choice (app.js).
   defp connect_show_threads?(socket),
@@ -6779,9 +6868,12 @@ defmodule PotokIdeWeb.GroupLive.Show do
         |> assign(:sub_group_tree, nil)
 
       socket.assigns.sub_groups_view == "tree" ->
-        load_sub_group_tree(socket, group)
+        socket
+        |> put_children_news()
+        |> load_sub_group_tree(group)
 
       true ->
+        socket = put_children_news(socket)
         pagination = socket.assigns.children_pagination
 
         {entries, total_count} =
@@ -6827,6 +6919,7 @@ defmodule PotokIdeWeb.GroupLive.Show do
         search: filters[:search],
         preset: filters[:preset],
         relation: filters[:relation],
+        news_ids: socket.assigns.children_news_ids,
         thread_count: count_thread_children(socket)
       )
 
@@ -7613,6 +7706,18 @@ defmodule PotokIdeWeb.GroupLive.Show do
 
   defp follows_changed(socket, _message), do: socket
 
+  # A notice that came, was read or went changes the news among the
+  # sub-groups.
+  defp notices_changed(socket, {:received, _profile_id, _notice_id, _group_id}),
+    do: news_changed(socket)
+
+  defp notices_changed(socket, {:read, _profile_id}), do: news_changed(socket)
+
+  defp notices_changed(socket, {:deleted, _profile_id, _notice_id, _group_id, true}),
+    do: news_changed(socket)
+
+  defp notices_changed(socket, _message), do: socket
+
   # The shortcut a row's menu was opened by, when it leads to the row's group
   # and the viewer sees the group it stands in.
   defp row_shortcut(_socket, _group, nil), do: nil
@@ -7724,6 +7829,50 @@ defmodule PotokIdeWeb.GroupLive.Show do
   defp child_group_direct_filter("other"), do: false
   defp child_group_direct_filter(_), do: false
 
+  # The relation stands in the address of a tab that lists sub-groups, but
+  # not of the direct conversations, which it leaves alone, so going back
+  # finds it again. Elsewhere the page keeps the one picked, and the links
+  # back to the sub-groups put it in their address again.
+  defp route_relation(params, group, active_tab, sub_groups_kind, current) do
+    if needs_children?(group, active_tab) and sub_groups_kind != "direct" do
+      relation = Map.get(params, "relation")
+      if relation in Social.child_group_relations(), do: relation
+    else
+      current
+    end
+  end
+
+  # Another relation reads the requests and notices of the news anew.
+  defp put_children_relation(socket, relation) do
+    if relation == socket.assigns.children_relation,
+      do: socket,
+      else:
+        assign(socket,
+          children_relation: relation,
+          children_news_extra: nil,
+          children_news_ids: nil
+        )
+  end
+
+  # The sub-groups of this page in the address the page shows them, with
+  # `changes` (`:relation`, `:sub_groups_view`, `:sub_groups_kind`) applied.
+  defp children_path(socket, changes) do
+    %{group: group, active_tab: active_tab} = socket.assigns
+
+    group_tab_path(
+      group,
+      active_tab,
+      Keyword.merge(
+        [
+          sub_groups_kind: socket.assigns.sub_groups_kind,
+          sub_groups_view: socket.assigns.sub_groups_view,
+          relation: socket.assigns.children_relation
+        ],
+        changes
+      )
+    )
+  end
+
   # The count is only loaded for profiles that manage access requests.
   defp group_tab_path(%Group{} = group, tab, opts) do
     base_path = ~p"/groups/#{group.id}/#{tab}"
@@ -7732,8 +7881,21 @@ defmodule PotokIdeWeb.GroupLive.Show do
       %{}
       |> maybe_put_sub_groups_kind_query(group, tab, opts[:sub_groups_kind])
       |> maybe_put_sub_groups_view_query(group, tab, opts)
+      |> maybe_put_relation_query(group, tab, opts)
 
     append_query_params(base_path, query_params)
+  end
+
+  # Every sub-group is the default, so only a relation picked shows up.
+  defp maybe_put_relation_query(query_params, group, tab, opts) do
+    relation = opts[:relation]
+
+    if relation in Social.child_group_relations() and needs_children?(group, tab) and
+         normalize_sub_groups_kind(opts[:sub_groups_kind], group) != "direct" do
+      Map.put(query_params, "relation", relation)
+    else
+      query_params
+    end
   end
 
   defp maybe_put_sub_groups_kind_query(query_params, group, tab, sub_groups_kind) do
@@ -7773,24 +7935,25 @@ defmodule PotokIdeWeb.GroupLive.Show do
   end
 
   # Where the arrow of the sub-groups panel leads: one level up, to the
-  # sub-groups of the parent in the view this page shows. The root stands in
-  # for a parent the profile cannot see, as in `back_path/2`.
-  defp parent_sub_groups(%Group{parent_id: nil}, _path, _view, _profile), do: nil
+  # sub-groups of the parent in the view and with the relation this page
+  # shows (`shown`). The root stands in for a parent the profile cannot see,
+  # as in `back_path/2`.
+  defp parent_sub_groups(%Group{parent_id: nil}, _path, _shown, _profile), do: nil
 
-  defp parent_sub_groups(%Group{parent_id: parent_id}, path, view, profile) do
+  defp parent_sub_groups(%Group{parent_id: parent_id}, path, shown, profile) do
     case Enum.find(path, &(&1.id == parent_id)) || Enum.find(path, & &1.is_root) do
       nil ->
         %{path: ~p"/groups", label: gettext("Groups")}
 
       %Group{is_root: true} = root ->
         %{
-          path: group_tab_path(root, "sub_groups", sub_groups_view: view),
+          path: group_tab_path(root, "sub_groups", shown),
           label: gettext("Groups")
         }
 
       %Group{} = parent ->
         %{
-          path: group_tab_path(parent, "sub_groups", sub_groups_view: view),
+          path: group_tab_path(parent, "sub_groups", shown),
           label:
             gettext("Sub-groups of %{name}",
               name: Components.group_identity_name(parent, profile)
