@@ -5,7 +5,7 @@ defmodule Mix.Tasks.Potok.ImportAreas do
   under it a group for each area.
 
       mix potok.import_areas mesne_zajednice_web.geojson \\
-        --account aber.ged@gmail.com --username mesne_zajednice \\
+        --account admin@example.com --username mesne_zajednice \\
         --name-key mz_imel --parent-key opstina_imel
 
   `--remove` takes away what the profile `--username` of that account made
