@@ -145,16 +145,24 @@ defmodule PotokIde.Processes.PatternTest do
       {micros, result} = :timer.tc(fn -> Pattern.found(compile!("(a+)+$"), text) end)
 
       assert result == :limit
-      assert micros < 200_000
+      assert micros < 1_000_000
     end
 
-    test "a search slow at every place it starts stops within its time" do
+    # Left to run, it takes two seconds and finds nothing.
+    test "a search slow at every place it starts stops when it has worked enough" do
       text = String.duplicate("ulica ", 1_700)
       pattern = compile!("(?<ulica>[\\w ]+) (?<broj>\\d+)")
       {micros, result} = :timer.tc(fn -> Pattern.run(pattern, text) end)
 
       assert result == :limit
-      assert micros < 500_000
+      assert micros < 1_500_000
+    end
+
+    test "an ordinary search with many matches is not stopped" do
+      text = String.duplicate("a", Pattern.max_subject())
+      assert {:ok, found} = Pattern.scan(compile!("a"), text)
+      assert length(found) == 200
+      assert {:ok, _replaced} = Pattern.replace(compile!("a"), text, "b")
     end
 
     test "every search answers :limit when stopped" do

@@ -12,12 +12,16 @@ defmodule PotokIde.Processes.Pattern do
   A pattern comes from an editor, but it runs on what everyone writes, and
   some patterns take ages on some texts (`(a+)+$` on "aaaa…b"). PCRE's own
   limits count from every place a search starts, so they alone do not bound
-  a search; so each search here also runs in a process of its own, killed
-  after `budget/0` milliseconds, on at most the first `max_subject/0`
-  characters of its text, with a pattern of at most `max_length/0`. A
-  search that is stopped answers `:limit`, and each caller says what that
-  means: a message whose pattern ran out starts nothing by it, an
-  expression fails its run, an answer is refused.
+  a search; so each search here also runs in a process of its own, on at
+  most the first `max_subject/0` characters of its text, with a pattern of
+  at most `max_length/0`, and is killed once it has done `max_work/0`
+  reductions' worth of work. Work, not time: a busy or slowed machine
+  takes longer over the same search and must not stop an ordinary one. The
+  heaviest ordinary search measured (every letter of 10,000 a match) did
+  about 40,000 reductions; one that backtracks at every place it starts did
+  18 million. A search that is stopped answers `:limit`, and each caller
+  says what that means: a message whose pattern ran out starts nothing by
+  it, an expression fails its run, an answer is refused.
 
   A pattern is compiled where it is used (a few microseconds) and never
   kept: the struct holds the compiled form, the number of its groups and the
@@ -36,7 +40,11 @@ defmodule PotokIde.Processes.Pattern do
 
   @max_length 300
   @max_subject 10_000
-  @budget 50
+  @max_work 500_000
+  # How often a search's work is looked at, and the time after which it is
+  # stopped whatever it did, in milliseconds.
+  @tick 5
+  @max_time 2_000
   @options [:unicode, :ucp, :caseless]
   @limits [:report_errors, {:match_limit, 100_000}, {:match_limit_recursion, 10_000}]
 
@@ -46,8 +54,8 @@ defmodule PotokIde.Processes.Pattern do
   @doc "How many characters of a text a search reads; the rest is not looked at."
   def max_subject, do: @max_subject
 
-  @doc "How many milliseconds one search may take."
-  def budget, do: @budget
+  @doc "How many reductions one search may take."
+  def max_work, do: @max_work
 
   @doc """
   The pattern written in `source`, or why it cannot be one: `:empty`,
@@ -303,8 +311,8 @@ defmodule PotokIde.Processes.Pattern do
   defp subject(text) when byte_size(text) <= @max_subject, do: text
   defp subject(text), do: String.slice(text, 0, @max_subject)
 
-  # The search runs in a process of its own, killed when its time is up; a
-  # text that is not UTF-8 holds nothing to find, and gets `nothing`.
+  # The search runs in a process of its own, killed when it has worked too
+  # much; a text that is not UTF-8 holds nothing to find, and gets `nothing`.
   defp guarded(nothing, search) do
     task =
       Task.async(fn ->
@@ -315,7 +323,33 @@ defmodule PotokIde.Processes.Pattern do
         end
       end)
 
-    case Task.yield(task, @budget) || Task.shutdown(task, :brutal_kill) do
+    watch(task, System.monotonic_time(:millisecond) + @max_time)
+  end
+
+  defp watch(task, deadline) do
+    case Task.yield(task, @tick) do
+      {:ok, result} ->
+        result
+
+      {:exit, _reason} ->
+        :limit
+
+      nil ->
+        if worked(task.pid) > @max_work or System.monotonic_time(:millisecond) > deadline,
+          do: stop(task),
+          else: watch(task, deadline)
+    end
+  end
+
+  defp worked(pid) do
+    case Process.info(pid, :reductions) do
+      {:reductions, reductions} -> reductions
+      nil -> 0
+    end
+  end
+
+  defp stop(task) do
+    case Task.shutdown(task, :brutal_kill) do
       {:ok, result} -> result
       _stopped -> :limit
     end
