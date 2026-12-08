@@ -73,6 +73,23 @@ defmodule PotokIdeWeb.GroupLive.ReportsAndBlocksTest do
       refute has_element?(lv, "#report-value-dialog")
     end
 
+    test "may go to the system administrators too", %{conn: conn} = ctx do
+      theirs = say(ctx.author, ctx.group, "nezakonito")
+
+      {:ok, lv, _html} = live_as(conn, ctx.reporter_account, ~p"/groups/#{ctx.group.id}/values")
+
+      click_value_action(lv, theirs.id, "report")
+      assert has_element?(lv, "#report-value-to-operators-input:not([checked])")
+
+      html =
+        lv
+        |> form("#report-value-form", report: %{reason: "abuse", to_operators: "true"})
+        |> render_submit()
+
+      assert html =~ "system administrators have your report"
+      assert [%ValueReport{to_operators: true}] = Repo.all(ValueReport)
+    end
+
     test "is not offered in a direct conversation, where a block is", %{conn: conn} = ctx do
       {:ok, direct} = Social.get_or_create_direct_group(ctx.author, ctx.reporter)
       value = say(ctx.author, direct, "samo nama")

@@ -8,8 +8,10 @@ defmodule PotokIdeWeb.OperatorLive.IndexTest do
 
   import Phoenix.LiveViewTest
   import PotokIde.AccountsFixtures
+  import PotokIde.EventsFixtures
 
   alias PotokIde.Social
+  alias PotokIde.Social.ValueReports
 
   defp unique, do: System.unique_integer([:positive])
 
@@ -116,6 +118,52 @@ defmodule PotokIdeWeb.OperatorLive.IndexTest do
       end
 
       assert has_element?(view, "#operator-days-table tbody tr")
+    end
+
+    test "the reports section lists the reports sent there, without who reported", %{conn: conn} do
+      {_account, author} = account_with_profile!("autor#{unique()}")
+      {_account, reporter} = account_with_profile!("prijavio#{unique()}")
+      group = group_with_members!(author, [reporter], %{"name" => "Tajna #{unique()}"})
+
+      {:ok, value} =
+        Social.create_value(author, group, %{
+          "content" => "nezakonito",
+          "content_format" => "markdown"
+        })
+
+      {:ok, report} =
+        ValueReports.report(reporter, value, %{"reason" => "abuse", "to_operators" => "true"})
+
+      {:ok, view, html} = live(conn, ~p"/nadzor?tab=reports")
+      assert has_element?(view, "#operator-reports-count", "1")
+      assert has_element?(view, "#app-operator-link", "1")
+      assert has_element?(view, "#operator-report-#{report.id}", "nezakonito")
+      assert has_element?(view, "#operator-report-#{report.id}", group.name)
+      # A private group is named, never opened.
+      refute has_element?(view, "#operator-report-#{report.id}-open")
+      refute html =~ reporter.username
+
+      view |> element("#operator-report-#{report.id}-dismiss") |> render_click()
+      refute has_element?(view, "#operator-report-#{report.id}")
+      assert has_element?(view, "#operator-reports-empty")
+      refute has_element?(view, "#operator-reports-count")
+      # The group's admins still have it.
+      assert ValueReports.open_count(author) == 1
+    end
+
+    test "a new report reaches the open page", %{conn: conn} do
+      {:ok, view, _html} = live(conn, ~p"/nadzor?tab=reports")
+      assert has_element?(view, "#operator-reports-empty")
+
+      {_account, author} = account_with_profile!("autor#{unique()}")
+      {_account, reporter} = account_with_profile!("prijavio#{unique()}")
+      group = group_with_members!(author, [reporter])
+      {:ok, value} = Social.create_value(author, group, %{"content" => "loše"})
+
+      {:ok, report} =
+        ValueReports.report(reporter, value, %{"reason" => "spam", "to_operators" => "true"})
+
+      assert has_element?(view, "#operator-report-#{report.id}")
     end
 
     test "the menu leads there for system administrators only", %{conn: conn} do

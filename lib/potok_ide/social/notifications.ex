@@ -416,6 +416,39 @@ defmodule PotokIde.Social.Notifications do
     end)
   end
 
+  @doc """
+  A report sent to the system administrators (`ValueReports`): it leads to
+  their page, never to the group, which they may not read.
+  """
+  def operator_report(%Group{} = group, %Value{} = value, reason) do
+    excerpt = Value.excerpt(value, @excerpt_length)
+
+    localized(fn ->
+      reason = PotokIde.Social.ValueReports.reason_label(reason)
+
+      body =
+        if excerpt,
+          do:
+            dgettext("notifications", "A message was reported (%{reason}): %{text}",
+              reason: reason,
+              text: excerpt
+            ),
+          else: dgettext("notifications", "A message was reported (%{reason}).", reason: reason)
+
+      %{
+        kind: "request",
+        tag: "operator-report-#{value.id}",
+        url: "/nadzor?tab=reports",
+        icon: Avatars.group_badge_url(group),
+        timestamp: now_ms(),
+        expires_at: expires_at(:week),
+        title: dgettext("notifications", "For the system administrators"),
+        body: body,
+        label: dgettext("notifications", "Report")
+      }
+    end)
+  end
+
   defp request_base(%Group{} = group, url) do
     %{
       kind: "request",

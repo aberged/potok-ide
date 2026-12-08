@@ -108,6 +108,33 @@ defmodule PotokIdeWeb.GroupLive.Show.ReportDialog do
               rows="3"
             />
 
+            <label
+              id="report-value-to-operators"
+              class="flex cursor-pointer items-start gap-3 rounded-2xl border border-base-300/80 px-3 py-2.5 text-sm transition hover:border-base-content/30 has-[:checked]:border-error/50 has-[:checked]:bg-error/5"
+            >
+              <input type="hidden" name={@report.form[:to_operators].name} value="false" />
+              <input
+                type="checkbox"
+                id="report-value-to-operators-input"
+                name={@report.form[:to_operators].name}
+                value="true"
+                checked={
+                  Phoenix.HTML.Form.normalize_value("checkbox", @report.form[:to_operators].value)
+                }
+                class="checkbox checkbox-sm mt-0.5"
+              />
+              <span class="min-w-0">
+                <span class="block font-medium">
+                  {gettext("Send it to the system administrators too")}
+                </span>
+                <span class="block text-xs text-base-content/65">
+                  {gettext(
+                    "For what is against the law or breaks the Terms badly. They see the message and the reason, not who reported it."
+                  )}
+                </span>
+              </span>
+            </label>
+
             <div class="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
               <.button
                 id="report-value-cancel"

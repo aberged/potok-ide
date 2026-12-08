@@ -2361,11 +2361,29 @@ defmodule PotokIdeWeb.GroupLive.Show do
     %{current_profile: profile, report_dialog: dialog} = socket.assigns
 
     case dialog && ValueReports.report(profile, dialog.value, params) do
-      {:ok, _report} ->
+      {:ok, report} ->
+        # Sent to the system administrators without being asked: no group
+        # up the chain has an admin.
+        thanks =
+          cond do
+            not report.to_operators ->
+              gettext("Thank you. The admins of the group have your report.")
+
+            params["to_operators"] == "true" ->
+              gettext(
+                "Thank you. The admins of the group and the system administrators have your report."
+              )
+
+            true ->
+              gettext(
+                "Thank you. The group has no admin, so the system administrators have your report."
+              )
+          end
+
         {:noreply,
          socket
          |> assign(:report_dialog, nil)
-         |> put_flash(:info, gettext("Thank you. The admins of the group have your report."))}
+         |> put_flash(:info, thanks)}
 
       {:error, :already_reported} ->
         {:noreply,

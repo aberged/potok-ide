@@ -12,12 +12,23 @@ defmodule PotokIde.Social.ValueReports do
 
   A direct conversation has no reports: a profile blocks the other one there
   (`PotokIde.Social.ProfileBlocks`).
+
+  A report also goes to Potok's system administrators (`PotokIde.Operators`)
+  when its reporter sends it to them too, for what is against the law or
+  breaks the Terms badly, and when no group up the chain has an admin, so
+  that it reaches someone. They hear of it by push, find it at `/nadzor`
+  without who reported it, and remove the message by a measure
+  (`PotokIde.Operators.Measures`) or dismiss the report for themselves. The
+  admins and the system administrators each dismiss it only for their own
+  side.
   """
 
   use Gettext, backend: PotokIdeWeb.Gettext
 
   import Ecto.Query, warn: false
 
+  alias PotokIde.Accounts.Scope
+  alias PotokIde.Operators
   alias PotokIde.PushNotifications.Dispatch
   alias PotokIde.Repo
   alias PotokIde.Social
@@ -59,21 +70,27 @@ defmodule PotokIde.Social.ValueReports do
   def change_report(attrs \\ %{}), do: ValueReport.changeset(%ValueReport{}, attrs)
 
   @doc """
-  `reporter` reports `value` with `attrs` (`"reason"`, `"note"`). The admins
-  who handle it are told at once.
+  `reporter` reports `value` with `attrs` (`"reason"`, `"note"`,
+  `"to_operators"`). The admins who handle it are told at once, and the
+  system administrators when it goes to them too: by the reporter's choice,
+  or because no group up the chain has an admin.
   """
   def report(%Profile{} = reporter, %Value{} = value, attrs) do
     group = Repo.get!(Group, value.group_id)
 
     if can_report?(reporter, Access.for_profile(reporter, group), group, value) do
-      handler = handling_group(group)
+      {handler, admins?} = handler(group)
 
       %ValueReport{group_id: handler.id, value_id: value.id, reporter_id: reporter.id}
       |> ValueReport.changeset(attrs)
+      |> then(fn changeset ->
+        if admins?, do: changeset, else: Ecto.Changeset.put_change(changeset, :to_operators, true)
+      end)
       |> Repo.insert()
       |> case do
         {:ok, report} ->
           tell_admins(handler, value, report.reason, except: reporter.id)
+          if report.to_operators, do: tell_operators(handler, value, report.reason)
           {:ok, report}
 
         {:error, %Ecto.Changeset{} = changeset} ->
@@ -99,16 +116,21 @@ defmodule PotokIde.Social.ValueReports do
   The group whose admins handle a report of a message in `group`: the group
   a thread hangs from, or the nearest one above it with an admin.
   """
-  def handling_group(%Group{parent_value_id: nil} = group), do: with_admins(group, group)
+  def handling_group(%Group{} = group), do: group |> handler() |> elem(0)
 
-  def handling_group(%Group{parent_id: parent_id}),
-    do: parent_id |> Social.get_group!() |> handling_group()
+  # The handling group, and whether it has an admin at all: a report from a
+  # chain with none stays with the group itself, for nobody but the system
+  # administrators.
+  defp handler(%Group{parent_value_id: nil} = group), do: with_admins(group, group)
+
+  defp handler(%Group{parent_id: parent_id}),
+    do: parent_id |> Social.get_group!() |> handler()
 
   defp with_admins(%Group{} = group, %Group{} = first) do
     cond do
-      Access.count_admins(group) > 0 -> group
+      Access.count_admins(group) > 0 -> {group, true}
       group.parent_id -> with_admins(Social.get_group!(group.parent_id), first)
-      true -> first
+      true -> {first, false}
     end
   end
 
@@ -200,14 +222,95 @@ defmodule PotokIde.Social.ValueReports do
     |> Repo.all()
   end
 
-  @doc "The admins of `group_ids` count their open reports again (the hand and the Requests page)."
-  def reports_changed([]), do: :ok
-
+  @doc """
+  The admins of `group_ids` count their open reports again (the hand and the
+  Requests page), and so do the system administrators' pages, as a deleted
+  message takes the reports sent to them too.
+  """
   def reports_changed(group_ids) when is_list(group_ids) do
     group_ids
     |> Enum.flat_map(&Access.profile_ids_with_role(%Group{id: &1}, GroupRole.admin_key()))
     |> Enum.uniq()
     |> Enum.each(&broadcast_waiting/1)
+
+    broadcast_operators()
+  end
+
+  # ------------------------------------
+  # For the system administrators
+  # ------------------------------------
+
+  @doc "The topic the system administrators' pages hear of their reports on."
+  def operators_topic, do: "operators:reports"
+
+  @doc """
+  The open reports sent to the system administrators, newest first, each
+  with its message (author and files) and group, never with who reported it.
+  """
+  def list_for_operators do
+    operators_open_query()
+    |> order_by([r], desc: r.id)
+    |> limit(@list_limit)
+    |> preload([:group, value: [:creator, :attachments, :group]])
+    |> Repo.all()
+    |> Enum.map(&%{&1 | reporter_id: nil, reporter: nil})
+  end
+
+  @doc "How many reports wait for the system administrators."
+  def operator_open_count,
+    do: operators_open_query() |> select([r], count(r.id)) |> Repo.one()
+
+  @doc "An open report sent to the system administrators, with its message, or nil."
+  def get_for_operators(report_id) when is_integer(report_id) do
+    operators_open_query()
+    |> where([r], r.id == ^report_id)
+    |> preload([:group, value: [:creator, :attachments, :group]])
+    |> Repo.one()
+    |> case do
+      nil -> nil
+      report -> %{report | reporter_id: nil, reporter: nil}
+    end
+  end
+
+  @doc """
+  A system administrator, acting as `profile`, dismisses a report sent to
+  them: the message stays, and so does the report for the group's admins.
+  """
+  def operator_dismiss(%Scope{} = scope, %Profile{} = profile, report_id)
+      when is_integer(report_id) do
+    with true <- Operators.operator?(scope) || {:error, :not_permitted},
+         %ValueReport{} = report <-
+           Repo.one(where(operators_open_query(), [r], r.id == ^report_id)) ||
+             {:error, :not_found} do
+      report
+      |> Ecto.Changeset.change(
+        operator_dismissed_at: DateTime.utc_now(:second),
+        operator_dismissed_by_id: profile.id
+      )
+      |> Repo.update!()
+
+      broadcast_operators()
+      :ok
+    end
+  end
+
+  defp operators_open_query do
+    from(r in ValueReport, where: r.to_operators and is_nil(r.operator_dismissed_at))
+  end
+
+  defp tell_operators(%Group{} = group, %Value{} = value, reason) do
+    broadcast_operators()
+    payload = Notifications.operator_report(group, Repo.preload(value, :attachments), reason)
+
+    Dispatch.run(fn ->
+      Operators.account_ids_query()
+      |> Dispatch.subscriptions_by_account()
+      |> Dispatch.deliver_localized("operator report", group.id, payload)
+    end)
+  end
+
+  defp broadcast_operators do
+    Phoenix.PubSub.broadcast(PotokIde.PubSub, operators_topic(), :operator_reports_changed)
   end
 
   defp tell_admins(%Group{} = group, %Value{} = value, reason, except: reporter_id) do

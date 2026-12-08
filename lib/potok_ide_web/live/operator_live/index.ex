@@ -21,7 +21,8 @@ defmodule PotokIdeWeb.OperatorLive.Index do
 
   alias PotokIde.Operators.{Health, Stats}
   alias PotokIdeWeb.GroupLive.Show.CalendarState
-  alias PotokIdeWeb.OperatorLive.{HealthTab, NumbersTab}
+  alias PotokIde.Social.ValueReports
+  alias PotokIdeWeb.OperatorLive.{HealthTab, NumbersTab, ReportsTab}
   alias PotokIdeWeb.ProfileAuth
 
   @tabs ~w(health numbers reports measures)
@@ -79,6 +80,13 @@ defmodule PotokIdeWeb.OperatorLive.Index do
             <.icon :if={tab == "reports"} name="hero-flag" class="size-4" />
             <.icon :if={tab == "measures"} name="hero-scale" class="size-4" />
             {tab_label(tab)}
+            <span
+              :if={tab == "reports" and @reports_count > 0}
+              id="operator-reports-count"
+              class="inline-flex min-w-5 items-center justify-center rounded-full bg-error px-1.5 text-xs font-bold text-error-content"
+            >
+              {@reports_count}
+            </span>
           </.link>
         </nav>
 
@@ -88,6 +96,8 @@ defmodule PotokIdeWeb.OperatorLive.Index do
               <HealthTab.health health={@health} locale={@current_locale} zone={@time_zone} />
             <% "numbers" -> %>
               <NumbersTab.numbers stats={@stats} locale={@current_locale} zone={@time_zone} />
+            <% "reports" -> %>
+              <ReportsTab.reports reports={@reports} />
             <% _other -> %>
               <p class="rounded-2xl border border-dashed border-base-300 p-6 text-sm text-base-content/60">
                 {tab_label(@tab)}
@@ -106,8 +116,17 @@ defmodule PotokIdeWeb.OperatorLive.Index do
      |> put_private(:previous_current_profile, socket.assigns.current_profile)
      |> assign(:page_title, gettext("Supervision"))
      |> assign(:time_zone, CalendarState.connect_time_zone(socket))
-     |> assign(health: nil, stats: nil, tab: nil)
+     |> assign(health: nil, stats: nil, reports: nil, tab: nil)
+     |> assign(:reports_count, ValueReports.operator_open_count())
+     |> subscribe()
      |> ProfileAuth.sync_profile_subscription()}
+  end
+
+  defp subscribe(socket) do
+    if connected?(socket),
+      do: Phoenix.PubSub.subscribe(PotokIde.PubSub, ValueReports.operators_topic())
+
+    socket
   end
 
   @impl true
@@ -144,9 +163,33 @@ defmodule PotokIdeWeb.OperatorLive.Index do
   def handle_info(:health, %{assigns: %{tab: "health"}} = socket),
     do: {:noreply, load(socket, "health")}
 
+  # A report came, went, or another system administrator dismissed one.
+  def handle_info(:operator_reports_changed, socket) do
+    socket = assign(socket, :reports_count, ValueReports.operator_open_count())
+    {:noreply, if(socket.assigns.tab == "reports", do: load(socket, "reports"), else: socket)}
+  end
+
   # The profile's other messages concern the header, which `ProfileAuth` keeps;
   # a late `:health` finds another section open and stops.
   def handle_info(_message, socket), do: {:noreply, socket}
+
+  @impl true
+  def handle_event("operator_report_dismiss", %{"id" => id}, socket) do
+    %{current_scope: scope, current_profile: profile} = socket.assigns
+
+    case parse_id(id) &&
+           ValueReports.operator_dismiss(scope, profile, parse_id(id)) do
+      :ok ->
+        {:noreply,
+         socket
+         |> load("reports")
+         |> assign(:reports_count, ValueReports.operator_open_count())
+         |> put_flash(:info, gettext("The report is dismissed. The message stays."))}
+
+      _gone ->
+        {:noreply, load(socket, "reports")}
+    end
+  end
 
   # What a section shows is read once the page is connected; the health
   # section again every ten seconds while it stays open.
@@ -164,7 +207,18 @@ defmodule PotokIdeWeb.OperatorLive.Index do
 
   defp read(socket, "numbers"), do: assign(socket, :stats, Stats.overview())
 
+  defp read(socket, "reports"), do: assign(socket, :reports, ValueReports.list_for_operators())
+
   defp read(socket, _tab), do: socket
+
+  defp parse_id(id) when is_binary(id) do
+    case Integer.parse(id) do
+      {id, ""} -> id
+      _other -> nil
+    end
+  end
+
+  defp parse_id(_id), do: nil
 
   defp tabs, do: @tabs
 

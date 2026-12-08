@@ -444,6 +444,7 @@ defmodule PotokIdeWeb.Layouts do
                     data-nav-link
                     data-nav-target="/nadzor"
                     data-nav-match="prefix"
+                    badge={operator_reports_count(@current_scope)}
                   >
                     {gettext("Supervision")}
                   </.sidebar_link>
@@ -513,6 +514,7 @@ defmodule PotokIdeWeb.Layouts do
   # again for every row whenever a page joins, ~0.9 KB a row in utilities.
   attr :icon, :string, required: true
   attr :tone, :string, default: "default", values: ~w(default danger)
+  attr :badge, :integer, default: 0, doc: "a count at the row's end, shown above 0"
   attr :rest, :global, include: ~w(navigate href method)
   slot :inner_block, required: true
 
@@ -523,8 +525,22 @@ defmodule PotokIdeWeb.Layouts do
         <.icon name={@icon} class="size-4.5" />
       </span>
       <span class="min-w-0 truncate">{render_slot(@inner_block)}</span>
+      <span
+        :if={@badge > 0}
+        class="ml-auto inline-flex min-w-5 items-center justify-center rounded-full bg-error px-1.5 text-xs font-bold text-error-content"
+      >
+        {@badge}
+      </span>
     </.link>
     """
+  end
+
+  # The reports that wait for the system administrators, beside their
+  # menu row: counted when the page draws its menu, for them only.
+  defp operator_reports_count(scope) do
+    if PotokIde.Operators.operator?(scope),
+      do: PotokIde.Social.ValueReports.operator_open_count(),
+      else: 0
   end
 
   @og_locales %{"en" => "en_US", "sr" => "sr_RS", "sr_Cyrl" => "sr_RS"}

@@ -573,6 +573,16 @@ defmodule PotokIdeWeb.DomainCopy do
   defp own_field("ValueReport", "note"), do: dgettext("domain_map", "note")
   defp own_field("ValueReport", "dismissed_at"), do: dgettext("domain_map", "dismissed at")
   defp own_field("ValueReport", "dismissed_by_id"), do: dgettext("domain_map", "who dismissed it")
+
+  defp own_field("ValueReport", "to_operators"),
+    do: dgettext("domain_map", "also to system admins")
+
+  defp own_field("ValueReport", "operator_dismissed_at"),
+    do: dgettext("domain_map", "system admins dismissed it at")
+
+  defp own_field("ValueReport", "operator_dismissed_by_id"),
+    do: dgettext("domain_map", "system admin who dismissed")
+
   defp own_field("GroupShortcut", "parent_id"), do: dgettext("domain_map", "group it stands in")
 
   defp own_field("ScheduledPublication", "publish_at"),
@@ -977,7 +987,7 @@ defmodule PotokIdeWeb.DomainCopy do
   defp entity_description("ValueReport", _edges) do
     dgettext(
       "domain_map",
-      "A message someone reported to the admins of its group, with a reason and a note. The admins see it until one of them dismisses it or deletes the message, which takes the report along. A profile reports the same message only once, and the author never learns who reported it."
+      "A message someone reported to the admins of its group, with a reason and a note. The admins see it until one of them dismisses it or deletes the message, which takes the report along. A profile reports the same message only once, and the author never learns who reported it. It goes to Potok's system administrators too when the reporter sends it to them or no group above has an admin; they see it without who reported it, and dismiss it only for themselves."
     )
   end
 
@@ -2119,7 +2129,7 @@ defmodule PotokIdeWeb.DomainCopy do
         text:
           dgettext(
             "domain_map",
-            "A <Profile>profile</Profile> may block another one: a <ProfileBlock>profile block</ProfileBlock>. While either of the two has blocked the other, both stay members of their direct conversation and read what was written, but hold no permission there, so nobody writes, reacts or edits, and neither opens a new one. Only the one who blocked lifts it, from the card of the other profile or from the conversation itself. Whoever reads a chat may report a <Value>value</Value> someone else wrote: a <ValueReport>report</ValueReport>, once, with a reason. It goes to those who hold `admin` in the <Group>group</Group>; for a thread, in the group it hangs from, and when a group has no admin, in the nearest one above it that has. They get a push and find it under Requests, and they delete the value, also in a thread where they hold no role, or dismiss the report. A direct conversation has no reports: its member blocks instead. Neither is written in a group's history, and a deleted account takes its blocks and reports along."
+            "A <Profile>profile</Profile> may block another one: a <ProfileBlock>profile block</ProfileBlock>. While either of the two has blocked the other, both stay members of their direct conversation and read what was written, but hold no permission there, so nobody writes, reacts or edits, and neither opens a new one. Only the one who blocked lifts it, from the card of the other profile or from the conversation itself. Whoever reads a chat may report a <Value>value</Value> someone else wrote: a <ValueReport>report</ValueReport>, once, with a reason. It goes to those who hold `admin` in the <Group>group</Group>; for a thread, in the group it hangs from, and when a group has no admin, in the nearest one above it that has. They get a push and find it under Requests, and they delete the value, also in a thread where they hold no role, or dismiss the report. The reporter may send it to Potok's system administrators too, and it goes to them anyway when no group up the chain has an admin; they see the value and the reason, never who reported it, and each side dismisses it only for itself. A direct conversation has no reports: its member blocks instead. Neither is written in a group's history, and a deleted account takes its blocks and reports along."
           )
       },
       %{
