@@ -48,7 +48,7 @@ defmodule PotokIdeWeb.GroupLive.Show.ProcessEditorState do
   }
 
   alias PotokIde.Repo
-  alias PotokIde.Social.{AppData, AppProcess, DrawnProcesses, ValueRules}
+  alias PotokIde.Social.{AppData, AppProcess, DrawnProcesses, Mentions, Value, ValueRules}
   alias PotokIdeWeb.GroupLive.Show.RolesTab
 
   @canvas "process-canvas"
@@ -435,7 +435,7 @@ defmodule PotokIdeWeb.GroupLive.Show.ProcessEditorState do
 
     editor =
       if editor.source == :new,
-        do: new_target(editor, meta, group, socket),
+        do: new_target(editor, meta, group, socket) |> tried(socket.assigns.access),
         else: editor
 
     {:noreply,
@@ -446,6 +446,17 @@ defmodule PotokIdeWeb.GroupLive.Show.ProcessEditorState do
          dirty?: editor.dirty? or name != editor.name
      })
      |> refresh()}
+  end
+
+  # A message to try the trigger on: it is never kept, and changes nothing.
+  defp editing("process_editor_trigger_sample", %{"sample" => %{"text" => text}}, socket)
+       when is_binary(text) do
+    access = socket.assigns.access
+
+    {:noreply,
+     update_editor(socket, fn editor ->
+       editor |> Map.put(:trigger_sample, String.slice(text, 0, 2_000)) |> tried(access)
+     end)}
   end
 
   defp editing("process_editor_change", %{"element" => attrs}, socket) do
@@ -503,6 +514,7 @@ defmodule PotokIdeWeb.GroupLive.Show.ProcessEditorState do
            dirty?: true
        }
      )
+     |> update_editor(&tried(&1, socket.assigns.access))
      |> refresh()}
   end
 
@@ -877,6 +889,63 @@ defmodule PotokIdeWeb.GroupLive.Show.ProcessEditorState do
       _other ->
         graph
     end
+  end
+
+  # What the sample message would do with the message trigger as set so
+  # far (`:sample_result`): nothing to say when there is no sample, another
+  # trigger, or settings that are not whole yet.
+  defp tried(%{trigger: "message"} = editor, access) do
+    with text when is_binary(text) and text != "" <- editor[:trigger_sample],
+         {:ok, config} <- Triggers.normalize("message", editor.trigger_config) do
+      keys = Triggers.mention_keys(access.manifest)
+      roles = Enum.filter(Mentions.extract(text), &Map.has_key?(keys, &1))
+
+      check =
+        Triggers.message_check(config, %Value{content: text, mentions: %{"roles" => roles}}, keys)
+
+      Map.put(editor, :sample_result, sample_result(config, check))
+    else
+      _nothing -> Map.put(editor, :sample_result, nil)
+    end
+  end
+
+  defp tried(editor, _access), do: Map.put(editor, :sample_result, nil)
+
+  defp sample_result(config, check) do
+    reasons =
+      Enum.map(check.words, &gettext("the word %{word}", word: &1)) ++
+        if(match?({:match, _whole, _named}, check.pattern),
+          do: [gettext("the pattern")],
+          else: []
+        ) ++
+        if(check.role?, do: [gettext("the role mentioned")], else: [])
+
+    caught =
+      case check.pattern do
+        {:match, _whole, _named} ->
+          fields = Triggers.message_fields(config, check)
+
+          for name <- Triggers.fields("message", config),
+              Map.has_key?(fields, name),
+              do: {name, fields[name]}
+
+        _nothing ->
+          []
+      end
+
+    %{
+      starts?: Triggers.starts?(check),
+      verdict:
+        if(Triggers.starts?(check),
+          do:
+            gettext("This message starts the process: %{reasons}.",
+              reasons: Enum.join(reasons, ", ")
+            ),
+          else: gettext("This message does not start the process.")
+        ),
+      limit?: check.pattern == :limit,
+      caught: caught
+    }
   end
 
   # The trigger's settings from its form, kept as typed until a save

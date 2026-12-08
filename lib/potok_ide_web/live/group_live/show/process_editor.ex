@@ -1941,6 +1941,69 @@ defmodule PotokIdeWeb.GroupLive.Show.ProcessEditor do
         <% end %>
       </fieldset>
     </.form>
+
+    <.trigger_sample :if={@editor.trigger == "message" and @editor.editable?} editor={@editor} />
+    """
+  end
+
+  attr :editor, :map, required: true
+
+  # A message to try the message trigger on, which is never kept: whether it
+  # would start the process, and what the pattern would catch in it.
+  defp trigger_sample(assigns) do
+    assigns = assign(assigns, :result, assigns.editor[:sample_result])
+
+    ~H"""
+    <.form
+      for={%{}}
+      as={:sample}
+      id="process-trigger-sample-form"
+      phx-change="process_editor_trigger_sample"
+      class="mt-3 space-y-2"
+    >
+      <.input
+        type="textarea"
+        id="process-trigger-sample"
+        name="sample[text]"
+        value={@editor[:trigger_sample] || ""}
+        label={gettext("A sample message")}
+        placeholder={gettext("Try a message here. It is not kept.")}
+        rows="2"
+        phx-debounce="300"
+      />
+      <div
+        :if={@result}
+        id="process-trigger-sample-result"
+        aria-live="polite"
+        class={[
+          "space-y-1.5 rounded-xl px-3 py-2 text-xs transition-colors duration-200",
+          if(@result.starts?,
+            do: "bg-success/10 text-success",
+            else: "bg-base-200 text-base-content/70"
+          )
+        ]}
+      >
+        <p class="flex items-start gap-1.5 font-medium">
+          <.icon
+            name={if(@result.starts?, do: "hero-check-circle-micro", else: "hero-minus-circle-micro")}
+            class="mt-px size-4 shrink-0"
+          />
+          <span>{@result.verdict}</span>
+        </p>
+        <p :if={@result.limit?} class="text-base-content/70">
+          {gettext("The pattern took too long on this message.")}
+        </p>
+        <div :if={@result.caught != []} class="text-base-content/80">
+          <p class="mb-0.5 text-base-content/60">{gettext("What the pattern caught")}</p>
+          <dl class="grid grid-cols-[auto_minmax(0,1fr)] gap-x-3 gap-y-0.5 font-mono">
+            <%= for {name, value} <- @result.caught do %>
+              <dt>{"start." <> name}</dt>
+              <dd class="truncate">{if(value == "", do: "—", else: value)}</dd>
+            <% end %>
+          </dl>
+        </div>
+      </div>
+    </.form>
     """
   end
 

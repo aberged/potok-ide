@@ -282,6 +282,55 @@ defmodule PotokIdeWeb.GroupLive.ProcessEditorTest do
            }
   end
 
+  test "a sample message says whether it starts the process and what each group caught, and is not kept",
+       ctx do
+    {:ok, lv, _html} =
+      live_as(ctx.owner_account, ~p"/groups/#{ctx.group.id}/processes?process=new")
+
+    lv |> form("#process-editor-meta", %{"meta" => %{"trigger" => "message"}}) |> render_change()
+    render_hook(canvas(lv), "process_editor_select", %{"node" => "start"})
+
+    lv
+    |> form("#process-trigger-form", %{
+      "trigger" => %{"words" => "kvar", "pattern" => "(?<sprat>\\d+)\\. sprat"}
+    })
+    |> render_change()
+
+    refute has_element?(lv, "#process-trigger-sample-result")
+
+    lv
+    |> form("#process-trigger-sample-form", %{"sample" => %{"text" => "Curi na 3. spratu"}})
+    |> render_change()
+
+    assert has_element?(lv, "#process-trigger-sample-result", "starts the process: the pattern")
+    assert has_element?(lv, "#process-trigger-sample-result dt", "start.sprat")
+    assert has_element?(lv, "#process-trigger-sample-result dd", "3")
+
+    lv
+    |> form("#process-trigger-sample-form", %{"sample" => %{"text" => "Kvar na liftu"}})
+    |> render_change()
+
+    assert has_element?(lv, "#process-trigger-sample-result", "the word kvar")
+    refute has_element?(lv, "#process-trigger-sample-result dt")
+
+    lv
+    |> form("#process-trigger-sample-form", %{"sample" => %{"text" => "Sve je u redu"}})
+    |> render_change()
+
+    assert has_element?(lv, "#process-trigger-sample-result", "does not start the process")
+
+    # Changing the settings asks the sample again.
+    lv
+    |> form("#process-trigger-form", %{"trigger" => %{"words" => "redu", "pattern" => ""}})
+    |> render_change()
+
+    assert has_element?(lv, "#process-trigger-sample-result", "the word redu")
+
+    lv |> element("#process-editor-save") |> render_click()
+    assert [%AppProcess{} = row] = drawn(ctx.group)
+    assert row.trigger_config == %{"words" => ["redu"], "role" => nil}
+  end
+
   test "a process started by hand gets a Start button and a form", ctx do
     {:ok, row} =
       DrawnProcesses.create(ctx.owner, ctx.group, %{
