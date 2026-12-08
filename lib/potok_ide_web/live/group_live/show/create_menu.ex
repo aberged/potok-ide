@@ -217,6 +217,9 @@ defmodule PotokIdeWeb.GroupLive.Show.CreateMenu do
         "Ordering is ready. Fill in the producer and the products, then open the first round."
       )
 
+  defp created_message("budget"),
+    do: gettext("The budget is ready. Pick what kind it is, and its categories come with it.")
+
   defp created_message("site"),
     do: gettext("The site is ready. Give it a name and a theme, and write its first article.")
 
@@ -303,6 +306,17 @@ defmodule PotokIdeWeb.GroupLive.Show.CreateMenu do
         summary:
           gettext(
             "It opens on the Ordering app: you fill in the producer and the products, open a round, members order, and one of them picks it all up and hands it out."
+          )
+      },
+      %{
+        key: "budget",
+        icon: "hero-wallet",
+        mark: "hero-wallet-micro",
+        title: gettext("Budget"),
+        hint: gettext("Income, expenses and a plan."),
+        summary:
+          gettext(
+            "It opens on the Budget app: you pick a household, a club, a project, a building or a firm, and members write down income and expenses, with a plan, accounts, savings goals and bank statements."
           )
       },
       %{

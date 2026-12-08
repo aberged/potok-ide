@@ -121,12 +121,13 @@ Traps:
 - `<.input field=...>` hides errors until the input is "used". A field removed in the template editor passes `errors` explicitly, so the error shows at once.
 - `mix potok.sr_cyrl` breaks an inflected kept word ("Markdownu"). Word the Serbian so the kept word stays whole.
 
-## Collections with rules: Forma and Naručivanje
+## Collections with rules: Forma, Naručivanje and Budžet
 
 Rules, calls and limits are in the README ("Collections and rules") and [forma.md](/docs/forma.md); the code is [app_data.ex](/lib/potok_ide/social/app_data.ex) and [app_files.ex](/lib/potok_ide/social/app_files.ex). The server knows nothing about questions or orders. It knows who writes which collection, who reads it, how often and until when.
 
 - Editors (`edit_group`) always read everything, because they could change the rules. A collection without a rule is closed.
 - What a rule cannot say, the app keeps itself. Naručivanje (`potok-mleko`, preset `orders`) has a deadline per round, one order per person and round (the earliest counts, editors delete extras), and cancelling as an empty order, because authors cannot delete their own values. Its driver's ticks live in the driver's own value (`edit_own`), so Potok lets only the driver tick.
+- Budžet (`potok-budzet`, preset `budget`, [budzet.md](/docs/budzet.md)) keeps one value per transaction and writes `month` and `year` into it, because `match` compares whole values and cannot ask for a range of dates. Its sums come from `aggregateValues`, which answers only someone who reads the whole collection and returns at most 50 buckets, so it groups by one month, category or account at a time. A viewer who may only write sees their own values and gets no overview.
 - `AppData.save_config/5` normalizes what it gets (adds `files`, `rules`): compare with the config read back, not with what was sent.
 
 Traps:
@@ -148,7 +149,7 @@ Traps:
 
 ## Calendar events from apps
 
-`saveEvent`, `cancelEvent` and `setEventReminders` ([app_events.ex](/lib/potok_ide/events/app_events.ex); README; [calendar](calendar.md)). An app reaches only the events it keeps under its own `app_key`, unique in the group. The key is a handle, so history leaves it out. The app acts with the viewer's rights. Its edits and cancellations tell nobody. Its events are one-off and timed, in the zone the page sent. An app cannot set another person's reminder, so each person gets theirs when they act: Naručivanje sets one for whoever orders or offers to drive. Saves count against `:app_events` (120 an hour per profile).
+`saveEvent`, `cancelEvent` and `setEventReminders` ([app_events.ex](/lib/potok_ide/events/app_events.ex); README; [calendar](calendar.md)). An app reaches only the events it keeps under its own `app_key`, unique in the group. The key is a handle, so history leaves it out. The app acts with the viewer's rights. Its edits and cancellations tell nobody. Its events are one-off and timed, in the zone the page sent. An app cannot set another person's reminder, so each person gets theirs when they act: Naručivanje sets one for whoever orders or offers to drive. Budžet keeps one event per recurring item that asks for a reminder, under `rec.<id>`, for its next due date. Saves count against `:app_events` (120 an hour per profile).
 
 ## The live room
 
@@ -160,4 +161,4 @@ Traps:
 
 ## App repositories
 
-The apps are projects of their own next to this one, all public: the template `potok-vite`, and `potok-feed`, `potok-feed-creator`, `potok-glasanje`, `potok-forme`, `potok-mapa`, `potok-mleko`, `potok-sajt` and others. Potok deploys only the copies committed in `priv/apps`. A change to the App API changes the template's `potok.ts` and `potok-dev.ts` first, then the apps that use the call. FeedCreator's tests build reply types by hand, so a new field in a reply breaks its `tsc`.
+The apps are projects of their own next to this one, all public: the template `potok-vite`, and `potok-feed`, `potok-feed-creator`, `potok-glasanje`, `potok-forme`, `potok-mapa`, `potok-mleko`, `potok-sajt` and others, and `potok-budzet`, which has no public repository yet. Potok deploys only the copies committed in `priv/apps`. A change to the App API changes the template's `potok.ts` and `potok-dev.ts` first, then the apps that use the call. FeedCreator's tests build reply types by hand, so a new field in a reply breaks its `tsc`.

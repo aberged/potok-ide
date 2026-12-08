@@ -15,6 +15,7 @@ defmodule PotokIde.Social.GroupPresetsTest do
   @forms_build "priv/apps/forme.html"
   @map_build "priv/apps/mapa.html"
   @orders_build "priv/apps/narucivanje.html"
+  @budget_build "priv/apps/budzet.html"
   @site_build "priv/apps/sajt.html"
 
   setup do
@@ -117,6 +118,21 @@ defmodule PotokIde.Social.GroupPresetsTest do
       assert group.inherits_members
       refute group.is_public
       assert GroupPresets.shown(group) == :orders
+      assert Social.list_child_groups(group) == []
+    end
+
+    test "a budget opens on its app, closed, for the members of the parent", ctx do
+      assert {:ok, %{group: group, feed: nil}} = create(ctx, "budget")
+
+      assert group.uses_api
+      assert group.preset == :budget
+      assert group.home_page == :description
+      assert group.description_format == :html
+      assert group.description == File.read!(@budget_build)
+      assert group.description =~ ~s(<meta name="potok-app" content="potok-budzet">)
+      assert group.inherits_members
+      refute group.is_public
+      assert GroupPresets.shown(group) == :budget
       assert Social.list_child_groups(group) == []
     end
 

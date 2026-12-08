@@ -263,6 +263,7 @@ You create a sub-group with the + button on the Sub-groups tab or from the group
 - **Form**: questions, answers and a summary of them.
 - **Map**: sub-groups as pins on a map. It is not offered on the home page, only inside a group.
 - **Ordering**: neighbours order together from a producer, in rounds, and one of them picks it all up and hands it out.
+- **Budget**: the income and expenses of a household, a club, a project, a building or a firm, with a plan.
 - **Site**: a [site](#sajt) with menus, pages and articles in sections, in a theme you pick.
 - **Page**: a text people see first, made from a template.
 
@@ -584,6 +585,7 @@ Some kinds of groups get a ready-made app:
 - **Polls** shows all of the group's polls in one place.
 - **Map** shows the sub-groups as pins, areas and routes.
 - **Ordering** keeps the rounds of a joint purchase: who orders what and how much, the packaging, who goes for the goods and what the trip costs, how much each one owes, and who picked up and paid. It puts each round in the group's calendar (the deadline, the trip and the handout, at their places on the map), with a reminder an hour before for those they concern: whoever ordered, whoever goes for the goods and, for the deadline, whoever has not ordered yet.
+- **Budget** keeps income and expenses by category. The first time it opens you pick what kind it is: a household budget, a club, a project, a building or a small firm, and you get its categories, accounts and names ready, which you change later in the settings. The overview shows the plan against what was spent for a month, a year or the whole project, the balance of each account, savings goals with what to put aside each month, and income and expenses by month. Rent, bills and salary you write down once as recurring items: each month they wait to be confirmed, and the next time can stand in the group's calendar. You pick who writes and who sees every entry; the others see only their own. Entries download as CSV, and a bank statement comes in from a CSV file.
 - **Site** is the group's site, with menus, sections, articles and pages: [described below](#sajt).
 
 A group keeps the version of its app it was made with. When Potok has a newer one, Edit group, Description, says "Potok has a newer version of the app", and "Refresh to the newest" replaces only its code: answers, orders and the rest of its data stay. A Feed then refreshes the FeedCreator in `.feed` too. An app Potok does not know for one of its own is left alone.

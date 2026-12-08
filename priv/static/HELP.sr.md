@@ -269,6 +269,7 @@ Podgrupu praviš dugmetom + na kartici Podgrupe ili iz menija grupe. Prvo biraš
 - **Forma**: pitanja, odgovori i njihov rezime.
 - **Mapa**: podgrupe kao pinovi na mapi. Ne nudi se na početnoj strani, nego unutar grupe.
 - **Naručivanje**: komšije zajedno naručuju od proizvođača, u turama, a jedan od njih sve preuzme i podeli.
+- **Budžet**: prihodi i troškovi domaćinstva, udruženja, projekta, zgrade ili firme, sa planom.
 - **Sajt**: [sajt](#sajt) sa menijima, stranicama i člancima po rubrikama, u temi koju biraš.
 - **Stranica**: tekst koji se prvi vidi, napravljen iz šablona.
 
@@ -590,6 +591,7 @@ Neke vrste grupa dobijaju gotovu aplikaciju:
 - **Glasanja** pokazuju sva glasanja grupe na jednom mestu.
 - **Mapa** pokazuje podgrupe kao pinove, područja i rute.
 - **Naručivanje** vodi ture zajedničke nabavke: ko šta naručuje i koliko, ambalažu, ko ide po robu i šta košta prevoz, koliko ko duguje i ko je preuzeo i platio. Svaku turu upisuje u kalendar grupe (rok, odlazak i podelu, sa mestima na mapi), sa podsetnikom sat pre onima kojih se tiče: ko je naručio, ko ide po robu i, za rok, ko još nije naručio.
+- **Budžet** vodi prihode i troškove po kategorijama. Pri prvom otvaranju biraš kakav je: kućni budžet, udruženje, projekat, zgrada ili mala firma, i dobiješ gotove kategorije, račune i nazive, koje posle menjaš u podešavanjima. Pregled pokazuje plan naspram ostvarenog za mesec, godinu ili ceo projekat, stanje svakog računa, ciljeve štednje sa iznosom koji treba odvajati mesečno i prihode i troškove po mesecima. Kiriju, račune i platu upišeš jednom kao ponavljanje: svakog meseca čekaju potvrdu, a sledeći put može da stoji u kalendaru grupe. Biraš ko upisuje i ko vidi sve unose; ostali vide samo svoje. Unosi se preuzimaju kao CSV, a izvod iz banke se uvozi iz CSV fajla.
 - **Sajt** je sajt grupe, sa menijima, rubrikama, člancima i stranicama: [opisan je ispod](#sajt).
 
 Grupa zadržava verziju aplikacije sa kojom je napravljena. Kad Potok dobije noviju, u Uredi grupu, Opis, piše „Potok ima noviju verziju aplikacije“, a dugme „Osveži na najnoviju“ menja samo njen kod: odgovori, porudžbine i ostali podaci ostaju. Feed tada osveži i FeedCreator u `.feed`. Aplikaciju koju Potok ne prepozna kao svoju ne dira.

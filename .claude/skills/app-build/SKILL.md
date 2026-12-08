@@ -1,6 +1,6 @@
 ---
 name: app-build
-description: Take a new build of a preset's app (Feed, FeedCreator, Glasanje, Forme, Mapa, Naručivanje, Sajt) into priv/apps, write the fingerprints and tell the pages about it. Use when an app's own repository next door has a new build, when "Osveži na najnoviju" should reach older groups, or when the App API changed on both sides. Triggers — "uzmi build", "take the build", "novi build", "sync_apps", "app_builds", "builds.json", "potok-mleko", "potok-sajt", "aplikacija".
+description: Take a new build of a preset's app (Feed, FeedCreator, Glasanje, Forme, Mapa, Naručivanje, Budžet, Sajt) into priv/apps, write the fingerprints and tell the pages about it. Use when an app's own repository next door has a new build, when "Osveži na najnoviju" should reach older groups, or when the App API changed on both sides. Triggers — "uzmi build", "take the build", "novi build", "sync_apps", "app_builds", "builds.json", "potok-mleko", "potok-budzet", "potok-sajt", "aplikacija".
 ---
 
 # A new build of a preset's app
@@ -18,6 +18,7 @@ reads them from there.
 | Forme | `../potok-forme` | `priv/apps/forme.html` | `questionnaire` |
 | Mapa | `../potok-mapa` | `priv/apps/mapa.html` | `map` |
 | Naručivanje | `../potok-mleko` | `priv/apps/narucivanje.html` | `orders` |
+| Budžet | `../potok-budzet` | `priv/apps/budzet.html` | `budget` |
 | Sajt | `../potok-sajt` | `priv/apps/sajt.html` | `site` |
 
 ## 1. Build it there

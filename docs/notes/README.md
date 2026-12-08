@@ -14,7 +14,7 @@ code" in [AGENTS.md](../../AGENTS.md)).
 | [operators-security](operators-security.md) | Rate limits, the client's IP behind Fly's proxy, the hosting costs page |
 | [map](map.md) | A group's place (point, area, route), pins, the root's map, area bands, event places, the Map app and its sheet, importing areas |
 | [calendar](calendar.md) | Events, recurrence, reminders, public events, `.ics`, events an app keeps |
-| [apps](apps.md) | The app frame and the App API, sub-groups an app reads and keeps, Sajt, sites in the frame, guests, preset apps and refresh, templates and galleries, Forma and Naručivanje, polls, the live room |
+| [apps](apps.md) | The app frame and the App API, sub-groups an app reads and keeps, Sajt, sites in the frame, guests, preset apps and refresh, templates and galleries, Forma, Naručivanje and Budžet, polls, the live room |
 | [processes](processes.md) | Drawn processes: the two graph languages, entities and types, calls and public processes, the form step, what waits for you, polls in processes, limits |
 | [link-cards](link-cards.md) | Guest previews, drawn card pictures, stories inside apps, cards in chats and notices, links to a message, signed group pictures |
 | [ui](ui.md) | The phone-first group page and themes, dialogs and stacking, folding a group's bars, going back on iOS and Android, sharing a page's link, closing Profiles |

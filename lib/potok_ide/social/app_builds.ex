@@ -25,6 +25,7 @@ defmodule PotokIde.Social.AppBuilds do
     "potok-forme" => "forme.html",
     "potok-mapa" => "mapa.html",
     "potok-mleko" => "narucivanje.html",
+    "potok-budzet" => "budzet.html",
     "potok-sajt" => "sajt.html"
   }
 
@@ -35,6 +36,7 @@ defmodule PotokIde.Social.AppBuilds do
     "potok-forme" => "questionnaire",
     "potok-mapa" => "map",
     "potok-mleko" => "orders",
+    "potok-budzet" => "budget",
     "potok-sajt" => "site"
   }
 

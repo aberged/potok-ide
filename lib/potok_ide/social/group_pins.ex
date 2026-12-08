@@ -66,6 +66,7 @@ defmodule PotokIde.Social.GroupPins do
     {"page", "document-text"},
     {"map", "map"},
     {"orders", "shopping-bag"},
+    {"budget", "wallet"},
     {"site", "window"},
     {"app", "puzzle-piece"},
     {"none", "map-pin"}
