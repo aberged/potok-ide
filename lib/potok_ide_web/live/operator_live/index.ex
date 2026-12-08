@@ -43,6 +43,7 @@ defmodule PotokIdeWeb.OperatorLive.Index do
       pending_group_join_requests_count={@pending_group_join_requests_count}
       root_group_unread_count={@root_group_unread_count}
       unread_notices_count={@unread_notices_count}
+      operator_reports_count={@reports_count}
       full_width
     >
       <.page_container id="operator-page">

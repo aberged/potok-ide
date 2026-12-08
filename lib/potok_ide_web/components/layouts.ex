@@ -39,6 +39,10 @@ defmodule PotokIdeWeb.Layouts do
   attr :root_group_unread_count, :integer, default: 0
   attr :unread_notices_count, :integer, default: 0
 
+  attr :operator_reports_count, :integer,
+    default: nil,
+    doc: "the open reports for system administrators, when the page keeps them live"
+
   attr :full_width, :boolean,
     default: false,
     doc:
@@ -453,7 +457,7 @@ defmodule PotokIdeWeb.Layouts do
                     data-nav-link
                     data-nav-target="/nadzor"
                     data-nav-match="prefix"
-                    badge={operator_reports_count(@current_scope)}
+                    badge={@operator_reports_count || operator_reports_count(@current_scope)}
                   >
                     {gettext("Supervision")}
                   </.sidebar_link>
@@ -545,7 +549,8 @@ defmodule PotokIdeWeb.Layouts do
   end
 
   # The reports that wait for the system administrators, beside their
-  # menu row: counted when the page draws its menu, for them only.
+  # menu row: counted when the page draws its menu, for them only. /nadzor
+  # passes its own live count instead, so a measure updates the row too.
   defp operator_reports_count(scope) do
     if PotokIde.Operators.operator?(scope),
       do: PotokIde.Social.ValueReports.operator_open_count(),

@@ -148,6 +148,8 @@ defmodule PotokIdeWeb.OperatorLive.IndexTest do
       refute has_element?(view, "#operator-report-#{report.id}")
       assert has_element?(view, "#operator-reports-empty")
       refute has_element?(view, "#operator-reports-count")
+      # The menu's row follows the page, not the count it was drawn with.
+      refute has_element?(view, "#app-operator-link", "1")
       # The group's admins still have it.
       assert ValueReports.open_count(author) == 1
     end
