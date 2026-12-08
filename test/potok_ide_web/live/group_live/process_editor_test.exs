@@ -282,6 +282,32 @@ defmodule PotokIdeWeb.GroupLive.ProcessEditorTest do
            }
   end
 
+  test "a sub-group trigger may ask its name to fit a pattern, shown on the start", ctx do
+    {:ok, lv, _html} =
+      live_as(ctx.owner_account, ~p"/groups/#{ctx.group.id}/processes?process=new")
+
+    lv |> form("#process-editor-meta", %{"meta" => %{"trigger" => "subgroup"}}) |> render_change()
+    render_hook(canvas(lv), "process_editor_select", %{"node" => "start"})
+
+    lv
+    |> form("#process-trigger-form", %{"trigger" => %{"name_pattern" => "^Stan ("}})
+    |> render_change()
+
+    assert has_element?(lv, "#process-editor-error", "The pattern cannot be read")
+
+    lv
+    |> form("#process-trigger-form", %{"trigger" => %{"name_pattern" => "^Stan \\d+"}})
+    |> render_change()
+
+    refute has_element?(lv, "#process-editor-error")
+    assert has_element?(lv, "#process-outline-start", "A new sub-group named /^Stan \\d+/")
+    refute has_element?(lv, "#process-trigger-sample-form")
+
+    lv |> element("#process-editor-save") |> render_click()
+    assert [%AppProcess{trigger: "subgroup"} = row] = drawn(ctx.group)
+    assert row.trigger_config == %{"placed" => false, "name_pattern" => "^Stan \\d+"}
+  end
+
   test "a sample message says whether it starts the process and what each group caught, and is not kept",
        ctx do
     {:ok, lv, _html} =

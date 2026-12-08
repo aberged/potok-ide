@@ -1753,6 +1753,20 @@ defmodule PotokIdeWeb.GroupLive.Show.ProcessEditor do
               />
               {gettext("Only sub-groups with a place on the map")}
             </label>
+            <.input
+              type="text"
+              id="process-trigger-name-pattern"
+              name="trigger[name_pattern]"
+              value={@config["name_pattern"] || ""}
+              label={gettext("Only sub-groups whose name fits a pattern")}
+              placeholder={code_example(gettext("`^Flat \\d+`"))}
+              maxlength={Pattern.max_length()}
+              autocomplete="off"
+              autocapitalize="off"
+              spellcheck="false"
+              class="w-full input font-mono text-sm"
+              phx-debounce="400"
+            />
             <p class="text-xs text-base-content/60">
               {gettext(
                 "A sub-group someone makes here starts it: by hand, from a preset, a place added on the map, or an app. Records, threads and what a process makes do not."

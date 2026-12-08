@@ -293,12 +293,14 @@ defmodule PotokIde.Processes.Engine do
 
   @doc """
   Starts the processes drawn in `parent` on new sub-groups for `child`, just
-  made by a person or an app in the transaction that makes it. Returns the
-  instances.
+  made by a person or an app in the transaction that makes it: those that
+  ask for a place on the map only when it has one, and those that ask its
+  name to fit a pattern only when it does. Returns the instances.
   """
   def start_on_subgroup(%Group{} = child, %Group{} = parent, %Profile{kind: :person} = creator) do
     for process <- drawn_on(parent, "subgroup"),
-        not process.trigger_config["placed"] or not is_nil(child.latitude) do
+        not process.trigger_config["placed"] or not is_nil(child.latitude),
+        Triggers.name_fits?(process.trigger_config, child.name) do
       start_drawn_on(process,
         subject_group_id: child.id,
         started_by: creator.id,

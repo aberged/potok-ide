@@ -170,6 +170,19 @@ defmodule PotokIde.Processes.TriggerStartsTest do
       assert id == placed.id
     end
 
+    test "only one whose name fits the pattern, in any letter case", ctx do
+      row = drawn!(ctx, "subgroup", %{"placed" => false, "name_pattern" => "^stan \\d+$"})
+
+      {:ok, %{group: flat}} =
+        Social.create_group_from_preset(ctx.owner, ctx.group, "chat", %{"name" => "Stan 12"})
+
+      {:ok, _other} =
+        Social.create_group_from_preset(ctx.owner, ctx.group, "chat", %{"name" => "Podrum"})
+
+      assert [%ValueProcess{subject_group_id: id}] = runs(row)
+      assert id == flat.id
+    end
+
     test "that is a record, a thread or a process's starts nothing", ctx do
       row = drawn!(ctx, "subgroup", %{"placed" => false})
 

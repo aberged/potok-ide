@@ -958,7 +958,8 @@ defmodule PotokIdeWeb.GroupLive.Show.ProcessEditorState do
     }
   end
 
-  defp trigger_params("subgroup", params, _config), do: %{"placed" => params["placed"] == "true"}
+  defp trigger_params("subgroup", params, _config),
+    do: %{"placed" => params["placed"] == "true", "name_pattern" => params["name_pattern"] || ""}
 
   defp trigger_params("schedule", params, config) do
     %{
@@ -1116,7 +1117,7 @@ defmodule PotokIdeWeb.GroupLive.Show.ProcessEditorState do
   @doc false
   # The first settings of a trigger: a schedule in the editor's time zone.
   def default_config("message", _socket), do: %{"words" => "", "pattern" => "", "role" => nil}
-  def default_config("subgroup", _socket), do: %{"placed" => false}
+  def default_config("subgroup", _socket), do: %{"placed" => false, "name_pattern" => ""}
   def default_config("manual", _socket), do: %{"roles" => ["everyone"]}
   def default_config("process", _socket), do: %{"fields" => []}
   def default_config("signal", _socket), do: %{"name" => ""}
@@ -2821,6 +2822,12 @@ defmodule PotokIdeWeb.GroupLive.Show.ProcessEditorState do
         gettext("A message for %{role}", role: role)
     end
   end
+
+  def trigger_summary("subgroup", %{"placed" => true, "name_pattern" => pattern}, _c, _r),
+    do: gettext("A new sub-group with a place, named %{pattern}", pattern: "/#{pattern}/")
+
+  def trigger_summary("subgroup", %{"name_pattern" => pattern}, _collection, _roles),
+    do: gettext("A new sub-group named %{pattern}", pattern: "/#{pattern}/")
 
   def trigger_summary("subgroup", %{"placed" => true}, _collection, _roles),
     do: gettext("A new sub-group with a place")

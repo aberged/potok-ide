@@ -225,6 +225,23 @@ defmodule PotokIde.Processes.TriggersTest do
                Triggers.normalize("message", %{"pattern" => many})
     end
 
+    test "a sub-group may ask that its name fits a pattern" do
+      assert {:ok, %{"placed" => false, "name_pattern" => "^Stan \\d+"}} =
+               Triggers.normalize("subgroup", %{"name_pattern" => "^Stan \\d+"})
+
+      assert {:ok, config} = Triggers.normalize("subgroup", %{"name_pattern" => ""})
+      assert config == %{"placed" => false}
+
+      assert {:error, {"name_pattern", {:invalid, _at}}} =
+               Triggers.normalize("subgroup", %{"name_pattern" => "Stan ("})
+
+      config = %{"name_pattern" => "^stan \\d+$"}
+      assert Triggers.name_fits?(config, "Stan 12")
+      refute Triggers.name_fits?(config, "Podrum")
+      assert Triggers.name_fits?(%{"placed" => true}, "Podrum")
+      assert Triggers.fields("subgroup", config) == ~w(name description author)
+    end
+
     test "its named groups and what it found become fields of the start" do
       config = %{"words" => [], "role" => nil, "pattern" => "stan (?<broj>\\d+)"}
 

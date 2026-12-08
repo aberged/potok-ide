@@ -12,8 +12,9 @@ defmodule PotokIde.Processes.Triggers do
     is required, or every message would start it.
   - `"subgroup"`: a sub-group made in the group one at a time (a form, a
     preset, a place on the map, an app's `createChild`), with a place on the
-    map when `placed`. Records, threads, an app's file groups and what a
-    process makes start nothing.
+    map when `placed`, and with a name `name_pattern` finds something in
+    when there is one (`name_fits?/2`). Records, threads, an app's file
+    groups and what a process makes start nothing.
   - `"schedule"`: every day, every week on `weekdays` (1 is Monday) or every
     month on `day` (1..28 or `"last"`), at `time` in `time_zone`.
   - `"manual"`: someone holding one of `roles` starts it from the group's
@@ -79,8 +80,16 @@ defmodule PotokIde.Processes.Triggers do
     end
   end
 
-  def normalize("subgroup", config) when is_map(config),
-    do: {:ok, %{"placed" => config["placed"] in [true, "true"]}}
+  # The name's pattern is kept only where there is one, as written.
+  def normalize("subgroup", config) when is_map(config) do
+    placed = config["placed"] in [true, "true"]
+
+    case pattern(config["name_pattern"], "name_pattern") do
+      {:ok, nil} -> {:ok, %{"placed" => placed}}
+      {:ok, %Pattern{source: source}} -> {:ok, %{"placed" => placed, "name_pattern" => source}}
+      error -> error
+    end
+  end
 
   def normalize("schedule", config) when is_map(config) do
     with {:ok, every} <- member(config["every"], @every, "every"),
@@ -268,6 +277,24 @@ defmodule PotokIde.Processes.Triggers do
 
           _nothing ->
             Map.new(["match" | names], &{&1, ""})
+        end
+    end
+  end
+
+  @doc """
+  Whether a new sub-group's name fits the `name_pattern` of a sub-group's
+  trigger, as written and in any letter case; always without one. A
+  pattern that ran out of time, or no longer reads, fits nothing.
+  """
+  def name_fits?(config, name) do
+    case written(config["name_pattern"]) do
+      nil ->
+        true
+
+      source ->
+        case Pattern.compile(source) do
+          {:ok, pattern} -> Pattern.found(pattern, name || "") == {:ok, true}
+          {:error, _reason} -> false
         end
     end
   end
