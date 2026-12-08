@@ -36,7 +36,16 @@ defmodule PotokIde.Processes.ExprTest do
   defp d(text), do: Decimal.new(text)
 
   test "a text written for an expression reads back as it was" do
-    for text <- ["Da", "", ~s(a "b" c), ~S(put\do), "„Da“ i ’ne’", "dva\nreda", "{{start.title}}"] do
+    for text <- [
+          "Da",
+          "",
+          ~s(a "b" c),
+          ~S(put\do),
+          ~S(\d+ \\),
+          "„Da“ i ’ne’",
+          "dva\nreda",
+          "{{start.title}}"
+        ] do
       assert {:ok, tree} = text |> Expr.literal() |> Expr.parse()
       assert Expr.eval(tree, %{}) == {:ok, text}
     end
@@ -76,6 +85,14 @@ defmodule PotokIde.Processes.ExprTest do
     test "keeps what a backslash guards in a text" do
       assert Expr.parse(~S|"kaže \"da\""|) == {:ok, {:value, ~s|kaže "da"|}}
       assert Expr.parse(~S|"red\ndrugi"|) == {:ok, {:value, "red\ndrugi"}}
+    end
+
+    test "keeps a backslash before anything but a quote, a backslash or n" do
+      assert Expr.parse(~S|"\d+"|) == {:ok, {:value, ~S(\d+)}}
+      assert Expr.parse(~S|"stan (?<broj>\d+)\."|) == {:ok, {:value, ~S|stan (?<broj>\d+)\.|}}
+      assert Expr.parse(~S|"a\\b"|) == {:ok, {:value, ~S(a\b)}}
+      assert Expr.parse(~S|'it\'s'|) == {:ok, {:value, "it's"}}
+      assert Expr.parse(~S|"\„"|) == {:ok, {:value, "„"}}
     end
 
     test "reads names, attributes and items" do

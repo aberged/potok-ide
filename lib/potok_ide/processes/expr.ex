@@ -163,14 +163,24 @@ defmodule PotokIde.Processes.Expr do
     end
   end
 
-  # A text runs to the quote that closes it; `\` keeps the next character.
+  # A text runs to the quote that closes it. `\` before a quote or another
+  # `\` keeps just that character, `\n` is a new line, and before anything
+  # else the `\` stays, so a pattern reads as written: `"\d+"` is `\d+`.
   defp quoted("", _closing, _at, _text, opened, _acc), do: throw({:syntax, opened})
 
   defp quoted("\\" <> rest, closing, at, text, opened, acc) do
     case String.split_at(rest, 1) do
-      {"", _rest} -> throw({:syntax, opened})
-      {"n", rest} -> quoted(rest, closing, at + 2, ["\n" | text], opened, acc)
-      {kept, rest} -> quoted(rest, closing, at + 2, [kept | text], opened, acc)
+      {"", _rest} ->
+        throw({:syntax, opened})
+
+      {"n", rest} ->
+        quoted(rest, closing, at + 2, ["\n" | text], opened, acc)
+
+      {kept, rest} when kept in @double or kept in @single or kept == "\\" ->
+        quoted(rest, closing, at + 2, [kept | text], opened, acc)
+
+      {char, rest} ->
+        quoted(rest, closing, at + 2, [char, "\\" | text], opened, acc)
     end
   end
 
