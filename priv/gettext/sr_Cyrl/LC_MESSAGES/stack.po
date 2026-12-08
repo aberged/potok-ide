@@ -41,27 +41,27 @@ msgstr "Процес за сваку отворену страницу"
 msgid "All the rules of the app: who may do what, how threads and inheritance work, what is unread, how events repeat."
 msgstr "Сва правила апликације: ко сме шта, како раде нити и наслеђивање, шта је непрочитано, како се догађаји понављају."
 
-#: lib/potok_ide_web/stack_copy.ex:250
+#: lib/potok_ide_web/stack_copy.ex:258
 #, elixir-autogen, elixir-format
 msgid "An app from a group's description runs in an isolated frame, with no access to the page around it. It talks to Potok through messages that reach the page's process, and there every permission is checked again."
 msgstr "Апликација из описа групе ради у изолованом оквиру, без приступа страници око себе. Са Потоком разговара порукама које стижу до процеса странице, а тамо се свако право проверава изнова."
 
-#: lib/potok_ide_web/stack_copy.ex:362
+#: lib/potok_ide_web/stack_copy.ex:370
 #, elixir-autogen, elixir-format
 msgid "An app in a group loads the same CSS as Potok, so its author can use the same components and colors, and the app follows the theme."
 msgstr "Апликација у групи учитава исти CSS као Поток, па њен аутор може да користи исте компоненте и боје, а апликација прати тему."
 
-#: lib/potok_ide_web/stack_copy.ex:360
+#: lib/potok_ide_web/stack_copy.ex:368
 #, elixir-autogen, elixir-format
 msgid "Apps get the same classes"
 msgstr "Апликације добијају исте класе"
 
-#: lib/potok_ide_web/stack_copy.ex:248
+#: lib/potok_ide_web/stack_copy.ex:256
 #, elixir-autogen, elixir-format
 msgid "Apps in a group"
 msgstr "Апликације у групи"
 
-#: lib/potok_ide_web/stack_copy.ex:278
+#: lib/potok_ide_web/stack_copy.ex:286
 #, elixir-autogen, elixir-format
 msgid "At build time Tailwind goes through the templates and the JavaScript and makes one CSS file, with only the classes that appear there. A class removed from a template leaves the file by itself."
 msgstr "При градњи Tailwind прегледа шаблоне и JavaScript и прави један CSS фајл, само са класама које се ту појављују. Класа избачена из шаблона сама нестаје из фајла."
@@ -81,22 +81,22 @@ msgstr "Позадински послови су обични процеси"
 msgid "Code that reads itself"
 msgstr "Код који чита сам себе"
 
-#: lib/potok_ide_web/stack_copy.ex:346
+#: lib/potok_ide_web/stack_copy.ex:354
 #, elixir-autogen, elixir-format
 msgid "Colors are named by role, like `base-100`, `primary` or `error`, and a theme gives them their values. Potok has its own light and dark theme, with the blue of its mark, and switches between them with one attribute on the page."
 msgstr "Боје се зову по улози, као `base-100`, `primary` или `error`, а вредност им даје тема. Поток има своју светлу и тамну тему, са плавом из знака, и мења их једним атрибутом на страници."
 
-#: lib/potok_ide_web/stack_copy.ex:344
+#: lib/potok_ide_web/stack_copy.ex:352
 #, elixir-autogen, elixir-format
 msgid "Colors by role"
 msgstr "Боје по улози"
 
-#: lib/potok_ide_web/stack_copy.ex:323
+#: lib/potok_ide_web/stack_copy.ex:331
 #, elixir-autogen, elixir-format
 msgid "Components and themes"
 msgstr "Компоненте и теме"
 
-#: lib/potok_ide_web/stack_copy.ex:336
+#: lib/potok_ide_web/stack_copy.ex:344
 #, elixir-autogen, elixir-format
 msgid "Components as classes"
 msgstr "Компоненте као класе"
@@ -121,7 +121,7 @@ msgstr "Ecto описује сваку табелу у коду, а измене
 msgid "Ecto guards the database"
 msgstr "Ecto чува базу"
 
-#: lib/potok_ide_web/stack_copy.ex:310
+#: lib/potok_ide_web/stack_copy.ex:318
 #, elixir-autogen, elixir-format
 msgid "Elaborate pages like the landing page and the domain map also have hand-written styles, in the same CSS file and with the same colors. So do the buttons and the rows of the menu: a page sends the classes of each one again when it opens, and a named rule takes a few letters instead of a long row of classes."
 msgstr "Сложене стране, као насловна и мапа домена, имају и ручно писане стилове, у истом CSS фајлу и са истим бојама. Тако и дугмад и редови менија: страница при отварању изнова шаље класе сваког од њих, а правило са именом стаје у пар слова уместо дугог низа класа."
@@ -151,7 +151,7 @@ msgstr "Све што се дешава истовремено: отворене
 msgid "Five tools, from the virtual machine to the message bubble. Each one solves its own part of the app, and this page says which part and how."
 msgstr "Пет алата, од виртуелне машине до облачића поруке. Сваки решава свој део апликације, а овде пише који и како."
 
-#: lib/potok_ide_web/stack_copy.ex:352
+#: lib/potok_ide_web/stack_copy.ex:360
 #, elixir-autogen, elixir-format
 msgid "Forms"
 msgstr "Обрасци"
@@ -161,12 +161,12 @@ msgstr "Обрасци"
 msgid "How"
 msgstr "Како"
 
-#: lib/potok_ide_web/stack_copy.ex:265
+#: lib/potok_ide_web/stack_copy.ex:273
 #, elixir-autogen, elixir-format
 msgid "How every element looks: spacing, type, colors, and the layout on a phone and on a big screen."
 msgstr "Изглед сваког елемента: размаци, слова, боје и распоред на телефону и на великом екрану."
 
-#: lib/potok_ide_web/stack_copy.ex:300
+#: lib/potok_ide_web/stack_copy.ex:308
 #, elixir-autogen, elixir-format
 msgid "Icons without images"
 msgstr "Иконице без слика"
@@ -181,7 +181,7 @@ msgstr "LiveView: странице живе на серверу"
 msgid "Memory is cleaned per process"
 msgstr "Меморија се чисти по процесу"
 
-#: lib/potok_ide_web/stack_copy.ex:276
+#: lib/potok_ide_web/stack_copy.ex:284
 #, elixir-autogen, elixir-format
 msgid "Only what is used"
 msgstr "Само оно што се користи"
@@ -191,17 +191,17 @@ msgstr "Само оно што се користи"
 msgid "Phoenix is a web framework written in Elixir. It takes every request, checks the session and the language, leads it to the right page and keeps the connection to the browser open."
 msgstr "Phoenix је веб оквир написан у Elixir-у. Прима сваки захтев, проверава сесију и језик, води га до праве странице и држи везу са прегледачем отвореном."
 
-#: lib/potok_ide_web/stack_copy.ex:284
+#: lib/potok_ide_web/stack_copy.ex:292
 #, elixir-autogen, elixir-format
 msgid "Phone first"
 msgstr "Прво телефон"
 
-#: lib/potok_ide_web/stack_copy.ex:286
+#: lib/potok_ide_web/stack_copy.ex:294
 #, elixir-autogen, elixir-format
 msgid "Plain classes hold for a narrow screen, and `sm:` and `lg:` add what changes on a wider one. Potok added variants of its own: `keyboard-open:` while the phone's keyboard is open, and `cramped:` for screens too short for the bars around a conversation."
 msgstr "Обичне класе важе за узак екран, а `sm:` и `lg:` додају шта се мења на ширем. Поток је додао своје варијанте: `keyboard-open:` док је тастатура телефона отворена и `cramped:` за екране прениске за траке око разговора."
 
-#: lib/potok_ide_web/stack_copy.ex:370
+#: lib/potok_ide_web/stack_copy.ex:378
 #, elixir-autogen, elixir-format
 msgid "Potok does not use everything daisyUI offers. Buttons are its own, and dialogs are native `<dialog>` elements, as they have to sit above everything on the page."
 msgstr "Поток не користи све што daisyUI нуди. Дугмад су његова, а дијалози су изворни `<dialog>` елементи, јер морају да стоје изнад свега на страници."
@@ -231,7 +231,7 @@ msgstr "Програмски језик"
 msgid "PubSub: a new value reaches everyone"
 msgstr "PubSub: нова вредност стиже свима"
 
-#: lib/potok_ide_web/stack_copy.ex:325
+#: lib/potok_ide_web/stack_copy.ex:333
 #, elixir-autogen, elixir-format
 msgid "Ready-made parts of the screen and their colors: message bubbles, fields, menus, the light and the dark theme."
 msgstr "Готови делови екрана и њихове боје: облачићи порука, поља, менији, светла и тамна тема."
@@ -251,17 +251,17 @@ msgstr "Сервери се проналазе преко ДНС-а и пове�
 msgid "Several servers, one system"
 msgstr "Више сервера, један систем"
 
-#: lib/potok_ide_web/stack_copy.ex:292
+#: lib/potok_ide_web/stack_copy.ex:300
 #, elixir-autogen, elixir-format
 msgid "States and the theme"
 msgstr "Стања и тема"
 
-#: lib/potok_ide_web/stack_copy.ex:263
+#: lib/potok_ide_web/stack_copy.ex:271
 #, elixir-autogen, elixir-format
 msgid "Styling"
 msgstr "Стилови"
 
-#: lib/potok_ide_web/stack_copy.ex:270
+#: lib/potok_ide_web/stack_copy.ex:278
 #, elixir-autogen, elixir-format
 msgid "Tailwind is a set of small CSS classes written right in the template. Instead of a separate style for each part of the screen, an element carries its look with it."
 msgstr "Tailwind је скуп ситних CSS класа које се пишу директно у шаблону. Уместо посебног стила за сваки део екрана, елемент носи свој изглед уза себе."
@@ -276,7 +276,7 @@ msgstr "Шаблони и адресе проверавају се још док
 msgid "Tests (ExUnit) and helper tasks are written in Elixir too. One command before every change builds the code with no warnings, formats it and runs the tests, and the Cyrillic version of this page is generated from the Latin one."
 msgstr "И тестови (ExUnit) и помоћни задаци писани су у Elixir-у. Једна команда пре сваке измене гради код без упозорења, форматира га и пушта тестове, а ћирилица ове странице настаје из латинице."
 
-#: lib/potok_ide_web/stack_copy.ex:354
+#: lib/potok_ide_web/stack_copy.ex:362
 #, elixir-autogen, elixir-format
 msgid "Text fields, selects and checkboxes come from daisyUI, and one component in the code, `input`, shows them all the same way, with the same error messages."
 msgstr "Поља за унос, падајући избори и потврдна поља долазе из daisyUI-ја, а једна компонента у коду, `input`, све их приказује на исти начин, са истим порукама о грешкама."
@@ -291,7 +291,7 @@ msgstr "Део провере ради компајлер"
 msgid "The fields and keys on the domain map are not copied by hand: fields come from the Ecto schemas and keys from the database catalog, so they cannot fall behind the code. When a table shows up without a description, a test fails."
 msgstr "Поља и кључеви на мапи домена не преписују се ручно: поља долазе из Ecto шема, а кључеви из каталога базе, па не могу да заостану за кодом. Кад се појави табела без описа, тест пада."
 
-#: lib/potok_ide_web/stack_copy.ex:302
+#: lib/potok_ide_web/stack_copy.ex:310
 #, elixir-autogen, elixir-format
 msgid "The icons are Heroicons, included as a plugin for Tailwind: the class `hero-bell` is a bell written into the CSS itself, so there is no image to load, and it takes its color from the text."
 msgstr "Иконице су Heroicons, укључене као додатак за Tailwind: класа `hero-bell` је звонце записано у самом CSS-у, па нема слике која се учитава, а боју наслеђује од текста."
@@ -311,7 +311,7 @@ msgstr "Рутер и провера приступа"
 msgid "The router divides addresses into those for guests, accounts and profiles, and the same check holds for the first load and for the live connection. What needs no live connection, like the landing page, the domain map, this page, a public group's page for guests, files and avatars, stays a plain response to a request, so a reader holds no process open. Only an app on a guest's page gets a small process of its own, which asks now and then whether guests may still see it."
 msgstr "Рутер дели адресе на оне за госте, налоге и профиле, а иста провера важи и за прво учитавање и за везу уживо. Оно чему веза уживо не треба, као насловна страна, мапа домена, ова страница, страна јавне групе за госте, фајлови и аватари, остаје обичан одговор на захтев, па читалац не држи отворен процес. Само апликација на страни за госте добија свој мали процес, који с времена на време проверава да ли гости још смеју да је виде."
 
-#: lib/potok_ide_web/stack_copy.ex:294
+#: lib/potok_ide_web/stack_copy.ex:302
 #, elixir-autogen, elixir-format
 msgid "The variants `phx-click-loading:` and `phx-submit-loading:` change the look while the server handles a click, so a button reacts at once. `dark:` follows the chosen theme, or the device's."
 msgstr "Варијанте `phx-click-loading:` и `phx-submit-loading:` мењају изглед док сервер обрађује клик, па дугме реагује одмах. `dark:` прати изабрану тему или ону са уређаја."
@@ -341,7 +341,7 @@ msgstr "Веб оквир"
 msgid "What Potok is made of"
 msgstr "Од чега је Поток направљен"
 
-#: lib/potok_ide_web/stack_copy.ex:368
+#: lib/potok_ide_web/stack_copy.ex:376
 #, elixir-autogen, elixir-format
 msgid "What Potok leaves out"
 msgstr "Шта Поток не користи"
@@ -356,17 +356,17 @@ msgstr "Шта решава"
 msgid "When something goes wrong, only that process falls. Its page reconnects on its own and nobody else notices. A supervisor starts the permanent parts of the app and brings them back if they stop."
 msgstr "Кад нешто пође наопако, пада само тај процес. Његова страница се сама поново повеже, а остали не примете ништа. Сталне делове апликације покреће надзорник, који их враћа ако стану."
 
-#: lib/potok_ide_web/stack_copy.ex:308
+#: lib/potok_ide_web/stack_copy.ex:316
 #, elixir-autogen, elixir-format
 msgid "Where Tailwind stops"
 msgstr "Где Tailwind стаје"
 
-#: lib/potok_ide_web/stack_copy.ex:338
+#: lib/potok_ide_web/stack_copy.ex:346
 #, elixir-autogen, elixir-format
 msgid "`chat-bubble` is a message bubble, `drawer` the side menu, `dropdown` a drop-down menu, `toast` a note at the bottom of the screen. It is all plain CSS, so it does not get in the way of LiveView, which updates the page by itself."
 msgstr "`chat-bubble` је облачић поруке, `drawer` бочни мени, `dropdown` падајући мени, `toast` порука на дну екрана. Све је обичан CSS, па не смета LiveView-у, који сам мења страницу."
 
-#: lib/potok_ide_web/stack_copy.ex:330
+#: lib/potok_ide_web/stack_copy.ex:338
 #, elixir-autogen, elixir-format
 msgid "daisyUI is a plugin for Tailwind. It gives the common parts of an interface as named classes and adds no JavaScript."
 msgstr "daisyUI је додатак за Tailwind. Честе делове интерфејса даје као класе са именом и не додаје JavaScript."
@@ -430,3 +430,13 @@ msgstr "Сервер мери сам себе"
 #, elixir-autogen, elixir-format
 msgid "PostgreSQL runs PostGIS, its extension for places on the Earth. It checks that the border of an area does not cross itself, finds the areas that hold a group's pin or that a route passes through by an index instead of reading every border, measures a route's length along the Earth's surface, and simplifies a border or a route for each zoom of a map, so a phone gets only the points it can show. Next to it runs pg_trgm, which finds a name by any part of it through an index, from the third letter on."
 msgstr "PostgreSQL покреће PostGIS, своје проширење за места на Земљи. Он проверава да граница подручја не сече саму себе, кроз индекс налази подручја која обухватају пин групе или кроз која рута пролази уместо да чита сваку границу, мери дужину руте по површини Земље, и упрошћава границу или руту за сваки зум мапе, па телефон добија само тачке које може да прикаже. Поред њега ради pg_trgm, који име налази по било ком делу преко индекса, од трећег слова."
+
+#: lib/potok_ide_web/stack_copy.ex:248
+#, elixir-autogen, elixir-format
+msgid "LiveDashboard: how the servers are doing"
+msgstr "LiveDashboard: како су сервери"
+
+#: lib/potok_ide_web/stack_copy.ex:250
+#, elixir-autogen, elixir-format
+msgid "Potok's system administrators watch the servers in Phoenix LiveDashboard, under their own page and behind the same check: the memory and processes of every server, the database's queries and the background jobs, live. Nothing can be stopped from there, and no content shows."
+msgstr "Администратори система Потока прате сервере у алату Phoenix LiveDashboard, испод своје странице и иза исте провере: меморију и процесе сваког сервера, упите бази и послове у позадини, уживо. Одатле ништа не може да се заустави, а садржај се ту не види."

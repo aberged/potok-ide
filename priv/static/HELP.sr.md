@@ -232,7 +232,7 @@ Poruku pišeš u polje na dnu i šalješ strelicom. Na telefonu, dok kucaš, gor
 - **Izmena i brisanje**: svoje poruke možeš da izmeniš i obrišeš, a ko ima dozvolu, briše i tuđe. Izmenjena poruka pored vremena kaže „izmenjeno“, a dugi pritisak pokazuje i kad je izmenjena. Da je poruka izmenjena ili obrisana ostaje u [istoriji grupe](#istorija), bez teksta.
 - **Linkovi** dobijaju pregled, a dugačke poruke se skupljaju dok ih ne otvoriš. Link ka formi pokazuje naslov i podnaslov forme onima koji smeju da je otvore. Link ka poruci pokazuje autora, tekst i prvu sliku poruke onima koji smeju da je čitaju, i to onakvu kakva je sada: izmenu vidiš, a obrisana poruka nema karticu. Ostali vide karticu javne grupe ili samo link.
 - **Link poruke** otvara razgovor baš na toj poruci. Kopiraš ga ili pošalješ dalje, a otvara se samo onima koji smeju da čitaju taj razgovor.
-- **Prijava**: tuđu poruku koja krši pravila prijaviš administratorima grupe stavkom **Prijavi adminima**. Biraš razlog i, ako hoćeš, dopišeš napomenu, a autor ne saznaje ko je prijavio. U razgovoru u četiri oka prijave nema: tamo [blokiraš profil](#blokiranje-profila).
+- **Prijava**: tuđu poruku koja krši pravila prijaviš administratorima grupe stavkom **Prijavi adminima**. Biraš razlog i, ako hoćeš, dopišeš napomenu, a autor ne saznaje ko je prijavio. Nezakonitu poruku pošalji i [administratorima sistema](#mere). U razgovoru u četiri oka prijave nema: tamo [blokiraš profil](#blokiranje-profila).
 
 Na telefonu dugo pritisni poruku: otvara se list sa brzim reakcijama i svim radnjama. Na računaru se iste radnje pojavljuju kad pređeš mišem preko poruke.
 
@@ -375,7 +375,17 @@ Spisak blokiranih, sa dugmetom **Odblokiraj**, vide na kartici Članovi oni koji
 
 ### Prijave {:#prijave}
 
-Prijavljena poruka stiže administratorima grupe u kojoj je napisana. Dobijaju obaveštenje, a prijava ih čeka na stranici **Zahtevi**, pod karticom **Prijave**, sa razlogom, napomenom i imenom onoga ko je prijavio; ruka u gornjoj traci broji i nju. Administrator poruku otvara u razgovoru, briše je za sve ili odbacuje prijavu, a obrisana poruka odnosi i svoje prijave. Prijava poruke iz niti ide administratorima grupe iz koje nit polazi, i oni tu poruku brišu i kad u niti nemaju ulogu. Grupa bez administratora šalje prijave prvoj grupi iznad sebe koja ga ima. Istu poruku prijavljuješ samo jednom, a prijave se ne upisuju u istoriju grupe. Nezakonit sadržaj, ili prijavu na koju administratori ne reaguju, pošalji i Potoku, na imejl iz [uslova korišćenja](/terms): takve prijave Potok pregleda u roku od 24 sata.
+Prijavljena poruka stiže administratorima grupe u kojoj je napisana. Dobijaju obaveštenje, a prijava ih čeka na stranici **Zahtevi**, pod karticom **Prijave**, sa razlogom, napomenom i imenom onoga ko je prijavio; ruka u gornjoj traci broji i nju. Administrator poruku otvara u razgovoru, briše je za sve ili odbacuje prijavu, a obrisana poruka odnosi i svoje prijave. Prijava poruke iz niti ide administratorima grupe iz koje nit polazi, i oni tu poruku brišu i kad u niti nemaju ulogu. Grupa bez administratora šalje prijave prvoj grupi iznad sebe koja ga ima. Istu poruku prijavljuješ samo jednom, a prijave se ne upisuju u istoriju grupe.
+
+Za nezakonit sadržaj, ili ono što ozbiljno krši [uslove korišćenja](/terms), u prozoru prijave uključi i „Pošalji i administratorima sistema“: to su ljudi koji vode sam Potok. Prijava im stiže i sama kad nijedna grupa iznad nema administratora. Vide poruku, razlog i napomenu, ali ne i ko je prijavio, a privatnu grupu ne otvaraju: od nje vide samo naziv i prijavljenu poruku. Svako prijavu odbacuje samo za sebe, pa je administratori grupe i dalje imaju. Takve prijave Potok pregleda u roku od 24 sata. Prijavu na koju niko ne reaguje možeš da pošalješ i na imejl iz uslova korišćenja.
+
+### Mere administratora sistema {:#mere}
+
+Administratori sistema po [uslovima korišćenja](/terms) uklanjaju poruku, ili celu grupu sa svim što je ispod nje, i gase nalog: na dan, sedam ili trideset dana, ili trajno. Svaka mera navodi pravilo koje je prekršeno. Onaj na koga se odnosi dobija imejl sa pravilom i napomenom, a ako misli da je greška, odgovara na taj imejl. Administrator sistema radi kao svoj profil, pa istorija grupe kaže ko je uklonio poruku ili podgrupu, i to kao administrator sistema.
+
+Sve mere su na stranici [Mere](/mere), u meniju ispod Troškova. Vidi je svako ko je prijavljen: kada, šta, po kom pravilu i ko. Tu se ne vide napomena, poruka, naziv privatne grupe ni osoba čiji je nalog ugašen.
+
+Ugašen nalog se odjavljuje sa svih uređaja i više se ne prijavljuje, ni lozinkom ni linkom. Ko upiše tačnu lozinku, na stranici za prijavu vidi do kada je nalog ugašen. Poruke koje je napisao ostaju u grupama.
 
 ### Blokiranje profila {:#blokiranje-profila}
 

@@ -10025,11 +10025,6 @@ msgstr ""
 msgid "Privacy"
 msgstr ""
 
-#: lib/potok_ide_web/controllers/page_html.ex:299
-#, elixir-autogen, elixir-format
-msgid "No ads or tracking, photos lose their location before they are sent, and you delete your account whenever you like. You choose who finds you. You block whoever bothers you, and report a message that breaks the rules to the group's admins."
-msgstr ""
-
 #: lib/potok_ide_web/controllers/page_html/privacy.html.heex:35
 #, elixir-autogen, elixir-format
 msgid "What Potok keeps about you and who sees it, for the Potok apps for Android and iOS and the website."
@@ -16175,3 +16170,8 @@ msgid "with %{count} sub-group below it, which goes too"
 msgid_plural "with %{count} sub-groups below it, which go too"
 msgstr[0] ""
 msgstr[1] ""
+
+#: lib/potok_ide_web/controllers/page_html.ex:299
+#, elixir-autogen, elixir-format
+msgid "No ads or tracking, photos lose their location before they are sent, and you delete your account whenever you like. You choose who finds you. You block whoever bothers you, and report a message that breaks the rules to the group's admins. What breaks the law you also send to the system administrators, and every measure they take is public."
+msgstr ""

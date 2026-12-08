@@ -29,6 +29,7 @@ If you have questions about this Privacy Policy or privacy requests, contact us 
 - A hash of your password, if you choose to log in with one (we never store the password itself)
 - Tokens of sessions and of links to log in, change your address and delete your account
 - Who invited you to Potok
+- Whether a measure of the system administrators closed the account, since when and until when
 
 When someone invites an email address that has no account yet, Potok opens an unconfirmed account for it and sends it an invitation. Such an account deletes itself after 90 days if nobody takes it up and no new invitation comes meanwhile. An address that has an account already gets an email about the invitation.
 
@@ -56,9 +57,10 @@ The "My activity" page shows in one place what of this list the profile did in t
 
 ### Reports and blocks
 
-- **Reporting a message:** which message was reported and in which group, who reported it and when, the reason (spam or advertising; insult, threat or harassment; violence, hate or sexual content; something else) and a note of up to 500 characters if you write one, and whether and when an admin dismissed the report. Reports are not part of a group's history.
+- **Reporting a message:** which message was reported and in which group, who reported it and when, the reason (spam or advertising; insult, threat or harassment; violence, hate or sexual content; something else) and a note of up to 500 characters if you write one, whether it was sent to the system administrators too, and whether and when a group's admin or a system administrator dismissed it. Reports are not part of a group's history.
 - **Blocking a profile:** which profile blocked which and when. Blocks are not part of a group's history either.
 - **Reporting to us:** the email you send us under the [Terms of Use](https://potok.rs/terms), with the address it came from and what you write in it.
+- **Measures of the system administrators:** which measure was taken (a message or a group removed, an account closed or given back), under which rule, when, which system administrator's profile took it, whose profile it concerns, the note, and until when a closed account stays closed. Of a removed message and group only their identifiers stay, and of a group also its name as it was and whether it was public.
 
 ### Files
 
@@ -84,7 +86,7 @@ We use information to:
 - Create and maintain your account and confirm it is you, among other ways by links we send by email
 - Let you create and edit profiles, groups, memberships, messages and everything else Potok offers
 - Deliver the push notifications you turned on
-- Let group admins and us deal with reports and enforce the [Terms of Use](https://potok.rs/terms)
+- Let group admins and us deal with reports and enforce the [Terms of Use](https://potok.rs/terms), and keep the public log of measures
 - Protect the service, prevent abuse and fix errors
 - Comply with legal obligations
 
@@ -104,6 +106,8 @@ We process personal data on the basis of:
 What you post in a group is seen by those the group's roles allow. Your profile, memberships and posts are seen in the groups and collaboration features you use. A profile's details and description are seen only by those you meant each of them for. You choose who can find your profile: everyone logged in, those who know its exact username or share a group with you, or only those who share a group with you. The answer to an invitation by email, into a group or to Potok, does not tell whoever sends it whether you have an account at that address, nor your profiles: for a group they see the address they typed, and your profile only once you accept the invitation with it. When you invite someone into a group or ask to join one, the invited, or those who decide the request, see your details as that group's members do. Public groups are seen by everyone who is logged in.
 
 A report of a message is seen by the admins of the group the message was written in: the message, the reason, the note and the profile that reported it. A report of a message in a thread is seen by the admins of the group the thread hangs from, and a report from a group without an admin by the admins of the nearest group above it that has one. The push notification about a report carries the group's name, the reason and the beginning of the message, without the name of whoever reported it. The author of the message does not learn who reported it, and of your own report you see only that you sent it.
+
+A report sent to the system administrators, and a report from a group with no group above it that has an admin, is seen by the system administrators: the message, the reason, the note and the group's name, but not the profile that reported it. They do not open a private group. The log of measures is seen by everyone with an account: the date, the measure, the rule and the profile of the system administrator who took it, and for a public group also its name. The note is seen only by the system administrators and by whoever the measure concerns, to whom we send it by email. Neither the log nor the email says who reported the message.
 
 A block of a profile is seen by you. The blocked profile gets no notification of it, but sees that it can no longer write in your one-to-one conversation.
 
@@ -146,6 +150,7 @@ Potok uses only cookies that keep you logged in: the session cookie and, if you 
 - A report of a message goes when the message is deleted. A dismissed report is kept as long as the message, so the same profile does not report the same message again.
 - A block is kept until you lift it.
 - A report sent by email is kept as long as it takes to deal with it.
+- The log of measures is kept as long as Potok runs, as a record of what the system administrators did. When a profile in it is deleted, the measure stays without it. A closed account stays closed until the measure ends or a system administrator gives it back.
 - The data of processes is deleted 30 days after they end.
 - The history of a group stays as long as the group. Of one thing we keep at most the last 200 old versions. An admin can empty them earlier, and you can empty those of a record you wrote into an app yourself; what stays is only that there was a change.
 - An unconfirmed account opened by an invitation is deleted after 90 days.

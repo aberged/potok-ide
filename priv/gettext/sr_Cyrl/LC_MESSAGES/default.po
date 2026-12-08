@@ -10040,11 +10040,6 @@ msgstr "Твој Поток налог је обрисан"
 msgid "Privacy"
 msgstr "Приватност"
 
-#: lib/potok_ide_web/controllers/page_html.ex:299
-#, elixir-autogen, elixir-format
-msgid "No ads or tracking, photos lose their location before they are sent, and you delete your account whenever you like. You choose who finds you. You block whoever bothers you, and report a message that breaks the rules to the group's admins."
-msgstr "Без реклама и праћења, фотографије губе локацију пре слања, а налог бришеш кад хоћеш. Ти бираш ко може да те пронађе. Блокираш онога ко ти смета, а поруку која крши правила пријавиш админима групе."
-
 #: lib/potok_ide_web/controllers/page_html/privacy.html.heex:35
 #, elixir-autogen, elixir-format
 msgid "What Potok keeps about you and who sees it, for the Potok apps for Android and iOS and the website."
@@ -16227,3 +16222,8 @@ msgid_plural "with %{count} sub-groups below it, which go too"
 msgstr[0] "са %{count} подгрупом испод ње, која се такође уклања"
 msgstr[1] "са %{count} подгрупе испод ње, које се такође уклањају"
 msgstr[2] "са %{count} подгрупа испод ње, које се такође уклањају"
+
+#: lib/potok_ide_web/controllers/page_html.ex:299
+#, elixir-autogen, elixir-format
+msgid "No ads or tracking, photos lose their location before they are sent, and you delete your account whenever you like. You choose who finds you. You block whoever bothers you, and report a message that breaks the rules to the group's admins. What breaks the law you also send to the system administrators, and every measure they take is public."
+msgstr "Без реклама и праћења, фотографије губе локацију пре слања, а налог бришеш кад хоћеш. Ти бираш ко може да те пронађе. Блокираш онога ко ти смета, а поруку која крши правила пријавиш админима групе. Оно што крши закон пошаљеш и администраторима система, а свака њихова мера је јавна."

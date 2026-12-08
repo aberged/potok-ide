@@ -29,6 +29,7 @@ Ako imate pitanja o ovoj Politici privatnosti ili zahteve u vezi sa privatnošć
 - Heš lozinke, ako izaberete prijavu lozinkom (samu lozinku ne čuvamo)
 - Tokene sesija i linkova za prijavu, promenu adrese i brisanje naloga
 - Ko vas je pozvao u Potok
+- Da li je nalog ugašen merom administratora sistema, od kada i do kada
 
 Kada neko pozove imejl adresu koja još nema nalog, Potok za nju otvara nepotvrđen nalog i šalje joj pozivnicu. Takav nalog se sam briše posle 90 dana ako ga niko ne preuzme i ako u međuvremenu ne stigne nova pozivnica. Ako na adresi već ima nalog, njoj stiže imejl o pozivu.
 
@@ -56,9 +57,10 @@ Strana „Moja aktivnost“ na jednom mestu prikazuje ono sa ovog spiska što je
 
 ### Prijave i blokiranja
 
-- **Prijava poruke:** koja poruka je prijavljena i u kojoj grupi, ko ju je prijavio i kada, razlog (spam ili reklama; uvreda, pretnja ili uznemiravanje; nasilje, mržnja ili seksualni sadržaj; nešto drugo) i napomena do 500 znakova ako je napišete, i da li je i kada administrator prijavu odbacio. Prijave ne ulaze u istoriju grupe.
+- **Prijava poruke:** koja poruka je prijavljena i u kojoj grupi, ko ju je prijavio i kada, razlog (spam ili reklama; uvreda, pretnja ili uznemiravanje; nasilje, mržnja ili seksualni sadržaj; nešto drugo) i napomena do 500 znakova ako je napišete, da li je poslata i administratorima sistema, i da li su je i kada odbacili administrator grupe ili administrator sistema. Prijave ne ulaze u istoriju grupe.
 - **Blokiranje profila:** koji profil je blokirao koji i kada. Ni blokade ne ulaze u istoriju grupe.
 - **Prijava nama:** imejl koji nam pošaljete po [Uslovima korišćenja](https://potok.rs/terms), sa adresom sa koje je stigao i onim što u njemu napišete.
+- **Mere administratora sistema:** koja je mera preduzeta (uklonjena poruka ili grupa, ugašen ili vraćen nalog), po kom pravilu, kada, koji profil administratora sistema ju je preduzeo, na čiji se profil odnosi, napomena, i do kada traje ugašen nalog. Od uklonjene poruke i grupe ostaju samo njihovi identifikatori, a od grupe i naziv kakav je bio i da li je bila javna.
 
 ### Fajlovi
 
@@ -84,7 +86,7 @@ Informacije koristimo da:
 - Kreiramo i održavamo vaš nalog i potvrdimo da ste to vi, između ostalog linkovima koje šaljemo imejlom
 - Omogućimo vam da kreirate i uređujete profile, grupe, članstva, poruke i sve drugo što Potok nudi
 - Isporučimo push obaveštenja koja ste uključili
-- Omogućimo administratorima grupa i nama da rešavamo prijave i sprovodimo [Uslove korišćenja](https://potok.rs/terms)
+- Omogućimo administratorima grupa i nama da rešavamo prijave i sprovodimo [Uslove korišćenja](https://potok.rs/terms), i da vodimo javni dnevnik mera
 - Zaštitimo uslugu, sprečimo zloupotrebe i otklonimo greške
 - Poštujemo zakonske obaveze
 
@@ -104,6 +106,8 @@ Lične podatke obrađujemo na osnovu:
 Ono što objavite u grupi vide oni kojima to uloge u grupi dozvoljavaju. Vaš profil, članstva i objave vide se u grupama i funkcijama za saradnju koje koristite. Detalje i opis profila vidi samo onaj kome ste ih za svaki od njih namenili. Ko može da pronađe vaš profil birate sami: svi prijavljeni, oni koji znaju tačno korisničko ime ili su sa vama u nekoj grupi, ili samo oni koji su sa vama u nekoj grupi. Odgovor na poziv imejlom, u grupu ili u Potok, ne govori onome ko poziva da li na toj adresi imate nalog ni koji su vaši profili: kod poziva u grupu vidi adresu koju je upisao, a vaš profil tek kada pozivnicu njime prihvatite. Kada nekoga pozovete u grupu ili zatražite da uđete u nju, pozvani, odnosno oni koji o zahtevu odlučuju, vide vaše detalje kao članovi te grupe. Javne grupe vidi svako ko je prijavljen.
 
 Prijavu poruke vide administratori grupe u kojoj je poruka napisana: poruku, razlog, napomenu i profil koji ju je prijavio. Prijavu poruke iz niti vide administratori grupe iz koje nit polazi, a prijavu iz grupe bez administratora administratori prve grupe iznad nje koja ga ima. Push obaveštenje o prijavi nosi naziv grupe, razlog i početak poruke, bez imena onoga ko je prijavio. Autor poruke ne saznaje ko ju je prijavio, a vi o svojoj prijavi vidite samo to da ste je poslali.
+
+Prijavu poslatu administratorima sistema, i prijavu iz grupe iznad koje nijedna grupa nema administratora, vide administratori sistema: poruku, razlog, napomenu i naziv grupe, ali ne i profil koji ju je prijavio. Privatnu grupu ne otvaraju. Dnevnik mera vidi svako ko ima nalog: datum, meru, pravilo i profil administratora sistema koji ju je preduzeo, a za javnu grupu i njen naziv. Napomenu vide samo administratori sistema i onaj na koga se mera odnosi, kome je šaljemo imejlom. Ni dnevnik ni imejl ne govore ko je poruku prijavio.
 
 Blokadu profila vidite vi. Blokirani profil o njoj ne dobija obaveštenje, ali vidi da u vaš razgovor u četiri oka više ne može da piše.
 
@@ -146,6 +150,7 @@ Potok koristi samo kolačiće koji vas drže prijavljenim: kolačić sesije i, a
 - Prijava poruke nestaje kad se poruka obriše. Odbačenu prijavu čuvamo dok postoji poruka, da istu poruku isti profil ne bi prijavljivao ponovo.
 - Blokadu čuvamo dok je ne skinete.
 - Prijavu poslatu imejlom čuvamo koliko je potrebno da je rešimo.
+- Dnevnik mera čuvamo dok postoji Potok, kao trag o tome šta su administratori sistema uradili. Kada se profil iz njega obriše, mera ostaje bez njega. Ugašen nalog ostaje ugašen do isteka mere ili dok ga administrator sistema ne vrati.
 - Podatke procesa brišemo 30 dana posle njihovog završetka.
 - Istorija grupe ostaje dok postoji grupa. Od jedne stvari čuvamo najviše poslednjih 200 starih verzija. Administrator ih može isprazniti i ranije, a stare verzije zapisa koji ste upisali u aplikaciju možete isprazniti i sami; ostaje samo to da je izmene bilo.
 - Nepotvrđen nalog otvoren pozivnicom brišemo posle 90 dana.

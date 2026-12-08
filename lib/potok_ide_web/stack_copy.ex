@@ -245,6 +245,14 @@ defmodule PotokIdeWeb.StackCopy do
             )
         },
         %{
+          title: dgettext("stack", "LiveDashboard: how the servers are doing"),
+          text:
+            dgettext(
+              "stack",
+              "Potok's system administrators watch the servers in Phoenix LiveDashboard, under their own page and behind the same check: the memory and processes of every server, the database's queries and the background jobs, live. Nothing can be stopped from there, and no content shows."
+            )
+        },
+        %{
           title: dgettext("stack", "Apps in a group"),
           text:
             dgettext(

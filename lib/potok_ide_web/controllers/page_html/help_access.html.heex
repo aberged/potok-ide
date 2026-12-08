@@ -980,6 +980,17 @@
           } />
         </dd>
       </div>
+      <div>
+        <dt>{dgettext("help_guides", "Takes the measures of the Terms")}</dt>
+        <dd>
+          <.hg_text text={
+            dgettext(
+              "help_guides",
+              "Potok's system administrators, named by the emails of their accounts on the server (`Operators`), never by a role in a group. They remove a message, or a group with its whole tree but never the root, and suspend the accounts that hold a profile (`Measures`), each time under a rule of the Terms. Every measure is in a log everyone with an account reads, at `/mere`, and the group's history names the profile that took it."
+            )
+          } />
+        </dd>
+      </div>
     </dl>
   </section>
 
@@ -1121,6 +1132,14 @@
               dgettext(
                 "help_guides",
                 "<b>A deleted account</b> leaves its profile as \"Deleted user\", a member of no group and with no role. A group never loses its last Admin, so the person first makes someone else Admin of each group they alone hold."
+              )
+            } />
+          </li>
+          <li>
+            <.hg_text text={
+              dgettext(
+                "help_guides",
+                "<b>A system administrator</b> is in groups like anyone: no role gives them more, and a private group stays closed to them. They see one only through a report sent to them, as its name and the reported message, never who reported it, and only from there may they remove that message or that group."
               )
             } />
           </li>

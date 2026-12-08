@@ -51,7 +51,7 @@ Zabranjeno je i da ometate rad Potoka, zaobilazite ograničenja, pristupate tuđ
 
 - **Prijava poruke:** tuđu poruku koja krši ove Uslove ili pravila grupe prijavite stavkom **Prijavi adminima** na poruci. Prijava ide administratorima te grupe, koji poruku mogu da obrišu, a autora da uklone ili blokiraju. Autor poruke ne saznaje ko ju je prijavio.
 - **Blokiranje profila:** profil koji vam smeta blokirajte na njegovoj kartici ili u vašem razgovoru u četiri oka. Dok blokada traje, u taj razgovor više niko ne piše i novi ne može da se otvori.
-- **Prijava nama:** sadržaj koji je nezakonit ili ozbiljno krši ovaj odeljak, ili prijavu na koju administratori grupe ne reaguju, pošaljite na `ABER.GED@GMAIL.COM`, sa linkom do poruke ili grupe. Takve prijave pregledamo u roku od 24 sata. Sadržaj koji krši ove Uslove uklanjamo, a nalog koji ga je objavio ograničavamo ili gasimo.
+- **Prijava nama:** poruku koja je nezakonita ili ozbiljno krši ovaj odeljak pošaljite i administratorima sistema, ljudima koji vode Potok: u prijavi poruke uključite „Pošalji i administratorima sistema“. Prijava im stiže i sama kada nijedna grupa iznad nema administratora. Oni vide poruku, razlog i napomenu, ali ne i ko je prijavio. Sadržaj van poruka, ili prijavu na koju niko ne reaguje, pošaljite na `ABER.GED@GMAIL.COM`, sa linkom do poruke ili grupe. Takve prijave pregledamo u roku od 24 sata. Sadržaj koji krši ove Uslove uklanjamo, a nalog koji ga je objavio ograničavamo ili gasimo.
 
 ## 7. Mere koje preduzimamo
 
@@ -63,7 +63,11 @@ Kada neko prekrši ove Uslove, možemo, srazmerno kršenju:
 - ukloniti grupu ili aplikaciju u grupi;
 - prijaviti nezakonit sadržaj nadležnim organima.
 
-Kod ozbiljnog kršenja to možemo uraditi bez prethodne opomene. Ako mislite da smo pogrešili, pišite nam i razmotrićemo odluku.
+Kod ozbiljnog kršenja to možemo uraditi bez prethodne opomene.
+
+Mere preduzimaju administratori sistema, svaku po jednom od pravila iz odeljka 5. Svaka mera ulazi u javni dnevnik, na stranici `/mere`, koji vidi svako ko ima nalog: kada je preduzeta, koja je, po kom pravilu i ko ju je preduzeo. U dnevniku se ne vide napomena, sadržaj, naziv privatne grupe ni osoba čiji je nalog ugašen. Onome na koga se mera odnosi šaljemo imejl sa pravilom i napomenom. Ugašen nalog se odjavljuje sa svih uređaja i ne može da se prijavi dok mera traje, a ono što je objavio ostaje u grupama.
+
+Ako mislite da smo pogrešili, odgovorite na taj imejl ili nam pišite i razmotrićemo odluku.
 
 ## 8. Vaš sadržaj
 

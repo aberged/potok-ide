@@ -51,7 +51,7 @@ You also may not disrupt Potok, get around its limits, access other people's acc
 
 - **Reporting a message:** report someone's message that breaks these Terms or the group's rules with **Report to admins** on the message. The report goes to that group's admins, who can delete the message and remove or block its author. The author of the message does not learn who reported it.
 - **Blocking a profile:** block a profile that bothers you on its card or in your one-to-one conversation. While the block lasts, nobody writes in that conversation any more and a new one cannot be opened.
-- **Reporting to us:** send content that is illegal or seriously breaks this section, or a report the group's admins do not act on, to `ABER.GED@GMAIL.COM`, with a link to the message or group. We review such reports within 24 hours. We remove content that breaks these Terms and limit or close the account that posted it.
+- **Reporting to us:** send a message that is illegal or seriously breaks this section to the system administrators too, the people who run Potok: turn on “Send it to the system administrators too” when you report the message. A report also goes to them by itself when no group above has an admin. They see the message, the reason and the note, but not who reported it. Send content outside messages, or a report nobody acts on, to `ABER.GED@GMAIL.COM`, with a link to the message or group. We review such reports within 24 hours. We remove content that breaks these Terms and limit or close the account that posted it.
 
 ## 7. Measures we take
 
@@ -63,7 +63,11 @@ When someone breaks these Terms, we may, in proportion to the breach:
 - remove a group or an app in a group;
 - report illegal content to the authorities.
 
-For a serious breach we may do this without a prior warning. If you think we made a mistake, write to us and we will reconsider the decision.
+For a serious breach we may do this without a prior warning.
+
+The system administrators take these measures, each under one of the rules of section 5. Every measure goes into a public log, on the page `/mere`, which everyone with an account sees: when it was taken, what it was, under which rule and who took it. The log shows no note, no content, no private group's name and no person whose account was closed. We send whoever a measure concerns an email with the rule and a note. A closed account is signed out on every device and cannot log in while the measure lasts, and what it posted stays in the groups.
+
+If you think we made a mistake, reply to that email or write to us and we will reconsider the decision.
 
 ## 8. Your content
 

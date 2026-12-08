@@ -226,7 +226,7 @@ You write a message in the field at the bottom and send it with the arrow. On a 
 - **Editing and deleting**: you can edit and delete your own messages, and whoever has the permission deletes other people's too. An edited message says "edited" beside its time, and pressing and holding it shows when it was edited. That a message was edited or deleted stays in the [group's history](#istorija), without its text.
 - **Links** get a preview, and long messages fold until you open them. A link to a form shows the form's title and subtitle to whoever may open it. A link to a message shows its author, text and first picture to whoever may read it, as the message is now: you see an edit, and a deleted message has no card. The others see the card of a public group, or only the link.
 - **Message link** opens the chat right at that message. You copy it or send it on, and it opens only for those who may read that chat.
-- **Report**: someone else's message that breaks the rules goes to the group's admins with **Report to admins**. You pick a reason and, if you like, add a note, and the author does not learn who reported it. A direct conversation has no reports: there you [block the profile](#blokiranje-profila).
+- **Report**: someone else's message that breaks the rules goes to the group's admins with **Report to admins**. You pick a reason and, if you like, add a note, and the author does not learn who reported it. Send an illegal message to the [system administrators](#mere) too. A direct conversation has no reports: there you [block the profile](#blokiranje-profila).
 
 On a phone, press and hold a message: a sheet opens with quick reactions and every action. On a computer, the same actions appear when you move the mouse over a message.
 
@@ -369,7 +369,17 @@ The list of blocked profiles, with **Unblock**, is on the Members tab for those 
 
 ### Reports {:#prijave}
 
-A reported message reaches the admins of the group it was written in. They get a notification, and the report waits for them on the **Requests** page, under the **Reports** tab, with the reason, the note and the name of whoever reported it; the hand in the top bar counts it too. An admin opens the message in the chat, deletes it for everyone or dismisses the report, and a deleted message takes its reports along. A report of a message in a thread goes to the admins of the group the thread hangs from, who delete that message even when they hold no role in the thread. A group without an admin sends its reports to the nearest group above it that has one. You report the same message only once, and reports are not written in the group's history. Send illegal content, or a report the admins do not act on, to Potok as well, at the email in the [terms of use](/terms): Potok reviews such reports within 24 hours.
+A reported message reaches the admins of the group it was written in. They get a notification, and the report waits for them on the **Requests** page, under the **Reports** tab, with the reason, the note and the name of whoever reported it; the hand in the top bar counts it too. An admin opens the message in the chat, deletes it for everyone or dismisses the report, and a deleted message takes its reports along. A report of a message in a thread goes to the admins of the group the thread hangs from, who delete that message even when they hold no role in the thread. A group without an admin sends its reports to the nearest group above it that has one. You report the same message only once, and reports are not written in the group's history.
+
+For illegal content, or what badly breaks the [terms of use](/terms), also turn on “Send it to the system administrators too” in the report window: they are the people who run Potok itself. A report goes to them by itself when no group above has an admin. They see the message, the reason and the note, but not who reported it, and they do not open a private group: of it they see only its name and the reported message. Each side dismisses a report only for itself, so the group's admins still have it. Potok reviews such reports within 24 hours. A report nobody acts on you can also send to the email in the terms of use.
+
+### System administrators' measures {:#mere}
+
+By the [terms of use](/terms), the system administrators remove a message, or a whole group with everything below it, and suspend an account: for a day, seven or thirty days, or for good. Every measure names the rule that was broken. Whoever it concerns gets an email with the rule and a note, and if they think it is a mistake, they reply to that email. A system administrator acts as their own profile, so the group's history says who removed a message or a sub-group, and that they did it as a system administrator.
+
+Every measure is on the [Measures](/mere) page, in the menu below Costs. Everyone signed in sees it: when, what, under which rule and who. It shows no note, no message, no private group's name and no person whose account was suspended.
+
+A suspended account is signed out on every device and signs in no more, neither with a password nor with a link. Whoever types the right password sees on the sign-in page until when the account is suspended. The messages it wrote stay in the groups.
 
 ### Blocking a profile {:#blokiranje-profila}
 
