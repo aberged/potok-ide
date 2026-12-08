@@ -279,6 +279,27 @@ defmodule PotokIde.Processes.ExprTest do
       assert check("add_days(kada, 1)") == {:ok, :datetime}
       assert check("add_days(ime, 1)") == {:error, {:mismatch, :date, :text}}
     end
+
+    test "knows what the pattern functions take and give" do
+      assert check(~S|matches(start.naslov, "stan \d+")|) == {:ok, :boolean}
+      assert check(~S|extract(start.naslov, "(\d+)")|) == {:ok, :text}
+      assert check(~S|extract_all(start.naslov, "\d+")|) == {:ok, {:list, :text}}
+      assert check(~S|replace(start.naslov, "\s+", " ")|) == {:ok, :text}
+      assert check(~S|matches(start.sprat, "^\d$")|) == {:ok, :boolean}
+      assert check(~S|matches(start.stan, "x")|) == {:error, {:mismatch, :text, {:entity, 8}}}
+      assert check(~S|matches(ime)|) == {:error, {:arguments, "matches"}}
+      assert check(~S|replace(ime, "a")|) == {:error, {:arguments, "replace"}}
+    end
+
+    test "takes a pattern only written between quotes, and reads it then" do
+      assert check(~S|matches(ime, ime)|) == {:error, {:not_a_pattern, "matches"}}
+      assert check(~S|extract(ime, "a" & "b")|) == {:error, {:not_a_pattern, "extract"}}
+      assert check(~S|matches(ime, "(")|) == {:error, {:pattern, {:invalid, 1}}}
+      assert check(~S|matches(ime, "")|) == {:error, {:pattern, :empty}}
+
+      long = String.duplicate("a", 301)
+      assert check(~s|matches(ime, "#{long}")|) == {:error, {:pattern, :too_long}}
+    end
   end
 
   describe "check_template/2" do
@@ -396,6 +417,36 @@ defmodule PotokIde.Processes.ExprTest do
       assert eval!("upper(trim(ime))", data) == "MIKA"
       assert eval!("lower(ime)", data) == " mika "
       assert eval("first(ime)", data) == {:error, :not_a_list}
+    end
+
+    test "matches, extracts as REGEXEXTRACT does, lists and replaces" do
+      data = %{"tekst" => "Curi u Stan 12 i stan 14", "sprat" => d("3")}
+      assert eval!(~S|matches(tekst, "stan \d+")|, data)
+      refute eval!(~S|matches(tekst, "^stan")|, data)
+      assert eval!(~S|matches(sprat, "^\d$")|, data)
+      refute eval!(~S|matches(nema, "\d")|, data)
+      assert eval!(~S|extract(tekst, "stan (\d+)")|, data) == "12"
+      assert eval!(~S|extract(tekst, "stan \d+")|, data) == "Stan 12"
+      assert eval!(~S|extract(tekst, "sprat (\d+)")|, data) == ""
+      assert eval!(~S|extract_all(tekst, "stan (\d+)")|, data) == ["12", "14"]
+      assert eval!(~S|extract_all(tekst, "x")|, data) == []
+
+      assert eval!(~S|replace(tekst, "stan (\d+)", "stan br. \1")|, data) ==
+               "Curi u stan br. 12 i stan br. 14"
+
+      assert eval!(~S|length(extract_all(tekst, "\d+"))|, data) == d("2")
+    end
+
+    test "is blind to the letter case unless (?-i)" do
+      data = %{"tekst" => "KVAR"}
+      assert eval!(~S|matches(tekst, "kvar")|, data)
+      refute eval!(~S|matches(tekst, "(?-i)kvar")|, data)
+    end
+
+    test "fails on a pattern that takes too long, or no longer reads" do
+      data = %{"tekst" => String.duplicate("a", 5_000) <> "b"}
+      assert eval(~S|matches(tekst, "(a+)+$")|, data) == {:error, :pattern_limit}
+      assert eval(~S|matches(tekst, "(")|, data) == {:error, :invalid_pattern}
     end
 
     test "knows today and now in the zone of the process" do

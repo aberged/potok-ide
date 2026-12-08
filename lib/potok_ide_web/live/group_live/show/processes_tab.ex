@@ -1131,6 +1131,8 @@ defmodule PotokIdeWeb.GroupLive.Show.ProcessesTab do
   defp failure_reason("return_unknown"), do: gettext("the entity it hands back is gone")
   defp failure_reason("return_too_big"), do: gettext("what it hands back is too large")
   defp failure_reason("not_a_function"), do: gettext("it used a function that is not there")
+  defp failure_reason("pattern_limit"), do: gettext("a pattern took too long on its text")
+  defp failure_reason("invalid_pattern"), do: gettext("a pattern could not be read")
   defp failure_reason("invalid"), do: gettext("Potok did not take what it writes")
   defp failure_reason(_reason), do: gettext("an error")
 

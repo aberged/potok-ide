@@ -656,6 +656,25 @@ defmodule PotokIdeWeb.GroupLive.ProcessEditorTest do
 
       assert has_element?(lv, "#process-editor-error", "This cannot be read")
 
+      # A pattern is read while drawing, and only one written between quotes.
+      lv
+      |> form("#process-flow-form", %{"flow" => %{"expr" => ~S|matches(start.title, "(")|}})
+      |> render_change()
+
+      assert has_element?(lv, "#process-editor-error", "The pattern cannot be read")
+
+      lv
+      |> form("#process-flow-form", %{"flow" => %{"expr" => "matches(start.title, start.text)"}})
+      |> render_change()
+
+      assert has_element?(lv, "#process-editor-error", "is written between quotes")
+
+      lv
+      |> form("#process-flow-form", %{"flow" => %{"expr" => ~S|matches(start.title, "\d+")|}})
+      |> render_change()
+
+      refute has_element?(lv, "#process-editor-error")
+
       # The names the process has are offered, as an expression writes them.
       lv |> form("#process-flow-form", %{"flow" => %{"expr" => "true"}}) |> render_change()
       assert has_element?(lv, "#process-field-expr-0", "start.title")

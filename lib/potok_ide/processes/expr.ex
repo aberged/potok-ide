@@ -17,7 +17,13 @@ defmodule PotokIde.Processes.Expr do
     `or`, `not` join what is true or false. `-` is always a minus: a name
     holds letters, digits and `_` only.
   - `if empty length contains first last sum join text number round today
-    now lower upper trim add_days` are the functions.
+    now lower upper trim add_days matches extract extract_all replace` are
+    the functions. The last four take a regular expression
+    (`PotokIde.Processes.Pattern`), written between quotes so it is read
+    when the process is drawn: `matches(start.text, "stan \\d+")`.
+  - In a text, `\\` before a quote or another `\\` keeps just that
+    character and `\\n` is a new line; before anything else it stays, so a
+    pattern reads as written.
 
   An expression is parsed once into a tree (`parse/1`), checked against the
   types of the names a step may use (`check/2`), so a wrong name or a number
@@ -27,6 +33,7 @@ defmodule PotokIde.Processes.Expr do
   (`template/1`, `check_template/2`, `render/3`).
   """
 
+  alias PotokIde.Processes.Pattern
   alias PotokIde.Processes.Types
 
   @max_length 1_000
@@ -600,12 +607,42 @@ defmodule PotokIde.Processes.Expr do
     end
   end
 
+  defp function(name, [tree, pattern], scope)
+       when name in ["matches", "extract", "extract_all"] do
+    printable(tree, scope)
+    pattern!(name, pattern)
+
+    case name do
+      "matches" -> :boolean
+      "extract" -> :text
+      "extract_all" -> {:list, :text}
+    end
+  end
+
+  defp function("replace", [tree, pattern, with], scope) do
+    printable(tree, scope)
+    pattern!("replace", pattern)
+    printable(with, scope)
+    :text
+  end
+
   defp function(name, _arguments, _scope)
        when name in ~w(if empty length contains first last sum join text number round today now
-                       lower upper trim add_days),
+                       lower upper trim add_days matches extract extract_all replace),
        do: throw({:check, {:arguments, name}})
 
   defp function(name, _arguments, _scope), do: throw({:check, {:unknown_function, name}})
+
+  # A pattern is written between quotes: it is read while the process is
+  # drawn, and no text a person writes can become one.
+  defp pattern!(_name, {:value, source}) when is_binary(source) do
+    case Pattern.compile(source) do
+      {:ok, _pattern} -> :ok
+      {:error, reason} -> throw({:check, {:pattern, reason}})
+    end
+  end
+
+  defp pattern!(name, _tree), do: throw({:check, {:not_a_pattern, name}})
 
   defp item(tree, scope) do
     case type(tree, scope) do
@@ -624,7 +661,8 @@ defmodule PotokIde.Processes.Expr do
   (`Types.load/3`). `opts` may hold `:zone`, the time zone the process
   reads days and hours in, and `:now`. Returns `{:ok, value}` or `{:error,
   reason}`: `:not_a_number`, `:division_by_zero`, `:number_too_large`,
-  `:not_a_list` or `:not_a_date`.
+  `:not_a_list`, `:not_a_date`, `:invalid_pattern` or `:pattern_limit`
+  (a pattern ran out of time on its text).
   """
   def eval(tree, data, opts \\ %{}) when is_map(data) do
     {:ok, value(tree, data, opts)}
@@ -829,7 +867,37 @@ defmodule PotokIde.Processes.Expr do
     end
   end
 
+  defp apply_function("matches", [value, pattern], opts),
+    do: pattern |> compiled!() |> Pattern.found(Types.text(value, zone(opts))) |> searched!()
+
+  defp apply_function("extract", [value, pattern], opts),
+    do: pattern |> compiled!() |> Pattern.first(Types.text(value, zone(opts))) |> searched!()
+
+  defp apply_function("extract_all", [value, pattern], opts),
+    do: pattern |> compiled!() |> Pattern.scan(Types.text(value, zone(opts))) |> searched!()
+
+  defp apply_function("replace", [value, pattern, with], opts) do
+    zone = zone(opts)
+
+    pattern
+    |> compiled!()
+    |> Pattern.replace(Types.text(value, zone), Types.text(with, zone))
+    |> searched!()
+  end
+
   defp apply_function(_name, _arguments, _opts), do: throw({:eval, :not_a_function})
+
+  # The check read the pattern when the process was drawn; a drawing kept
+  # from before a change may still hold one that no longer reads.
+  defp compiled!(source) do
+    case Pattern.compile(source) do
+      {:ok, pattern} -> pattern
+      {:error, _reason} -> throw({:eval, :invalid_pattern})
+    end
+  end
+
+  defp searched!({:ok, result}), do: result
+  defp searched!(:limit), do: throw({:eval, :pattern_limit})
 
   defp number!(value) do
     case Types.number(value) do

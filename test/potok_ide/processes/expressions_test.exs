@@ -605,6 +605,32 @@ defmodule PotokIde.Processes.ExpressionsTest do
       assert chat(ctx.group) == ["Kratak naslov (4)", "Dug naslov: LIFT U KVARU"]
     end
 
+    test "goes the way a pattern says, and writes what it found", ctx do
+      row = draw!(ctx, branching(~S|matches(start.title, "^lift \d+$")|))
+
+      assert %ValueProcess{status: :done} = start!(ctx, row, "Lift 2")
+      assert %ValueProcess{status: :done} = start!(ctx, row, "lift u kvaru")
+      assert chat(ctx.group) == ["Dug naslov: LIFT 2", "Kratak naslov (12)"]
+
+      row =
+        draw!(
+          ctx,
+          chain([message("broj", ~S|Stan {{extract(start.title, "stan (\d+)")}}|)])
+        )
+
+      assert %ValueProcess{status: :done} = start!(ctx, row, "Curi u stanu 7, stan 7")
+      assert List.last(chat(ctx.group)) == "Stan 7"
+    end
+
+    test "is refused when a pattern does not read", ctx do
+      assert {:error, {:invalid_graph, "flows.1.condition", {:pattern, {:invalid, _at}}}} =
+               DrawnProcesses.create(ctx.owner, ctx.group, %{
+                 "trigger" => "manual",
+                 "name" => "Proces",
+                 "graph" => branching(~S|matches(start.title, "(")|)
+               })
+    end
+
     test "counts with the fields of the group, as numbers", ctx do
       Repo.insert!(%GroupField{
         group_id: ctx.group.id,

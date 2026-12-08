@@ -213,7 +213,7 @@ defmodule PotokIdeWeb.GroupLive.ProcessesTabTest do
     instance = waiting!(ctx)
 
     for reason <- ~w(required unknown_entity return_unknown return_too_big not_a_function invalid
-                     invalid_field poll_gone) do
+                     invalid_field poll_gone pattern_limit invalid_pattern) do
       instance
       |> Ecto.Changeset.change(
         status: :failed,

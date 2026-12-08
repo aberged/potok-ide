@@ -41,6 +41,7 @@ defmodule PotokIdeWeb.GroupLive.Show.ProcessEditorState do
     GroupEntities,
     GroupEntity,
     GroupFields,
+    Pattern,
     Scope,
     Triggers,
     Types
@@ -2575,6 +2576,11 @@ defmodule PotokIdeWeb.GroupLive.Show.ProcessEditorState do
   defp reason_text({:arguments, name}, _path),
     do: gettext("The function %{name} takes something else.", name: name)
 
+  defp reason_text({:pattern, reason}, _path), do: pattern_text(reason)
+
+  defp reason_text({:not_a_pattern, name}, _path),
+    do: gettext("The pattern of %{name} is written between quotes, as a text.", name: name)
+
   defp reason_text({:mismatch, expected, got}, _path),
     do:
       gettext("Here goes %{expected}, and this is %{got}.",
@@ -2650,6 +2656,15 @@ defmodule PotokIdeWeb.GroupLive.Show.ProcessEditorState do
 
   defp type_text(:empty), do: gettext("nothing")
   defp type_text(_any), do: gettext("something else")
+
+  # Why a regular expression is refused (`Processes.Pattern`).
+  defp pattern_text({:invalid, at}),
+    do: gettext("The pattern cannot be read from its character %{at} on.", at: at + 1)
+
+  defp pattern_text(:too_long),
+    do: gettext("A pattern is at most %{count} characters.", count: Pattern.max_length())
+
+  defp pattern_text(_empty), do: gettext("The pattern is empty.")
 
   defp trigger_reason(:empty, "words"),
     do: gettext("Type a word, or pick a role a message mentions.")
