@@ -145,6 +145,12 @@ defmodule PotokIdeWeb.GroupLive.RootMapTest do
 
     assert place_ids(view(lv)) == Enum.sort([ctx.shop.id, ctx.open.id])
 
+    # The news narrow only the sub-groups: the map has no such choice.
+    assert has_element?(lv, "#root-map-relation-option-follower")
+    refute has_element?(lv, "#root-map-relation-option-news")
+    render_hook(lv, "root_map_relation", %{"relation" => "news"})
+    refute_push_event(lv, "root_map_data", _data)
+
     lv |> element("#root-map-relation-option-member") |> render_click()
     assert_push_event(lv, "root_map_data", data)
     assert place_ids(data) == [ctx.shop.id]

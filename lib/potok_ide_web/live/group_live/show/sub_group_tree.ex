@@ -27,8 +27,9 @@ defmodule PotokIdeWeb.GroupLive.Show.SubGroupTree do
   `public?: false` the public groups the profile is not in and `records?:
   false` the records apps keep as groups (see
   `Social.list_sub_group_folders/3`), `search:` shows the matches of a term,
-  `preset:` the groups of one kind and `relation:` the profile's memberships
-  or own groups (as `Social.search_sub_group_folders/4` takes them), and
+  `preset:` the groups of one kind and `relation:` the profile's memberships,
+  own, followed groups or those with something new, `news_ids:` (as
+  `Social.search_sub_group_folders/4` takes them), and
   `thread_count:` is the number of threads directly below the group.
 
   Without any of these filters, the folders open in `previous` (the tree
@@ -51,6 +52,7 @@ defmodule PotokIdeWeb.GroupLive.Show.SubGroupTree do
       search: search,
       preset: preset,
       relation: relation,
+      news_ids: if(relation == "news", do: opts[:news_ids]),
       base_thread_count: Keyword.get(opts, :thread_count, 0),
       thread_count_floor: 0,
       nodes: [],
@@ -158,7 +160,8 @@ defmodule PotokIdeWeb.GroupLive.Show.SubGroupTree do
         group,
         profile,
         tree.search,
-        [preset: tree.preset, relation: tree.relation] ++ folder_filters(tree)
+        [preset: tree.preset, relation: tree.relation, news_ids: tree.news_ids] ++
+          folder_filters(tree)
       )
 
     %{

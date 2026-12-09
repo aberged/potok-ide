@@ -10,8 +10,24 @@ defmodule PotokIdeWeb.GroupLive.Show.ChoiceMenus do
   alias PotokIde.Social.ValueAttachment
   alias PotokIdeWeb.GroupLive.Show.{Components, CreateMenu}
 
-  # "" is every group; the others are `Social.child_group_relations/0`.
-  def relation_choices do
+  # "" is every group; the others are `Social.child_group_relations/0`, or
+  # with `news?: false` (the root's map) `Social.map_relations/0`.
+  def relation_choices(opts \\ []) do
+    news =
+      if Keyword.get(opts, :news?, true) do
+        [
+          %{
+            key: "news",
+            icon: "hero-sparkles",
+            title: gettext("Where there is something new"),
+            short: gettext("Something new"),
+            divider: true
+          }
+        ]
+      else
+        []
+      end
+
     [
       %{key: "", icon: "hero-user-circle", title: gettext("All groups")},
       %{
@@ -32,7 +48,7 @@ defmodule PotokIdeWeb.GroupLive.Show.ChoiceMenus do
         title: gettext("Groups I follow"),
         short: gettext("Follower")
       }
-    ]
+    ] ++ news
   end
 
   # "" is every kind, "app" an app that fits no preset, "none" the other

@@ -28,6 +28,7 @@ defmodule PotokIdeWeb.GroupLive.SubGroupsRelationFilterTest do
     %{
       conn: log_in_account(conn, account),
       me: me,
+      other: other,
       group: group,
       mine: mine,
       theirs: theirs,
@@ -89,6 +90,28 @@ defmodule PotokIdeWeb.GroupLive.SubGroupsRelationFilterTest do
     end
   end
 
+  # The first load comes before `handle_params`: one without the relation
+  # would leave its rows in the stream beside the narrowed ones.
+  test "an address with a relation opens the list already narrowed", ctx do
+    {:ok, lv, _html} = live(ctx.conn, ~p"/groups/#{ctx.group.id}/sub_groups?relation=creator")
+
+    assert has_element?(lv, "#group-children-relation-option-creator[aria-checked=true]")
+    assert has_element?(lv, "#child-group-#{ctx.mine.id}")
+    refute has_element?(lv, "#child-group-#{ctx.theirs.id}")
+    refute has_element?(lv, "#child-group-#{ctx.public.id}")
+
+    {:ok, lv, _html} = live(ctx.conn, ~p"/groups/#{ctx.group.id}/sub_groups?relation=news")
+
+    assert has_element?(lv, "#group-children-empty")
+    refute has_element?(lv, "#child-group-#{ctx.mine.id}")
+
+    {:ok, lv, _html} = live(ctx.conn, ~p"/groups/#{ctx.group.id}/sub_groups?relation=admin")
+
+    for group <- [ctx.mine, ctx.theirs, ctx.public] do
+      assert has_element?(lv, "#child-group-#{group.id}")
+    end
+  end
+
   test "an unknown relation leaves the list as it is", ctx do
     {:ok, lv, _html} = live(ctx.conn, ~p"/groups/#{ctx.group.id}/sub_groups")
 
@@ -125,6 +148,121 @@ defmodule PotokIdeWeb.GroupLive.SubGroupsRelationFilterTest do
     refute has_element?(lv, "#child-group-#{ctx.mine.id}")
     refute has_element?(lv, "#child-group-#{ctx.theirs.id}")
     assert has_element?(lv, "#group-children-relation-toggle[aria-label*=':']")
+  end
+
+  test "news narrow the list to what is new, and stand in the address", ctx do
+    {:ok, _value} = Social.create_value(ctx.other, ctx.theirs, %{"content" => "novo"})
+    {:ok, lv, _html} = live(ctx.conn, ~p"/groups/#{ctx.group.id}/sub_groups")
+
+    lv |> element("#group-children-relation-option-news") |> render_click()
+    assert_patch(lv, ~p"/groups/#{ctx.group.id}/sub_groups?relation=news")
+
+    assert has_element?(lv, "#child-group-#{ctx.theirs.id}")
+    refute has_element?(lv, "#child-group-#{ctx.mine.id}")
+    refute has_element?(lv, "#child-group-#{ctx.public.id}")
+    assert has_element?(lv, "#group-children-relation-option-news[aria-checked=true]")
+    assert has_element?(lv, "#group-children-filters-active")
+
+    # The way back from another tab keeps it, and so does the other view.
+    render_click(lv, "switch_tab", %{"tab" => "members"})
+    assert_patch(lv, ~p"/groups/#{ctx.group.id}/members")
+    render_click(lv, "switch_tab", %{"tab" => "sub_groups"})
+    assert_patch(lv, ~p"/groups/#{ctx.group.id}/sub_groups?relation=news")
+    assert has_element?(lv, "#child-group-#{ctx.theirs.id}")
+    refute has_element?(lv, "#child-group-#{ctx.mine.id}")
+
+    lv |> element("#group-children-view-tree") |> render_click()
+    assert_patch(lv, ~p"/groups/#{ctx.group.id}/sub_groups?relation=news&view=tree")
+    assert has_element?(lv, "#sub-group-folder-#{ctx.theirs.id}")
+    refute has_element?(lv, "#sub-group-folder-#{ctx.mine.id}")
+
+    # Every group again takes it out of the address.
+    lv |> element("#group-children-relation-option-all") |> render_click()
+    assert_patch(lv, ~p"/groups/#{ctx.group.id}/sub_groups?view=tree")
+    assert has_element?(lv, "#sub-group-folder-#{ctx.mine.id}")
+  end
+
+  test "the news follow what comes and what is read", ctx do
+    {:ok, lv, _html} = live(ctx.conn, ~p"/groups/#{ctx.group.id}/sub_groups?relation=news")
+
+    assert has_element?(lv, "#group-children-relation-option-news[aria-checked=true]")
+    assert has_element?(lv, "#group-children-empty")
+    assert has_element?(lv, "#group-children-clear-filters")
+
+    {:ok, _value} = Social.create_value(ctx.other, ctx.theirs, %{"content" => "novo"})
+    render(lv)
+
+    assert has_element?(lv, "#child-group-#{ctx.theirs.id}")
+    refute has_element?(lv, "#group-children-empty")
+    refute has_element?(lv, "#child-group-#{ctx.mine.id}")
+
+    # Read on another page, it goes.
+    Social.read_group_chat(ctx.me, ctx.theirs)
+    render(lv)
+
+    refute has_element?(lv, "#child-group-#{ctx.theirs.id}")
+    assert has_element?(lv, "#group-children-empty")
+  end
+
+  test "news in the folders open the way to a deep group", ctx do
+    add_member!(ctx.me, ctx.deep_mine, ctx.other)
+
+    {:ok, lv, _html} =
+      live(ctx.conn, ~p"/groups/#{ctx.group.id}/sub_groups?view=tree&relation=news")
+
+    refute has_element?(lv, "#sub-group-folder-#{ctx.theirs.id}")
+
+    {:ok, _value} = Social.create_value(ctx.other, ctx.deep_mine, %{"content" => "duboko"})
+    render(lv)
+
+    assert has_element?(lv, "#sub-group-folder-#{ctx.theirs.id}[aria-expanded=true]")
+
+    assert has_element?(
+             lv,
+             "#sub-group-folder-#{ctx.theirs.id} #sub-group-folder-#{ctx.deep_mine.id}"
+           )
+
+    refute has_element?(lv, "#sub-group-folder-#{ctx.mine.id}")
+    refute has_element?(lv, "#sub-group-folder-#{ctx.public.id}")
+  end
+
+  test "a notice and a request bring their groups in", ctx do
+    {_account, asker} = account_with_profile!("rel-asker")
+    {:ok, _follow} = Notices.follow(ctx.me, ctx.public)
+    {:ok, lv, _html} = live(ctx.conn, ~p"/groups/#{ctx.group.id}/sub_groups?relation=news")
+
+    assert has_element?(lv, "#group-children-empty")
+
+    {:ok, _notice} =
+      Notices.send_notice(
+        ctx.other,
+        ctx.public,
+        Social.Access.for_profile(ctx.other, ctx.public),
+        %{
+          "body" => "Važno"
+        }
+      )
+
+    render(lv)
+    assert has_element?(lv, "#child-group-#{ctx.public.id}")
+
+    # Public, mine: the request to join waits for me.
+    {:ok, asked} =
+      Social.create_group(ctx.me, ctx.group, %{
+        "name" => "rel-d-asked",
+        "description" => "",
+        "description_format" => :markdown,
+        "is_public" => true
+      })
+
+    {:ok, _request} = Social.request_group_access(asker, asked)
+    render(lv)
+    assert has_element?(lv, "#child-group-#{asked.id}")
+
+    1 = Notices.mark_group_read(ctx.me, ctx.public)
+    render(lv)
+    refute has_element?(lv, "#child-group-#{ctx.public.id}")
+    assert has_element?(lv, "#child-group-#{asked.id}")
   end
 
   test "the root's direct conversations have no membership filter", %{conn: conn} do

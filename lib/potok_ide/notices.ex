@@ -500,6 +500,21 @@ defmodule PotokIde.Notices do
     %{count: count, as_of: CountMark.from_ids(ids)}
   end
 
+  @doc """
+  The groups whose notices `profile` has not read, whether it still follows
+  them or not, as the bell counts them: for the sub-groups' news filter
+  (`PotokIde.Social.news_extra_group_ids/2`).
+  """
+  def unread_group_ids(%Profile{id: profile_id}) do
+    from(r in GroupNoticeReceipt,
+      join: n in assoc(r, :notice),
+      where: r.profile_id == ^profile_id and is_nil(r.read_at),
+      distinct: true,
+      select: n.group_id
+    )
+    |> Repo.all()
+  end
+
   @doc "Reads every notice of `profile`; returns how many were unread."
   def mark_all_read(%Profile{id: profile_id}) do
     from(r in GroupNoticeReceipt, where: r.profile_id == ^profile_id and is_nil(r.read_at))

@@ -191,7 +191,7 @@ Grupa nikad ne ostaje bez poslednjeg administratora: ako si jedini administrator
 
 Početna strana ima dve kartice, dve ikonice gore levo: razgovore u četiri oka (dve osobe) i grupe (tri osobe). Svaka grupa pokazuje broj nepročitanih poruka, poslednju poruku, broj članova i podgrupa i svoje tagove. Preko 99 nepročitanih piše 99+. Kad uđeš u grupu, njene ranije poruke možeš da čitaš, ali se ne broje kao nepročitane: broje se one koje stignu posle. Katanac znači da je grupa privatna, a globus da je javna. Grupe koje si prikačio stoje na vrhu kartice Grupe, u traci iznad spiska, sa brojem nepročitanih poruka u svemu ispod njih, pa do njih stižeš jednim dodirom.
 
-Iznad spiska su filteri: javne grupe u kojima nisi član, niti, grupe u kojima si član, koje si napravio ili koje pratiš, vrsta grupe i pretraga po nazivu. Grupe koje pratiš ostaju na spisku i kad sakriješ javne grupe. Pretraga nalazi grupu i kad kucaš bez kvačica, latinicom ili ćirilicom. Grupe se mogu prikazati kao spisak ili kao fascikle.
+Iznad spiska su filteri: javne grupe u kojima nisi član, niti, grupe u kojima si član, koje si napravio, koje pratiš ili gde ima novosti, vrsta grupe i pretraga po nazivu. Grupe koje pratiš ostaju na spisku i kad sakriješ javne grupe. „Gde ima novosti“ ostavlja grupe u kojima ili ispod kojih ima nepročitanih poruka, nečega što čeka tebe, zahteva o kojima odlučuješ ili nepročitanih obaveštenja; utišane grupe se ne računaju. Grupa koju pročitaš nestaje sa spiska, a izabran filter ostaje i kad se iz grupe vratiš nazad. Pretraga nalazi grupu i kad kucaš bez kvačica, latinicom ili ćirilicom. Grupe se mogu prikazati kao spisak ili kao fascikle.
 
 Na početnoj su i Moj kalendar, sa događajima svih tvojih grupa, Mapa grupa i Moja glasanja.
 
@@ -542,7 +542,7 @@ Izbor administratora se gasi samo odlukom glasanja: u Uredi grupu → Pristup du
 
 ## Mapa i mesta {:#mapa}
 
-Mapa grupa na početnoj strani pokazuje svaku grupu sa mestom koju smeš da vidiš. Bliske grupe se skupljaju u krug sa brojem. Sužavaš je istim filterima kao spisak, i još vremenom i pinom, a slojevi uključuju i isključuju mesta, područja i rute. Pretraga po nazivu na mapi kreće od trećeg slova. Dodir na pin otvara karticu grupe.
+Mapa grupa na početnoj strani pokazuje svaku grupu sa mestom koju smeš da vidiš. Bliske grupe se skupljaju u krug sa brojem. Sužavaš je istim filterima kao spisak, osim novosti, i još vremenom i pinom, a slojevi uključuju i isključuju mesta, područja i rute. Pretraga po nazivu na mapi kreće od trećeg slova. Dodir na pin otvara karticu grupe.
 
 ![Mapa grupa, sa područjem mesne zajednice](mapa-grupa) ![Kartica grupe na mapi](mapa-kartica)
 
