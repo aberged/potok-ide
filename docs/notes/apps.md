@@ -161,4 +161,4 @@ Traps:
 
 ## App repositories
 
-The apps are projects of their own next to this one, all public: the template `potok-vite`, and `potok-feed`, `potok-feed-creator`, `potok-glasanje`, `potok-forme`, `potok-mapa`, `potok-mleko`, `potok-sajt` and others, and `potok-budzet`, which has no public repository yet. Potok deploys only the copies committed in `priv/apps`. A change to the App API changes the template's `potok.ts` and `potok-dev.ts` first, then the apps that use the call. FeedCreator's tests build reply types by hand, so a new field in a reply breaks its `tsc`.
+The apps are projects of their own next to this one, all public: the template `potok-vite`, and `potok-feed`, `potok-feed-creator`, `potok-glasanje`, `potok-forme`, `potok-mapa`, `potok-mleko`, `potok-sajt`, `potok-budzet` and others. Potok deploys only the copies committed in `priv/apps`. A change to the App API changes the template's `potok.ts` and `potok-dev.ts` first, then the apps that use the call. FeedCreator's tests build reply types by hand, so a new field in a reply breaks its `tsc`.
