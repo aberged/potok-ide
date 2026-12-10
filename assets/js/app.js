@@ -943,6 +943,8 @@ const APP_FRAME_METHODS = new Set([
   "pick_emoji",
   "linked_group",
   "link_group",
+  "linked_page",
+  "link_page",
   "open_login",
   "list_polls",
   "get_poll",
@@ -1102,23 +1104,31 @@ const registerAppHistory = () => {
       closeOverlaysOnPop()
       persistCurrentCapacitorRoute()
       frame.post({potok: 1, event: "linked_group", group_id: linkedGroupId(), entry: linkedEntry()})
+      // The app's own screens: the entries it pushed with `linkPage`.
+      frame.post({potok: 1, event: "page", page: linkedPage(), entry: linkedEntry()})
     },
     {capture: true}
   )
 }
 
-// The address of a page without the app's `?at=`.
-const addressWithoutLink = location => {
+// The page inside the app: `?page=<path>`, a chapter of a site in the app's
+// frame, or the screen of the app itself. The SDK checks a site's page against
+// the site's own address (`site_path.js`); here it only has to be a path.
+const SITE_PAGE_PARAM = "page"
+
+// The address of a page without the app's `?at=` and, on an entry the app
+// pushed itself (`potokEntry`), without its `?page=` too.
+const addressWithoutLink = (location, stripPage = false) => {
   const url = new URL(location.href)
   url.searchParams.delete(APP_LINK_PARAM)
+  if (stripPage) url.searchParams.delete(SITE_PAGE_PARAM)
   url.hash = ""
   return url.href
 }
 
-// A link to a page of a site in an app's frame: `?page=<path>`. The SDK checks
-// it against the site's own address (`site_path.js`); here it only has to be
-// a path.
-const SITE_PAGE_PARAM = "page"
+// The page stands on an entry an app pushed (`linkGroup` or `linkPage` with
+// `push`), so the `?page=` in the address is that app's own as well.
+const pushedEntry = () => linkedEntry() !== null
 
 const linkedPage = () => {
   const page = new URLSearchParams(window.location.search).get(SITE_PAGE_PARAM)
@@ -1126,7 +1136,10 @@ const linkedPage = () => {
 }
 
 // The address follows the reader of the site, as `linkGroup` follows an app.
-const linkPage = page => {
+// A site moves in place; an app's own screens give `push`, so Back comes back
+// to the screen before (`registerAppHistory`) instead of leaving. `entry` is
+// the number of the history entry the app is on.
+const linkPage = (page, push = false) => {
   const url = new URL(window.location.href)
 
   if (typeof page === "string" && page.startsWith("/") && !page.startsWith("//") && page.length <= 1024) {
@@ -1135,12 +1148,21 @@ const linkPage = page => {
     url.searchParams.delete(SITE_PAGE_PARAM)
   }
 
-  if (url.href === window.location.href) return
+  if (url.href === window.location.href) return {ok: true, entry: linkedEntry()}
 
   try {
+    if (push) {
+      const entry = nextEntry()
+      window.history.pushState({...(window.history.state || {}), potokEntry: entry}, "", url)
+      persistCurrentCapacitorRoute()
+      return {ok: true, entry}
+    }
+
     window.history.replaceState(window.history.state, "", url)
+    return {ok: true, entry: linkedEntry()}
   } catch (_error) {
     // Safari refuses too many in a row; the next page puts it right.
+    return {ok: false, error: "rate_limited"}
   }
 }
 
@@ -1193,7 +1215,7 @@ const GroupAppFrame = {
 
     // Only the app of the page has the address to itself.
     if (this.host() === "page") {
-      this.address = addressWithoutLink(window.location)
+      this.address = addressWithoutLink(window.location, pushedEntry())
       appHistoryFrame = this
     }
 
@@ -1270,9 +1292,10 @@ const GroupAppFrame = {
     this.post({potok: 1, event: "reconnected"})
   },
 
-  // Whether the page's address is still this app's, but for its `?at=`.
+  // Whether the page's address is still this app's, but for its `?at=` and,
+  // on an entry the app pushed, its `?page=`.
   ownsAddress() {
-    return this.address === addressWithoutLink(window.location)
+    return this.address === addressWithoutLink(window.location, pushedEntry())
   },
 
   destroyed() {
@@ -1413,6 +1436,22 @@ const GroupAppFrame = {
       const result =
         this.host() === "page"
           ? linkGroup(params?.id ?? null, params?.push === true)
+          : {ok: false, error: "unavailable"}
+
+      this.post({potok: 1, id, ...result})
+      return
+    }
+
+    if (method === "linked_page") {
+      const page = this.host() === "page"
+      this.post({potok: 1, id, ok: true, page: page ? linkedPage() : null, entry: page ? linkedEntry() : null})
+      return
+    }
+
+    if (method === "link_page") {
+      const result =
+        this.host() === "page"
+          ? linkPage(params?.page ?? null, params?.push === true)
           : {ok: false, error: "unavailable"}
 
       this.post({potok: 1, id, ...result})

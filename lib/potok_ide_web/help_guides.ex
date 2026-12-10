@@ -352,7 +352,10 @@ defmodule PotokIdeWeb.HelpGuides do
       {"shareGroup", "share_group"},
       {"linkGroup", "link_group"},
       {"getLinkedGroup", "linked_group"},
-      {"onLinkedGroupChange", nil}
+      {"onLinkedGroupChange", nil},
+      {"linkPage", "link_page"},
+      {"getLinkedPage", "linked_page"},
+      {"onLinkedPageChange", nil}
     ],
     personal: [
       {"listPersonal", "list_personal"},

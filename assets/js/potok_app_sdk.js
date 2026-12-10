@@ -28,6 +28,7 @@ const waitingListeners = new Set()
 const subgroupListeners = new Set()
 const sheetListeners = new Set()
 const linkListeners = new Set()
+const pageListeners = new Set()
 // listener -> the collection it follows (null: all of them).
 const collectionListeners = new Map()
 // The app's live room: messages from the others, and who is in it.
@@ -572,6 +573,17 @@ window.addEventListener("message", event => {
     return
   }
 
+  if (message.event === "page") {
+    pageListeners.forEach(listener => {
+      try {
+        listener({page: message.page ?? null, entry: message.entry ?? null})
+      } catch (error) {
+        console.error(error)
+      }
+    })
+    return
+  }
+
   if (message.event === "group_sheet_closed") {
     sheetListeners.forEach(listener => {
       try {
@@ -1067,6 +1079,31 @@ const potok = {
 
     linkListeners.add(listener)
     return () => linkListeners.delete(listener)
+  },
+
+  // Puts the screen the app shows in the page's address as `?page=<path>`, so
+  // that the address opens the app there and a copied link names it. The app
+  // finds it again with `getLinkedPage`. With `{push: true}` it is a new entry
+  // of the browser's history, as a site goes to another page: Back brings the
+  // screen before, and the app hears of it through `onLinkedPageChange`
+  // instead of the page leaving. Without it the address changes in place, as a
+  // site's pages do. `page` null takes it out of the address. Resolves to
+  // `{ok: true, entry}`.
+  linkPage: (page, options = {}) =>
+    call("link_page", {page: typeof page === "string" ? page : null, push: options.push === true}),
+
+  // Resolves to `{ok: true, page, entry}`: the page in the address, or null,
+  // and the entry of the history the app pushed for it (a number), or null.
+  getLinkedPage: () => call("linked_page"),
+
+  // Calls `listener` with `{page, entry}` when Back or Forward brings the page
+  // to another of the entries the app pushed (`linkPage` with `push`), or to
+  // the address it opened with: show that screen, or the first one for null.
+  onLinkedPageChange(listener) {
+    if (typeof listener !== "function") return () => {}
+
+    pageListeners.add(listener)
+    return () => pageListeners.delete(listener)
   },
 
   // For a guest (`getCurrentProfile()` is null): takes the page to Potok's
