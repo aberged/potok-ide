@@ -8,7 +8,8 @@ defmodule PotokIde.HostingCosts do
   machines of the apps in `FLY_COSTS_APPS`, the database's size, the stored
   files, the dedicated IPv4 addresses and the bytes sent out) and writes what
   each hour of each thing cost by the price list
-  (`PotokIde.HostingCosts.Prices`) as `CostHour` rows.
+  (`PotokIde.HostingCosts.Prices`) as `CostHour` rows. A database plan that
+  holds its storage in its price (the Developer one) gets no storage row.
 
   The current hour is written again on every pass, and the hour before it once
   more for the bytes sent, which Fly's metrics only have in full once the hour
@@ -351,8 +352,8 @@ defmodule PotokIde.HostingCosts do
     filled = filled(hour, current)
 
     [
-      row(hour, :postgres, plan, 1.0, (Prices.postgres_plan(plan) || 0.0) / month_hours, filled),
-      row(hour, :postgres, "data", gb, gb * Prices.get(:postgres_gb_month) / month_hours, filled)
+      row(hour, :postgres, plan, 1.0, (Prices.postgres_plan(plan) || 0.0) / month_hours, filled)
+      | postgres_storage_rows(hour, plan, gb, month_hours, filled)
     ]
   end
 
@@ -393,6 +394,25 @@ defmodule PotokIde.HostingCosts do
   end
 
   defp rows(_category, _hour, _snapshot, _history, _current, _now), do: []
+
+  # The Developer plan's $4 hold the cluster's storage, up to 5 GB, so it gets
+  # no second row: what the database uses costs nothing more there.
+  defp postgres_storage_rows(hour, plan, gb, month_hours, filled) do
+    if Prices.postgres_storage_included?(plan) do
+      []
+    else
+      [
+        row(
+          hour,
+          :postgres,
+          "data",
+          gb,
+          gb * Prices.get(:postgres_gb_month) / month_hours,
+          filled
+        )
+      ]
+    end
+  end
 
   defp ran_in(%{by_hour: by_hour, earliest: earliest}, hour) do
     case {Map.get(by_hour, hour, []), earliest} do

@@ -78,15 +78,20 @@ config :potok_ide, PotokIdeWeb.Endpoint,
   live_view: [signing_salt: "0toMDt7c", hibernate_after: 2_000]
 
 # Background jobs in Postgres (Oban): push deliveries, which outlive a deploy
-# and are tried again when nothing went out. Done jobs go after a day; jobs a
-# killed machine left running are taken up again (Lifeline). Oban tells the
-# nodes of new jobs over distributed Erlang (PG), not Postgres LISTEN/NOTIFY,
-# which PgBouncer's transaction mode does not carry.
+# and are tried again when nothing went out, and the daily copy of the database
+# (`PotokIde.DatabaseBackup`). Done jobs go after a day; jobs a killed machine
+# left running are taken up again (Lifeline). Oban tells the nodes of new jobs
+# over distributed Erlang (PG), not Postgres LISTEN/NOTIFY, which PgBouncer's
+# transaction mode does not carry.
 config :potok_ide, Oban,
   repo: PotokIde.Repo,
   notifier: Oban.Notifiers.PG,
-  queues: [push: 10],
-  plugins: [{Oban.Plugins.Pruner, max_age: 86_400}, Oban.Plugins.Lifeline]
+  queues: [push: 10, backup: 1],
+  plugins: [
+    {Oban.Plugins.Pruner, max_age: 86_400},
+    Oban.Plugins.Lifeline,
+    {Oban.Plugins.Cron, crontab: [{"0 3 * * *", PotokIde.DatabaseBackup.Worker}]}
+  ]
 
 # Configure the mailer
 #

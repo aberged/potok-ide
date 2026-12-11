@@ -4,12 +4,18 @@ What the production machine gives the app, where memory and CPU go, the rules th
 
 ## The machine
 
-[fly.toml](/fly.toml): one `shared-cpu-4x` machine with 1 GB and 512 MB of swap (`swap_size_mb`), so past its memory the app slows down instead of being killed and dropping everyone at once.
+[fly.toml](/fly.toml): one `shared-cpu-1x` machine with 1 GB and 512 MB of swap
+(`swap_size_mb`), so past its memory the app slows down instead of being killed
+and dropping everyone at once. One vCPU is about 110 active users; production
+used under 2% of one core at its busiest minute, with 12 to 69 websocket
+sessions a day. The memory stays at 1 GB: the machine sits near 478 MB of the
+964 MB the VM sees and peaks at 542 MB, and 512 MB held 300 users only after
+the memory work below.
 
 - **A shared CPU is a quota, not a core.** Each shared vCPU gets 5 ms per 80 ms (1/16 of a core) once its burst balance is spent; Fly's `fly_instance_cpu_baseline` (0.25 here) is in CPUs for the whole machine, not per vCPU. The balance (`fly_instance_cpu_balance`, unit 10 ms) holds up to 500 s per vCPU and a deploy drains much of it; it refills over hours. CPU, not memory, decides how many people a machine holds.
 - **Capacity:** one shared vCPU held ~110 active users for good; 512 MB held ~300, and 420 once pages hibernate and sweep their transports. A page costs roughly 0.45 MB.
 - **Idle footprint** (measured on a 1x/512 MB machine, which shows the VM ~460 MB): an idle BEAM uses ~200 MB physical, `:erlang.memory` ~117 MB of it (code ~53 MB). JIT code is mapped twice, so `VmRSS` counts its ~46 MB twice.
-- **Proxy limits:** `hard_limit` 800 / `soft_limit` 600 connections (one websocket per user), below the number at which memory runs out.
+- **Proxy limits:** `hard_limit` 300 / `soft_limit` 250 connections (one websocket per user), under what a vCPU holds, so the proxy sheds load rather than the machine falling behind.
 - **`/health`** is answered first in [endpoint.ex](/lib/potok_ide_web/endpoint.ex), with no database; a deploy waits for it and a machine that stops answering gets no traffic. In [prod.exs](/config/prod.exs) `exclude` sits inside `force_ssl` (Plug.SSL's option): next to it, Phoenix never read it.
 - `kill_timeout = 20` leaves time for a push job to finish (Oban waits 15 s; Lifeline takes up one that was cut off).
 - When reading Fly's machine metrics, filter by `instance`: release-command machines add dozens of series. A single missing sample reads as 0 in `min_over_time`, not as a drained balance.
@@ -69,14 +75,36 @@ What runs outside the BEAM or talks to the outside world is bounded ([applicatio
 - `AreaShapes` keeps simplified borders (64 MB, least recently used out); see [map](map.md).
 - PubSub runs with `pool_size: 4` so one process does not handle every broadcast; changing it on a running cluster takes two deploys.
 
-## The database behind PgBouncer
+## The database
 
-Production uses Fly Managed Postgres with PgBouncer in front, in transaction mode, so many machines share few server connections.
+Production is a Fly Managed Postgres **Developer** cluster (`dev-256`): two
+`shared-1x` 256 MB nodes with automatic failover, 20 connections, 5 GB of
+storage in its $4, one full backup a day kept for a day ([backup](backup.md)
+holds Potok's own two weeks). It pauses after 15 minutes with no client and
+wakes in 15 to 25 seconds; while the app runs it holds connections, so it stays
+awake, and `connect_timeout` is 30 s for the start after an outage. `POOL_SIZE`
+is 8: the pool and a release machine of a deploy share the 20.
+
+A larger plan (Basic and up) puts PgBouncer in front, in transaction mode, so
+many machines share few server connections; the code keeps to what that mode
+allows, so an upgrade would need no change (except the JIT line below).
 
 - `prepare: :unnamed`: the next statement may run on another server connection, so nothing is prepared under a name. `max_lifetime: 540_000..600_000` renews connections, staggered, before the pooler drops them ([runtime.exs](/config/runtime.exs)).
-- Migrations hold locks across statements, which transaction mode cannot keep: [rel/overlays/bin/migrate](/rel/overlays/bin/migrate) uses `DIRECT_DATABASE_URL`, or turns the pooled `@pgbouncer.` host into `@direct.`.
-- Oban's notifier is `Oban.Notifiers.PG` (distributed Erlang): LISTEN/NOTIFY does not pass transaction mode.
-- **JIT is off**: for the database where the role may (`TurnOffJit`) and as the role's own default (`TurnOffJitForRole`), since on Managed Postgres the role does not own the database and a session `SET` does not survive transaction pooling. Connections already open keep JIT until renewed. Long reads also pass `jit: false` to `Repo.with_statement_timeout/3`; JIT compile time cost more than it saved on these queries.
+- Migrations hold locks across statements, which transaction mode cannot keep:
+  [rel/overlays/bin/migrate](/rel/overlays/bin/migrate) uses `DIRECT_DATABASE_URL`,
+  or turns the pooled `@pgbouncer.` host into `@direct.`; with no pooler the URL
+  is the same either way.
+- Oban's notifier is `Oban.Notifiers.PG` (distributed Erlang): LISTEN/NOTIFY
+  does not pass transaction mode.
+- **JIT is off**, but no longer through the cluster: a Developer cluster refuses
+  `ALTER ROLE` and `ALTER DATABASE` ("MPG system roles cannot be modified"), so
+  `TurnOffJit` and `TurnOffJitForRole` cannot set it on such a cluster, and
+  `schema_migrations` means they never run there again. Every connection asks
+  for it off in its startup packet instead (`parameters: [jit: "off"]` in
+  [runtime.exs](/config/runtime.exs)); a pooled plan refuses an unknown startup
+  parameter, so that line goes if the app moves behind PgBouncer. Long reads
+  also pass `jit: false` to `Repo.with_statement_timeout/3`; JIT compile time
+  cost more than it saved on these queries.
 - **Waiting for a connection:** `queue_target` 1 s / `queue_interval` 5 s (`DB_QUEUE_TARGET_MS`, `DB_QUEUE_INTERVAL_MS`). The bottleneck is the shared CPU, not the database: with Ecto's 50 ms / 1 s, a wave of 300 people entering one group within a minute gave 240 errors and 480 crashed pages whose retries redid the work; with 1 s / 5 s all got in, slower, with no errors (load test on Fly's CPU baseline).
 - `Repo.with_statement_timeout/3` sets `statement_timeout` and `jit` in one `set_config` statement inside a transaction and returns `{:error, :timeout}`. There is no global statement timeout on purpose: it would kill imports and migrations.
 

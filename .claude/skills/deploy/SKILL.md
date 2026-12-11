@@ -141,6 +141,18 @@ with `DATABASE_URL` set as `bin/migrate` sets it, undoes migrations.
 
 ## Traps
 
+- **Which database.** `fly mpg attach <cluster> -a potok-ide` sets `DATABASE_URL`
+  to the cluster's default database, `fly-db`. A cluster whose data was copied
+  into another database comes up empty: check `fly mpg connect <id> -d <db> -c
+  'select count(*) from groups'` before attaching, and set `DATABASE_URL` by
+  hand if the data is elsewhere.
+- **The Developer plan's ceiling.** Production's cluster is on it: 20
+  connections (`POOL_SIZE` 8, which the pool and a release machine share), no
+  PgBouncer, a pause after 15 minutes with no client and a wake of 15 to 25
+  seconds (`connect_timeout` 30 s), 5 GB of storage for data and WAL together,
+  and one backup a day kept a day — the app keeps its own, see
+  [docs/notes/backup.md](docs/notes/backup.md). `ALTER ROLE`/`ALTER DATABASE`
+  are refused there ("MPG system roles cannot be modified").
 - **Line endings.** With `core.autocrlf=true`, a CRLF `rel/overlays/bin/migrate`
   has a `#!/bin/sh\r` shebang: "/app/bin/migrate: No such file or directory",
   deploy aborted. [.gitattributes](.gitattributes) (`* text=auto eol=lf`)

@@ -175,6 +175,12 @@ defmodule PotokIde.HostingCostsTest do
       assert Prices.bandwidth_per_gb("sin") == 0.04
       assert Prices.bandwidth_per_gb("jnb") == 0.12
     end
+
+    test "the Developer plan costs $4 and holds its storage" do
+      assert Prices.postgres_plan("dev-256") == 4.0
+      assert Prices.postgres_storage_included?("dev-256")
+      refute Prices.postgres_storage_included?("basic")
+    end
   end
 
   describe "sample/1" do
@@ -206,6 +212,24 @@ defmodule PotokIde.HostingCostsTest do
       assert_received {:prometheus, %{"query" => query, "time" => time}, ["FlyV1 test-token"]}
       assert query =~ ~s|fly_edge_data_out{app=~"potok-test"}[1200s]|
       assert time == to_string(DateTime.to_unix(now))
+    end
+
+    test "a plan that holds its storage in its price writes no storage row" do
+      previous = Application.get_env(:potok_ide, HostingCosts)
+      on_exit(fn -> Application.put_env(:potok_ide, HostingCosts, previous) end)
+
+      Application.put_env(
+        :potok_ide,
+        HostingCosts,
+        Keyword.put(previous, :postgres_plan, "dev-256")
+      )
+
+      stub_fly()
+      hour = ~U[2026-11-12 14:00:00Z]
+      HostingCosts.sample(~U[2026-11-12 14:20:00Z])
+
+      assert [%CostHour{item: "dev-256"} = plan] = rows(:postgres, hour)
+      assert_in_delta Decimal.to_float(plan.amount_usd), 4 / 720, 0.000001
     end
 
     test "writes an hour again instead of adding it twice" do

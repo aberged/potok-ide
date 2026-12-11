@@ -13,11 +13,15 @@ defmodule PotokIde.HostingCosts.Prices do
   spread over the hours of the month they fall in, so a whole month adds up to
   the monthly price.
 
+  The Developer plan (`dev-256`) includes the database's storage, up to 5 GB:
+  `postgres_storage_included?/1` says so, and `PotokIde.HostingCosts` writes no
+  storage row for it.
+
   `config :potok_ide, PotokIde.HostingCosts, prices: [...]` overrides any key.
   """
 
   @defaults [
-    checked_on: ~D[2026-11-12],
+    checked_on: ~D[2026-12-11],
     vcpu_second: %{"shared" => 8.465e-7, "performance" => 1.2732e-5},
     included_ram_gb_per_vcpu: %{"shared" => 0.25, "performance" => 2.0},
     ram_gb_second: 2.316e-6,
@@ -44,6 +48,7 @@ defmodule PotokIde.HostingCosts.Prices do
     rootfs_gb: 1.0,
     rootfs_gb_month: 0.15,
     postgres_plans: %{
+      "dev-256" => 4.0,
       "basic" => 38.0,
       "starter" => 72.0,
       "launch" => 282.0,
@@ -51,6 +56,9 @@ defmodule PotokIde.HostingCosts.Prices do
       "performance" => 1922.0
     },
     postgres_gb_month: 0.28,
+    # The plans whose monthly price already holds the storage (up to 5 GB for
+    # the Developer one).
+    postgres_storage_included: ["dev-256"],
     # Tigris at its list price, which Fly bills. Whether Tigris's own free
     # 5 GB count through Fly is not written anywhere, so none are assumed.
     storage_gb_month: 0.02,
@@ -86,6 +94,9 @@ defmodule PotokIde.HostingCosts.Prices do
 
   @doc "The monthly price of a Managed Postgres plan, or nil for a plan not on the list."
   def postgres_plan(plan), do: get(:postgres_plans)[plan]
+
+  @doc "Whether the monthly price of `plan` holds the database's storage."
+  def postgres_storage_included?(plan), do: plan in get(:postgres_storage_included)
 
   def bandwidth_per_gb(region) do
     zone =

@@ -267,6 +267,17 @@ if config_env() == :prod do
     # (`rel/overlays/bin/migrate`).
     prepare: :unnamed,
     max_lifetime: 540_000..600_000,
+    # A Managed Postgres Developer cluster pauses after 15 minutes with no
+    # client and wakes in 15 to 25 seconds, so a connection opened after an
+    # outage may wait longer than Postgrex's 15 seconds. While the app runs it
+    # holds connections, and the cluster stays awake.
+    connect_timeout: 30_000,
+    # JIT compiled queries cost more than they saved here (`TurnOffJit`). Those
+    # settings live on the cluster, and a new one refuses to change them ("MPG
+    # system roles cannot be modified"), so each connection asks for it off.
+    # A pooled plan (Basic and up) rejects an unknown startup parameter: drop
+    # this line if the app moves behind PgBouncer again.
+    parameters: [jit: "off"],
     # How long a query waits for a free connection before the pool gives up on
     # it: once every wait of `queue_interval` is over `queue_target`, waits over
     # twice the target fail. Ecto's 50 ms / 1 s suit a database that is the

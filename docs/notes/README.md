@@ -20,6 +20,7 @@ code" in [AGENTS.md](../../AGENTS.md)).
 | [ui](ui.md) | The phone-first group page and themes, dialogs and stacking, folding a group's bars, going back on iOS and Android, sharing a page's link, closing Profiles |
 | [native-push](native-push.md) | The Capacitor apps, push payloads on every platform, clearing what was read, turning notifications on, Share to Potok, keyboard GIFs, App Store requirements, WebView behaviour |
 | [performance](performance.md) | The machine, memory per connection, no waves, read markers, background work, big groups, caches, the database behind PgBouncer, several nodes, indexes, app data queries, what the load test taught |
+| [backup](backup.md) | The daily copy of the database in the bucket, why Potok keeps its own, how it is made and put back, the traps |
 
 The long chores (deploying, checking a change, the help pictures, the pages that
 describe Potok, a new app build, the history of groups, the stress test) are

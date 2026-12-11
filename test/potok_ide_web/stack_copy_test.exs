@@ -67,7 +67,8 @@ defmodule PotokIdeWeb.StackCopyTest do
 
     oban = Application.fetch_env!(:potok_ide, Oban)
     assert oban[:repo] == PotokIde.Repo
-    assert oban[:queues] == [push: 10]
+    assert oban[:queues] == [push: 10, backup: 1]
     assert PotokIde.PushNotifications.DeliverWorker.new(%{}).changes.max_attempts == 3
+    assert PotokIde.DatabaseBackup.Worker.new(%{}).changes.max_attempts == 3
   end
 end
