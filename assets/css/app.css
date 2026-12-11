@@ -221,6 +221,56 @@
    only on pages that pass `collapse_nav` to `Layouts.app`. */
 @custom-variant group-bars-hidden (&:where(:root[data-group-bars="hidden"] *));
 
+/* The bars that `group-bars-hidden:` folds away (the top bar, a group's header
+   and the root's path) fade and slide up, and leave the layout once the fade
+   ends (`allow-discrete`), so the page's content takes their space in one step.
+   Coming back is an animation, marked by the script in root.html.heex for the
+   length of the change: `@starting-style` would fade them in on every first
+   paint of a page, and on every navigation that mounts them again. A browser
+   without `allow-discrete` (an old WebView) folds them at once, as before. */
+.fold-bars {
+  transition: opacity 200ms ease-out, translate 200ms ease-out, display 200ms allow-discrete;
+}
+
+:root[data-group-bars="hidden"] .fold-bars {
+  opacity: 0;
+  translate: 0 -0.5rem;
+}
+
+@keyframes fold-bars-in {
+  from {
+    opacity: 0;
+    translate: 0 -0.5rem;
+  }
+}
+
+:root[data-group-bars-animating="shown"] .fold-bars {
+  animation: fold-bars-in 200ms ease-out;
+}
+
+/* The keyboard folds the top bar at once (`keyboard-open:`, `cramped:`): only
+   the fold of a group's bars fades. Outside the layers, so it beats the
+   utilities that set the transition. */
+:root[data-keyboard-open="true"] #app-bar.fold-bars {
+  transition: none;
+}
+
+@media (max-height: 30rem) {
+  #app-bar.fold-bars {
+    transition: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fold-bars {
+    transition: none;
+  }
+
+  :root[data-group-bars-animating="shown"] .fold-bars {
+    animation: none;
+  }
+}
+
 /* The hidden menu folds to nothing. Outside the layers, since daisyUI's drawer
    sets the transition of its side in the utilities layer, with a stronger
    selector. Folding, it turns invisible only at the end, so no link takes the

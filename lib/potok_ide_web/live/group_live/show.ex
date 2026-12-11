@@ -262,7 +262,7 @@ defmodule PotokIdeWeb.GroupLive.Show do
            the avatar stay inside the row. --%>
           <div
             id="group-header"
-            class="@container relative z-50 shrink-0 border-b border-base-300/70 bg-base-100/85 backdrop-blur group-bars-hidden:hidden sm:mt-1 sm:rounded-4xl sm:border sm:px-3 sm:py-1.5 sm:shadow-lg sm:shadow-primary/5"
+            class="fold-bars @container relative z-50 shrink-0 border-b border-base-300/70 bg-base-100/85 backdrop-blur group-bars-hidden:hidden sm:mt-1 sm:rounded-4xl sm:border sm:px-3 sm:py-1.5 sm:shadow-lg sm:shadow-primary/5"
           >
             <div class="flex flex-wrap items-center gap-x-1 px-1 sm:gap-x-2 sm:px-0">
               <button
@@ -740,7 +740,7 @@ defmodule PotokIdeWeb.GroupLive.Show do
             path={@group_path}
             group={@group}
             current_profile={@current_profile}
-            class="shrink-0 px-4 py-2 text-sm group-bars-hidden:hidden"
+            class="shrink-0 px-4 py-2 text-sm fold-bars group-bars-hidden:hidden"
           />
 
           <div class="flex min-h-0 flex-1 flex-col overflow-clip">

@@ -77,10 +77,15 @@ defmodule PotokIdeWeb.Layouts do
       <input id="app-drawer-toggle" type="checkbox" class="drawer-toggle" phx-update="ignore" />
       <%!-- `--app-visual-height` is set where the keyboard does not shorten the page (app.js). --%>
       <div class="drawer-content flex h-[var(--app-visual-height,100dvh)] min-w-0 flex-col overflow-hidden pt-(--app-safe-area-top) pr-(--app-safe-area-right) pb-(--app-safe-area-bottom) pl-(--app-safe-area-left) keyboard-open:pb-0">
-        <nav class={[
-          "relative z-100 shrink-0 keyboard-open:hidden",
-          @collapse_nav && "cramped:hidden group-bars-hidden:hidden"
-        ]}>
+        <%!-- `#app-bar` names this bar alone: `Components.group_path` is a `<nav>`
+         too, and app.css folds only this one at once when the keyboard opens. --%>
+        <nav
+          id="app-bar"
+          class={[
+            "relative z-100 shrink-0 keyboard-open:hidden",
+            @collapse_nav && "cramped:hidden group-bars-hidden:hidden fold-bars"
+          ]}
+        >
           <div class="mx-auto flex items-center justify-between gap-3 border-b border-base-300/70 bg-base-100/85 px-2 py-1.5 backdrop-blur sm:rounded-[2rem] sm:border sm:px-5 sm:py-3 sm:shadow-lg sm:shadow-primary/5">
             <%!-- Opens the menu over the page on a phone. It comes first: the help pictures press it. --%>
             <label

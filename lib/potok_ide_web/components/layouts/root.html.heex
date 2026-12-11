@@ -100,14 +100,27 @@
           showGroupBars(localStorage.getItem("potok:group-bars"));
         } catch (_error) {}
         window.addEventListener("storage", (e) => e.key === "potok:group-bars" && showGroupBars(e.newValue));
+        // Coming back runs as an animation (`.fold-bars` in app.css), and this
+        // mark lives only for the length of the change: the first paint of a
+        // page, and every page that mounts the bars again, never fades.
+        let groupBarsTimer = null;
         window.addEventListener("phx:toggle-group-bars", () => {
-          const state = document.documentElement.dataset.groupBars === "hidden" ? "shown" : "hidden";
+          const root = document.documentElement;
+          const state = root.dataset.groupBars === "hidden" ? "shown" : "hidden";
           const next = document.getElementById(state === "hidden" ? "group-bars-show" : "group-bars-hide");
 
           try {
             localStorage.setItem("potok:group-bars", state);
           } catch (_error) {}
+          clearTimeout(groupBarsTimer);
+          root.removeAttribute("data-group-bars-animating");
           showGroupBars(state);
+
+          if (state === "shown") {
+            root.setAttribute("data-group-bars-animating", "shown");
+            groupBarsTimer = setTimeout(() => root.removeAttribute("data-group-bars-animating"), 240);
+          }
+
           requestAnimationFrame(() => requestAnimationFrame(() => next?.focus({ preventScroll: true })));
         });
 
