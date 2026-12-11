@@ -8,20 +8,34 @@ defmodule PotokIdeWeb.GroupLive.Show.PinnedStrip do
 
   Each counts what is unread at or below its group, as a closed folder of
   the column does, so every number of the home badge can still be followed.
+
+  A drag by the bar under a tile, or the arrows on it, puts the groups in
+  another order, which is the profile's (`Social.reorder_pinned_groups/2`),
+  so the column and every other page of the profile follow. The bar is the
+  only part of a tile that takes the pointer away from scrolling, so a finger
+  still scrolls the strip over a tile and a long press on its link still
+  opens the link menu.
   """
   use PotokIdeWeb, :html
 
   alias PotokIdeWeb.Avatars
   alias PotokIdeWeb.GroupLive.Show.Components
 
-  attr :pins, :list, required: true, doc: "`%{group, path}` maps, in the order they were pinned"
+  attr :pins, :list,
+    required: true,
+    doc: "`%{group, path}` maps, in the order the profile put them in"
+
   attr :unread_counts, :map, required: true, doc: "at or below each group"
   attr :muted_unread_counts, :map, required: true
   attr :muted_group_ids, :any, required: true, doc: "the groups the viewer silenced"
   attr :waiting_counts, :map, required: true, doc: "what waits for the viewer, by group"
+  attr :status, :string, default: nil, doc: "what to say of the last move, for a screen reader"
 
   def strip(assigns) do
-    assigns = assign(assigns, :items, Enum.map(assigns.pins, &item(&1, assigns)))
+    assigns =
+      assigns
+      |> assign(:items, Enum.map(assigns.pins, &item(&1, assigns)))
+      |> assign(:draggable?, length(assigns.pins) > 1)
 
     ~H"""
     <section id="root-pinned" aria-labelledby="root-pinned-title" class="mb-3">
@@ -34,9 +48,17 @@ defmodule PotokIdeWeb.GroupLive.Show.PinnedStrip do
       <ul
         id="root-pinned-list"
         aria-label={gettext("Pinned groups")}
+        phx-hook="PinnedReorder"
+        data-pinned-reorder="x"
         class="-mx-2 flex snap-x snap-mandatory scroll-px-2 gap-1 overflow-x-auto overscroll-x-contain px-2 pt-1.5 pb-2 [scrollbar-width:thin]"
       >
-        <li :for={item <- @items} id={"root-pinned-#{item.group.id}"} class="shrink-0 snap-start">
+        <li
+          :for={item <- @items}
+          :key={Integer.to_string(item.group.id)}
+          id={"root-pinned-#{item.group.id}"}
+          data-pin-id={item.group.id}
+          class="shrink-0 snap-start"
+        >
           <.link
             id={"root-pinned-link-#{item.group.id}"}
             navigate={~p"/groups/#{item.group.id}"}
@@ -91,8 +113,25 @@ defmodule PotokIdeWeb.GroupLive.Show.PinnedStrip do
               {item.group.name}
             </span>
           </.link>
+          <%!-- The grip: a finger takes the tile from here and the strip
+               scrolls everywhere else. --%>
+          <span
+            :if={@draggable?}
+            data-pin-grip
+            role="button"
+            tabindex="0"
+            aria-label={gettext("Drag %{name} to arrange it", name: item.group.name)}
+            title={gettext("Drag to arrange")}
+            phx-keydown="pinned_move"
+            phx-value-id={item.group.id}
+            phx-value-axis="x"
+            class="mx-auto flex h-3.5 w-10 cursor-grab touch-none items-center justify-center rounded-full bg-base-content/10 text-base-content/40 transition duration-150 hover:bg-base-content/20 hover:text-base-content focus-visible:ring-2 focus-visible:ring-primary/40 focus-visible:outline-none active:cursor-grabbing pointer-coarse:h-5"
+          >
+            <.icon name="hero-bars-3-micro" class="size-3" />
+          </span>
         </li>
       </ul>
+      <p id="root-pinned-status" class="sr-only" aria-live="polite">{@status}</p>
     </section>
     """
   end

@@ -146,4 +146,65 @@ defmodule PotokIdeWeb.GroupLive.RootPinnedStripTest do
     assert has_element?(lv, "#group-children-tree")
     assert has_element?(lv, "#root-pinned-#{ctx.garden.id}")
   end
+
+  test "a drag puts the pinned groups in another order", ctx do
+    :ok = Social.pin_group(ctx.member, ctx.lift.id)
+    :ok = Social.pin_group(ctx.member, ctx.garden.id)
+
+    {:ok, lv, _html} = live_root(ctx)
+    assert strip_ids(lv) == ["root-pinned-#{ctx.lift.id}", "root-pinned-#{ctx.garden.id}"]
+
+    lv
+    |> element("#root-pinned-list")
+    |> render_hook("pinned_reorder", %{
+      "ids" => [ctx.garden.id, ctx.lift.id],
+      "id" => ctx.garden.id
+    })
+
+    assert strip_ids(lv) == ["root-pinned-#{ctx.garden.id}", "root-pinned-#{ctx.lift.id}"]
+
+    assert Enum.map(Social.list_pinned_groups(ctx.member), & &1.group.id) == [
+             ctx.garden.id,
+             ctx.lift.id
+           ]
+
+    assert has_element?(
+             lv,
+             "#root-pinned-status",
+             "strip-garden is now at place 1 of 2."
+           )
+  end
+
+  test "the grip shows once there is where to move a pin", ctx do
+    :ok = Social.pin_group(ctx.member, ctx.garden.id)
+    {:ok, lv, _html} = live_root(ctx)
+
+    refute has_element?(lv, "#root-pinned-#{ctx.garden.id} [data-pin-grip]")
+
+    :ok = Social.pin_group(ctx.member, ctx.lift.id)
+
+    assert has_element?(lv, "#root-pinned-#{ctx.garden.id} [data-pin-grip]")
+    assert has_element?(lv, "#root-pinned-#{ctx.lift.id} [data-pin-grip]")
+  end
+
+  test "the arrows on the grip move a pin for whoever does not drag", ctx do
+    :ok = Social.pin_group(ctx.member, ctx.lift.id)
+    :ok = Social.pin_group(ctx.member, ctx.garden.id)
+
+    {:ok, lv, _html} = live_root(ctx)
+
+    lv
+    |> element("#root-pinned-#{ctx.garden.id} [data-pin-grip]")
+    |> render_keydown(%{"key" => "ArrowLeft"})
+
+    assert strip_ids(lv) == ["root-pinned-#{ctx.garden.id}", "root-pinned-#{ctx.lift.id}"]
+
+    # The first one has nowhere to go left, and an arrow along the other axis
+    # leaves the strip alone.
+    lv
+    |> element("#root-pinned-#{ctx.garden.id} [data-pin-grip]")
+    |> render_keydown(%{"key" => "ArrowUp"})
+
+    assert strip_ids(lv) == ["root-pinned-#{ctx.garden.id}", "root-pinned-#{ctx.lift.id}"]
+  end
 end

@@ -39,6 +39,7 @@ import { RootMap } from "./root_map"
 import { installLongPressLinkMenu, openAppLink, shareLink } from "./longpress"
 import { installPageLoader } from "./page_loader"
 import { installNotificationTray } from "./notification_tray"
+import { PinnedReorder } from "./pinned_reorder"
 import { ReactionPicker } from "./reaction_picker"
 import {
   ShareComposer,
@@ -2406,6 +2407,7 @@ const liveSocket = new LiveSocket("/live", Socket, {
     ComposerDraft,
     DraftMark,
     DescriptionArchive,
+    PinnedReorder,
     ...colocatedHooks,
   },
   uploaders: Uploaders,

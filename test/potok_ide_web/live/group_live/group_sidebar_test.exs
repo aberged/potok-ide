@@ -54,6 +54,15 @@ defmodule PotokIdeWeb.GroupLive.GroupSidebarTest do
     {building, entrance}
   end
 
+  # The pinned rows of the column, in the order it shows them.
+  defp pin_ids(lv) do
+    lv
+    |> render()
+    |> LazyHTML.from_fragment()
+    |> LazyHTML.query("#group-sidebar-pin-list > li")
+    |> LazyHTML.attribute("data-pin-id")
+  end
+
   test "it waits for the browser before it loads, then shows the viewer's groups", ctx do
     {:ok, lv, _html} = live_as(ctx.member_account, ~p"/groups/#{ctx.lift.id}/values")
 
@@ -387,6 +396,57 @@ defmodule PotokIdeWeb.GroupLive.GroupSidebarTest do
 
       assert has_element?(lv, "#group-sidebar-pin-#{ctx.garden.id}")
       refute has_element?(lv, "#group-sidebar-pin-#{ctx.lift.id}")
+    end
+
+    test "a drag in the column puts the pins in another order", ctx do
+      :ok = Social.pin_group(ctx.member, ctx.garden.id)
+      :ok = Social.pin_group(ctx.member, ctx.lift.id)
+
+      {:ok, lv, _html} = live_as(ctx.member_account, ~p"/groups/#{ctx.lift.id}/values")
+      load(lv)
+
+      assert pin_ids(lv) == [Integer.to_string(ctx.garden.id), Integer.to_string(ctx.lift.id)]
+
+      lv
+      |> element("#group-sidebar-pin-list")
+      |> render_hook("pinned_reorder", %{
+        "ids" => [ctx.lift.id, ctx.garden.id],
+        "id" => ctx.lift.id
+      })
+
+      assert pin_ids(lv) == [Integer.to_string(ctx.lift.id), Integer.to_string(ctx.garden.id)]
+
+      assert Enum.map(Social.list_pinned_groups(ctx.member), & &1.group.id) == [
+               ctx.lift.id,
+               ctx.garden.id
+             ]
+
+      # The arrows on the grip, up and down this list.
+      lv
+      |> element("#group-sidebar-pin-#{ctx.garden.id} [data-pin-grip]")
+      |> render_keydown(%{"key" => "ArrowUp"})
+
+      assert pin_ids(lv) == [Integer.to_string(ctx.garden.id), Integer.to_string(ctx.lift.id)]
+    end
+
+    test "the grip shows once there is where to move a pin, and not while searching", ctx do
+      :ok = Social.pin_group(ctx.member, ctx.garden.id)
+
+      {:ok, lv, _html} = live_as(ctx.member_account, ~p"/groups/#{ctx.lift.id}/values")
+      load(lv)
+
+      refute has_element?(lv, "#group-sidebar-pin-#{ctx.garden.id} [data-pin-grip]")
+
+      :ok = Social.pin_group(ctx.member, ctx.lift.id)
+
+      assert has_element?(lv, "#group-sidebar-pin-#{ctx.garden.id} [data-pin-grip]")
+
+      lv
+      |> form("#group-sidebar-search-form", %{"group_sidebar_search" => %{"q" => "side"}})
+      |> render_change()
+
+      assert has_element?(lv, "#group-sidebar-pin-#{ctx.garden.id}")
+      refute has_element?(lv, "#group-sidebar-pin-#{ctx.garden.id} [data-pin-grip]")
     end
   end
 end

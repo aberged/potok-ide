@@ -205,6 +205,7 @@ defmodule PotokIdeWeb.GroupLive.Show do
           current_profile={@current_profile}
           group_id={@group.id}
           sheet?={@sidebar_sheet?}
+          status={@pinned_status}
         />
         <GroupSidebar.sheet
           :if={!@group.is_root and @current_profile}
@@ -212,6 +213,7 @@ defmodule PotokIdeWeb.GroupLive.Show do
           sidebar={@sidebar}
           current_profile={@current_profile}
           group_id={@group.id}
+          status={@pinned_status}
         />
         <div id="group-page-main" class="flex min-h-0 min-w-0 flex-1 flex-col">
           <%!-- On a phone the buttons take a row of their own under the words. --%>
@@ -804,6 +806,7 @@ defmodule PotokIdeWeb.GroupLive.Show do
                     muted_unread_counts={@group_muted_unread_counts}
                     muted_group_ids={@muted_group_ids}
                     waiting_counts={@group_waiting_counts}
+                    status={@pinned_status}
                   />
                 </:before_list>
               </SubGroupsTab.panel>
@@ -1228,6 +1231,7 @@ defmodule PotokIdeWeb.GroupLive.Show do
          )
          |> assign(:sub_group_tree, nil)
          |> assign(:root_pins, nil)
+         |> assign(:pinned_status, nil)
          |> assign(:members_count, 0)
          |> assign(:first3_members, [])
          |> assign(:online_profile_ids, MapSet.new())
@@ -3014,6 +3018,29 @@ defmodule PotokIdeWeb.GroupLive.Show do
       end
     else
       _invalid -> {:noreply, socket}
+    end
+  end
+
+  # A drag of a pinned group in the root's strip or in the viewer's column put
+  # it elsewhere: the order is the profile's, and its pages hear of it
+  # (`{:group_pins_changed, _}`).
+  def handle_event("pinned_reorder", %{"ids" => ids} = params, socket) do
+    {:noreply, reorder_pins(socket, ids, Map.get(params, "id"))}
+  end
+
+  def handle_event("pinned_reorder", _params, socket), do: {:noreply, socket}
+
+  # The arrows on a pinned group's grip move it one place along the strip, or
+  # up and down the column, for whoever does not drag.
+  def handle_event("pinned_move", params, socket) do
+    with %Profile{} = profile <- socket.assigns.current_profile,
+         {:ok, group_id} <- pinned_id(params["id"]),
+         {:ok, step} <- pinned_step(params["axis"], params["key"]),
+         ids = Social.list_pinned_groups(profile) |> Enum.map(& &1.group.id),
+         {:ok, moved} <- move_pin(ids, group_id, step) do
+      {:noreply, reorder_pins(socket, moved, group_id)}
+    else
+      _not_a_move -> {:noreply, socket}
     end
   end
 
@@ -6606,6 +6633,70 @@ defmodule PotokIdeWeb.GroupLive.Show do
   end
 
   defp read_root_pins(_socket), do: []
+
+  # The order a drag or the arrows asked for, kept for the profile, and said
+  # out for whoever cannot see a tile move.
+  defp reorder_pins(%{assigns: %{current_profile: %Profile{} = profile}} = socket, ids, moved_id) do
+    ids = Enum.filter(ids, &is_integer/1)
+
+    if ids == [] do
+      socket
+    else
+      :ok = Social.reorder_pinned_groups(profile, ids)
+      announce_pinned(socket, profile, moved_id)
+    end
+  end
+
+  defp reorder_pins(socket, _ids, _moved_id), do: socket
+
+  defp announce_pinned(socket, profile, moved_id) do
+    pins = Social.list_pinned_groups(profile)
+
+    case Enum.find_index(pins, &(&1.group.id == moved_id)) do
+      nil ->
+        socket
+
+      index ->
+        assign(
+          socket,
+          :pinned_status,
+          gettext("%{name} is now at place %{position} of %{count}.",
+            name: Enum.at(pins, index).group.name,
+            position: index + 1,
+            count: length(pins)
+          )
+        )
+    end
+  end
+
+  defp pinned_id(id) do
+    case Integer.parse(to_string(id)) do
+      {group_id, ""} when group_id > 0 -> {:ok, group_id}
+      _invalid -> :error
+    end
+  end
+
+  # The arrows that move a pin: along the strip, or up and down the column.
+  defp pinned_step("y", "ArrowUp"), do: {:ok, -1}
+  defp pinned_step("y", "ArrowDown"), do: {:ok, 1}
+  defp pinned_step("x", "ArrowLeft"), do: {:ok, -1}
+  defp pinned_step("x", "ArrowRight"), do: {:ok, 1}
+  defp pinned_step(_axis, _key), do: :error
+
+  defp move_pin(ids, group_id, step) do
+    with index when is_integer(index) <- Enum.find_index(ids, &(&1 == group_id)),
+         target = index + step,
+         true <- target >= 0 and target < length(ids) do
+      moved =
+        ids
+        |> List.replace_at(index, Enum.at(ids, target))
+        |> List.replace_at(target, group_id)
+
+      {:ok, moved}
+    else
+      _nowhere -> :error
+    end
+  end
 
   defp assign_mutes(socket, group) do
     muted_ids = ProfileAuth.muted_groups(socket)

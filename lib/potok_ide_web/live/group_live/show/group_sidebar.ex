@@ -365,6 +365,10 @@ defmodule PotokIdeWeb.GroupLive.Show.GroupSidebar do
     default: false,
     doc: "whether the contents stand in the panel of a narrower screen (`sheet/1`) meanwhile"
 
+  attr :status, :string,
+    default: nil,
+    doc: "what to say of the last move of a pin, for a screen reader"
+
   def panel(assigns) do
     ~H"""
     <aside
@@ -398,6 +402,7 @@ defmodule PotokIdeWeb.GroupLive.Show.GroupSidebar do
           sidebar={@sidebar}
           current_profile={@current_profile}
           group_id={@group_id}
+          status={@status}
         />
       </div>
     </aside>
@@ -488,6 +493,10 @@ defmodule PotokIdeWeb.GroupLive.Show.GroupSidebar do
   attr :current_profile, :map, required: true
   attr :group_id, :integer, required: true, doc: "the page's group, whose row stands out"
 
+  attr :status, :string,
+    default: nil,
+    doc: "what to say of the last move of a pin, for a screen reader"
+
   @doc """
   The column's contents in a panel over the page, for a screen too narrow
   for the column: a modal `<dialog>` in the top layer, as `<main>` would cut
@@ -547,7 +556,12 @@ defmodule PotokIdeWeb.GroupLive.Show.GroupSidebar do
             id="group-sidebar-sheet-scroll"
             class="min-h-0 flex-1 overflow-y-auto overscroll-contain px-2 pb-[calc(var(--app-safe-area-bottom)+0.75rem)]"
           >
-            <.contents sidebar={@sidebar} current_profile={@current_profile} group_id={@group_id} />
+            <.contents
+              sidebar={@sidebar}
+              current_profile={@current_profile}
+              group_id={@group_id}
+              status={@status}
+            />
           </div>
         </section>
       </div>
@@ -651,9 +665,21 @@ defmodule PotokIdeWeb.GroupLive.Show.GroupSidebar do
   attr :current_profile, :map, required: true
   attr :group_id, :integer, required: true
 
+  attr :status, :string,
+    default: nil,
+    doc: "what to say of the last move of a pin, for a screen reader"
+
   # What the column lists, in the column or in the panel: a skeleton until
   # it loads.
   defp contents(assigns) do
+    assigns =
+      assign(
+        assigns,
+        :draggable?,
+        not is_nil(assigns.sidebar) and assigns.sidebar.search == "" and
+          length(assigns.sidebar.pin_rows) > 1
+      )
+
     ~H"""
     <div
       :if={is_nil(@sidebar)}
@@ -677,15 +703,22 @@ defmodule PotokIdeWeb.GroupLive.Show.GroupSidebar do
         >
           {gettext("Pinned")}
         </h3>
-        <ul id="group-sidebar-pin-list" class="space-y-px">
+        <ul
+          id="group-sidebar-pin-list"
+          phx-hook="PinnedReorder"
+          data-pinned-reorder="y"
+          class="space-y-px"
+        >
           <.pin_row
             :for={row <- @sidebar.pin_rows}
             :key={row.id}
             row={row}
             group_id={@group_id}
             search={@sidebar.search}
+            draggable?={@draggable?}
           />
         </ul>
+        <p id="group-sidebar-pinned-status" class="sr-only" aria-live="polite">{@status}</p>
       </section>
       <div id="group-sidebar-tree" role="tree" aria-label={gettext("Your groups")}>
         <.sidebar_node
@@ -949,18 +982,38 @@ defmodule PotokIdeWeb.GroupLive.Show.GroupSidebar do
   attr :group_id, :integer, required: true
   attr :search, :string, required: true
 
-  # A pinned group with the way to it under its name, and its pin to take off.
+  attr :draggable?, :boolean,
+    default: false,
+    doc: "whether the pins stand in the order the viewer arranges them"
+
+  # A pinned group with the way to it under its name, its pin to take off, and
+  # the grip that moves it when there is where to.
   defp pin_row(assigns) do
     assigns = assign(assigns, :current?, assigns.row.id == assigns.group_id)
 
     ~H"""
     <li
       id={"group-sidebar-pin-#{@row.id}"}
+      data-pin-id={@row.id}
       class={[
         "group/pin flex items-center gap-1 rounded-xl pr-1 pl-2 transition-colors duration-150",
         if(@current?, do: "bg-primary/10", else: "hover:bg-base-200/70")
       ]}
     >
+      <span
+        :if={@draggable?}
+        data-pin-grip
+        role="button"
+        tabindex="0"
+        aria-label={gettext("Drag %{name} to arrange it", name: @row.group.name)}
+        title={gettext("Drag to arrange")}
+        phx-keydown="pinned_move"
+        phx-value-id={@row.id}
+        phx-value-axis="y"
+        class="inline-flex size-6 shrink-0 cursor-grab touch-none items-center justify-center rounded-lg text-base-content/40 opacity-0 transition duration-150 group-hover/pin:opacity-100 hover:bg-base-300 hover:text-base-content focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-primary/40 focus-visible:outline-none active:cursor-grabbing pointer-coarse:size-8 pointer-coarse:opacity-100"
+      >
+        <.icon name="hero-bars-3-micro" class="size-4" />
+      </span>
       <.link
         id={"group-sidebar-pin-link-#{@row.id}"}
         navigate={~p"/groups/#{@row.id}"}

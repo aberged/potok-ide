@@ -10508,6 +10508,17 @@ defmodule PotokIde.Social do
     broadcast_group_pins_changed(profile_id)
   end
 
+  @doc """
+  Puts the profile's pinned groups in the order of `group_ids`, the ones it
+  arranged as it sees them (`PinnedGroups.reorder/2`), and tells its pages
+  (`{:group_pins_changed, profile_id}`).
+  """
+  def reorder_pinned_groups(%Profile{id: profile_id} = profile, group_ids)
+      when is_list(group_ids) do
+    :ok = PinnedGroups.reorder(profile, group_ids)
+    broadcast_group_pins_changed(profile_id)
+  end
+
   defdelegate list_pinned_groups(profile), to: PinnedGroups, as: :list
   defdelegate group_pinned?(profile, group_id), to: PinnedGroups, as: :pinned?
   defdelegate pinned_group_ids(profile), to: PinnedGroups, as: :ids

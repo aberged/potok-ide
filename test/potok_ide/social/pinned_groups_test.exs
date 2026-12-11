@@ -49,6 +49,9 @@ defmodule PotokIde.Social.PinnedGroupsTest do
 
     :ok = Social.unpin_group(ctx.member, garden.id)
     assert_receive {:group_pins_changed, ^member_id}
+
+    :ok = Social.reorder_pinned_groups(ctx.member, [])
+    assert_receive {:group_pins_changed, ^member_id}
   end
 
   test "refuses what it cannot see, the root and a direct conversation", ctx do
@@ -71,6 +74,51 @@ defmodule PotokIde.Social.PinnedGroupsTest do
     for group <- first, do: assert(:ok = Social.pin_group(ctx.member, group.id))
     assert {:error, :too_many} = Social.pin_group(ctx.member, last.id)
     assert length(Social.list_pinned_groups(ctx.member)) == PinnedGroups.max()
+  end
+
+  test "arranges the pins in the order it is given, and a new one goes last", ctx do
+    garden = group_with_members!(ctx.owner, [ctx.member], %{"name" => "Garden"})
+    lift = group_with_members!(ctx.owner, [ctx.member], %{"name" => "Lift"})
+    hall = group_with_members!(ctx.owner, [ctx.member], %{"name" => "Hall"})
+    :ok = Social.pin_group(ctx.member, garden.id)
+    :ok = Social.pin_group(ctx.member, lift.id)
+
+    assert :ok = Social.reorder_pinned_groups(ctx.member, [lift.id, garden.id])
+    assert Enum.map(Social.list_pinned_groups(ctx.member), & &1.group.id) == [lift.id, garden.id]
+
+    # What it does not hold is left out, and twice is once.
+    assert :ok = Social.reorder_pinned_groups(ctx.member, [garden.id, garden.id, 0, -1])
+    assert Enum.map(Social.list_pinned_groups(ctx.member), & &1.group.id) == [garden.id, lift.id]
+
+    # The order it has already is written again as nothing.
+    assert :ok = Social.reorder_pinned_groups(ctx.member, [garden.id, lift.id])
+    assert Enum.map(Social.list_pinned_groups(ctx.member), & &1.group.id) == [garden.id, lift.id]
+
+    :ok = Social.pin_group(ctx.member, hall.id)
+
+    assert Enum.map(Social.list_pinned_groups(ctx.member), & &1.group.id) == [
+             garden.id,
+             lift.id,
+             hall.id
+           ]
+  end
+
+  test "keeps a pin it cannot see now behind the ones it arranges", ctx do
+    kept = group_with_members!(ctx.owner, [ctx.member], %{"name" => "Kept"})
+    left = group_with_members!(ctx.owner, [ctx.member], %{"name" => "Left"})
+    :ok = Social.pin_group(ctx.member, left.id)
+    :ok = Social.pin_group(ctx.member, kept.id)
+
+    {:ok, _} = Social.remove_group_member(ctx.owner, left, ctx.member)
+
+    # It is not named, so it goes after the ones the profile sees.
+    assert :ok = Social.reorder_pinned_groups(ctx.member, [kept.id])
+    assert [%{group: %{id: kept_id}}] = Social.list_pinned_groups(ctx.member)
+    assert kept_id == kept.id
+
+    add_member!(ctx.owner, left, ctx.member)
+
+    assert Enum.map(Social.list_pinned_groups(ctx.member), & &1.group.id) == [kept.id, left.id]
   end
 
   test "a group it no longer sees is not listed, and a deleted one drops its pin", ctx do

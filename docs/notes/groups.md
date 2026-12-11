@@ -88,10 +88,15 @@ A shortcut ("Prečica", [group_shortcut.ex](/lib/potok_ide/social/group_shortcut
 
 ### Pinned groups
 
-[pinned_groups.ex](/lib/potok_ide/social/pinned_groups.ex), table `pinned_groups`: up to 20 per profile, seen only by it, in the order pinned. Any group it sees but the root and a direct conversation. A pinned group it no longer sees stays pinned but is not listed. `list/1` reads pins with their path names in one recursive statement.
+[pinned_groups.ex](/lib/potok_ide/social/pinned_groups.ex), table `pinned_groups`: up to 20 per profile, seen only by it, in the order its `position` column gives them. A new pin goes last, and the rest the profile arranges (`reorder/2`). Any group it sees but the root and a direct conversation. A pinned group it no longer sees stays pinned but is not listed; a reorder that does not name it puts it after the ones it named. `list/1` reads pins with their path names in one recursive statement, `ORDER BY position, id`.
 
-- `Social.pin_group/2` and `unpin_group/2` broadcast `{:group_pins_changed, profile_id}`. Menu items `#group-pin` / `#group-unpin`, and `#<prefix>-pin` on a row's menu (`pin_item` in [group_menu.ex](/lib/potok_ide_web/live/group_live/show/group_menu.ex)).
+- `Social.pin_group/2`, `unpin_group/2` and `reorder_pinned_groups/2` broadcast `{:group_pins_changed, profile_id}`. Menu items `#group-pin` / `#group-unpin`, and `#<prefix>-pin` on a row's menu (`pin_item` in [group_menu.ex](/lib/potok_ide_web/live/group_live/show/group_menu.ex)).
 - The pinned ids ride in `Social.nav_counts/2` into `socket.private[:pinned_group_ids]`, so the menu needs no query of its own.
+- **A drag** ends in `pinned_reorder` ([show.ex](/lib/potok_ide_web/live/group_live/show.ex)), which keeps the order and answers through the profile's own `{:group_pins_changed, _}`. The grip (`data-pin-grip`) is the only part of a tile or a row that carries `touch-none`: a finger still scrolls the strip and the column over the rest of an item, and a long press on the item's link still opens the link menu ([longpress.js](/assets/js/longpress.js)). The grip stands outside the link for that reason.
+- **The arrows** on the grip (`phx-keydown="pinned_move"`: left and right in the strip, up and down in the column) move a pin one place for whoever does not drag; the server works the new order out from the pins it sees.
+- **Where a group landed is said out** (`#root-pinned-status`, `#group-sidebar-pinned-status`, `aria-live="polite"`, `@pinned_status`), because the tiles themselves only move.
+- **The hook** is [pinned_reorder.js](/assets/js/pinned_reorder.js) (`PinnedReorder`) on both lists, `data-pinned-reorder="x"` in the strip and `"y"` in the column. It moves the `<li>` under the pointer as it passes a middle, scrolls the list at its edges, and pushes `pinned_reorder` with `ids` and the `id` that moved once the order changed. The strip's `snap-x` fights a drag, so the hook turns `scroll-snap-type` off meanwhile. The pointer is captured by the **list**, not by the grip: moving a tile in the DOM takes a capture on a node inside it away (`lostpointercapture`), and then the drop never reaches the page.
+- A test reaches the drag with `render_hook("pinned_reorder", %{"ids" => ..., "id" => ...})` on the list: it moves keyed `:for` entries in one patch, so keep the fixtures' names fixed if LiveViewTest complains with `BadMapError ... template_static` (see `provera`).
 
 ### On phones and tablets
 
