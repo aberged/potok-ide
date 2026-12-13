@@ -331,8 +331,8 @@ defmodule PotokIdeWeb.AccountSessionControllerTest do
       conn = post(conn, ~p"/accounts/log-in/magic-link", magic_link_params(account.email))
 
       assert redirected_to(conn) == ~p"/accounts/log-in/magic-link"
-      assert Phoenix.Flash.get(conn.assigns.flash, :info) =~ "If your email is in our system"
-      assert Phoenix.Flash.get(conn.assigns.flash, :email) == account.email
+      assert Phoenix.Flash.get(conn.assigns.flash, :magic_link_sent) == account.email
+      refute Phoenix.Flash.get(conn.assigns.flash, :info)
       assert login_tokens(account) == before + 1
     end
 
@@ -341,7 +341,7 @@ defmodule PotokIdeWeb.AccountSessionControllerTest do
         post(conn, ~p"/accounts/log-in/magic-link", magic_link_params("idonotexist@example.com"))
 
       assert redirected_to(conn) == ~p"/accounts/log-in/magic-link"
-      assert Phoenix.Flash.get(conn.assigns.flash, :info) =~ "If your email is in our system"
+      assert Phoenix.Flash.get(conn.assigns.flash, :magic_link_sent) == "idonotexist@example.com"
     end
 
     test "refuses an address after its requests, whether it has an account or not", %{
@@ -354,7 +354,7 @@ defmodule PotokIdeWeb.AccountSessionControllerTest do
       for email <- [account.email, "nobody#{System.unique_integer()}@example.com"] do
         for _ <- 1..max do
           conn = post(conn, ~p"/accounts/log-in/magic-link", magic_link_params(email))
-          assert Phoenix.Flash.get(conn.assigns.flash, :info)
+          assert Phoenix.Flash.get(conn.assigns.flash, :magic_link_sent)
         end
 
         # Typed in another case, it is the same address.
@@ -363,7 +363,7 @@ defmodule PotokIdeWeb.AccountSessionControllerTest do
 
         assert redirected_to(conn) == ~p"/accounts/log-in/magic-link"
         assert Phoenix.Flash.get(conn.assigns.flash, :error) =~ "Too many requests"
-        refute Phoenix.Flash.get(conn.assigns.flash, :info)
+        refute Phoenix.Flash.get(conn.assigns.flash, :magic_link_sent)
       end
 
       assert login_tokens(account) == before + max
@@ -424,7 +424,8 @@ defmodule PotokIdeWeb.AccountSessionControllerTest do
 
       conn = post(conn, ~p"/accounts/log-in/magic-link", magic_link_params(account.email))
 
-      assert Phoenix.Flash.get(conn.assigns.flash, :info) =~ "If your email is in our system"
+      assert Phoenix.Flash.get(conn.assigns.flash, :magic_link_sent) == account.email
+      refute Phoenix.Flash.get(conn.assigns.flash, :info)
       assert login_tokens(account) == before
     end
 

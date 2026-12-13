@@ -22,7 +22,7 @@ Za sada se u Potok ulazi uz pozivnicu. Neko ko je već tu upiše tvoj imejl, a t
 
 ![Prozor sa linka iz pozivnice: korisničko ime, slika i grupa u koju ulaziš](dobrodoslica)
 
-Od tada je nalog tvoj: postavi lozinku u podešavanjima ili se svaki put prijavljuj magičnim linkom koji ti stiže na imejl i važi petnaest minuta.
+Od tada je nalog tvoj: postavi lozinku u podešavanjima ili se svaki put prijavljuj magičnim linkom koji ti stiže na imejl i važi petnaest minuta. Kad ga zatražiš, stranica te uputi na imejl: otvori poruku i prati link.
 
 Na stranici za prijavu upišeš imejl i lozinku. Ako uključiš „Ostavi me prijavljenim na ovom uređaju“, Potok te pamti dve nedelje. Prijavom prihvataš [uslove korišćenja](/terms) i [politiku privatnosti](/privacy-policy): šta na Potoku ne sme, kako idu prijave i šta Potok čuva o tebi.
 

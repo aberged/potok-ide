@@ -16,7 +16,7 @@ For now, you join Potok by invitation. Someone who is already here enters your e
 
 ![The window an invitation's link opens: username, picture and the group you join](dobrodoslica)
 
-From then on the account is yours: set a password in the settings, or log in each time with a magic link that comes to your email and is valid for fifteen minutes.
+From then on the account is yours: set a password in the settings, or log in each time with a magic link that comes to your email and is valid for fifteen minutes. When you ask for one, the page tells you to check your email: open the message and follow the link.
 
 On the log-in page you enter your email and password. If you turn on "Keep me logged in on this device", Potok remembers you for two weeks. By logging in you accept the [terms of use](/terms) and the [privacy policy](/privacy-policy): what is not allowed on Potok, how reports work and what Potok keeps about you.
 

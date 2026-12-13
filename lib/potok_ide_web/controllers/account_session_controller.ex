@@ -80,14 +80,11 @@ defmodule PotokIdeWeb.AccountSessionController do
         Accounts.deliver_login_instructions(account, &url(~p"/accounts/log-in/#{&1}"))
       end
 
+      # The log-in page reads this key in `mount` and shows the "check your
+      # email" state instead of the form. It is not a notice the layout draws,
+      # and the address stays out of the URL.
       conn
-      |> put_flash(
-        :info,
-        gettext(
-          "If your email is in our system, you will receive instructions for logging in shortly."
-        )
-      )
-      |> put_flash(:email, String.slice(email, 0, 160))
+      |> put_flash(:magic_link_sent, String.slice(email, 0, 160))
       |> redirect(to: ~p"/accounts/log-in/magic-link")
     else
       {:error, :rate_limited, retry_after} ->

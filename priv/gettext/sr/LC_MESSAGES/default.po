@@ -146,7 +146,7 @@ msgid "Description format"
 msgstr "Format opisa"
 
 #: lib/potok_ide_web/controllers/account_deletion_html/new.html.heex:22
-#: lib/potok_ide_web/live/account_live/login.ex:46
+#: lib/potok_ide_web/live/account_live/login.ex:106
 #: lib/potok_ide_web/live/account_live/password_login.ex:36
 #: lib/potok_ide_web/live/account_live/registration.ex:42
 #: lib/potok_ide_web/live/account_live/settings.ex:46
@@ -165,7 +165,7 @@ msgstr "Link za promenu imejl adrese je nevažeći ili je istekao."
 msgid "Email changed successfully."
 msgstr "Imejl adresa je uspešno promenjena."
 
-#: lib/potok_ide_web/live/account_live/login.ex:20
+#: lib/potok_ide_web/live/account_live/login.ex:31
 #, elixir-autogen, elixir-format
 msgid "Enter your email and we'll send you a sign-in link."
 msgstr "Unesi svoj imejl i poslaćemo ti link za prijavu."
@@ -200,12 +200,7 @@ msgstr "Grupe"
 msgid "HTML"
 msgstr "HTML"
 
-#: lib/potok_ide_web/controllers/account_session_controller.ex:86
-#, elixir-autogen, elixir-format
-msgid "If your email is in our system, you will receive instructions for logging in shortly."
-msgstr "Ako je tvoj imejl u našem sistemu, uskoro ćeš dobiti uputstva za prijavu."
-
-#: lib/potok_ide_web/controllers/account_session_controller.ex:164
+#: lib/potok_ide_web/controllers/account_session_controller.ex:161
 #, elixir-autogen, elixir-format
 msgid "Invalid email or password"
 msgstr "Neispravan imejl ili lozinka"
@@ -322,14 +317,14 @@ msgstr "Izbor jezika"
 #: lib/potok_ide_web/controllers/page_html/public_group_page.html.heex:35
 #: lib/potok_ide_web/controllers/page_html/public_group_page.html.heex:197
 #: lib/potok_ide_web/live/account_live/confirmation.ex:140
-#: lib/potok_ide_web/live/account_live/login.ex:16
+#: lib/potok_ide_web/live/account_live/login.ex:18
 #: lib/potok_ide_web/live/account_live/password_login.ex:16
 #: lib/potok_ide_web/live/account_live/password_login.ex:56
 #, elixir-autogen, elixir-format
 msgid "Log in"
 msgstr "Prijavi se"
 
-#: lib/potok_ide_web/live/account_live/login.ex:53
+#: lib/potok_ide_web/live/account_live/login.ex:113
 #, elixir-autogen, elixir-format
 msgid "Log in with email"
 msgstr "Prijavi se imejlom"
@@ -344,7 +339,7 @@ msgstr "Prijavi me samo ovaj put"
 msgid "Log out"
 msgstr "Odjavi se"
 
-#: lib/potok_ide_web/controllers/account_session_controller.ex:128
+#: lib/potok_ide_web/controllers/account_session_controller.ex:125
 #, elixir-autogen, elixir-format
 msgid "Logged out successfully."
 msgstr "Odjava je uspela."
@@ -437,7 +432,7 @@ msgstr "Još nema profila."
 msgid "No sub-groups yet."
 msgstr "Još nema podgrupa."
 
-#: lib/potok_ide_web/controllers/account_session_controller.ex:115
+#: lib/potok_ide_web/controllers/account_session_controller.ex:112
 #, elixir-autogen, elixir-format
 msgid "Password updated successfully!"
 msgstr "Lozinka je uspešno ažurirana!"
@@ -533,7 +528,7 @@ msgstr "Link je nevažeći ili je istekao."
 msgid "Tip: If you prefer passwords, you can enable them in the account settings."
 msgstr "Savet: ako više voliš lozinke, možeš ih uključiti u podešavanjima naloga."
 
-#: lib/potok_ide_web/live/account_live/login.ex:31
+#: lib/potok_ide_web/live/account_live/login.ex:90
 #, elixir-autogen, elixir-format
 msgid "To see sent emails, visit"
 msgstr "Da vidiš poslate imejlove, poseti"
@@ -562,7 +557,7 @@ msgstr "Dobro nam došli nazad!"
 msgid "Welcome!"
 msgstr "Dobrodošli!"
 
-#: lib/potok_ide_web/live/account_live/login.ex:28
+#: lib/potok_ide_web/live/account_live/login.ex:87
 #, elixir-autogen, elixir-format
 msgid "You are running the local mail adapter."
 msgstr "Koristiš lokalni mejl adapter."
@@ -607,7 +602,7 @@ msgstr "Prijavi se da otvoriš ovu stranicu."
 msgid "You must re-authenticate to access this page."
 msgstr "Ponovo potvrdi identitet da otvoriš ovu stranicu."
 
-#: lib/potok_ide_web/live/account_live/login.ex:19
+#: lib/potok_ide_web/live/account_live/login.ex:28
 #: lib/potok_ide_web/live/account_live/password_login.ex:19
 #, elixir-autogen, elixir-format
 msgid "You need to reauthenticate to perform sensitive actions on your account."
@@ -625,7 +620,7 @@ msgstr "Tvoji profili"
 msgid "close"
 msgstr "zatvori"
 
-#: lib/potok_ide_web/live/account_live/login.ex:31
+#: lib/potok_ide_web/live/account_live/login.ex:90
 #, elixir-autogen, elixir-format
 msgid "the mailbox page"
 msgstr "stranicu poštanskog sandučeta"
@@ -1618,7 +1613,7 @@ msgstr "Koristi od 2 do 16 slova ili brojeva. Možeš dodati i _, . i -."
 msgid "Use a magic link instead"
 msgstr "Umesto toga koristi magični link"
 
-#: lib/potok_ide_web/live/account_live/login.ex:63
+#: lib/potok_ide_web/live/account_live/login.ex:123
 #, elixir-autogen, elixir-format
 msgid "Use email and password instead"
 msgstr "Umesto toga koristi imejl i lozinku"
@@ -4126,6 +4121,7 @@ msgstr[1] "Link važi %{count} dana i radi samo jednom."
 msgstr[2] "Link važi %{count} dana i radi samo jednom."
 
 #: lib/potok_ide_web/emails/account_emails.ex:34
+#: lib/potok_ide_web/live/account_live/login.ex:45
 #, elixir-autogen, elixir-format
 msgid "The link works for %{count} minute, and only once."
 msgid_plural "The link works for %{count} minutes, and only once."
@@ -4358,6 +4354,7 @@ msgstr "Srpski na oba pisma, i English."
 #: lib/potok_ide_web/controllers/page_html.ex:443
 #: lib/potok_ide_web/controllers/page_html/privacy.html.heex:30
 #: lib/potok_ide_web/controllers/page_html/terms.html.heex:30
+#: lib/potok_ide_web/live/account_live/login.ex:69
 #, elixir-autogen, elixir-format
 msgid "Back to Potok"
 msgstr "Nazad na Potok"
@@ -16428,3 +16425,28 @@ msgstr "Prevuci grupu %{name} da je premestiš"
 #, elixir-autogen, elixir-format
 msgid "Drag to arrange"
 msgstr "Prevuci da premestiš"
+
+#: lib/potok_ide_web/live/account_live/login.ex:18
+#, elixir-autogen, elixir-format
+msgid "Check your email"
+msgstr "Proveri svoj imejl"
+
+#: lib/potok_ide_web/live/account_live/login.ex:22
+#, elixir-autogen, elixir-format
+msgid "If there is a Potok account for %{email}, a sign-in link is on the way."
+msgstr "Ako za %{email} postoji nalog na Potoku, uskoro ti stiže link za prijavu."
+
+#: lib/potok_ide_web/live/account_live/login.ex:42
+#, elixir-autogen, elixir-format
+msgid "Open your email and follow the link to log in."
+msgstr "Otvori svoj imejl i prati link da se prijaviš."
+
+#: lib/potok_ide_web/live/account_live/login.ex:63
+#, elixir-autogen, elixir-format
+msgid "Send me another link"
+msgstr "Pošalji mi novi link"
+
+#: lib/potok_ide_web/live/account_live/login.ex:79
+#, elixir-autogen, elixir-format
+msgid "Use another address"
+msgstr "Unesi drugu adresu"

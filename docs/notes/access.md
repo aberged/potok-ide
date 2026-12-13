@@ -73,6 +73,14 @@ The link `/accounts/log-in/:token` of an account with no profile shows a card fo
 
 Trap: dot hook names are per module, and `.ProfilePicturePicker` is defined in `ProfileLive.Components`, so the modal must stay in that module.
 
+### Asking for a sign-in link
+
+The log-in page ([login.ex](/lib/potok_ide_web/live/account_live/login.ex)) posts the address as a plain form to `AccountSessionController.magic_link/2`: a LiveView event carries no client IP, and `magic_link_ip` and `magic_link_email` count it ([rate_limit.ex](/lib/potok_ide/rate_limit.ex)).
+
+- The answer is the same for every address, with or without an account.
+- The state after sending rides in the flash `:magic_link_sent` (the address), not in the URL: `mount` reads it and shows the "check your email" card instead of the form. `Layouts.flash_group` draws only `:info` and `:error`, so this key is no toast.
+- "Send me another link" posts the same form again; "Use another address" is a `phx-click` that puts the address back into the form, and its `href` reloads the page when scripts do not run.
+
 ### Accepting with another profile
 
 An invitation to a unique profile may be accepted with another unique profile of the same account, or with a new one (`Social.accept_group_invitation_as/3`, `accept_as_refusal/3`, `invitation_profile_choices/2`, `create_profile_and_accept_invitation/3`; UI `InvitationLive.Components.accept_as_dialog/1` with hook `.AcceptAsDialog`, and `welcome_dialog/1` with `first={false}`).
