@@ -139,6 +139,8 @@ Očekivani rezultat je 13+, a App Store Connect ga sam izračuna.
 3. U Podešavanjima tog naloga postavi lozinku.
 4. U App Store Connect: Sign-in required **Yes**, User name je ta adresa, a Password ta lozinka.
 
+Nalog postoji u produkciji sa profilom `apple`, kao vlasnik privatne grupe **„Primer grupe“** (razgovor, glasanje, događaj i podgrupa); adresa i lozinka se upisuju samo u App Store Connect (Test Information). Ako nalog nestane, koraci iznad ga prave ponovo.
+
 **Notes** (prepisati):
 
 ```
