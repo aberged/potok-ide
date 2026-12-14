@@ -13,12 +13,11 @@
     "cap:doctor": "npx cap doctor"
   },
   "dependencies": {
-    "@capacitor/android": "^8.3.1",
+    "@capacitor/android": "8.7.1",
     "@capacitor/app": "^8.1.0",
     "@capacitor/browser": "^8.x",
-    "@capacitor/cli": "^8.3.1",
-    "@capacitor/core": "^8.3.1",
-    "@capacitor/ios": "^8.3.1",
+    "@capacitor/core": "8.7.1",
+    "@capacitor/ios": "8.7.1",
     "@capacitor/keyboard": "^8.0.1",
     "@capacitor/push-notifications": "^8.0.3",
     "@capacitor/share": "^8.x",
@@ -27,6 +26,7 @@
     "leaflet": "1.9.4"
   },
   "devDependencies": {
+    "@capacitor/cli": "8.7.1",
     "typescript": "^6.0.3"
   }
 }

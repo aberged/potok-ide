@@ -213,14 +213,15 @@ defmodule PotokIdeWeb.AvatarControllerTest do
       assert content_type in ["image/png", "image/svg+xml"]
     end
 
-    test "redirects to external picture urls", %{conn: conn, profile: profile} do
+    test "does not redirect to an external picture url", %{conn: conn, profile: profile} do
       changeset =
         Social.Profile.changeset(profile, %{profile_picture_url: "https://example.com/a.png"})
 
       {:ok, updated_profile} = Repo.update(changeset)
 
       conn = get(conn, Avatars.profile_avatar_url(updated_profile))
-      assert redirected_to(conn) == "https://example.com/a.png"
+      assert response(conn, 200) =~ "<svg"
+      assert get_resp_header(conn, "location") == []
       assert get_resp_header(conn, "cache-control") == ["public, max-age=86400"]
     end
   end

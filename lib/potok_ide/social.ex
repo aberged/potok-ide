@@ -7893,6 +7893,29 @@ defmodule PotokIde.Social do
 
   def get_attachment_for_download(_profile, _attachment_id), do: nil
 
+  @doc """
+  An attachment a logged-in viewer may open as a picture in a description: a
+  file they may download, or one in a public group whose description guests
+  see. A signed address without a session keeps its own proof.
+  """
+  def get_attachment_for_picture(%Profile{} = profile, attachment_id)
+      when is_integer(attachment_id) do
+    case get_attachment_for_download(profile, attachment_id) do
+      %ValueAttachment{} = attachment ->
+        attachment
+
+      nil ->
+        from(a in ValueAttachment,
+          join: g in assoc(a, :group),
+          where: a.id == ^attachment_id and g.is_public == true,
+          preload: [group: g]
+        )
+        |> Repo.one()
+    end
+  end
+
+  def get_attachment_for_picture(_profile, _attachment_id), do: nil
+
   defp own_app_file?(
          %Profile{id: profile_id},
          %ValueAttachment{profile_id: profile_id} = attachment

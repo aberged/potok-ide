@@ -7,7 +7,12 @@ defmodule PotokIdeWeb.PostTemplates.Picture do
   it inside an app's sandboxed frame, which sends no session. So the address is
   signed instead, and whoever got it from a description sees that one picture
   or video (the path stays `/pictures/`).
-  It keeps working until the message with the file is deleted.
+
+  A request that does carry a session is checked against the attachment's
+  group as well (`AttachmentController.picture/2`), so a member who left loses
+  a private picture even with its address. A guest or a sandboxed frame sends
+  no session and keeps the signed address as the proof; that copy remains a
+  bearer capability until its value or attachment is deleted.
 
   A document an app keeps (`AppFiles.prepare_document/4`, a site's minutes)
   has such an address too, and it is downloaded, never shown in place.

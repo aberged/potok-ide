@@ -62,11 +62,9 @@ defmodule PotokIdeWeb.AvatarController do
           :error -> send_initials(conn, name)
         end
 
-      is_binary(trimmed) and String.starts_with?(trimmed, ["http://", "https://"]) ->
-        conn
-        |> put_resp_header("cache-control", @cache_control)
-        |> redirect(external: trimmed)
-
+      # A stored web address is not followed: a redirect from Potok's own
+      # origin would send a reader to whichever site a group or profile named.
+      # Without a stored image, the initials stand for the person or group.
       true ->
         send_initials(conn, name)
     end

@@ -212,10 +212,12 @@ defmodule PotokIdeWeb.Router do
     post "/accounts/push-subscriptions/test", PushSubscriptionController, :test
   end
 
-  # A picture in a description, by its signed address: non-members and an app's
-  # sandboxed frame see descriptions too, and have no session to show here.
+  # A picture in a description, by its signed address. A logged-in viewer is
+  # checked against the group as well, so losing access takes its pictures
+  # away; a guest or an app's sandboxed frame has no session and keeps the
+  # signed address as the proof.
   scope "/pictures", PotokIdeWeb do
-    pipe_through :avatars
+    pipe_through :files
 
     get "/:token", AttachmentController, :picture
   end

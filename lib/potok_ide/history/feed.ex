@@ -23,6 +23,7 @@ defmodule PotokIde.History.Feed do
     AccessHistory,
     AppProcess,
     Group,
+    GroupAccessChange,
     GroupAltDescription,
     GroupTemplate,
     Profile,
@@ -81,6 +82,24 @@ defmodule PotokIde.History.Feed do
 
     %{entries: entries, cursor: cursor}
   end
+
+  @doc """
+  The profile `id` when it acted in a change the reader may see, otherwise nil.
+  A profile outside the group's readable history stays as unknown as one that
+  does not exist, so a filter cannot be used to discover hidden profiles.
+  """
+  def actor(%Reader{} = reader, id) when is_integer(id) do
+    reader
+    |> page(actor: id, limit: 1)
+    |> Map.fetch!(:entries)
+    |> Enum.find_value(fn
+      %{source: :change, row: %GroupChange{actor: %Profile{} = actor}} -> actor
+      %{source: :access, row: %GroupAccessChange{actor: %Profile{} = actor}} -> actor
+      _entry -> nil
+    end)
+  end
+
+  def actor(%Reader{}, _id), do: nil
 
   defp last(entries, source, key, before) do
     case entries |> Enum.filter(&(&1.source == source)) |> List.last() do

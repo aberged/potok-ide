@@ -156,9 +156,9 @@ defmodule PotokIde.PushNotifications.WebPush do
   end
 
   defp valid_endpoint?(endpoint) when is_binary(endpoint) do
-    case URI.parse(endpoint) do
-      %URI{scheme: scheme, host: host}
-      when is_binary(scheme) and scheme != "" and is_binary(host) and host != "" ->
+    case URI.new(endpoint) do
+      {:ok, %URI{scheme: "https", host: host, port: port, userinfo: nil}}
+      when is_binary(host) and host != "" and port in [nil, 443] ->
         true
 
       _uri ->

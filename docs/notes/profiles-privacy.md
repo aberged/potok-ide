@@ -39,7 +39,9 @@ The shape these keep: what a viewer may see of a profile is a pure function of `
 
 ## Signed pictures
 
-[avatars.ex](/lib/potok_ide_web/avatars.ex) signs every avatar address (`s`). `AvatarController` sends a profile's picture only with a valid signature, and otherwise the same drawing of nobody whether the profile exists or not; an unsigned address may be an old one an app kept, so it is no error. A group's picture needs the signature unless guests see the group. Potok signs the addresses it shows to those who see the profile or group, and those in push notifications, which a phone fetches with no session. An id alone tells nobody whether a profile or private group exists, what it is called or what its picture is.
+[avatars.ex](/lib/potok_ide_web/avatars.ex) signs every avatar address (`s`). `AvatarController` sends a profile's picture only with a valid signature, and otherwise the same drawing of nobody whether the profile exists or not; an unsigned address may be an old one an app kept, so it is no error. A group's picture needs the signature unless guests see the group. Potok signs the addresses it shows to those who see the profile or group, and those in push notifications, which a phone fetches with no session. An id alone tells nobody whether a profile or private group exists, what it is called or what its picture is. An external picture address is never followed with a redirect: a stored web address would let a group send a reader from Potok's origin to another site.
+
+`/pictures/:token` stays a signed address for guests and sandboxed app frames, but a logged-in viewer is checked against the picture's group too: losing membership hides a private picture even when its old address is kept. The token alone is still a bearer capability for a request with no session, so a copied private document address is not revocable until its message or attachment is gone.
 
 ## Deleting an account
 

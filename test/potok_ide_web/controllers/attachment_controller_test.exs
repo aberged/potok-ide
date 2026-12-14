@@ -224,6 +224,41 @@ defmodule PotokIdeWeb.AttachmentControllerTest do
       assert ranged.status == 206
     end
 
+    test "a logged-in viewer without access cannot open a private picture", %{
+      conn: conn,
+      owner: owner,
+      owner_account: owner_account,
+      outsider_account: outsider_account
+    } do
+      {:ok, private_group} =
+        Social.create_group(owner, Social.get_root_group!(), %{
+          "name" => "private-pictures",
+          "description" => "",
+          "description_format" => :markdown,
+          "is_public" => false
+        })
+
+      {:ok, %Value{attachments: [image]}} =
+        Social.create_value(owner, private_group, %{"content" => "private"}, [
+          stored_file!(private_group, "private.png", "image/png", "png-bytes")
+        ])
+
+      picture = path(image)
+
+      assert conn |> log_in_account(owner_account) |> get(picture) |> response(200) ==
+               "png-bytes"
+
+      assert conn |> log_in_account(outsider_account) |> get(picture) |> response(404)
+    end
+
+    test "a signed-in outsider still sees a public group's picture", %{
+      conn: conn,
+      outsider_account: outsider_account,
+      image: image
+    } do
+      assert conn |> log_in_account(outsider_account) |> get(path(image)) |> response(200)
+    end
+
     test "is gone with its message", %{conn: conn, image: image} do
       picture = path(image)
       value = Social.get_value_for_display(image.value_id)

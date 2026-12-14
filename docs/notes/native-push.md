@@ -10,6 +10,7 @@ The app is a shell that loads the server (`server.url`). The server, [sw.js](/pr
 - iOS: [ios-build-publish.yml](/.github/workflows/ios-build-publish.yml); `upload_to_testflight: false` makes a trial build. The project file is edited by hand for the Share and Notification Service extensions and the `InfoPlist.strings` localizations, so a trial build is the real check of such an edit.
 - The iOS workflow pins `runs-on: macos-15` and `DEVELOPER_DIR` to Xcode 26.3. From April 2027 App Store Connect takes only builds made with the iOS 27 SDK (Xcode 27 or later). Switch both, then make a trial build before a real one; the two extensions are the likely breakers.
 - [Info.plist](/assets/ios/App/App/Info.plist) has `ITSAppUsesNonExemptEncryption = false`, so TestFlight skips the export compliance question.
+- The shell uses Capacitor **8.7.1** at least: older releases let a frame navigate to `/_capacitor_http_interceptor_` and load an arbitrary document at the app origin, with the app's cookies and native plugins. A server deploy does not replace the installed shell; both the Android and iOS builds must be rebuilt and shipped. `npm audit --omit=dev` must stay clean after a dependency change.
 
 ## Push payloads (server)
 

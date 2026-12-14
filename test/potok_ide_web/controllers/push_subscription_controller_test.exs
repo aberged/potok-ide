@@ -368,6 +368,23 @@ defmodule PotokIdeWeb.PushSubscriptionControllerTest do
       refute error =~ "URI.parse"
     end
 
+    test "limits repeated test pushes per account", %{conn: conn} do
+      conn = json_conn(conn)
+      {max, _window} = PotokIde.RateLimit.limit(:push_test)
+
+      for _ <- 1..max do
+        conn = post(conn, ~p"/accounts/push-subscriptions/test", %{"endpoint" => "unknown"})
+        assert json_response(conn, 404)
+      end
+
+      response =
+        conn
+        |> post(~p"/accounts/push-subscriptions/test", %{"endpoint" => "unknown"})
+        |> json_response(429)
+
+      assert response["error"] =~ "Too many requests"
+    end
+
     test "returns an invalid subscription error for malformed web push endpoints", %{
       conn: conn,
       account: account

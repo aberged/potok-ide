@@ -20,7 +20,7 @@ defmodule PotokIdeWeb.GroupLive.HistoryTabTest do
   setup do
     {owner_account, owner} = account_with_profile!("ht-owner#{unique()}")
     {member_account, member} = account_with_profile!("ht-member#{unique()}")
-    {visitor_account, _visitor} = account_with_profile!("ht-visitor#{unique()}")
+    {visitor_account, visitor} = account_with_profile!("ht-visitor#{unique()}")
 
     group =
       group_with_members!(owner, [member], %{
@@ -36,6 +36,7 @@ defmodule PotokIdeWeb.GroupLive.HistoryTabTest do
       member_account: member_account,
       member: member,
       visitor_account: visitor_account,
+      visitor: visitor,
       group: Social.get_group!(group.id)
     }
   end
@@ -176,6 +177,16 @@ defmodule PotokIdeWeb.GroupLive.HistoryTabTest do
     refute has_element?(lv, "#history-list", "starts the poll")
     lv |> element("#history-subject-clear") |> render_click()
     assert has_element?(lv, "#history-list", poll.question)
+  end
+
+  test "a profile outside the readable history cannot be looked up", ctx do
+    describe!(ctx, "novi red")
+    {:ok, lv, _html} = open(ctx.member_account, ctx.group)
+
+    render_hook(lv, "history_actor", %{"id" => ctx.visitor.id})
+
+    refute has_element?(lv, "#history-actor")
+    refute render(lv) =~ ctx.visitor.username
   end
 
   test "an address narrows it to one description, as the link by it does", ctx do

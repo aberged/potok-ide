@@ -4,11 +4,14 @@ defmodule PotokIdeWeb.Endpoint do
   # The session will be stored in the cookie and signed,
   # this means its contents can be read but not tampered with.
   # Set :encryption_salt if you would also like to encrypt it.
+  # `secure` keeps the browser from sending the session over plain HTTP, even
+  # before HSTS is known. Development and tests serve HTTP, production is HTTPS.
   @session_options [
     store: :cookie,
     key: "_potok_ide_key",
     signing_salt: "c/bNj4LW",
-    same_site: "Lax"
+    same_site: "Lax",
+    secure: Mix.env() == :prod
   ]
 
   @check_origin (if Mix.env() == :prod do

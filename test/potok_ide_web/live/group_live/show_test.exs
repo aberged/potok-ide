@@ -1697,10 +1697,11 @@ defmodule PotokIdeWeb.GroupLive.ShowTest do
                "img[src^='/avatar/group/#{child_group.id}'][alt='pictured-child-group']"
              )
 
-      # The avatar route redirects to the external picture, by the address the
-      # page signed: the group is private.
+      # The avatar route never follows an external picture: it draws initials,
+      # even by the signed address of a private group.
       conn = get(conn, PotokIdeWeb.Avatars.group_avatar_url(child_group))
-      assert redirected_to(conn) == "https://example.com/group-avatar.png"
+      assert response(conn, 200) =~ "<svg"
+      assert get_resp_header(conn, "location") == []
     end
 
     test "renders values in chronological order with newest at the bottom", %{conn: conn} do

@@ -679,7 +679,9 @@ defmodule PotokIdeWeb.PublicPreviewTest do
 
       assert found?(document, "#public-event-recurrence")
       assert description =~ Format.date(Date.add(today(), 1), today())
-      refute description =~ Format.date(start, today())
+
+      # A date prefix is not the date: "Tue, Dec 1" is a prefix of "Tue, Dec 15".
+      refute description =~ Format.date(start, today()) <> " ·"
     end
 
     test "still shows when it took place", %{conn: conn, owner: owner} do

@@ -30,10 +30,27 @@ defmodule PotokIdeWeb.AttachmentController do
   def picture(conn, %{"token" => token}) do
     with {:ok, id} <- Picture.verify(token),
          %ValueAttachment{} = attachment <- Social.get_attachment(id),
+         true <- picture_access?(conn, attachment),
          disposition when disposition != nil <- picture_disposition(attachment) do
       serve(conn, attachment, disposition)
     else
       _ -> send_resp(conn, 404, "")
+    end
+  end
+
+  # The signed address is the proof for a guest or a sandboxed frame, which
+  # send no session. When a session is present, the viewer's current access
+  # decides too, so a member who left no longer opens the group's pictures.
+  defp picture_access?(conn, %ValueAttachment{} = attachment) do
+    case conn.assigns[:current_scope] do
+      %{account: account} when not is_nil(account) ->
+        profile = Social.get_account_current_profile(account)
+
+        not is_nil(profile) and
+          not is_nil(Social.get_attachment_for_picture(profile, attachment.id))
+
+      _guest ->
+        true
     end
   end
 

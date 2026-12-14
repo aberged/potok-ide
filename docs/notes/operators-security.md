@@ -11,6 +11,11 @@ Limits on what anyone can repeat, how the client's IP is known behind Fly's prox
 - A refusal logs `rate limited: <name>` and shows `PotokIdeWeb.RateLimited.message/1`.
 - **No global ceiling on all emails:** it would stop sign-ins for everyone, just as an attack would.
 - New paths that send email or check a password go through `RateLimit`. The ETS sentence on `/stack` (`StackCopy`) says which counters live where: keep it true.
+- Test pushes (`POST /accounts/push-subscriptions/test`) are limited per account by `:push_test`; they make the server send an outbound request to a saved endpoint.
+
+### Web Push endpoints
+
+[web_push.ex](/lib/potok_ide/push_notifications/web_push.ex) accepts only `https` on the default port, without user info, and [endpoint.ex](/lib/potok_ide/push_notifications/endpoint.ex) checks the resolved address, pins the connection to it, refuses redirects and bounds headers and body. The endpoint is saved input and must never be passed straight to `Req`: that would be SSRF to loopback, a private network or cloud metadata. Validate again before every send, not only when the subscription is saved, because DNS can change.
 
 ### The client's IP
 

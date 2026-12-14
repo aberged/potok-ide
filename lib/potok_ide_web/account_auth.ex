@@ -13,10 +13,12 @@ defmodule PotokIdeWeb.AccountAuth do
   # the session validity setting in AccountToken.
   @max_cookie_age_in_days 14
   @remember_me_cookie "_potok_ide_web_account_remember_me"
+  # As the session cookie, this one is HTTPS-only in production.
   @remember_me_options [
     sign: true,
     max_age: @max_cookie_age_in_days * 24 * 60 * 60,
-    same_site: "Lax"
+    same_site: "Lax",
+    secure: Mix.env() == :prod
   ]
 
   # How old the session token should be before a new one is issued. When a request is made

@@ -1,7 +1,6 @@
 defmodule PotokIde.PushNotifications do
   alias PotokIde.Accounts.PushSubscription
-  alias PotokIde.PushNotifications.FCM
-  alias PotokIde.PushNotifications.WebPush
+  alias PotokIde.PushNotifications.{Endpoint, FCM, WebPush}
 
   @default_ttl 60
   @day 86_400
@@ -130,8 +129,10 @@ defmodule PotokIde.PushNotifications do
     Application.get_env(:potok_ide, __MODULE__, [])
   end
 
+  # The safe adapter is also used by the default, so a saved endpoint cannot
+  # make Potok POST to a private address. Tests replace it with `request_fun`.
   def request_fun do
-    Keyword.get(config(), :request_fun, &Req.post/1)
+    Keyword.get(config(), :request_fun, &Endpoint.request/1)
   end
 
   def ttl do

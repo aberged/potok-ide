@@ -14,7 +14,7 @@ defmodule PotokIdeWeb.GroupLive.Show.HistoryState do
 
   use Gettext, backend: PotokIdeWeb.Gettext
 
-  alias PotokIde.{History, Repo}
+  alias PotokIde.History
   alias PotokIde.History.{Feed, GroupChange, Reader, Restore, Snapshot, State}
   alias PotokIde.Social.{Access, Group, Profile}
   alias PotokIdeWeb.GroupLive.Show.HistoryWords
@@ -258,7 +258,8 @@ defmodule PotokIdeWeb.GroupLive.Show.HistoryState do
 
   def handle_event("history_actor", %{"id" => id}, socket) do
     with {id, ""} <- Integer.parse(to_string(id)),
-         %Profile{} = profile <- Repo.get(Profile, id) do
+         %Reader{} = reader <- reader(socket),
+         %Profile{} = profile <- Feed.actor(reader, id) do
       actor = %{id: id, name: Profile.display_name(profile)}
       {:noreply, load(socket, %{socket.assigns.history | actor: actor})}
     else

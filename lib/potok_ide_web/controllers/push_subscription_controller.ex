@@ -3,6 +3,8 @@ defmodule PotokIdeWeb.PushSubscriptionController do
 
   alias PotokIde.Accounts
   alias PotokIde.Accounts.PushSubscription
+  alias PotokIde.RateLimit
+  alias PotokIdeWeb.RateLimited
 
   # The device keeps the language of the session that saves it, so its
   # notifications come in that language.
@@ -53,6 +55,18 @@ defmodule PotokIdeWeb.PushSubscriptionController do
     account = conn.assigns.current_scope.account
     identifier = subscription_identifier(params)
 
+    case RateLimit.hit(:push_test, account.id) do
+      :ok ->
+        send_test(conn, account, identifier)
+
+      {:error, :rate_limited, retry_after} ->
+        conn
+        |> put_status(:too_many_requests)
+        |> json(%{error: RateLimited.message(retry_after)})
+    end
+  end
+
+  defp send_test(conn, account, identifier) do
     case Accounts.send_test_push_notification(account, identifier) do
       {:ok, _endpoint} ->
         json(conn, %{sent: true})

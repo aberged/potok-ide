@@ -79,6 +79,9 @@ defmodule PotokIde.RateLimit do
     # Notices one group sends its followers, each a push to every follower's
     # devices: a busy day of a local community fits, a loop does not.
     group_notice: {10, :timer.hours(1)},
+    # Test pushes one account asks for: each is an outbound request to the
+    # endpoint that account saved, and the button is repeatable.
+    push_test: {10, :timer.minutes(10)},
     # Map tiles one IP asks Potok for, kept or not: a fast pan over a big
     # screen asks for a few hundred a minute.
     tile_ip: {1200, :timer.minutes(1)},
@@ -109,6 +112,7 @@ defmodule PotokIde.RateLimit do
     :account_deletion_email,
     :account_deletion_ip,
     :group_notice,
+    :push_test,
     :process_step,
     :process_manual_start,
     :group_request,
@@ -142,6 +146,7 @@ defmodule PotokIde.RateLimit do
           | :profile_search
           | :profile_lookup
           | :group_notice
+          | :push_test
           | :tile_ip
           | :tile_upstream
           | :process_step

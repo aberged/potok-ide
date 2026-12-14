@@ -101,7 +101,7 @@ Files:
 * Members with `attach_files` can attach up to 10 files of up to 100 MB each to a value (limits from `ATTACHMENT_MAX_FILES` and `ATTACHMENT_MAX_FILE_SIZE_MB`). A value may carry only files.
 * Images, video and audio are shown in place; other files are download rows.
 * `GET /files/:id` serves a file only to members of its group, either by redirecting to a short-lived signed URL or by sending it with a sandboxing CSP.
-* A picture a description's template takes from the device is posted to the group's chat as a value with the file. `GET /pictures/:token` serves it with no session, as non-members and sandboxed apps see descriptions too. The token is signed with `SECRET_KEY_BASE` and opens that one picture, until its value is deleted.
+* A picture a description's template takes from the device is posted to the group's chat as a value with the file. `GET /pictures/:token` serves it by its signed address; a logged-in viewer's current access is checked too, while non-members and sandboxed apps that send no session keep the token as the proof. The token is signed with `SECRET_KEY_BASE` and opens that one picture, until its value is deleted.
 * The Files tab lists a group's files newest first, or shows the group and its visible sub-groups as folders.
 * `PotokIde.Storage.Local` keeps files in `./uploads` in dev and test. `PotokIde.Storage.S3` keeps them in an S3-compatible bucket (Tigris on Fly, R2, S3) when `BUCKET_NAME` is set; browsers upload to it directly with presigned URLs. Without an adapter attachments are off.
 * Deleting a value or a group deletes its stored files.
@@ -641,7 +641,7 @@ Authenticated routes:
 * `DELETE /accounts/push-subscriptions`
 * `POST /accounts/push-subscriptions/test`
 * `GET /files/:id` serves an attached file to members of its group (logged-out visitors go to the login page and come back)
-* `GET /pictures/:token` serves a picture used in a description, by its signed address (no session)
+* `GET /pictures/:token` serves a picture used in a description by its signed address; a logged-in request also checks the viewer's current access, while a guest or sandboxed frame relies on the signature
 * `GET /polls/:id/results.csv?part=results|voters` serves the results or the voters of a poll to those its rules show them to (logged-out visitors go to the login page and come back).
 * `GET /events/:id/event.ics` serves an event as an iCalendar file to members of its group (logged-out visitors go to the login page and come back)
 

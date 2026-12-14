@@ -38,6 +38,7 @@ The tab `/groups/:id/access` ([access_tab.ex](/lib/potok_ide_web/live/group_live
 - **Not kept:** what follows by itself (members coming into an inheriting sub-group) and invitations: they are membership, not power.
 - **Readers:** every member; blocks only those who may lift them (`GroupAccessChange.block_kinds/0`, as they see the list of blocks); nobody outside. The name of an alternative description is told only to those who see it.
 - `data` never holds anyone's name, so deleting a profile forgets them here too. Rows are kept for good.
+- The actor filter (`history_actor`) resolves a profile only through `History.Feed.actor/2`, which asks the same reader rules as the list. A profile outside the group's readable history is answered as unknown, so an id cannot be used to discover a hidden profile.
 - Serbian lines are in the present tense ("%{actor} daje profilu %{subject} ulogu"), like the app's other lines about people, which avoids gendered past forms.
 
 ### Traps
