@@ -129,8 +129,10 @@ defmodule PotokIde.PushNotifications do
     Application.get_env(:potok_ide, __MODULE__, [])
   end
 
-  # The safe adapter is also used by the default, so a saved endpoint cannot
-  # make Potok POST to a private address. Tests replace it with `request_fun`.
+  # The one way out for a push: the safe adapter is also the default, so a
+  # saved endpoint cannot make Potok POST to a private address. It reads the
+  # options of `Req.post/1`, which Web Push (`:body`, `:headers`) and FCM
+  # (`:json`/`:form`, `:auth`) build. Tests replace it with `request_fun`.
   def request_fun do
     Keyword.get(config(), :request_fun, &Endpoint.request/1)
   end

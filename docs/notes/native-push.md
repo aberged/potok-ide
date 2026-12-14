@@ -16,6 +16,7 @@ The app is a shell that loads the server (`server.url`). The server, [sw.js](/pr
 
 [PushNotifications](/lib/potok_ide/push_notifications.ex) builds a payload per language (`localized/1`, read back with `payload_for/2`), and [DeliverWorker](/lib/potok_ide/push_notifications/deliver_worker.ex) sends it through [WebPush](/lib/potok_ide/push_notifications/web_push.ex) or [FCM](/lib/potok_ide/push_notifications/fcm.ex).
 
+- Both leave through `PushNotifications.request_fun/0`, in the options of `Req.post/1`: Web Push builds `:body` with `:headers`, FCM builds `:json` or `:form` with a bearer `:auth`. Its default is [Endpoint.request/1](/lib/potok_ide/push_notifications/endpoint.ex), so no push request goes to `Req` directly, and an option it does not read fails before a connection opens.
 - It looks like a messaging app's notification: the title is the conversation ([Conversation](/lib/potok_ide/push_notifications/conversation.ex): the group; in a direct conversation the other person; a thread "Group › thread"), the body "name: text" (in a direct conversation the text alone). Chat text is `Value.excerpt/2`, never raw markdown.
 - A chat payload ([social/notifications.ex](/lib/potok_ide/social/notifications.ex)) carries `kind`, `tag`, `url`, `group_id`, `icon`, `sender`, `sender_icon`, `direct`, `timestamp`, `expires_at`, `title`, `body`, `text`; others add `label` ("Request", "Report"). One tag per conversation (`group-<id>-chat`), so the newest message replaces the one before.
 - Pictures are PNG addresses that work without a session (`Avatars.group_badge_url/1`, `profile_badge_url/1`, signed), as the phone and the browser fetch them outside the page.
@@ -51,6 +52,8 @@ The [NotificationService](/assets/ios/App/NotificationService/NotificationServic
 - Log-out takes the device off the account: the log-out form carries `push_device` (from `potok:push-device`, the FCM token or web push endpoint), and `AccountSessionController.delete` deletes that subscription of that account. A form field rather than a cookie, because the privacy policy promises login cookies only.
 
 Trap: Firebase hands over a token by itself (`registration`, onNewToken) after a reinstall or cleared data, before anyone is asked. Never save a token without checking that the permission is granted; the global listener checks `checkPermissions()` first.
+
+Trap: every test that sends a push replaces `request_fun`, so the default `Endpoint.request/1` is covered only by [endpoint_test.exs](/test/potok_ide/push_notifications/endpoint_test.exs). A new shape of push request — FCM's `:json`, `:form` and `:auth`, Web Push's `:body` and `:headers` — gets a test there, because the stubbed tests cannot fail when the default stops reading it.
 
 ## Share to Potok
 

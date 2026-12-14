@@ -15,7 +15,7 @@ Limits on what anyone can repeat, how the client's IP is known behind Fly's prox
 
 ### Web Push endpoints
 
-[web_push.ex](/lib/potok_ide/push_notifications/web_push.ex) accepts only `https` on the default port, without user info, and [endpoint.ex](/lib/potok_ide/push_notifications/endpoint.ex) checks the resolved address, pins the connection to it, refuses redirects and bounds headers and body. The endpoint is saved input and must never be passed straight to `Req`: that would be SSRF to loopback, a private network or cloud metadata. Validate again before every send, not only when the subscription is saved, because DNS can change.
+[web_push.ex](/lib/potok_ide/push_notifications/web_push.ex) accepts only `https` on the default port, without user info, and [endpoint.ex](/lib/potok_ide/push_notifications/endpoint.ex) checks the resolved address, pins the connection to it, refuses redirects and bounds headers and body. The endpoint is saved input and must never be passed straight to `Req`: that would be SSRF to loopback, a private network or cloud metadata. Validate again before every send, not only when the subscription is saved, because DNS can change. The same adapter carries FCM's calls (`:json` or `:form` with a bearer `:auth`), whose URLs come from the Firebase credentials: every push leaves the server through one bounded, pinned request.
 
 ### The client's IP
 

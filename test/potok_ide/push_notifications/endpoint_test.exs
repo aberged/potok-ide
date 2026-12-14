@@ -58,6 +58,82 @@ defmodule PotokIde.PushNotifications.EndpointTest do
              {:error, :invalid_endpoint}
   end
 
+  test "builds the JSON body and the bearer header FCM sends" do
+    assert {:ok, headers, body} =
+             Endpoint.request_parts(
+               url: "https://fcm.googleapis.com/v1/projects/potok-test/messages:send",
+               auth: {:bearer, "test-access-token"},
+               json: %{message: %{token: "device-token", data: %{kind: "message"}}}
+             )
+
+    assert {"content-type", "application/json"} in headers
+    assert {"authorization", "Bearer test-access-token"} in headers
+
+    assert Jason.decode!(body) == %{
+             "message" => %{"token" => "device-token", "data" => %{"kind" => "message"}}
+           }
+  end
+
+  test "builds the form of FCM's token request" do
+    assert {:ok, headers, body} =
+             Endpoint.request_parts(
+               url: "https://oauth2.googleapis.com/token",
+               form: [
+                 grant_type: "urn:ietf:params:oauth:grant-type:jwt-bearer",
+                 assertion: "header.claims.signature"
+               ]
+             )
+
+    assert {"content-type", "application/x-www-form-urlencoded"} in headers
+
+    assert URI.decode_query(body) == %{
+             "grant_type" => "urn:ietf:params:oauth:grant-type:jwt-bearer",
+             "assertion" => "header.claims.signature"
+           }
+  end
+
+  test "keeps the encrypted body and the headers of a Web Push request" do
+    assert {:ok, headers, body} =
+             Endpoint.request_parts(
+               url: "https://push.example/send/1",
+               headers: [{"TTL", "60"}, {"Urgency", "high"}],
+               body: "ciphertext"
+             )
+
+    assert headers == [{"TTL", "60"}, {"Urgency", "high"}]
+    assert body == "ciphertext"
+  end
+
+  test "takes the headers as a map, as Web Push builds them" do
+    assert {:ok, headers, _body} =
+             Endpoint.request_parts(
+               url: "https://push.example/send/1",
+               headers: %{"TTL" => "60"},
+               body: ""
+             )
+
+    assert headers == [{"TTL", "60"}]
+  end
+
+  test "refuses options without a body, a JSON or a form, or with another auth" do
+    assert Endpoint.request_parts(url: "https://push.example/send") == {:error, :invalid_request}
+
+    assert Endpoint.request_parts(
+             url: "https://push.example/send",
+             auth: {:basic, "user", "pass"},
+             body: ""
+           ) == {:error, :invalid_request}
+  end
+
+  test "an FCM-shaped request refuses a private address instead of raising" do
+    assert Endpoint.request(
+             url: "https://fcm.googleapis.com/v1/projects/potok-test/messages:send",
+             auth: {:bearer, "test-access-token"},
+             json: %{},
+             resolver: resolver([@private])
+           ) == {:error, :invalid_endpoint}
+  end
+
   test "does not connect to an endpoint it refuses" do
     assert Endpoint.request(
              url: "http://127.0.0.1/latest/meta-data",

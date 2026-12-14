@@ -1,6 +1,6 @@
 defmodule PotokIde.PushNotifications.Endpoint do
   @moduledoc """
-  Sends a Web Push request only to a public HTTPS endpoint.
+  Sends a push request only to a public HTTPS endpoint.
 
   A push endpoint is registered by an account, so it is untrusted input: it
   must not make Potok's server connect to loopback, a private network, cloud
@@ -9,10 +9,11 @@ defmodule PotokIde.PushNotifications.Endpoint do
   checked address. Redirects are not followed and both the response headers
   and body are bounded.
 
-  The same rules as `PotokIde.LinkPreviews.HTTP`, but for a POST with the
-  encrypted push body. The request itself must be HTTPS and must not follow a
-  redirect; its response is read only far enough to learn the push service's
-  status.
+  The same rules as `PotokIde.LinkPreviews.HTTP`, but for a POST. The request
+  itself must be HTTPS and must not follow a redirect; its response is read
+  only far enough to learn the push service's status. The options are the ones
+  `Req.post/1` reads: Web Push passes `:body` and `:headers`, FCM passes `:json`
+  or `:form` with a bearer `:auth`.
   """
 
   alias PotokIde.LinkPreviews.HTTP
@@ -40,13 +41,18 @@ defmodule PotokIde.PushNotifications.Endpoint do
 
   def validate(_endpoint, _opts), do: {:error, :invalid_endpoint}
 
-  @doc "Runs a request built by `PotokIde.PushNotifications.request_options/3`."
+  @doc """
+  Runs a request whose options `Req.post/1` would accept: `:url`, and the
+  request built by `PotokIde.PushNotifications.request_options/3` (`:body`
+  with `:headers`) or by FCM (`:json` or `:form`, with `:auth`).
+  """
   def request(opts) when is_list(opts) do
     endpoint = Keyword.fetch!(opts, :url)
 
-    with {:ok, %{uri: uri, address: address}} <- validate(endpoint, opts),
+    with {:ok, headers, body} <- request_parts(opts),
+         {:ok, %{uri: uri, address: address}} <- validate(endpoint, opts),
          {:ok, conn} <- connect(uri, address),
-         {:ok, conn, ref} <- request_on(conn, uri, opts) do
+         {:ok, conn, ref} <- request_on(conn, uri, headers, body) do
       response =
         receive_response(conn, ref, deadline(), %{
           status: nil,
@@ -60,6 +66,53 @@ defmodule PotokIde.PushNotifications.Endpoint do
       response
     end
   end
+
+  @doc """
+  The headers and body that `opts` ask for, read as `Req.post/1` reads them:
+  `:json` and `:form` are encoded with their content type, `:auth` becomes an
+  `authorization` header, and `:body` with `:headers` is sent as it is.
+  """
+  def request_parts(opts) when is_list(opts) do
+    with {:ok, auth} <- auth_header(opts) do
+      headers = request_headers(opts) ++ auth
+
+      cond do
+        Keyword.has_key?(opts, :json) ->
+          {:ok, [{"content-type", "application/json"} | headers],
+           Jason.encode!(Keyword.fetch!(opts, :json))}
+
+        Keyword.has_key?(opts, :form) ->
+          {:ok, [{"content-type", "application/x-www-form-urlencoded"} | headers],
+           URI.encode_query(Keyword.fetch!(opts, :form))}
+
+        Keyword.has_key?(opts, :body) ->
+          {:ok, headers, IO.iodata_to_binary(Keyword.fetch!(opts, :body))}
+
+        true ->
+          {:error, :invalid_request}
+      end
+    end
+  end
+
+  def request_parts(_opts), do: {:error, :invalid_request}
+
+  defp auth_header(opts) do
+    case Keyword.get(opts, :auth) do
+      nil -> {:ok, []}
+      {:bearer, token} when is_binary(token) -> {:ok, [{"authorization", "Bearer " <> token}]}
+      _other -> {:error, :invalid_request}
+    end
+  end
+
+  defp request_headers(opts) do
+    case Keyword.get(opts, :headers) do
+      nil -> []
+      headers when is_map(headers) -> Enum.to_list(headers)
+      headers when is_list(headers) -> Enum.map(headers, &header/1)
+    end
+  end
+
+  defp header({name, value}), do: {to_string(name), to_string(value)}
 
   defp parse_url(endpoint) do
     case URI.new(endpoint) do
@@ -102,10 +155,8 @@ defmodule PotokIde.PushNotifications.Endpoint do
     )
   end
 
-  defp request_on(conn, uri, opts) do
+  defp request_on(conn, uri, headers, body) do
     target = (uri.path || "/") <> if(uri.query, do: "?" <> uri.query, else: "")
-    headers = Keyword.fetch!(opts, :headers)
-    body = Keyword.fetch!(opts, :body)
 
     case Mint.HTTP.request(conn, "POST", target, headers, body) do
       {:ok, conn, ref} ->
