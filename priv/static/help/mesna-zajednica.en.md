@@ -111,7 +111,7 @@ Neighbours write requests to the council through a form: for a bench, a repair, 
 
 ![A process for every request](molbe-podesavanje)
 
-When a neighbour sends a request, the process posts it in the chat of Molbe and opens a sub-group for it, with whoever sent it and the council. A council member taps **View responses** in the form, then **Individual**, and picks an outcome, with a comment if they like. The decision reaches the request's sub-group, and whoever sent it also sees it in the form.
+When a neighbour sends a request, the process posts it in the chat of Molbe and opens a sub-group for it, with whoever sent it and the council. A council member taps **View responses** in the form, then **Individual**, picks an outcome, with a comment if they like, and confirms it in the window that opens. The decision reaches the request's sub-group, and whoever sent it also sees it in the form.
 
 ![The council decides on a request](molbe-odluka) ![The decision in the request's sub-group](molbe-podgrupa)
 

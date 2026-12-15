@@ -31,6 +31,7 @@ import { installDomainMap } from "./domain_map"
 import { installGalleries } from "./gallery"
 import { installHelpAccess } from "./help_access"
 import { DescriptionArchive } from "./description_archive"
+import { MAX_CHARS as APP_STORAGE_MAX_CHARS, clearAppStorage, leaveForLogin, takeOver } from "./app_storage"
 import { ComposerDraft, DraftMark, clearAllDrafts } from "./drafts"
 import { KeyboardMedia } from "./keyboard_media"
 import { LocationPicker } from "./location_picker"
@@ -1167,15 +1168,26 @@ const linkPage = (page, push = false) => {
   }
 }
 
-// The app's `localStorage` lives in one key of the page's storage per app
-// (`data-storage-key`), capped so an app cannot fill the page's quota.
-const APP_FRAME_STORAGE_MAX_CHARS = 256 * 1024
+// The app's `localStorage` lives in one key of the page's storage per app and
+// viewer (`data-storage-key`, see `app_storage.js`), capped so an app cannot
+// fill the page's quota. The page's storage may be missing or refuse.
+const withAppStorage = act => {
+  try {
+    act(window.localStorage)
+  } catch (_error) {}
+}
+
+// Logging out clears the apps' storage while their frames still run; what one
+// would save on its way out must not come back after it.
+let loggingOut = false
 
 const GroupAppFrame = {
   mounted() {
     this.iframe = this.el.querySelector("iframe")
     // ref of a file on its way -> {resolve, callId}
     this.pendingUploads = new Map()
+    // ref of a decision its person has in front of them -> resolve
+    this.pendingDecisions = new Map()
     this.uploadQueue = Promise.resolve()
 
     this.handleMessage = event => {
@@ -1212,6 +1224,7 @@ const GroupAppFrame = {
     }
 
     window.addEventListener("message", this.handleMessage)
+    withAppStorage(store => takeOver(store, this.el.dataset.storageKey))
     this.postReady()
 
     // Only the app of the page has the address to itself.
@@ -1257,6 +1270,11 @@ const GroupAppFrame = {
       pending.resolve(result)
     }))
 
+    this.handleEvent("app_decision_done", own(({ref, ...result}) => {
+      this.pendingDecisions.get(ref)?.(result)
+      this.pendingDecisions.delete(ref)
+    }))
+
     this.handleEvent("app_share_link", own(({url}) => shareLink(url)))
 
     // Something changed among the group's sub-groups; the app reads them again.
@@ -1290,7 +1308,14 @@ const GroupAppFrame = {
   },
 
   reconnected() {
+    // The page starts over, without the dialog that stood open.
+    this.dropDecisions()
     this.post({potok: 1, event: "reconnected"})
+  },
+
+  dropDecisions() {
+    this.pendingDecisions.forEach(resolve => resolve({ok: false, error: "disconnected"}))
+    this.pendingDecisions.clear()
   },
 
   // Whether the page's address is still this app's, but for its `?at=` and,
@@ -1305,6 +1330,7 @@ const GroupAppFrame = {
     this.themeObserver?.disconnect()
     this.pendingUploads.forEach(({resolve}) => resolve({ok: false, error: "disconnected"}))
     this.pendingUploads.clear()
+    this.dropDecisions()
   },
 
   postReady() {
@@ -1378,12 +1404,12 @@ const GroupAppFrame = {
 
   writeStorage(items) {
     const key = this.el.dataset.storageKey
-    if (!key || !items || typeof items !== "object" || Array.isArray(items)) return
+    if (loggingOut || !key || !items || typeof items !== "object" || Array.isArray(items)) return
 
     try {
       const serialized = JSON.stringify(items)
 
-      if (serialized.length <= APP_FRAME_STORAGE_MAX_CHARS) {
+      if (serialized.length <= APP_STORAGE_MAX_CHARS) {
         localStorage.setItem(key, serialized)
       }
     } catch (_error) {
@@ -1463,6 +1489,7 @@ const GroupAppFrame = {
     // comes back to this same page afterwards; the frame cannot leave it itself.
     if (method === "open_login") {
       if (document.getElementById("guest-group")) {
+        withAppStorage(store => leaveForLogin(store, this.el.dataset.storageKey))
         this.post({potok: 1, id, ok: true})
         window.location.assign("/accounts/log-in")
       } else {
@@ -1473,11 +1500,17 @@ const GroupAppFrame = {
 
     try {
       // The server refuses calls whose app is no longer the one on screen.
-      const reply = await this.pushEvent("app_api", {
+      let reply = await this.pushEvent("app_api", {
         method,
         params: params || {},
         app_id: this.el.dataset.appId || "",
       })
+      // A decision waits for the viewer, who confirms it in Potok's dialog
+      // (`AppDecision`); the app gets what came of it.
+      if (reply?.confirm) {
+        const ref = reply.confirm
+        reply = await new Promise(resolve => this.pendingDecisions.set(ref, resolve))
+      }
       // A call that navigates (`open_group`) gets no reply: the page is leaving.
       // The call's own `id` goes last: a reply may carry an `id` of its own
       // (`delete_value`), and the frame matches answers to calls by it.
@@ -2427,7 +2460,11 @@ installNotificationTray()
 
 // Drafts stay in this browser, which may be a shared one: logging out drops them.
 document.addEventListener("click", event => {
-  if (event.target.closest?.("[data-clear-drafts]")) clearAllDrafts()
+  if (event.target.closest?.("[data-clear-drafts]")) {
+    clearAllDrafts()
+    loggingOut = true
+    withAppStorage(clearAppStorage)
+  }
 
   // Before phoenix_html, which listens on the window.
   const logOut = event.target.closest?.("[data-log-out]")

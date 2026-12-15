@@ -166,7 +166,6 @@ defmodule PotokIdeWeb.GroupLive.Show.ValuesTab do
                 :for={{dom_id, value} <- @values}
                 dom_id={dom_id}
                 value={value}
-                uses_api={@group.uses_api}
                 current_profile={@current_profile}
                 editing_value_id={@editing_value_id}
                 can_react={@can_react}

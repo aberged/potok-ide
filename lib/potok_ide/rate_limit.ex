@@ -47,6 +47,16 @@ defmodule PotokIde.RateLimit do
     # on all its pages, or per page for a guest. Forma refreshes a summary at
     # most every two seconds, so four pages of it fit.
     app_heavy_read: {120, :timer.minutes(1)},
+    # Every call of the apps a profile has open, on all its pages together, but
+    # for the messages of a live room, which have a limit of their own. Well
+    # above what a busy app asks for; a loop in one stops here.
+    app_call: {1200, :timer.minutes(1)},
+    # Those of them that write, besides each page's own tokens
+    # (`AppApi.write_burst/0`): some three pages writing without a break.
+    app_write: {600, :timer.minutes(1)},
+    # Addresses of its own files an app asks for (`fileUrl`), per profile: one
+    # per file someone opens.
+    app_file_url: {120, :timer.minutes(1)},
     # Places an app adds on a map (`createPlace`), per profile: each is a group.
     app_create_place: {20, :timer.hours(1)},
     # Calls of `createChildren`, per profile, each up to 100 groups: a year of
@@ -136,6 +146,9 @@ defmodule PotokIde.RateLimit do
           | :account_deletion_email
           | :account_deletion_ip
           | :app_heavy_read
+          | :app_file_url
+          | :app_call
+          | :app_write
           | :app_create_place
           | :app_create_children
           | :app_events

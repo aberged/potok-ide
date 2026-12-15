@@ -11,7 +11,7 @@ defmodule PotokIdeWeb.GroupLive.AppCollectionsTest do
 
   alias PotokIde.Repo
   alias PotokIde.Social
-  alias PotokIde.Social.{AppData, Value, ValueAttachment}
+  alias PotokIde.Social.{AppData, AppFiles, Value, ValueAttachment}
 
   defp unique, do: System.unique_integer([:positive])
 
@@ -331,6 +331,79 @@ defmodule PotokIdeWeb.GroupLive.AppCollectionsTest do
              })
   end
 
+  describe "file_url opens the files of its own app alone" do
+    defp chat_file!(profile, group) do
+      {:ok, value} =
+        Social.create_value(profile, group, %{"content" => "see this"}, [
+          %{
+            storage_key: "test/#{unique()}",
+            filename: "private.pdf",
+            content_type: "application/pdf",
+            byte_size: 8
+          }
+        ])
+
+      Repo.get_by!(ValueAttachment, value_id: value.id)
+    end
+
+    defp app_file!(profile, file_group, app_group, alt_id) do
+      {:ok, attachment} =
+        AppFiles.store(
+          profile,
+          %{
+            file_group_id: file_group.id,
+            app_group_id: app_group.id,
+            alt_id: alt_id,
+            collection: "responses",
+            slot: "cv"
+          },
+          %{
+            storage_key: "test/#{unique()}",
+            filename: "cv.pdf",
+            content_type: "application/pdf",
+            byte_size: 8
+          }
+        )
+
+      attachment
+    end
+
+    test "never a file of a chat its viewer reads, here or in another group", ctx do
+      elsewhere = group_with_members!(ctx.member, [], %{"is_public" => false})
+      here = chat_file!(ctx.member, ctx.group)
+      there = chat_file!(ctx.member, elsewhere)
+
+      # The viewer opens both on their own pages.
+      assert Social.get_attachment_for_download(ctx.member, here.id)
+      assert Social.get_attachment_for_download(ctx.member, there.id)
+
+      member = open_app(ctx.member_account, ctx.group)
+      assert %{ok: false, error: "not_found"} = call(member, "file_url", %{id: here.id})
+      assert %{ok: false, error: "not_found"} = call(member, "file_url", %{id: there.id})
+    end
+
+    test "never a file of another app, in this group or elsewhere", ctx do
+      {:ok, alt} =
+        Social.create_alt_description(ctx.owner, ctx.group, %{
+          "name" => "Other",
+          "description" => "<p>other</p>",
+          "description_format" => :html,
+          "uses_api" => true
+        })
+
+      elsewhere = group_with_members!(ctx.member, [], %{"is_public" => false})
+
+      own = app_file!(ctx.member, ctx.group, ctx.group, nil)
+      other_app = app_file!(ctx.member, ctx.group, ctx.group, alt.id)
+      other_group = app_file!(ctx.member, elsewhere, elsewhere, nil)
+
+      member = open_app(ctx.member_account, ctx.group)
+      assert %{ok: true, name: "cv.pdf"} = call(member, "file_url", %{id: own.id})
+      assert %{ok: false, error: "not_found"} = call(member, "file_url", %{id: other_app.id})
+      assert %{ok: false, error: "not_found"} = call(member, "file_url", %{id: other_group.id})
+    end
+  end
+
   test "a file the app did not announce is refused", ctx do
     {:ok, _config} =
       AppData.save_config(
@@ -352,5 +425,60 @@ defmodule PotokIdeWeb.GroupLive.AppCollectionsTest do
     |> render_upload("other.pdf")
 
     refute Repo.exists?(ValueAttachment)
+  end
+
+  test "a file of another type than the app announced is refused", ctx do
+    {:ok, _config} = AppData.save_config(ctx.owner, ctx.group, nil, %{"rules" => %{}}, 0)
+    owner = open_app(ctx.owner_account, ctx.group)
+    call(owner, "ensure_file_groups")
+
+    assert %{ok: true, ref: ref} =
+             call(owner, "prepare_upload", %{
+               document: true,
+               name: "Zapisnik.pdf",
+               size: 8,
+               type: "application/pdf"
+             })
+
+    owner
+    |> file_input("#group-app-upload-form", :app_file, [
+      %{name: "Zapisnik.pdf", content: "<script>", type: "text/html"}
+    ])
+    |> render_upload("Zapisnik.pdf")
+
+    assert_push_event owner, "app_upload_done", %{ref: ^ref, ok: false, error: "invalid_files"}
+    refute Repo.exists?(ValueAttachment)
+  end
+
+  # A browser gives a file it does not know no type at all, and some types with
+  # parameters, while the announced one is kept clean.
+  for {name, type, kept} <- [
+        {"nacrt.dwg", "", "application/octet-stream"},
+        {"beleska.txt", "Text/Plain; charset=utf-8", "text/plain"}
+      ] do
+    test "a file whose type the browser gives as #{inspect(type)} is taken", ctx do
+      rules = form_rules(ctx, %{"uploads" => %{"cv" => %{"target" => "private"}}})
+      {:ok, _config} = AppData.save_config(ctx.owner, ctx.group, nil, %{"rules" => rules}, 0)
+      ctx.owner_account |> open_app(ctx.group) |> call("ensure_file_groups")
+      member = open_app(ctx.member_account, ctx.group)
+
+      assert %{ok: true, ref: ref} =
+               call(member, "prepare_upload", %{
+                 collection: "responses",
+                 slot: "cv",
+                 name: unquote(name),
+                 size: 5,
+                 type: unquote(type)
+               })
+
+      member
+      |> file_input("#group-app-upload-form", :app_file, [
+        %{name: unquote(name), content: "hello", type: unquote(type)}
+      ])
+      |> render_upload(unquote(name))
+
+      assert_push_event member, "app_upload_done", %{ref: ^ref, ok: true, file: %{file: id}}
+      assert Repo.get!(ValueAttachment, id).content_type == unquote(kept)
+    end
   end
 end

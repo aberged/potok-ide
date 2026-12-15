@@ -46,6 +46,13 @@ Traps:
 - In a `type=search` input the first Escape clears the text and only the second closes the dialog; Android's back sends `cancel` at once.
 - A generated column rewrites the whole table under `ACCESS EXCLUSIVE` (72 s for 1.4M values in a load test).
 
+## What a message may hold
+
+A message stands on Potok's own page, not in a frame, so its HTML goes through `RichContentScrubber` in every group, one with an app too (`render_formatted_content/1` in [components.ex](/lib/potok_ide_web/live/group_live/show/components.ex)). `uses_api` says only that the description is an app; nothing in the chat reads it.
+
+- The format is the server's to choose: `create_value` and `save_edit_value` in show.ex drop what the page sends, along with the other keys a person does not write. The composer writes markdown. HTML messages come from processes, which keep writing them.
+- The text holds at most 64 KB (`Value.max_content_bytes/0`), an outsider's 4,000 characters. The changeset checks only a text that changes.
+
 ## Edited mark, drafts, mute
 
 - **Edited:** a message shows "edited" when `updated_at` is later than `inserted_at` (`value_time` in components.ex). So only an edit may move `updated_at`; code that writes a link preview, a poll or a reaction onto a value must leave it alone.
@@ -108,6 +115,7 @@ Up to `ATTACHMENT_MAX_FILES` (10) files of up to `ATTACHMENT_MAX_FILE_SIZE_MB` (
 - The browser PUTs straight into the bucket with a presigned URL. The signed `content-type` and `content-length` must match, and the bucket needs CORS for `PUT` with `content-type` from the app's origin.
 - `/files/:id` ([attachment_controller.ex](/lib/potok_ide_web/controllers/attachment_controller.ex)) opens a file for whoever reads its chat (`Social.get_attachment_for_download/2`), redirecting to a signed bucket URL or serving from disk with Range support (Safari plays no video without it). Pictures, video and audio open in place; anything else downloads, so a file never runs as a page of Potok's origin. `?download=1` downloads anything, as the `download` attribute does not survive the redirect.
 - `MediaViewer` previews them in a top-layer dialog.
+- A browser gives no type (`""`) to a file it does not know, such as a `.dwg`, and some types with parameters or capitals. Compare and keep only `ValueAttachment.clean_content_type/1` of it.
 - `consume_uploaded_entries` returns entries reversed; `consume_attachments` sorts them back into the picked order ([direct_upload_test.exs](/test/potok_ide_web/live/group_live/direct_upload_test.exs)).
 - The Files tab ([files_tab.ex](/lib/potok_ide_web/live/group_live/show/files_tab.ex)): list or folders, kept per browser (`potok:files-view`, connect param `files_view`); search and kind hold only while on the group. Kinds come from `ValueAttachment.kind/1`, which the file icon uses too. A filtered tree uses `files-match-folder-<id>` ids, so folders mount open. The search compares the stored `value_attachments.filename_folded` with `TextFold.fold/1` of the term by `strpos`, so `_` and `%` are literal.
 
@@ -126,7 +134,7 @@ Why it is shaped so:
 - `everyone` holds `post_values` by default, so following the group reactions' rule would have opened every public group at once; hence an explicit switch. Direct conversations hold it true and are never public.
 - Turning a group private closes the chat but keeps the switch, so withdrawing and publishing a story again keeps its comments.
 - A group an app creates takes the switch from the app's group (see [apps](apps.md)), as apps are frozen copies.
-- An outsider's value is forced to markdown: an app group renders html with `class` kept, so a stranger could draw a fake dialog.
+- An outsider's value is forced to markdown, though the sanitizer would also clean its HTML (see "What a message may hold").
 - Announcements of events that are not public are hidden from outsiders at render time (`Components.event_hidden?/2`), reply quotes and `start_reply_value` included, as the text holds title, time and place.
 - Files of an open chat open for outsiders, or its pictures would 404; thread files and the Files tab stay members-only.
 - The read check is called in templates, not stored by `assign_access`, which runs with the old group.

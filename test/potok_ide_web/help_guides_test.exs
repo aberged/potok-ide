@@ -107,8 +107,8 @@ defmodule PotokIdeWeb.HelpGuidesTest do
     test "gives the limit of an app's localStorage as the page keeps it" do
       [_, kb] =
         Regex.run(
-          ~r/const APP_FRAME_STORAGE_MAX_CHARS = (\d+) \* 1024\n/,
-          File.read!("assets/js/app.js")
+          ~r/export const MAX_CHARS = (\d+) \* 1024\n/,
+          File.read!("assets/js/app_storage.js")
         )
 
       assert HelpGuides.facts().storage_kb == String.to_integer(kb)

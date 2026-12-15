@@ -107,6 +107,7 @@ defmodule PotokIdeWeb.GroupLive.Show.AppApi do
   alias PotokIdeWeb.GroupLive.Show
 
   alias PotokIdeWeb.GroupLive.Show.{
+    AppDecision,
     AppHost,
     AppLive,
     Components,
@@ -238,15 +239,31 @@ defmodule PotokIdeWeb.GroupLive.Show.AppApi do
   def app_id(nil), do: ""
   def app_id(%{id: id}), do: Integer.to_string(id)
 
-  @doc "Runs an API method for the app `app_id` and returns `{reply, socket}`."
+  @doc """
+  Runs an API method for the app `app_id` and returns `{reply, socket}`. The
+  frame may post anything, so parameters that are no object stop here.
+  """
+  def call(method, params, app_id, socket)
+
+  def call(_method, params, _app_id, socket) when not is_map(params),
+    do: {error("invalid_params", nil), socket}
+
   def call(method, params, app_id, socket) do
     # Hooks of pages loaded before apps had ids send none; they only ran the default app.
-    if (app_id || "") == app_id(socket.assigns.active_alt_description) do
+    with true <- (app_id || "") == app_id(socket.assigns.active_alt_description),
+         :ok <- call_turn(method, socket) do
       run(method, params, socket)
     else
-      {error("stale_app", nil), socket}
+      false -> {error("stale_app", nil), socket}
+      {:error, reply} -> {reply, socket}
     end
   end
+
+  # A guest's calls are counted by address (`GuestApp`), and the messages of a
+  # live room by the room (`AppLive`).
+  defp call_turn("broadcast", _socket), do: :ok
+  defp call_turn(_method, %{assigns: %{current_profile: nil}}), do: :ok
+  defp call_turn(_method, socket), do: limited(:app_call, rate_key(socket))
 
   defp run("insert_value", %{"collection" => collection} = params, socket)
        when is_binary(collection) do
@@ -421,6 +438,9 @@ defmodule PotokIdeWeb.GroupLive.Show.AppApi do
         {:ok, value} ->
           {%{ok: true, value: Show.value_payload(value)}, socket}
 
+        {:error, :too_large} ->
+          {data_error(:too_large), socket}
+
         {:error, _reason} ->
           {error("invalid_value", gettext("Could not save the data value.")), socket}
       end
@@ -435,27 +455,26 @@ defmodule PotokIdeWeb.GroupLive.Show.AppApi do
              socket,
              gettext("You must be a group member to access group data values.")
            ),
-         {:ok, filters} <- value_filters(params, socket) do
-      group = socket.assigns.group
-
-      {rows, has_more?} =
-        Social.list_group_data_value_rows(
-          group,
-          filters ++
-            [
-              limit: non_negative_integer(params["limit"]) |> clamp_limit(),
-              offset: non_negative_integer(params["offset"]),
-              after_id: non_negative_integer(params["after_id"]),
-              before_id: non_negative_integer(params["before_id"]),
-              order_by: optional_string(params["order_by"]),
-              order_dir: optional_string(params["order_dir"])
-            ]
-        )
-
+         {:ok, filters} <- value_filters(params, socket),
+         group = socket.assigns.group,
+         {:ok, {rows, has_more?}} <-
+           Social.page_group_data_value_rows(
+             group,
+             filters ++
+               [
+                 limit: non_negative_integer(params["limit"]) |> clamp_limit(),
+                 offset: non_negative_integer(params["offset"]),
+                 after_id: non_negative_integer(params["after_id"]),
+                 before_id: non_negative_integer(params["before_id"]),
+                 order_by: optional_string(params["order_by"]),
+                 order_dir: optional_string(params["order_dir"])
+               ]
+           ) do
       total = if params["total"] == true, do: Social.count_group_data_value_rows(group, filters)
       values = Enum.map(rows, &Map.update!(&1, :content_format, fn f -> to_string(f) end))
       {%{ok: true, values: values, has_more: has_more?, total: total}, socket}
     else
+      {:error, :timeout} -> {data_error(:timeout), socket}
       {:error, reply} -> {reply, socket}
     end
   end
@@ -700,6 +719,9 @@ defmodule PotokIdeWeb.GroupLive.Show.AppApi do
      socket}
   end
 
+  # The app only asks: the viewer confirms the decision in Potok's dialog
+  # (`AppDecision`), and the frame's hook waits for `ref` before it answers the
+  # app. A page loaded before the dialog was hands the app this reply as is.
   defp run("complete_task", params, socket) do
     %{current_profile: profile, group: group, active_alt_description: alt, access: access} =
       socket.assigns
@@ -710,18 +732,18 @@ defmodule PotokIdeWeb.GroupLive.Show.AppApi do
       # that waits for the viewer (`list_waiting`).
       alt = if Processes.waits_for?(profile, group, access, id), do: :any, else: alt
 
-      case Processes.complete_task(
-             profile,
-             group,
+      case AppDecision.ask(
+             socket,
              alt,
-             access,
-             id,
-             params["element"],
-             params["outcome"],
+             {id, params["element"], params["outcome"]},
              params["comment"]
            ) do
-        {:ok, process} -> {%{ok: true, process: process}, socket}
-        {:error, reason} -> {data_error(reason), socket}
+        {:ok, ref, socket} ->
+          message = gettext("Confirm the decision in the window that opened.")
+          {Map.put(error("needs_confirmation", message), :confirm, ref), socket}
+
+        {:error, reason} ->
+          {data_error(reason), socket}
       end
     else
       {:error, reply} -> {reply, socket}
@@ -868,11 +890,14 @@ defmodule PotokIdeWeb.GroupLive.Show.AppApi do
     end
   end
 
-  # An address the frame can show a file by, for a viewer who may open it.
+  # An address the frame can show a file of this app by, for a viewer who may
+  # open it.
   defp run("file_url", params, socket) do
+    %{current_profile: profile, group: group, active_alt_description: alt} = socket.assigns
+
     with {:ok, id} <- id_param(params),
-         %ValueAttachment{} = attachment <-
-           Social.get_attachment_for_download(socket.assigns.current_profile, id) do
+         :ok <- limited(:app_file_url, profile.id),
+         %ValueAttachment{} = attachment <- AppFiles.get_file(profile, group, alt, id) do
       {%{
          ok: true,
          url: AppFileToken.address(attachment),
@@ -1684,9 +1709,15 @@ defmodule PotokIdeWeb.GroupLive.Show.AppApi do
     if ValueRules.manage?(access), do: AppProcesses.warnings(group, alt), else: %{}
   end
 
+  @doc "The reply of a refused decision (`AppDecision`), as of any refused write."
+  def refusal(reason), do: data_error(reason)
+
   # What went wrong with a value or the config, as an app can tell its viewer.
   defp data_error(reason) do
     case reason do
+      :busy ->
+        error("busy", gettext("Another decision is open already."))
+
       # Where the graph of a collection's process cannot hold, as the editor
       # wrote it: `path` runs from the rule, such as `process.graph.nodes.3`.
       {:invalid_process, collection, path, reason} ->
@@ -1757,7 +1788,7 @@ defmodule PotokIdeWeb.GroupLive.Show.AppApi do
         error(Atom.to_string(reason), nil)
 
       :timeout ->
-        error("timeout", gettext("Counting took too long. Try narrowing it down."))
+        error("timeout", gettext("This took too long. Try narrowing it down."))
 
       _other ->
         error("invalid_value", gettext("Could not save the data value."))
@@ -2433,16 +2464,7 @@ defmodule PotokIdeWeb.GroupLive.Show.AppApi do
     end
   end
 
-  defp map_view_turn(socket) do
-    case RateLimit.hit(:app_map_view, rate_key(socket)) do
-      :ok ->
-        :ok
-
-      {:error, :rate_limited, _retry_after} ->
-        {:error,
-         error("rate_limited", gettext("Too many requests in a short time. Try again shortly."))}
-    end
-  end
+  defp map_view_turn(socket), do: limited(:app_map_view, rate_key(socket))
 
   defp map_timeout,
     do: error("timeout", gettext("The map took too long. Zoom in and try again."))
@@ -2559,18 +2581,23 @@ defmodule PotokIdeWeb.GroupLive.Show.AppApi do
     refill = (now - refilled_at) * @write_burst / @write_window_ms
     tokens = min(@write_burst, tokens + refill)
 
-    if tokens >= 1 do
+    # The page's own tokens first, then what all the viewer's pages may write.
+    with true <- tokens >= 1,
+         :ok <- RateLimit.hit(:app_write, rate_key(socket)) do
       {:ok, assign(socket, :app_api_bucket, %{tokens: tokens - 1, refilled_at: now})}
     else
-      {:error,
-       error("rate_limited", gettext("Too many changes in a short time. Try again shortly."))}
+      _used_up ->
+        {:error,
+         error("rate_limited", gettext("Too many changes in a short time. Try again shortly."))}
     end
   end
 
   # Counts and sums scan every value the app keeps and hold the page while they
   # run, so a viewer gets only so many a minute, on all their pages together.
-  defp heavy_read(socket) do
-    case RateLimit.hit(:app_heavy_read, rate_key(socket)) do
+  defp heavy_read(socket), do: limited(:app_heavy_read, rate_key(socket))
+
+  defp limited(name, id) do
+    case RateLimit.hit(name, id) do
       :ok ->
         :ok
 

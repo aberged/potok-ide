@@ -4354,8 +4354,10 @@ defmodule PotokIde.Social do
         broadcast_data_value_created(group, value)
         {:ok, value}
 
-      error ->
-        error
+      {:error, changeset} ->
+        if Value.data_too_large?(changeset),
+          do: {:error, :too_large},
+          else: {:error, changeset}
     end
   end
 
@@ -8548,6 +8550,31 @@ defmodule PotokIde.Social do
   end
 
   @data_count_timeout_ms 3_000
+  @data_page_timeout_ms 5_000
+  # A page this far in reads as many rows before it.
+  @data_scan_offset 1_000
+
+  @doc """
+  A page of `list_group_data_value_rows/2` for an app: `{:ok, {rows, more?}}`.
+  One that may read every value the app keeps before it has its page (a
+  search, a match, an order by a key, a far offset) gives up after
+  #{@data_page_timeout_ms} ms with `{:error, :timeout}`, rather than hold the
+  viewer's page and a connection.
+  """
+  def page_group_data_value_rows(%Group{} = group, opts) do
+    scans? =
+      Enum.any?([:match, :search_field, :order_by], &(opts[&1] != nil)) or
+        (opts[:offset] || 0) > @data_scan_offset
+
+    if scans?,
+      do:
+        Repo.with_statement_timeout(
+          @data_page_timeout_ms,
+          fn -> list_group_data_value_rows(group, opts) end,
+          jit: false
+        ),
+      else: {:ok, list_group_data_value_rows(group, opts)}
+  end
 
   @doc """
   How many values `list_group_data_value_rows/2` would page through with these

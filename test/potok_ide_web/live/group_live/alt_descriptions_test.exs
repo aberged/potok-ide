@@ -53,7 +53,7 @@ defmodule PotokIdeWeb.GroupLive.AltDescriptionsTest do
       frame =
         "#group-app-frame-alt-#{poll.id}" <>
           "[data-app-id='#{poll.id}']" <>
-          "[data-storage-key='potok-app:#{ctx.group.id}:alt-#{poll.id}']"
+          "[data-storage-key='potok-app:#{ctx.group.id}:alt-#{poll.id}:p#{ctx.owner.id}']"
 
       assert has_element?(lv, frame)
       assert has_element?(lv, "#group-description-switcher-#{poll.id}[aria-current=page]")

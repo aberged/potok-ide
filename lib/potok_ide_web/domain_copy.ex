@@ -1807,7 +1807,7 @@ defmodule PotokIdeWeb.DomainCopy do
           text:
             dgettext(
               "domain_map",
-              "A collection's rule can carry the graph of a process, which Potok checks as the app saves it and runs for every new <Value>value</Value>: messages, sub-groups and pushes signed by the process's own <Profile>profile</Profile>, tasks for the people of a role, deadlines and timers. The app lists the <ValueProcess>instances</ValueProcess> of the values its viewer may read, lets whoever holds a task's role finish it, and lets its editors take a failed one up again or cancel one. Each move reaches the app live. Of the processes the group's editors draw in Potok, the app sees what waits for its viewer, opens a form of theirs in Potok's own dialog and may finish a decision, and opens the Start of one the viewer may start by hand the same way; their drawings stay out of its sight."
+              "A collection's rule can carry the graph of a process, which Potok checks as the app saves it and runs for every new <Value>value</Value>: messages, sub-groups and pushes signed by the process's own <Profile>profile</Profile>, tasks for the people of a role, deadlines and timers. The app lists the <ValueProcess>instances</ValueProcess> of the values its viewer may read, offers a task's decision to whoever holds its role, to be confirmed in Potok's own dialog, and lets its editors take a failed one up again or cancel one. Each move reaches the app live. Of the processes the group's editors draw in Potok, the app sees what waits for its viewer, opens their forms and decisions in Potok's own dialogs, and the Start of one the viewer may start by hand the same way; their drawings stay out of its sight."
             )
         },
         %{

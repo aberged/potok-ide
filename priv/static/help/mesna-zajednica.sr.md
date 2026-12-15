@@ -112,7 +112,7 @@ Komšije savetu pišu molbe kroz formu: za klupu, popravku, salu ili bilo šta z
 
 ![Proces za svaku molbu](molbe-podesavanje)
 
-Kad komšija pošalje molbu, proces je najavi u razgovoru Molbi i otvori podgrupu za nju, u kojoj su onaj ko je poslao molbu i savet. Član saveta u formi dodirne **Pogledaj odgovore**, pa **Pojedinačno**, i izabere ishod, uz komentar ako želi. Odluka stiže u podgrupu molbe, a ko je poslao molbu vidi je i u formi.
+Kad komšija pošalje molbu, proces je najavi u razgovoru Molbi i otvori podgrupu za nju, u kojoj su onaj ko je poslao molbu i savet. Član saveta u formi dodirne **Pogledaj odgovore**, pa **Pojedinačno**, izabere ishod, uz komentar ako želi, i potvrdi ga u prozoru koji se otvori. Odluka stiže u podgrupu molbe, a ko je poslao molbu vidi je i u formi.
 
 ![Savet odlučuje o molbi](molbe-odluka) ![Odluka u podgrupi molbe](molbe-podgrupa)
 

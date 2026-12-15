@@ -78,6 +78,7 @@ defmodule PotokIdeWeb.GroupLive.AppProcessesApiTest do
       other_account: other_account,
       other: other,
       group: group,
+      savet: savet.key,
       instance: instance
     }
   end
@@ -121,36 +122,114 @@ defmodule PotokIdeWeb.GroupLive.AppProcessesApiTest do
     assert_reply(other, %{ok: true, processes: []})
   end
 
+  defp ask(view, id, outcome, comment \\ nil) do
+    api(view, "complete_task", %{
+      "id" => id,
+      "element" => "odluka",
+      "outcome" => outcome,
+      "comment" => comment
+    })
+  end
+
+  defp asked!(view, id, outcome, comment \\ nil) do
+    ask(view, id, outcome, comment)
+    assert_reply(view, %{ok: false, error: "needs_confirmation", confirm: ref})
+    ref
+  end
+
+  defp waiting?(id), do: Repo.get!(ValueProcess, id).status == :waiting
+
   test "the people of the task's role finish it, once", ctx do
     id = ctx.instance.id
     member = open_app(ctx.member_account, ctx.group)
 
-    api(member, "complete_task", %{"id" => id, "element" => "odluka", "outcome" => "odobri"})
+    ask(member, id, "odobri")
     assert_reply(member, %{ok: false, error: "forbidden"})
+    refute has_element?(member, "#app-decision-dialog")
 
     owner = open_app(ctx.owner_account, ctx.group)
+    ref = asked!(owner, id, "odobri", "U redu.")
 
-    api(owner, "complete_task", %{
-      "id" => id,
-      "element" => "odluka",
-      "outcome" => "odobri",
-      "comment" => "U redu."
-    })
+    # The app's call alone decides nothing.
+    assert waiting?(id)
+    assert has_element?(owner, "#app-decision-dialog #app-decision-outcome", "odobri")
+    assert has_element?(owner, "#app-decision-dialog", "Prijem")
+    assert has_element?(owner, "#app-decision-dialog", ctx.member.username)
+    assert has_element?(owner, "#app-decision-comment", "U redu.")
+
+    # The person's own words go into the log, not the app's.
+    owner |> form("#app-decision-form", %{"comment" => "Slažem se."}) |> render_submit()
 
     owner_name = ctx.owner.username
 
-    assert_reply(owner, %{
+    assert_push_event(owner, "app_decision_done", %{
+      ref: ^ref,
+      host: "page",
       ok: true,
       process: %{
         status: "running",
         element: "kraj",
         task: nil,
-        log: [%{outcome: "odobri", comment: "U redu.", by: %{username: ^owner_name}}]
+        log: [%{outcome: "odobri", comment: "Slažem se.", by: %{username: ^owner_name}}]
       }
     })
 
-    api(owner, "complete_task", %{"id" => id, "element" => "odluka", "outcome" => "odbij"})
+    refute has_element?(owner, "#app-decision-dialog")
+
+    ask(owner, id, "odbij")
     assert_reply(owner, %{ok: false, error: "not_waiting"})
+  end
+
+  test "a decision its person does not confirm stays open", ctx do
+    id = ctx.instance.id
+    owner = open_app(ctx.owner_account, ctx.group)
+    ref = asked!(owner, id, "odobri")
+
+    owner |> element("#app-decision-cancel") |> render_click()
+
+    assert_push_event(owner, "app_decision_done", %{ref: ^ref, ok: false, error: "cancelled"})
+    refute has_element?(owner, "#app-decision-dialog")
+    assert waiting?(id)
+
+    # A confirmation with nothing asked does nothing.
+    render_submit(owner, "app_decision_confirm", %{"comment" => ""})
+    assert waiting?(id)
+  end
+
+  test "one decision is asked at a time, so it cannot change under a finger", ctx do
+    id = ctx.instance.id
+    owner = open_app(ctx.owner_account, ctx.group)
+    _ref = asked!(owner, id, "odobri")
+
+    ask(owner, id, "odbij")
+    assert_reply(owner, %{ok: false, error: "busy"})
+    assert has_element?(owner, "#app-decision-outcome", "odobri")
+  end
+
+  test "an open question goes away once someone else decided", ctx do
+    id = ctx.instance.id
+    owner = open_app(ctx.owner_account, ctx.group)
+    ref = asked!(owner, id, "odobri")
+
+    {:ok, _instance} = Engine.complete_task(ctx.owner, id, "odluka", "odbij")
+    _ = render(owner)
+
+    assert_push_event(owner, "app_decision_done", %{ref: ^ref, ok: false, error: "not_waiting"})
+    refute has_element?(owner, "#app-decision-dialog")
+  end
+
+  test "who lost the role meanwhile confirms nothing", ctx do
+    id = ctx.instance.id
+    owner = open_app(ctx.owner_account, ctx.group)
+    ref = asked!(owner, id, "odobri")
+
+    assert :ok =
+             Social.unassign_group_member_role(ctx.owner, ctx.group, ctx.owner.id, ctx.savet)
+
+    owner |> form("#app-decision-form", %{"comment" => ""}) |> render_submit()
+
+    assert_push_event(owner, "app_decision_done", %{ref: ^ref, ok: false, error: "forbidden"})
+    assert waiting?(id)
   end
 
   test "editors take a failed instance up again or cancel one", ctx do
@@ -201,8 +280,8 @@ defmodule PotokIdeWeb.GroupLive.AppProcessesApiTest do
     id = ctx.instance.id
     view = open_app(ctx.owner_account, ctx.group)
 
-    api(view, "complete_task", %{"id" => id, "element" => "odluka", "outcome" => "odbij"})
-    assert_reply(view, %{ok: true})
+    _ref = asked!(view, id, "odbij")
+    view |> form("#app-decision-form", %{"comment" => ""}) |> render_submit()
 
     # The page hears of the move after its reply; a render waits for that.
     _ = render(view)

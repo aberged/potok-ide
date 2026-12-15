@@ -51,6 +51,15 @@ A run waiting on a step a person finishes keeps whom it asks in columns, `asks_r
 Traps:
 - `waiting_sql/1` matches roles straight from `group_member_roles` (or `everyone`) and skips the manifest filter `Access` applies. A role assignment the group's manifest no longer honours can count in the hand while the group page shows nothing.
 
+## A decision asked for by an app
+
+`completeTask` of the App API decides nothing by itself ([app_decision.ex](/lib/potok_ide_web/live/group_live/show/app_decision.ex)). An app runs for every viewer, and a decision is final, stands in the run's log under the person's name and sets off what follows. So Potok's dialog shows the process, what was sent (open from the start, as the app may have shown something else), the outcome and the comment, and the person confirms. This holds for the app's own processes too: whoever writes the app's code need not hold the role that decides.
+
+- `Processes.decision/7` asks whether the person could decide now (`Engine.may_complete/4`, the same checks `complete_task/5` makes) before the dialog opens. Confirming goes through `Processes.complete_task/8`, which checks again, so a role lost in the meantime decides nothing.
+- The server answers the call at once with `needs_confirmation` and a `ref`. The hook keeps it from the app and waits for `app_decision_done` with that `ref`. A lost connection answers `disconnected`, since the dialog went with the old page. A page that still runs an older script hands the app `needs_confirmation` with its `message`.
+- One question at a time (`busy`): otherwise a second call could change the outcome under a finger about to press. For the same reason the dialog takes no confirmation in its first 700 ms, as the app chooses when it opens.
+- When someone else decides while the dialog is open, `AppDecision.moved/2` closes it.
+
 ## Polls in processes
 
 A `pollTask` puts a question to the group's vote and waits for it to end ([engine.ex](/lib/potok_ide/processes/engine.ex)).

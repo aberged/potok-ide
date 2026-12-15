@@ -98,6 +98,7 @@ defmodule PotokIdeWeb.GroupLive.Show do
 
   alias PotokIdeWeb.GroupLive.Show.{
     AppApi,
+    AppDecision,
     AppHost,
     AppLive,
     AppValues,
@@ -1097,6 +1098,7 @@ defmodule PotokIdeWeb.GroupLive.Show do
       <GroupDeletionDialog.dialog state={@group_deletion} />
       <HistoryTab.dialog open={@history_open} manifest={@access.manifest} />
       <ProcessForm.dialog state={@process_form} />
+      <AppDecision.dialog state={@app_decision} />
       <ProcessesTab.start_dialog start={@processes_start} />
       <ProcessesTab.runs_dialog state={@processes_runs} manage?={@processes_can_draw?} />
       <ValueSearch.dialog
@@ -1292,6 +1294,7 @@ defmodule PotokIdeWeb.GroupLive.Show do
          |> PollForm.init()
          |> Scheduling.init()
          |> ProcessForm.init()
+         |> AppDecision.init()
          |> PollsState.init(params)
          |> NoticesState.init(params)
          |> ProcessesState.init(params)
@@ -1462,6 +1465,9 @@ defmodule PotokIdeWeb.GroupLive.Show do
   def handle_event("process_form_" <> _ = event, params, socket),
     do: ProcessForm.handle_event(event, params, socket)
 
+  def handle_event("app_decision_" <> _ = event, params, socket),
+    do: AppDecision.handle_event(event, params, socket)
+
   def handle_event("process_editor_" <> _ = event, params, socket),
     do: ProcessEditorState.handle_event(event, params, socket)
 
@@ -1501,11 +1507,12 @@ defmodule PotokIdeWeb.GroupLive.Show do
       {:noreply,
        put_flash(socket, :error, gettext("You must be a group member to post messages."))}
     else
-      # The chat composer only posts chat values; app data goes through `app_api`.
+      # The chat composer only posts chat values, in Markdown; app data goes
+      # through `app_api`, and html is for the messages processes write.
       # The replied-to value comes from the server-side reply state, never the form.
       attrs =
         attrs
-        |> Map.drop(["is_data", "data", "parent_id"])
+        |> Map.drop(["is_data", "data", "parent_id", "content_format"])
         |> maybe_put_reply_parent(socket.assigns.replying_to_value)
 
       with :ok <- Scheduling.still_ahead(socket),
@@ -1742,7 +1749,7 @@ defmodule PotokIdeWeb.GroupLive.Show do
         {:noreply, put_flash(socket, :error, gettext("Message not found."))}
 
       value ->
-        case Social.update_value(current_profile, value, attrs) do
+        case Social.update_value(current_profile, value, Map.take(attrs, ["content"])) do
           {:ok, updated_value} ->
             {:noreply,
              socket
@@ -3807,8 +3814,12 @@ defmodule PotokIdeWeb.GroupLive.Show do
         do: schedule_refresh(socket, :group_processes),
         else: socket
 
-    # A run that came to ask the viewer a form opens it for them.
-    socket = if event == :process, do: ProcessForm.moved(socket, payload), else: socket
+    # A run that came to ask the viewer a form opens it for them, and a
+    # decision an app asks for goes away once someone made it.
+    socket =
+      if event == :process,
+        do: socket |> ProcessForm.moved(payload) |> AppDecision.moved(payload),
+        else: socket
 
     {:noreply, ProcessesState.app_value(socket, event, payload)}
   end

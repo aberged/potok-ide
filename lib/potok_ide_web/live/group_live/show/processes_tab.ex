@@ -305,76 +305,7 @@ defmodule PotokIdeWeb.GroupLive.Show.ProcessesTab do
       </span>
     </div>
 
-    <div class="mt-3 rounded-2xl bg-base-100/80 p-3 text-sm shadow-xs">
-      <div class="mb-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-base-content/60">
-        <.icon name={subject_icon(@task.kind)} class="size-3.5" />
-        <span :if={@task.kind == :call}>{gettext("Called by")}</span>
-        <span :if={@task.kind == :signal}>{gettext("On a signal from")}</span>
-        <span :if={@task.author_name} class="font-semibold text-base-content/80">
-          {@task.author_name}
-        </span>
-        <span :if={!@task.author_name and @task.kind == :value}>{gettext("Anonymous")}</span>
-        <span :if={@task.author_name || @task.kind == :value}>·</span>
-        <Components.local_time id={"process-task-#{@task.id}-sent"} datetime={@task.sent_at} />
-      </div>
-
-      <div :if={@task.title || @task.text} id={"process-task-#{@task.id}-subject"} class="space-y-1">
-        <%= if @task.link do %>
-          <.link
-            navigate={@task.link}
-            class="inline-flex items-center gap-1 font-semibold text-primary transition hover:underline"
-          >
-            {@task.title || gettext("Open the message")}
-            <.icon name="hero-arrow-up-right-mini" class="size-4" />
-          </.link>
-        <% else %>
-          <p :if={@task.title} class="font-semibold">{@task.title}</p>
-        <% end %>
-        <%!-- On one line: the text keeps its own line breaks, and gets none of the template's. --%>
-        <p
-          :if={@task.text}
-          class="line-clamp-4 whitespace-pre-line break-words text-base-content/80"
-          phx-no-format
-        >{@task.text}</p>
-      </div>
-
-      <details :if={@task.data != []} id={"process-task-#{@task.id}-data"} class="group">
-        <summary class="flex cursor-pointer list-none items-center gap-1 text-xs font-semibold text-base-content/70 transition hover:text-base-content">
-          <.icon
-            name="hero-chevron-right-mini"
-            class="size-4 transition-transform group-open:rotate-90"
-          />
-          {gettext("What was sent")}
-        </summary>
-        <dl class="mt-2 grid gap-x-3 gap-y-1 sm:grid-cols-[minmax(6rem,auto)_1fr]">
-          <%= for {path, text} <- @task.data do %>
-            <dt class="truncate font-mono text-[11px] text-base-content/50">{path}</dt>
-            <dd class="min-w-0 break-words">{text}</dd>
-          <% end %>
-        </dl>
-      </details>
-
-      <p
-        :if={!@task.reads?}
-        id={"process-task-#{@task.id}-hidden"}
-        class="text-xs text-base-content/60"
-      >
-        <.icon name="hero-eye-slash" class="mr-1 size-3.5 align-[-2px]" />
-        {gettext("You may decide, but not read what was sent.")}
-      </p>
-
-      <div :if={@task.groups != []} class="mt-2 flex flex-wrap gap-1.5">
-        <.link
-          :for={group <- @task.groups}
-          id={"process-task-#{@task.id}-group-#{group.id}"}
-          navigate={~p"/groups/#{group.id}"}
-          class="inline-flex items-center gap-1 rounded-full bg-primary/10 px-2.5 py-1 text-xs font-semibold text-primary transition hover:bg-primary/20"
-        >
-          <.icon name="hero-folder" class="size-3.5" />
-          {group.name}
-        </.link>
-      </div>
-    </div>
+    <.task_subject task={@task} id_prefix={"process-task-#{@task.id}"} />
 
     <ol :if={@task.log != []} class="mt-2 space-y-1 px-1 text-xs text-base-content/65">
       <li :for={{entry, i} <- Enum.with_index(@task.log)} id={"process-task-#{@task.id}-log-#{i}"}>
@@ -444,6 +375,86 @@ defmodule PotokIdeWeb.GroupLive.Show.ProcessesTab do
         </.button>
       </div>
     </.form>
+    """
+  end
+
+  attr :task, :map, required: true, doc: "from `Processes.tasks_for/3`"
+  attr :id_prefix, :string, required: true
+  attr :open, :boolean, default: false, doc: "shows what was filled in from the start"
+
+  @doc "What a task is about: who sent it and when, its text and what was filled in."
+  def task_subject(assigns) do
+    ~H"""
+    <div class="mt-3 rounded-2xl bg-base-100/80 p-3 text-sm shadow-xs">
+      <div class="mb-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-base-content/60">
+        <.icon name={subject_icon(@task.kind)} class="size-3.5" />
+        <span :if={@task.kind == :call}>{gettext("Called by")}</span>
+        <span :if={@task.kind == :signal}>{gettext("On a signal from")}</span>
+        <span :if={@task.author_name} class="font-semibold text-base-content/80">
+          {@task.author_name}
+        </span>
+        <span :if={!@task.author_name and @task.kind == :value}>{gettext("Anonymous")}</span>
+        <span :if={@task.author_name || @task.kind == :value}>·</span>
+        <Components.local_time id={"#{@id_prefix}-sent"} datetime={@task.sent_at} />
+      </div>
+
+      <div :if={@task.title || @task.text} id={"#{@id_prefix}-subject"} class="space-y-1">
+        <%= if @task.link do %>
+          <.link
+            navigate={@task.link}
+            class="inline-flex items-center gap-1 font-semibold text-primary transition hover:underline"
+          >
+            {@task.title || gettext("Open the message")}
+            <.icon name="hero-arrow-up-right-mini" class="size-4" />
+          </.link>
+        <% else %>
+          <p :if={@task.title} class="font-semibold">{@task.title}</p>
+        <% end %>
+        <%!-- On one line: the text keeps its own line breaks, and gets none of the template's. --%>
+        <p
+          :if={@task.text}
+          class="line-clamp-4 whitespace-pre-line break-words text-base-content/80"
+          phx-no-format
+        >{@task.text}</p>
+      </div>
+
+      <details :if={@task.data != []} id={"#{@id_prefix}-data"} class="group" open={@open}>
+        <summary class="flex cursor-pointer list-none items-center gap-1 text-xs font-semibold text-base-content/70 transition hover:text-base-content">
+          <.icon
+            name="hero-chevron-right-mini"
+            class="size-4 transition-transform group-open:rotate-90"
+          />
+          {gettext("What was sent")}
+        </summary>
+        <dl class="mt-2 grid gap-x-3 gap-y-1 sm:grid-cols-[minmax(6rem,auto)_1fr]">
+          <%= for {path, text} <- @task.data do %>
+            <dt class="truncate font-mono text-[11px] text-base-content/50">{path}</dt>
+            <dd class="min-w-0 break-words">{text}</dd>
+          <% end %>
+        </dl>
+      </details>
+
+      <p
+        :if={!@task.reads?}
+        id={"#{@id_prefix}-hidden"}
+        class="text-xs text-base-content/60"
+      >
+        <.icon name="hero-eye-slash" class="mr-1 size-3.5 align-[-2px]" />
+        {gettext("You may decide, but not read what was sent.")}
+      </p>
+
+      <div :if={@task.groups != []} class="mt-2 flex flex-wrap gap-1.5">
+        <.link
+          :for={group <- @task.groups}
+          id={"#{@id_prefix}-group-#{group.id}"}
+          navigate={~p"/groups/#{group.id}"}
+          class="inline-flex items-center gap-1 rounded-full bg-primary/10 px-2.5 py-1 text-xs font-semibold text-primary transition hover:bg-primary/20"
+        >
+          <.icon name="hero-folder" class="size-3.5" />
+          {group.name}
+        </.link>
+      </div>
+    </div>
     """
   end
 

@@ -532,7 +532,7 @@
       <figcaption>
         {dgettext(
           "help_guides",
-          "Every arrow that enters the group goes through the check of permissions, on the app's side and on the processes' side. An app writes only into its own collections, keeps only its own events in the calendar and does not read the chat. A process writes as a member, under its own profile, and people answer it in Potok's dialogs and on the Processes tab. The yellow row is one flow through all three columns: an instance waits for a person, Potok counts that, and the app can show it and let the viewer pick an outcome, with no sight of the drawing. Each run leaves a trace of its steps, with who answered it, on the Processes tab."
+          "Every arrow that enters the group goes through the check of permissions, on the app's side and on the processes' side. An app writes only into its own collections, keeps only its own events in the calendar and does not read the chat. A process writes as a member, under its own profile, and people answer it in Potok's dialogs and on the Processes tab. The yellow row is one flow through all three columns: an instance waits for a person, Potok counts that, and the app can show it and offer the outcomes, with no sight of the drawing. The viewer confirms the picked outcome in Potok's dialog. Each run leaves a trace of its steps, with who answered it, on the Processes tab."
         )}
       </figcaption>
     </figure>
@@ -864,7 +864,7 @@
       <figcaption>
         {dgettext(
           "help_guides",
-          "The app's work is teal, Potok's blue, a process's purple, and people are in the color of the text. The yellow part of a bar means the instance waits for a person, the gray one that it waits for the process it called. The app sees the drawing at no step, and the Repairer hands back to the report only the entity Termin, whose note the manager writes with the decision."
+          "The app's work is teal, Potok's blue, a process's purple, and people are in the color of the text. The yellow part of a bar means the instance waits for a person, the gray one that it waits for the process it called. An outcome picked in the app waits for the manager to confirm it in Potok's dialog. The app sees the drawing at no step, and the Repairer hands back to the report only the entity Termin, whose note the manager writes with the decision."
         )}
       </figcaption>
     </figure>
@@ -1061,7 +1061,7 @@
           <li>
             {dgettext(
               "help_guides",
-              "It does not see the drawings of processes, does not vote and does not change a poll."
+              "It does not see the drawings of processes, does not vote, does not decide in anyone's name and does not change a poll."
             )}
           </li>
           <li>

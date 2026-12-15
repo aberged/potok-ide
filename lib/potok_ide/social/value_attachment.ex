@@ -54,11 +54,12 @@ defmodule PotokIde.Social.ValueAttachment do
 
   @doc """
   `value_id`, `group_id`, `profile_id` and `storage_key` are set on the struct
-  by the caller, never cast.
+  by the caller, never cast. A browser sends "" as the type of a file it does
+  not know, which is cleaned below rather than taken for a missing one.
   """
   def changeset(attachment, attrs) do
     attachment
-    |> cast(attrs, [:filename, :content_type, :byte_size])
+    |> cast(attrs, [:filename, :content_type, :byte_size], empty_values: [])
     |> update_change(:filename, &clean_filename/1)
     |> update_change(:content_type, &clean_content_type/1)
     |> validate_required([:filename, :content_type, :byte_size, :storage_key])

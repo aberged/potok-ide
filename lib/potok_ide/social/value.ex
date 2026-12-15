@@ -4,10 +4,13 @@ defmodule PotokIde.Social.Value do
   import Ecto.Changeset
 
   alias PotokIde.PlainText
+  alias PotokIde.Social.AppData
   alias PotokIde.UTF8
 
   @content_formats [:markdown, :html]
   @outsider_max_content_length 4_000
+  # A chat page draws dozens of messages at once, so none may be a book.
+  @max_content_bytes 64 * 1024
 
   schema "values" do
     field :content, :string
@@ -84,8 +87,13 @@ defmodule PotokIde.Social.Value do
     timestamps(type: :utc_datetime)
   end
 
+  @doc "The most text one value may hold, in bytes."
+  def max_content_bytes, do: @max_content_bytes
+
   @doc """
   With `attachments?: true` the value carries files, so its text may be empty.
+  Text and data are bounded when they change, so an older and bigger value
+  stays as it is.
   """
   def changeset(value, attrs, opts \\ []) do
     attrs =
@@ -105,6 +113,8 @@ defmodule PotokIde.Social.Value do
     ])
     |> validate_required([:content_format, :creator_id, :group_id])
     |> validate_content_required(Keyword.get(opts, :attachments?, false))
+    |> validate_length(:content, max: @max_content_bytes, count: :bytes)
+    |> validate_change(:data, &data_fits/2)
     |> check_constraint(:content_format, name: :values_content_format_check)
   end
 
@@ -166,6 +176,18 @@ defmodule PotokIde.Social.Value do
   end
 
   def attachment_summary(_value, _max_length), do: nil
+
+  # An app's plain value takes as much as one of a collection: an app reads
+  # them by the hundred.
+  defp data_fits(:data, data) do
+    if byte_size(Jason.encode!(data)) <= AppData.max_value_bytes(),
+      do: [],
+      else: [data: {"is too large", kind: :too_large}]
+  end
+
+  @doc "Whether a changeset was refused because of the size of its `data`."
+  def data_too_large?(%Ecto.Changeset{errors: errors}),
+    do: match?({_message, [kind: :too_large]}, errors[:data])
 
   # The column is NOT NULL, and casting "" yields nil, so a value that only
   # carries files stores "" explicitly.

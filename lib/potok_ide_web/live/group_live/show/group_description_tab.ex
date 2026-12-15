@@ -236,7 +236,7 @@ defmodule PotokIdeWeb.GroupLive.Show.GroupDescriptionTab do
             id={app_frame_id(@prefix, @active_alt_description)}
             html={@source.description}
             app_id={AppApi.app_id(@active_alt_description)}
-            storage_key={storage_key(@group, @active_alt_description)}
+            storage_key={storage_key(@group, @active_alt_description, @current_profile)}
             personal_key={
               if(is_nil(@current_profile), do: personal_key(@group, @active_alt_description))
             }
@@ -315,8 +315,12 @@ defmodule PotokIdeWeb.GroupLive.Show.GroupDescriptionTab do
   defp app_frame_id(prefix, nil), do: "#{prefix}-app-frame"
   defp app_frame_id(prefix, %{id: id}), do: "#{prefix}-app-frame-alt-#{id}"
 
-  defp storage_key(group, nil), do: "potok-app:#{group.id}"
-  defp storage_key(group, %{id: id}), do: "potok-app:#{group.id}:alt-#{id}"
+  # Each viewer's own, as people share browsers (`app_storage.js`).
+  defp storage_key(group, alt, profile),
+    do: "#{app_storage_key(group, alt)}:#{if(profile, do: "p#{profile.id}", else: "guest")}"
+
+  defp app_storage_key(group, nil), do: "potok-app:#{group.id}"
+  defp app_storage_key(group, %{id: id}), do: "potok-app:#{group.id}:alt-#{id}"
 
   # A guest's personal memory of the app (`AppProfileStore` for those with a profile).
   defp personal_key(group, nil), do: "potok-personal:#{group.id}"

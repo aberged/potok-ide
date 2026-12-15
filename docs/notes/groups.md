@@ -47,7 +47,7 @@ Uredi grupu → Osnovno, row `#group-edit-kind`, dialog [kind_menu.ex](/lib/poto
 - Refused for the root, a direct conversation, a thread, the `.feed` or `.site` of an app and an app's file groups (`kind_here?/2`), and when the group already holds the maximum of alternative descriptions.
 - **[AppScope](/lib/potok_ide/social/app_scope.ex)** is everything an app keeps: data values, `app_processes`, `app_profile_entries` and the file values whose `data.alt` names it. A move takes all of it, so the app left behind starts empty. `swap/4` goes through a temporary alternative row, because the unique indexes are checked row by row.
 - **The edit form saves only what the editor changed** (`edited_attrs/2` in show.ex) and refuses a description edit when the description, `uses_api` or `preset` moved since the form was built (`description_moved?/3`). Otherwise a form opened before a kind change or an app's own `updateDescription` writes the old description back.
-- Known limits: a guest's open frame keeps the old app until it reloads; an app's per-place `localStorage` passes to the new app.
+- Known limits: a guest's open frame keeps the old app until it reloads; an app's `localStorage`, kept per place and viewer, passes to the new app.
 
 ### Traps
 

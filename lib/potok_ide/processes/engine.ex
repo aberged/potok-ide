@@ -1619,25 +1619,12 @@ defmodule PotokIde.Processes.Engine do
   def complete_task(%Profile{} = profile, id, element, outcome, comment \\ nil) do
     History.transaction([actor: profile], fn ->
       instance = lock(id) || Repo.rollback(:not_found)
-      task = Graph.node(instance.graph, instance.element)
 
-      cond do
-        instance.status != :waiting or instance.element != element or
-            task["type"] != "userTask" ->
-          Repo.rollback(:not_waiting)
+      case may_complete(profile, instance, element, outcome) do
+        {:error, reason} ->
+          Repo.rollback(reason)
 
-        outcome not in task["outcomes"] ->
-          Repo.rollback(:invalid_outcome)
-
-        true ->
-          process = Repo.get!(AppProcess, instance.app_process_id)
-
-          unless process.active, do: Repo.rollback(:process_inactive)
-
-          access = Access.for_profile(profile, Repo.get!(Group, process.group_id))
-
-          unless task["role"] in access.role_keys, do: Repo.rollback(:not_permitted)
-
+        :ok ->
           flow = Enum.find(Graph.out(instance.graph, element), &(&1["outcome"] == outcome))
 
           entry = %{
@@ -1661,6 +1648,33 @@ defmodule PotokIde.Processes.Engine do
       end
     end)
     |> told()
+  end
+
+  @doc """
+  Whether `profile` may finish the task `instance` waits on with `outcome`, as
+  `complete_task/5` asks before it does: `:ok`, or its refusal.
+  """
+  def may_complete(%Profile{} = profile, %ValueProcess{} = instance, element, outcome) do
+    task = Graph.node(instance.graph, instance.element)
+
+    cond do
+      instance.status != :waiting or instance.element != element or
+          task["type"] != "userTask" ->
+        {:error, :not_waiting}
+
+      outcome not in task["outcomes"] ->
+        {:error, :invalid_outcome}
+
+      true ->
+        process = Repo.get!(AppProcess, instance.app_process_id)
+        access = Access.for_profile(profile, Repo.get!(Group, process.group_id))
+
+        cond do
+          not process.active -> {:error, :process_inactive}
+          task["role"] not in access.role_keys -> {:error, :not_permitted}
+          true -> :ok
+        end
+    end
   end
 
   defp comment_text(comment) when is_binary(comment) do

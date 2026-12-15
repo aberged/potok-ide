@@ -1248,7 +1248,6 @@ defmodule PotokIdeWeb.GroupLive.Show.Components do
 
   attr :content, :string, default: ""
   attr :content_format, :any, default: :markdown
-  attr :uses_api, :boolean, default: false
   attr :mentions, :map, default: %{}, doc: "resolved `@` mentions to highlight (`Value.mentions`)"
 
   attr :group_id, :integer,
@@ -1258,22 +1257,19 @@ defmodule PotokIdeWeb.GroupLive.Show.Components do
   attr :class, :any, default: nil
 
   # The `rich-content` wrapper lives here, not in the rendered HTML: the
-  # sanitizer would strip its class.
+  # sanitizer would strip its class. Galleries come after the cache, as their
+  # buttons speak the viewer's language; only HTML that holds one is parsed
+  # again (`PotokIdeWeb.Galleries`).
   def formatted_content(assigns) do
     ~H"""
     <div class={[@class, "rich-content"]}>
       {@content
-      |> cached_formatted_content(@content_format, @uses_api, @mentions)
-      |> decorate_galleries(@uses_api)
+      |> cached_formatted_content(@content_format, @mentions)
+      |> Galleries.decorate()
       |> sign_group_pictures(@group_id)}
     </div>
     """
   end
-
-  # After the cache, as the buttons speak the viewer's language; only HTML
-  # that holds a gallery is parsed again (`PotokIdeWeb.Galleries`).
-  defp decorate_galleries(html, true), do: html
-  defp decorate_galleries(html, _uses_api), do: Galleries.decorate(html)
 
   # A description shows its own group's picture by a signed address
   # (`Avatars.sign_group_pictures/2`).
@@ -1286,14 +1282,14 @@ defmodule PotokIdeWeb.GroupLive.Show.Components do
     |> Phoenix.HTML.raw()
   end
 
-  # Markdown parsing + sanitizing is pure in (content, format, uses_api,
+  # Markdown parsing + sanitizing is pure in (content, format,
   # mentions) and runs on every render of every streamed value, so the result
   # is memoized, in a cache that keeps what is still shown and lets the rest
   # go (`PotokIde.Cache.Bounded`). The renderer modules' md5s are part of the
   # key, so a code reload (dev) never serves HTML that the old code rendered.
   @formatted_content_cache_ttl :timer.hours(1)
 
-  defp cached_formatted_content(content, content_format, uses_api, mentions) do
+  defp cached_formatted_content(content, content_format, mentions) do
     renderer =
       {__MODULE__.module_info(:md5), PotokIdeWeb.RichContentScrubber.module_info(:md5),
        Mentions.module_info(:md5)}
@@ -1302,7 +1298,7 @@ defmodule PotokIdeWeb.GroupLive.Show.Components do
       {:formatted_content,
        :crypto.hash(
          :sha256,
-         :erlang.term_to_binary({renderer, content, content_format, uses_api, mentions})
+         :erlang.term_to_binary({renderer, content, content_format, mentions})
        )}
 
     PotokIde.Cache.Bounded.fetch(
@@ -1313,7 +1309,6 @@ defmodule PotokIdeWeb.GroupLive.Show.Components do
         render_formatted_content(%{
           content: content,
           content_format: content_format,
-          uses_api: uses_api,
           mentions: mentions || %{}
         })
       end
@@ -1331,7 +1326,7 @@ defmodule PotokIdeWeb.GroupLive.Show.Components do
   def description_html(%Group{id: id, description: description, description_format: format}) do
     if is_binary(description) and String.trim(description) != "" do
       description
-      |> cached_formatted_content(format, false, %{})
+      |> cached_formatted_content(format, %{})
       |> Galleries.decorate()
       |> Phoenix.HTML.safe_to_string()
       |> Avatars.sign_group_pictures(id)
@@ -2214,7 +2209,6 @@ defmodule PotokIdeWeb.GroupLive.Show.Components do
   attr :dom_id, :string, required: true
   attr :current_profile, :map, default: nil
   attr :editing_value_id, :integer, default: nil
-  attr :uses_api, :boolean, default: false
   attr :can_react, :boolean, default: false
   attr :can_reply, :boolean, default: false
   attr :can_thread, :boolean, default: false, doc: "may open a new thread on the value"
@@ -2531,7 +2525,6 @@ defmodule PotokIdeWeb.GroupLive.Show.Components do
             <.formatted_content
               content={@value.content}
               content_format={@value.content_format}
-              uses_api={@uses_api}
               mentions={@value.mentions}
             />
           </div>
@@ -3449,17 +3442,8 @@ defmodule PotokIdeWeb.GroupLive.Show.Components do
 
   defp hide_quoted_event(%Value{} = value), do: value
 
-  defp render_formatted_content(
-         %{content: content, content_format: :html, uses_api: true} = params
-       ) do
-    content
-    |> UTF8.replace_invalid()
-    |> HtmlSanitizeEx.html5()
-    |> UTF8.replace_invalid()
-    |> Mentions.highlight(params.mentions)
-    |> raw()
-  end
-
+  # One sanitizer for every group, one with an app too: this HTML stands on
+  # Potok's own page. An app's code never comes here, only into `app_frame/1`.
   defp render_formatted_content(%{content: content, content_format: :html} = params) do
     content
     |> sanitize_html()

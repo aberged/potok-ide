@@ -108,6 +108,36 @@ defmodule PotokIde.Processes do
   end
 
   @doc """
+  The decision `outcome` that `profile` is asked to confirm, before
+  `complete_task/8` makes it: `{:ok, task}`, the task as `tasks_for/3` lists
+  it, or the refusal that call would give.
+  """
+  def decision(
+        %Profile{} = profile,
+        %Group{} = group,
+        alt,
+        %Access{} = access,
+        id,
+        element,
+        outcome
+      ) do
+    with %ValueProcess{} = instance <- of_this_app(group, alt, id) || {:error, :not_found},
+         true <- (is_binary(element) and is_binary(outcome)) || {:error, :invalid_outcome},
+         :ok <- Engine.may_complete(profile, instance, element, outcome) do
+      from(i in ValueProcess,
+        join: p in AppProcess,
+        on: p.id == i.app_process_id,
+        where: i.id == ^id
+      )
+      |> tasks(profile, group, access)
+      |> case do
+        [%{element: ^element} = task] -> {:ok, task}
+        _moved_on -> {:error, :not_waiting}
+      end
+    end
+  end
+
+  @doc """
   Finishes the form instance `id` of a process drawn in `group` waits on,
   with what `profile` filled in (`Engine.complete_form/5`). Returns `{:ok,
   presented}` or the engine's refusal.

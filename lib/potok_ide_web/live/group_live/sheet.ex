@@ -26,6 +26,7 @@ defmodule PotokIdeWeb.GroupLive.Sheet do
 
   alias PotokIdeWeb.GroupLive.Show.{
     AppApi,
+    AppDecision,
     AppHost,
     AppValues,
     GroupDescriptionTab,
@@ -67,6 +68,7 @@ defmodule PotokIdeWeb.GroupLive.Sheet do
       />
       <PollForm.dialog :if={!@unavailable?} state={@poll_form} />
       <PollCard.dialog :if={!@unavailable?} view={@poll_dialog} />
+      <AppDecision.dialog :if={!@unavailable?} state={@app_decision} />
     </div>
     """
   end
@@ -105,6 +107,7 @@ defmodule PotokIdeWeb.GroupLive.Sheet do
        |> load_descriptions()
        |> load_reactions()
        |> PollForm.init()
+       |> AppDecision.init()
        |> PollsState.init_dialog()
        |> PollsState.maybe_load(group, "group_home"), layout: false}
     else
@@ -203,6 +206,9 @@ defmodule PotokIdeWeb.GroupLive.Sheet do
   def handle_event("poll" <> _ = event, params, socket),
     do: PollsState.handle_event(event, params, socket)
 
+  def handle_event("app_decision_" <> _ = event, params, socket),
+    do: AppDecision.handle_event(event, params, socket)
+
   def handle_event("toggle_group_reaction", %{"emoji" => emoji}, socket) do
     %{current_profile: profile, group: group} = socket.assigns
 
@@ -227,8 +233,10 @@ defmodule PotokIdeWeb.GroupLive.Sheet do
       do: {:noreply, AppHost.announce_new_data_value(socket, value)}
 
   def handle_info({:app_value, group_id, event, payload}, socket)
-      when group_id == socket.assigns.group.id,
-      do: {:noreply, AppValues.announce(socket, event, payload)}
+      when group_id == socket.assigns.group.id do
+    socket = if event == :process, do: AppDecision.moved(socket, payload), else: socket
+    {:noreply, AppValues.announce(socket, event, payload)}
+  end
 
   def handle_info({:group_reactions_updated, group_id}, socket)
       when group_id == socket.assigns.group.id,

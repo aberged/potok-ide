@@ -25,6 +25,17 @@ defmodule PotokIde.Social.AttachmentsTest do
       assert Value.excerpt(value) == "📎 notes.txt"
     end
 
+    test "a file the browser gave no type is kept as any file" do
+      owner = profile!("att-no-type")
+      group = group!(owner, "att-no-type-group")
+      file = typed_file!(group, "plan.dwg", "")
+
+      assert {:ok, %Value{attachments: [attachment]}} =
+               Social.create_value(owner, group, %{"content" => ""}, [file])
+
+      assert attachment.content_type == "application/octet-stream"
+    end
+
     test "a value without text or files is refused" do
       owner = profile!("att-empty-owner")
       group = group!(owner, "att-empty-group")

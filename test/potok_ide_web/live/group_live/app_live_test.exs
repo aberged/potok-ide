@@ -191,6 +191,30 @@ defmodule PotokIdeWeb.GroupLive.AppLiveTest do
     assert %{ok: false, error: "rate_limited"} = call(ana, "broadcast", %{data: "{}"})
   end
 
+  test "the bigger the room, the fewer messages a page sends in a row", ctx do
+    full = AppLive.full_rate_pages()
+    assert AppLive.live_burst(1) == AppLive.live_burst()
+    assert AppLive.live_burst(full) == AppLive.live_burst()
+    assert AppLive.live_burst(full * 2) == div(AppLive.live_burst(), 2)
+    assert AppLive.live_burst(1_000_000) > 0
+
+    # As many pages as it takes for a fourth of the messages, the sender's among them.
+    topic = AppLive.topic(ctx.group.id, "")
+
+    meta = %{username: "someone", profile_picture_url: nil}
+
+    for n <- 2..(full * 4),
+        do: {:ok, _ref} = PotokIde.Presence.track(self(), topic, to_string(-n), meta)
+
+    ana = open_app(ctx.conn, ctx.ana_account, ctx.group)
+    assert length(joined!(ana)) == full * 4
+
+    for _ <- 1..AppLive.live_burst(full * 4),
+        do: assert(%{ok: true} = call(ana, "broadcast", %{data: "{}"}))
+
+    assert %{ok: false, error: "rate_limited"} = call(ana, "broadcast", %{data: "{}"})
+  end
+
   defp account_with_profile!(username) do
     account = account_fixture()
 

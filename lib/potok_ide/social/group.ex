@@ -6,6 +6,10 @@ defmodule PotokIde.Social.Group do
   alias PotokIde.Social.RequestPoll
 
   @max_group_picture_url_length 1_000_000
+  # Apps read sub-groups with their text by the page, while an app's own code
+  # goes only to whoever opens it: as much of it as one frame of the socket.
+  @max_description_bytes 512 * 1024
+  @max_app_bytes 4_000_000
 
   @description_formats [:markdown, :html]
   @home_pages [:chat, :description, :subgroups]
@@ -184,6 +188,7 @@ defmodule PotokIde.Social.Group do
     ])
     |> validate_length(:name, min: 1, max: 120)
     |> validate_length(:group_picture_url, max: @max_group_picture_url_length)
+    |> validate_description_size()
     |> maybe_force_public_from_root_public()
     |> maybe_force_html_from_uses_api()
     |> maybe_force_inherits_members_for_thread()
@@ -237,12 +242,40 @@ defmodule PotokIde.Social.Group do
     |> validate_length(:name, min: 1, max: 120)
     |> validate_length(:description_name, max: 60)
     |> validate_length(:group_picture_url, max: @max_group_picture_url_length)
+    |> validate_description_size()
     |> maybe_force_public_from_root_public()
     |> maybe_force_html_from_uses_api()
     |> maybe_force_inherits_members_for_thread()
     |> clear_inherit_role_keys()
     |> add_check_constraints()
     |> foreign_key_constraint(:home_alt_description_id)
+  end
+
+  @doc "The most text a description may hold, in bytes."
+  def max_description_bytes, do: @max_description_bytes
+
+  @doc "The most code an app may hold, in bytes."
+  def max_app_bytes, do: @max_app_bytes
+
+  @doc """
+  Bounds the size of a description, the group's or an alternative one
+  (`GroupAltDescription`), an app's more widely. Only when the text changes or
+  stops being an app, so an older and bigger one takes other changes.
+  """
+  def validate_description_size(changeset) do
+    max = if get_field(changeset, :uses_api), do: @max_app_bytes, else: @max_description_bytes
+    changed? = changed?(changeset, :description) or changed?(changeset, :uses_api)
+
+    if changed? and byte_size(get_field(changeset, :description) || "") > max do
+      add_error(changeset, :description, "should be at most %{count} byte(s)",
+        count: max,
+        validation: :length,
+        kind: :max,
+        type: :binary
+      )
+    else
+      changeset
+    end
   end
 
   @doc "Whether guests get a preview of the group at its link (`PotokIdeWeb.PublicPreview`)."

@@ -80,6 +80,7 @@ defmodule PotokIdeWeb.HelpGuides do
         lib/potok_ide/processes/
         lib/potok_ide/social/app_processes.ex
         lib/potok_ide_web/live/group_live/show/app_api.ex
+        lib/potok_ide_web/live/group_live/show/app_decision.ex
         assets/js/potok_app_sdk.js
       )
     }
@@ -110,6 +111,7 @@ defmodule PotokIdeWeb.HelpGuides do
       watch: ~w(
         assets/js/potok_app_sdk.js
         assets/js/app.js
+        assets/js/app_storage.js
         lib/potok_ide_web/live/group_live/show/components.ex
         lib/potok_ide_web/live/group_live/show/app_api.ex
         lib/potok_ide_web/live/group_live/show/app_values.ex
@@ -212,7 +214,7 @@ defmodule PotokIdeWeb.HelpGuides do
   # ---------------------------------------------------------------------
 
   # What an app keeps of its `localStorage` in Potok's page, in KB: it is
-  # `APP_FRAME_STORAGE_MAX_CHARS` in `app.js`, which a test holds this against.
+  # `MAX_CHARS` in `app_storage.js`, which a test holds this against.
   @storage_kb 256
 
   @doc "The numbers the pages give, each from where the code keeps it."
@@ -220,6 +222,8 @@ defmodule PotokIdeWeb.HelpGuides do
     {heavy_reads, _window} = RateLimit.limit(:app_heavy_read)
     {process_writes, _window} = RateLimit.limit(:process_step)
     {event_writes, _window} = RateLimit.limit(:app_events)
+    {app_calls, _window} = RateLimit.limit(:app_call)
+    {app_writes, _window} = RateLimit.limit(:app_write)
 
     %{
       max_run: Engine.max_run(),
@@ -229,7 +233,10 @@ defmodule PotokIdeWeb.HelpGuides do
       process_writes: process_writes,
       write_burst: AppApi.write_burst(),
       write_window_s: div(AppApi.write_window_ms(), 1000),
+      app_calls: number(app_calls),
+      app_writes: app_writes,
       live_burst: AppLive.live_burst(),
+      live_pages: AppLive.full_rate_pages(),
       live_window_s: div(AppLive.live_window_ms(), 1000),
       live_kb: div(AppLive.max_bytes(), 1024),
       value_kb: div(AppData.max_value_bytes(), 1024),
@@ -430,13 +437,24 @@ defmodule PotokIdeWeb.HelpGuides do
           )
       },
       %{
+        id: "calls",
+        mark: "#{facts.app_calls} / min",
+        text:
+          dgettext(
+            "help_guides",
+            "Calls of one profile from all its open pages together, at most %{writes} of them writes. The messages of a live room are counted apart.",
+            writes: facts.app_writes
+          )
+      },
+      %{
         id: "live",
         mark: "#{facts.live_burst} / #{facts.live_window_s} s · #{facts.live_kb} KB",
         text:
           dgettext(
             "help_guides",
-            "Messages in a row to an app's live room per open page, then the tokens fill up again in %{seconds} s, and the most one message holds. Nothing of them is stored.",
-            seconds: facts.live_window_s
+            "Messages in a row to an app's live room per open page, then the tokens fill up again in %{seconds} s, and the most one message holds. In a room of more than %{pages} open pages each sends fewer. Nothing of them is stored.",
+            seconds: facts.live_window_s,
+            pages: facts.live_pages
           )
       },
       %{
@@ -445,7 +463,7 @@ defmodule PotokIdeWeb.HelpGuides do
         text:
           dgettext(
             "help_guides",
-            "The most one value in a collection holds, and an app's settings."
+            "The most one value of an app holds, in a collection or outside one, and an app's settings."
           )
       },
       %{
@@ -472,7 +490,7 @@ defmodule PotokIdeWeb.HelpGuides do
         text:
           dgettext(
             "help_guides",
-            "An app's `localStorage`, a copy in Potok's page, apart for every app."
+            "An app's `localStorage`, a copy in Potok's page, apart for every app and every viewer. Logging out deletes it."
           )
       },
       %{

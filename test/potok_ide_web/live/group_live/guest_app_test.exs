@@ -96,6 +96,11 @@ defmodule PotokIdeWeb.GroupLive.GuestAppTest do
              ~s(#group-app-frame[data-personal-key="potok-personal:#{ctx.app.id}"])
            )
 
+    assert has_element?(
+             view,
+             ~s(#group-app-frame[data-storage-key="potok-app:#{ctx.app.id}:guest"])
+           )
+
     assert %{ok: false, error: "forbidden"} = call(view, "set_personal", %{key: "page", value: 1})
   end
 

@@ -18,6 +18,8 @@ defmodule PotokIde.Social.GroupAltDescription do
 
   import Ecto.Changeset
 
+  alias PotokIde.Social.Group
+
   @description_formats [:markdown, :html]
 
   schema "group_alt_descriptions" do
@@ -54,6 +56,7 @@ defmodule PotokIde.Social.GroupAltDescription do
     |> put_blank_description()
     |> validate_required([:name, :description_format, :for_guests])
     |> validate_length(:name, min: 1, max: 60)
+    |> Group.validate_description_size()
     |> maybe_force_html_from_uses_api()
     |> keep_roles_from_guests()
     |> check_constraint(:description_format,

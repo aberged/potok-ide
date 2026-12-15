@@ -65,7 +65,7 @@ U podešavanjima, odeljak **Kad stigne odgovor** pokreće proces za svaki novi o
 
 Odgovori ulaze u tekst kao polja vrednosti, `{{a.<id pitanja>}}`, i to samo iz kratkih i dugih odgovora, datuma i vremena: izbori se čuvaju kao id opcije. Ako Potok odbije graf (`invalid_process`), Forma po putanji elementa kaže koji korak treba proveriti. Upozorenja iz `process_warnings` (pravo koje procesu fali, vlasnik koji više ne uređuje formu) stoje u istom odeljku.
 
-Ko ima ulogu odluke, odlučuje u pojedinačnom pregledu odgovora (`completeTask`), uz komentar. Tabela ima kolonu **Stanje**, a autor posle slanja vidi stanje svog odgovora. Stanja Forma čita za odgovore na ekranu (`listProcesses` sa `ids`) i ponovo kad stigne događaj `process`. Instancu koja je zastala urednik pokreće ponovo (`retryProcess`).
+Ko ima ulogu odluke, odlučuje u pojedinačnom pregledu odgovora (`completeTask`), uz komentar. Odluku potvrđuje u Potokovom dijalogu preko forme, u kome komentar još može da promeni: kod forme sam ne odlučuje ni u čije ime. Tabela ima kolonu **Stanje**, a autor posle slanja vidi stanje svog odgovora. Stanja Forma čita za odgovore na ekranu (`listProcesses` sa `ids`) i ponovo kad stigne događaj `process`. Instancu koja je zastala urednik pokreće ponovo (`retryProcess`).
 
 ## Granice
 

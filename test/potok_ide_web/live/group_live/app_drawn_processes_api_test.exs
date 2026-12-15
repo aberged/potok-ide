@@ -175,7 +175,12 @@ defmodule PotokIdeWeb.GroupLive.AppDrawnProcessesApiTest do
     assert_reply(owner, %{ok: true, tasks: [%{id: ^id, kind: "decision", outcomes: ["da", "ne"]}]})
 
     api(owner, "complete_task", %{"id" => id, "element" => "odluka", "outcome" => "da"})
-    assert_reply(owner, %{ok: true})
+    assert_reply(owner, %{ok: false, error: "needs_confirmation", confirm: ref})
+    assert %ValueProcess{element: "odluka"} = Repo.get!(ValueProcess, id)
+    assert has_element?(owner, "#app-decision-dialog", "budžet")
+
+    owner |> form("#app-decision-form", %{"comment" => ""}) |> render_submit()
+    assert_push_event(owner, "app_decision_done", %{ref: ^ref, ok: true})
     assert %ValueProcess{element: "kraj"} = Repo.get!(ValueProcess, id)
 
     # The member holds no role it asks.

@@ -603,15 +603,16 @@ defmodule PotokIde.Social.AppData do
             order_dir: opts[:order_dir]
           ]
 
-          {rows, more?} = PotokIde.Social.list_group_data_value_rows(group, filters ++ paging)
+          with {:ok, {rows, more?}} <-
+                 PotokIde.Social.page_group_data_value_rows(group, filters ++ paging) do
+            total =
+              if Keyword.get(opts, :total, false),
+                do: PotokIde.Social.count_group_data_value_rows(group, filters)
 
-          total =
-            if Keyword.get(opts, :total, false),
-              do: PotokIde.Social.count_group_data_value_rows(group, filters)
-
-          key = key(config, collection)
-          rows = Enum.map(rows, &ValueRules.present(&1, rule, viewer_id, access, key))
-          {:ok, rows, more?, total}
+            key = key(config, collection)
+            rows = Enum.map(rows, &ValueRules.present(&1, rule, viewer_id, access, key))
+            {:ok, rows, more?, total}
+          end
       end
     end
   end

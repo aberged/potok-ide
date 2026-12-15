@@ -11,8 +11,9 @@ defmodule PotokIdeWeb.GroupLive.GroupSheetTest do
   import PotokIde.PollsFixtures
 
   alias PotokIde.Polls
+  alias PotokIde.Processes.{Engine, ValueProcess}
   alias PotokIde.Social
-  alias PotokIde.Social.Value
+  alias PotokIde.Social.{AppData, Value}
 
   setup do
     {owner_account, owner} = account_with_profile!("sheet-owner")
@@ -100,6 +101,42 @@ defmodule PotokIdeWeb.GroupLive.GroupSheetTest do
 
     assert %{ok: true, value: %{id: value_id}} = call(sheet, "insert_value", %{data: "{\"a\":1}"})
     assert PotokIde.Repo.get!(Value, value_id).group_id == ctx.form.id
+  end
+
+  test "a decision the app asks for is confirmed in the sheet's own dialog", ctx do
+    graph = %{
+      "nodes" => [
+        %{"id" => "start", "type" => "startEvent"},
+        %{
+          "id" => "odluka",
+          "type" => "userTask",
+          "role" => "admin",
+          "outcomes" => ["da", "ne"]
+        },
+        %{"id" => "kraj", "type" => "endEvent"}
+      ],
+      "flows" => [
+        %{"from" => "start", "to" => "odluka"},
+        %{"from" => "odluka", "to" => "kraj", "outcome" => "da"},
+        %{"from" => "odluka", "to" => "kraj", "outcome" => "ne"}
+      ]
+    }
+
+    rules = %{"molbe" => %{"process" => %{"name" => "Prijem", "graph" => graph}}}
+    {:ok, _config} = AppData.save_config(ctx.owner, ctx.form, nil, %{"rules" => rules}, 0)
+    {:ok, value, _} = AppData.insert(ctx.owner, ctx.owner_account, ctx.form, nil, "molbe", %{})
+    instance = PotokIde.Repo.get_by!(ValueProcess, value_id: value.id)
+    Engine.run(instance.id)
+
+    {_view, sheet} = open_sheet(ctx.owner_account, ctx.map, ctx.form)
+
+    assert %{ok: false, error: "needs_confirmation", confirm: ref} =
+             call(sheet, "complete_task", %{id: instance.id, element: "odluka", outcome: "da"})
+
+    sheet |> form("#app-decision-form", %{"comment" => ""}) |> render_submit()
+
+    assert_push_event(sheet, "app_decision_done", %{ref: ^ref, host: "sheet", ok: true})
+    assert PotokIde.Repo.reload!(instance).element == "kraj"
   end
 
   test "the sheet's pin keeps the group's kind in its corner once the group picked a pin", ctx do

@@ -228,6 +228,7 @@ const publishParams = ({publishAt, publishAs} = {}) =>
 // like, or on a file on its way: they wait without a timeout.
 const WAITING_METHODS = new Set([
   "pick_emoji",
+  "complete_task",
   "upload_file",
   "upload_image",
   "upload_media",
@@ -897,9 +898,12 @@ const potok = {
   listProcesses: (collection, options = {}) =>
     call("list_processes", {collection, ids: options.ids ?? null}),
 
-  // Finishes the task the instance waits on at `element` with `outcome`, for
-  // someone holding the task's role; `comment` goes into its log. A task
-  // someone finished first gives `{ok: false, error: "not_waiting"}`.
+  // Asks the viewer, who holds the task's role, to finish the task the
+  // instance waits on at `element` with `outcome`: Potok's dialog opens over
+  // the app, and the call waits until they confirm. `comment` is there for
+  // them to keep or change, and goes into the log. One they close gives
+  // `{ok: false, error: "cancelled"}`, a task someone finished first
+  // `not_waiting`, and a call while another decision is open `busy`.
   completeTask: (id, element, outcome, options = {}) =>
     call("complete_task", {id, element, outcome, comment: options.comment ?? null}),
 

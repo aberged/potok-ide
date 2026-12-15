@@ -102,10 +102,13 @@ defmodule PotokIdeWeb.GroupLive.Show.AppHost do
 
   # A file the app's frame sends for a value or a picture of the app, after the
   # app asked (`AppApi` `prepare_upload` keeps `:app_upload`). Only the file it
-  # announced is taken, and into the group `AppFiles` chose for it.
+  # announced is taken, and into the group `AppFiles` chose for it: by its type
+  # too, as that is what the rule of its slot allowed. The announced type was
+  # cleaned, and the browser may give none for a file it does not know.
   defp announced_app_file?(%{app_upload: %{} = upload}, entry),
     do:
       entry.client_name == upload.name and entry.client_size == upload.size and
+        ValueAttachment.clean_content_type(entry.client_type) == upload.type and
         entry.client_size <= upload.max_bytes
 
   defp announced_app_file?(_assigns, _entry), do: false

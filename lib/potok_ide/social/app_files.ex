@@ -386,6 +386,33 @@ defmodule PotokIde.Social.AppFiles do
   end
 
   @doc """
+  A file of this app, for `profile` who may open it
+  (`Social.get_attachment_for_download/2`); nil for any other. An app runs for
+  every viewer and its editors write it, so it gets the files sent with it and
+  never another file its viewer happens to open: not one of a chat, of another
+  group or of another app of the same group.
+  """
+  def get_file(%Profile{} = profile, %Group{} = group, alt, attachment_id) do
+    with %ValueAttachment{} = attachment <-
+           Social.get_attachment_for_download(profile, attachment_id),
+         true <- of_app?(attachment, group, alt) do
+      attachment
+    else
+      _not_theirs -> nil
+    end
+  end
+
+  defp of_app?(%ValueAttachment{value_id: value_id}, group, alt) do
+    Repo.exists?(
+      from(v in Value,
+        where:
+          v.id == ^value_id and v.is_data and v.collection == @files and
+            fragment("? @> ?", v.data, type(^app_tag(group, alt), :map))
+      )
+    )
+  end
+
+  @doc """
   The files a value names under each slot of its rule: each must have been sent
   by `profile` for that slot of this app, and belong to no other value
   (`value_id` is the value being changed, nil for a new one). Returns the ids
