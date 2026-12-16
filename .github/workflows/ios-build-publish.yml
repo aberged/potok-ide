@@ -38,7 +38,7 @@ jobs:
       IOS_APP_LINK_TEAM_ID: ${{ secrets.IOS_DEVELOPMENT_TEAM }}
       IOS_APP_LINK_BUNDLE_ID: ${{ secrets.IOS_BUNDLE_IDENTIFIER }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - uses: actions/setup-node@v4
         with:
