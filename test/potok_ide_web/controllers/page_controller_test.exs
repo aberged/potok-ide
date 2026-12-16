@@ -39,7 +39,7 @@ defmodule PotokIdeWeb.PageControllerTest do
       assert Enum.count(LazyHTML.query(document, selector)) == 1, "missing #{selector}"
     end
 
-    assert Enum.count(LazyHTML.query(document, "#landing-features article")) == 6
+    assert Enum.count(LazyHTML.query(document, "#landing-features article")) == 7
     assert Enum.count(LazyHTML.query(document, "#landing-perks li")) == 6
   end
 
