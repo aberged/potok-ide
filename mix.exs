@@ -55,7 +55,7 @@ defmodule PotokIde.MixProject do
       # join parameter (CVE-2026-134907, CVE-2026-144882).
       {:phoenix_live_view, "~> 1.1.36"},
       {:lazy_html, ">= 0.1.0"},
-      {:phoenix_live_dashboard, "~> 0.8.3"},
+      {:phoenix_live_dashboard, "~> 0.9.1"},
       {:esbuild, "~> 0.10", runtime: Mix.env() == :dev},
       {:tailwind, "~> 0.3", runtime: Mix.env() == :dev},
       {:heroicons,
