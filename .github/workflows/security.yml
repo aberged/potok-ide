@@ -23,8 +23,8 @@ jobs:
           elixir-version: "1.18.2"
       - name: Fetch dependencies
         run: mix deps.get
-      - name: Audit mix.lock against Hex's advisories
-        run: mix deps.audit
+      - name: Audit mix.lock against OSV's advisories
+        run: mix potok.deps_audit
       - uses: actions/setup-node@v4
         with:
           node-version: 22

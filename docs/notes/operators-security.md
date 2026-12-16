@@ -25,11 +25,18 @@ Limits on what anyone can repeat, how the client's IP is known behind Fly's prox
 ### Dependencies
 
 - The floors in [mix.exs](/mix.exs) are security floors: `phoenix ~> 1.8.19` (CVE-2026-121807, socket message decoding), `phoenix_live_view ~> 1.1.36` (CVE-2026-134907,
-  CVE-2026-144882), `plug ~> 1.20.6` (CVE-2026-120287), `earmark ~> 1.4.50` (CVE-2026-48591, stored XSS through attributes), `html_sanitize_ex ~> 1.5.6` (its CSS scrubber had
-  bypasses until 1.5.4). `mix deps.audit` runs in [security.yml](/.github/workflows/security.yml) on every push and every week, and [dependabot.yml](/.github/dependabot.yml)
-  raises the pull requests; `mix precommit` stays offline and does not run the audit.
-- The sanitizer and Earmark are the only things between member HTML and the page — and the phone app loads that page in a WebView with native plugins — so a change to either of them
-  is a security change, not an upgrade.
+  CVE-2026-144882), `plug ~> 1.20.6` (CVE-2026-120287), `mint ~> 1.12.1` (CVE-2026-144982, a skipped TLS hostname check, and CVE-2026-134902, CVE-2026-142018,
+  CVE-2026-143856), `postgrex ~> 0.23.1` (CVE-2026-139965), `db_connection ~> 2.10.3` (CVE-2026-133555, code execution through a forged stream),
+  `html_sanitize_ex ~> 1.5.6` (its CSS scrubber had bypasses until 1.5.4). `mix potok.deps_audit` asks OSV for every package in `mix.lock` and fails on an advisory
+  the lock does not answer; it runs in [security.yml](/.github/workflows/security.yml) on every push and every week, and [dependabot.yml](/.github/dependabot.yml)
+  raises the pull requests. `mix precommit` stays offline and does not run the audit.
+- **Do not go back to `mix_audit`/`mix deps.audit`**: it reads `mirego/elixir-security-advisories`, archived in 2023, and reported Potok clean while `mint 1.11.0`
+  carried a critical one. The build's own `mix deps.get` prints the same advisories from Hex but exits zero, so the deploy log is read as well (`VULNERABLE`, below).
+- **`earmark` is accepted, not fixed**: every 1.4 release is in CVE-2026-48591's range and 1.5 is retired, so `mix potok.deps_audit` names it and passes. What stands
+  instead is `RichContentScrubber`: every Earmark rendering of member text goes through it, and its attributes are an allow-list. A new path that renders Markdown
+  without the scrubber would make the accepted advisory a real one.
+- The sanitizer and Earmark are the only things between member HTML and the page — and the phone app loads that page in a WebView with native plugins — so a change to
+  either of them is a security change, not an upgrade.
 
 ### Web Push endpoints
 

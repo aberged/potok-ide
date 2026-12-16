@@ -47,7 +47,11 @@ defmodule PotokIde.MixProject do
       # accounting (CVE-2026-120287), 1.18.3 and 1.19.3 fixed nested params.
       {:plug, "~> 1.20.6"},
       {:ecto_sql, "~> 3.14"},
-      {:postgrex, ">= 0.0.0"},
+      # Security floors: 0.23.1 fixed the CPU cost of a large decimal exponent
+      # (CVE-2026-139965), 2.10.3 the code execution through a forged stream
+      # (CVE-2026-133555).
+      {:postgrex, "~> 0.23.1"},
+      {:db_connection, "~> 2.10.3"},
       {:geo_postgis, "~> 3.7"},
       {:phoenix_html, "~> 4.1"},
       {:phoenix_live_reload, "~> 1.2", only: :dev},
@@ -68,6 +72,11 @@ defmodule PotokIde.MixProject do
       {:mail, "~> 0.2"},
       {:swoosh, "~> 1.16"},
       {:req, "~> 0.7"},
+      # Security floor: 1.12.0 fixed the TLS hostname check that the default
+      # partial_chain handler skipped (CVE-2026-144982), and the CPU costs of
+      # HTTP/1 response lines and HTTP/2 bodies (CVE-2026-134902,
+      # CVE-2026-142018) and blocking PING acknowledgements (CVE-2026-143856).
+      {:mint, "~> 1.12.1"},
       {:telemetry_metrics, "~> 1.0"},
       {:telemetry_poller, "~> 1.0"},
       {:peep, "~> 6.0"},
@@ -80,10 +89,7 @@ defmodule PotokIde.MixProject do
       {:html_sanitize_ex, "~> 1.5.6"},
       {:dns_cluster, "~> 0.2.0"},
       {:tz, "~> 0.28.4"},
-      {:bandit, "~> 1.16"},
-      # Audits the lock file against Hex's advisories (`mix deps.audit`), in the
-      # security workflow.
-      {:mix_audit, "~> 2.1", only: [:dev, :test], runtime: false}
+      {:bandit, "~> 1.16"}
     ]
   end
 
