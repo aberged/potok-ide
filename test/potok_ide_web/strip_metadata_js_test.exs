@@ -27,18 +27,20 @@ defmodule PotokIdeWeb.StripMetadataJsTest do
   @tag :imagemagick
   @tag :tmp_dir
   test "a photo keeps its pixels and orientation and loses its GPS position", %{tmp_dir: dir} do
-    # ImageMagick 7: `magick identify` and `magick compare` (the old `convert`
-    # has them as separate programs, which this check does not look for).
-    {magick, :magick} = PotokIde.ImageMagick.find()
+    # ImageMagick 7 answers `magick identify` and `magick compare`; 6, which
+    # `ImageMagick.find/0` takes too, has a program of its own for each.
+    image_magick = PotokIde.ImageMagick.find()
     plain = Path.join(dir, "plain.jpg")
     photo = Path.join(dir, "photo.jpg")
     stripped = Path.join(dir, "stripped.jpg")
 
-    {_, 0} = System.cmd(magick, ["-size", "64x48", "gradient:#336699-#ffcc00", "-strip", plain])
+    {_, 0} =
+      im(image_magick, "convert", ["-size", "64x48", "gradient:#336699-#ffcc00", "-strip", plain])
+
     File.write!(photo, splice_exif(File.read!(plain)))
 
-    assert identify(magick, photo, "%[EXIF:GPSLatitudeRef]") == "N"
-    assert identify(magick, photo, "%[EXIF:Orientation]") == "6"
+    assert identify(image_magick, photo, "%[EXIF:GPSLatitudeRef]") == "N"
+    assert identify(image_magick, photo, "%[EXIF:Orientation]") == "6"
 
     {output, 0} =
       System.cmd("node", ["test/js/strip_file.mjs", photo, stripped],
@@ -48,22 +50,29 @@ defmodule PotokIdeWeb.StripMetadataJsTest do
 
     assert output =~ "stripped"
 
-    assert identify(magick, stripped, "%[EXIF:Orientation]") == "6"
+    assert identify(image_magick, stripped, "%[EXIF:Orientation]") == "6"
     # Nothing but the orientation is left: no GPS directory, no other tag.
-    assert identify(magick, stripped, "%[EXIF:*]") =~ ~r/\Aexif:Orientation=6\s*\z/
+    assert identify(image_magick, stripped, "%[EXIF:*]") =~ ~r/\Aexif:Orientation=6\s*\z/
 
     {difference, _} =
-      System.cmd(magick, ["compare", "-metric", "AE", photo, stripped, "null:"],
-        stderr_to_stdout: true
-      )
+      im(image_magick, "compare", ["-metric", "AE", photo, stripped, "null:"])
 
     assert difference |> String.split() |> hd() == "0"
   end
 
-  defp identify(magick, path, format) do
-    {output, 0} =
-      System.cmd(magick, ["identify", "-format", format, path], stderr_to_stdout: true)
+  # `found` is what `ImageMagick.find/0` answers: the `magick` program, which
+  # takes the command after it, or ImageMagick 6's own `identify`, `compare`
+  # and `convert`.
+  defp im({executable, :magick}, command, args),
+    do: System.cmd(executable, [command | args], stderr_to_stdout: true)
 
+  defp im({_convert, :convert}, command, args) do
+    executable = System.find_executable(command) || flunk("ImageMagick 6 has no #{command}")
+    System.cmd(executable, args, stderr_to_stdout: true)
+  end
+
+  defp identify(image_magick, path, format) do
+    {output, 0} = im(image_magick, "identify", ["-format", format, path])
     String.trim(output)
   end
 
