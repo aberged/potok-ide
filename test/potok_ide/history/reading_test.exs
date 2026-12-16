@@ -119,10 +119,10 @@ defmodule PotokIde.History.ReadingTest do
   defp last_change_at(type, id) do
     Repo.one!(
       from c in GroupChange,
-      where: c.subject_type == ^type and c.subject_id == ^id,
-      order_by: [desc: c.id],
-      limit: 1,
-      select: c.at
+        where: c.subject_type == ^type and c.subject_id == ^id,
+        order_by: [desc: c.id],
+        limit: 1,
+        select: c.at
     )
   end
 
