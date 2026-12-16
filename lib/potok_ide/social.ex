@@ -6,7 +6,6 @@ defmodule PotokIde.Social do
   """
 
   import Ecto.Query, warn: false
-  require Logger
 
   alias Ecto.Multi
   alias PotokIde.CountMark
@@ -9273,26 +9272,27 @@ defmodule PotokIde.Social do
   # A group at the cap counts no more, as a count would not.
   defp count_muted_value(
          %{groups: groups} = overview,
-         %{group_id: group_id},
-         _member_ids
-       )
-       when is_map_key(groups, group_id) and
-              :erlang.map_get(:muted, :erlang.map_get(group_id, groups)) >= @unread_cap,
-       do: {:ok, overview}
-
-  defp count_muted_value(overview, %{group_id: group_id} = unread, member_ids) do
-    case shown_chain(unread, member_ids) do
-      %{^group_id => node} ->
-        entry =
-          Map.get_lazy(overview.groups, group_id, fn ->
-            Map.merge(node, %{subtree: 0, own: 0, muted: 0})
-          end)
-
-        groups = Map.put(overview.groups, group_id, Map.update(entry, :muted, 1, &(&1 + 1)))
-        {:ok, %{overview | groups: groups}}
-
-      _hidden ->
+         %{group_id: group_id} = unread,
+         member_ids
+       ) do
+    case groups do
+      %{^group_id => %{muted: muted}} when muted >= @unread_cap ->
         {:ok, overview}
+
+      _not_counted ->
+        case shown_chain(unread, member_ids) do
+          %{^group_id => node} ->
+            entry =
+              Map.get_lazy(overview.groups, group_id, fn ->
+                Map.merge(node, %{subtree: 0, own: 0, muted: 0})
+              end)
+
+            groups = Map.put(overview.groups, group_id, Map.update(entry, :muted, 1, &(&1 + 1)))
+            {:ok, %{overview | groups: groups}}
+
+          _hidden ->
+            {:ok, overview}
+        end
     end
   end
 
@@ -9309,28 +9309,31 @@ defmodule PotokIde.Social do
 
   defp count_unread_value(
          %{groups: groups} = overview,
-         %{group_id: group_id},
-         _member_ids
-       )
-       when is_map_key(groups, group_id) and
-              :erlang.map_get(:own, :erlang.map_get(group_id, groups)) >= @unread_cap,
-       do: {:ok, overview}
+         %{group_id: group_id} = unread,
+         member_ids
+       ) do
+    case groups do
+      %{^group_id => %{own: own}} when own >= @unread_cap ->
+        {:ok, overview}
 
-  defp count_unread_value(overview, %{group_id: group_id} = unread, member_ids) do
-    shown = shown_chain(unread, member_ids)
+      _not_counted ->
+        shown = shown_chain(unread, member_ids)
 
-    groups =
-      group_id
-      |> self_and_ancestor_ids(shown)
-      |> Enum.reduce(overview.groups, fn id, groups ->
-        entry =
-          Map.get_lazy(groups, id, fn -> Map.merge(shown[id], %{subtree: 0, own: 0, muted: 0}) end)
+        groups =
+          group_id
+          |> self_and_ancestor_ids(shown)
+          |> Enum.reduce(overview.groups, fn id, groups ->
+            entry =
+              Map.get_lazy(groups, id, fn ->
+                Map.merge(shown[id], %{subtree: 0, own: 0, muted: 0})
+              end)
 
-        own = if id == group_id, do: entry.own + 1, else: entry.own
-        Map.put(groups, id, %{entry | subtree: entry.subtree + 1, own: own})
-      end)
+            own = if id == group_id, do: entry.own + 1, else: entry.own
+            Map.put(groups, id, %{entry | subtree: entry.subtree + 1, own: own})
+          end)
 
-    {:ok, %{overview | total: overview.total + 1, groups: groups}}
+        {:ok, %{overview | total: overview.total + 1, groups: groups}}
+    end
   end
 
   defp self_and_ancestor_ids(group_id, groups) do

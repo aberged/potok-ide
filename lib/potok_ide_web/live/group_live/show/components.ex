@@ -2791,8 +2791,6 @@ defmodule PotokIdeWeb.GroupLive.Show.Components do
   defp value_link_preview(%Value{link_preview: preview, link_preview_visible: member?}),
     do: LinkPreviews.visible(preview, member?)
 
-  defp value_link_preview(_value), do: nil
-
   defp mentions_profile?(%Value{mentioned_profile_ids: [_ | _] = ids}, %{id: profile_id}),
     do: profile_id in ids
 

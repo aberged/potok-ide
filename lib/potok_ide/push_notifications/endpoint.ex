@@ -32,7 +32,7 @@ defmodule PotokIde.PushNotifications.Endpoint do
   def validate(endpoint, opts) when is_binary(endpoint) do
     with {:ok, uri} <- parse_url(endpoint),
          {:ok, addresses} <- resolve(uri.host, opts),
-         true <- addresses != [] and Enum.all?(addresses, &HTTP.public_address?/1) do
+         true <- Enum.all?(addresses, &HTTP.public_address?/1) do
       {:ok, %{uri: uri, address: first_ipv4(addresses)}}
     else
       _invalid -> {:error, :invalid_endpoint}

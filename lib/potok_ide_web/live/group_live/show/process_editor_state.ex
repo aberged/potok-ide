@@ -2530,6 +2530,10 @@ defmodule PotokIdeWeb.GroupLive.Show.ProcessEditorState do
   defp reason_text(:no_default, _path), do: gettext("A condition needs a way for “otherwise”.")
   defp reason_text(:conditions, _path), do: gettext("A condition needs at least one condition.")
   defp reason_text(:unknown, _path), do: gettext("The sub-group this message goes to is gone.")
+
+  defp reason_text(:too_many, "variables" <> _rest),
+    do: gettext("A drawing keeps at most 30 variables.")
+
   defp reason_text(:too_many, _path), do: gettext("A drawing holds at most 100 steps.")
 
   defp reason_text(:unknown_process, _path),
@@ -2630,9 +2634,6 @@ defmodule PotokIdeWeb.GroupLive.Show.ProcessEditorState do
         gettext("A variable is not set right.")
     end
   end
-
-  defp reason_text(:too_many, "variables" <> _rest),
-    do: gettext("A drawing keeps at most 30 variables.")
 
   defp reason_text(:invalid, path), do: invalid_text(path)
 
