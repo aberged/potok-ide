@@ -40,7 +40,10 @@ defmodule PotokIde.Processes.Pattern do
 
   @max_length 300
   @max_subject 10_000
-  @max_work 500_000
+  # A text of `max_subject/0` characters with a match at every character costs
+  # about 515 000 reductions on OTP 29, which counts the work a search does in
+  # the NIF, so the budget sits well above what an ordinary search takes.
+  @max_work 2_000_000
   # How often a search's work is looked at, and the time after which it is
   # stopped whatever it did, in milliseconds.
   @tick 5
@@ -112,13 +115,24 @@ defmodule PotokIde.Processes.Pattern do
     end
   end
 
-  # PCRE names a place in bytes, past the end for what never came; the
-  # editor counts characters, and points at one that is there.
+  # Which place this PCRE names: at the character where reading stops, or one
+  # past it. OTP 29 brought PCRE2, which counts one past — `)` is its first
+  # character, and there alone the two answers differ.
+  @errors_one_past (case :re.compile(")") do
+                      {:error, {_message, 1}} -> true
+                      _at_zero -> false
+                    end)
+
+  # PCRE names a place in bytes; the editor counts characters, and points at
+  # one that is there.
   defp place(source, byte_at) do
-    source
-    |> binary_part(0, min(max(byte_at, 0), byte_size(source)))
-    |> String.length()
-    |> min(last(source))
+    count =
+      source
+      |> binary_part(0, min(max(byte_at, 0), byte_size(source)))
+      |> String.length()
+
+    count = if @errors_one_past, do: max(count - 1, 0), else: count
+    min(count, last(source))
   end
 
   defp last(source), do: max(String.length(source) - 1, 0)
