@@ -114,6 +114,18 @@ defmodule PotokIde.History.ReadingTest do
     value
   end
 
+  # The moment the database wrote a change: `at` comes from its clock, and a
+  # moment taken from this one can stand a few microseconds behind it.
+  defp last_change_at(type, id) do
+    Repo.one!(
+      from c in GroupChange,
+      where: c.subject_type == ^type and c.subject_id == ^id,
+      order_by: [desc: c.id],
+      limit: 1,
+      select: c.at
+    )
+  end
+
   describe "who reads it" do
     test "nobody outside the group, whatever it lets them do", ctx do
       assert_raise FunctionClauseError, fn ->
@@ -582,14 +594,14 @@ defmodule PotokIde.History.ReadingTest do
       config!(ctx, %{"molbe" => %{"edit_own" => true}})
       value = record!(ctx, %{"n" => 1})
       before = ~U[2026-01-01 00:00:00.000000Z]
-      then = DateTime.utc_now()
+      then = last_change_at("record", value.id)
       {:ok, _, _} = AppData.update(ctx.member, ctx.group, nil, value.id, %{"n" => 2}, nil)
       {:ok, _} = AppData.delete(ctx.owner, ctx.group, nil, value.id)
 
       reader = reader(ctx, ctx.owner)
       assert {:ok, %{"data" => %{"n" => 1}}} = State.at(reader, "record", value.id, then)
       assert State.at(reader, "record", value.id, before) == :none
-      assert State.at(reader, "record", value.id, DateTime.utc_now()) == :none
+      assert State.at(reader, "record", value.id, last_change_at("record", value.id)) == :none
     end
 
     test "emptied, it says so", ctx do

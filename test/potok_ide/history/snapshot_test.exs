@@ -6,6 +6,7 @@ defmodule PotokIde.History.SnapshotTest do
 
   use PotokIde.DataCase, async: true
 
+  import Ecto.Query
   import PotokIde.EventsFixtures
   import PotokIde.PollsFixtures
 
@@ -55,6 +56,22 @@ defmodule PotokIde.History.SnapshotTest do
     DateTime.add(DateTime.utc_now(), -30, :minute)
   end
 
+  # The moment the database wrote a change: `at` comes from its clock, and a
+  # moment taken from this one can stand a few microseconds behind it.
+  defp last_change_at(type, id) do
+    Repo.one!(
+      from c in GroupChange,
+      where: c.subject_type == ^type and c.subject_id == ^id,
+      order_by: [desc: c.id],
+      limit: 1,
+      select: c.at
+    )
+  end
+
+  defp last_change_at do
+    Repo.one!(from c in GroupChange, select: max(c.at))
+  end
+
   defp names(snapshot, type) do
     case List.keyfind(snapshot.things, type, 0) do
       nil -> []
@@ -89,7 +106,7 @@ defmodule PotokIde.History.SnapshotTest do
     assert names(snapshot, "poll") == [poll.question]
     assert {:ok, %{"name" => "Prvo ime"}} = snapshot.group
 
-    now = Snapshot.load(reader(ctx, ctx.owner), DateTime.utc_now())
+    now = Snapshot.load(reader(ctx, ctx.owner), last_change_at())
     assert names(now, "description") == ["Novo", "Tek stiglo"]
     assert {:ok, %{"name" => "Drugo ime"}} = now.group
 
@@ -224,7 +241,7 @@ defmodule PotokIde.History.SnapshotTest do
       collection: "molbe"
     }
 
-    now = DateTime.utc_now()
+    now = last_change_at("record", value.id)
     assert {:ok, %{"managed" => %{}}} = Snapshot.record(reader(ctx, ctx.owner), change, now)
     assert {:ok, values} = Snapshot.record(reader(ctx, ctx.member), change, now)
     refute Map.has_key?(values, "managed")
