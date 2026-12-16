@@ -16449,7 +16449,6 @@ msgstr ""
 
 #: lib/potok_ide_web/live/group_live/show/create_menu.ex:227
 #, elixir-autogen, elixir-format
-#, elixir-autogen, elixir-format
 msgid "The board is ready. Add the columns you work with, then the first task."
 msgstr ""
 
