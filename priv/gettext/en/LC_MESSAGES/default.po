@@ -7862,7 +7862,7 @@ msgid "A field it hands over is too long."
 msgstr ""
 
 #: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2768
-#, elixir-autogen, elixir-format, fuzzy
+#, elixir-autogen, elixir-format
 msgid "At most 10 fields."
 msgstr ""
 
@@ -7872,7 +7872,7 @@ msgid "Call %{process}"
 msgstr ""
 
 #: lib/potok_ide_web/live/group_live/show/process_editor.ex:867
-#, elixir-autogen, elixir-format, fuzzy
+#, elixir-autogen, elixir-format
 msgid "Call a process"
 msgstr ""
 
@@ -7948,7 +7948,7 @@ msgid "The steps after it read how it ended as %{field}."
 msgstr ""
 
 #: lib/potok_ide_web/live/group_live/show/process_editor.ex:1579
-#, elixir-autogen, elixir-format, fuzzy
+#, elixir-autogen, elixir-format
 msgid "Wait for it to end"
 msgstr ""
 
@@ -7959,7 +7959,7 @@ msgid "What it gets"
 msgstr ""
 
 #: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2373
-#, elixir-autogen, elixir-format, fuzzy
+#, elixir-autogen, elixir-format
 msgid "a process"
 msgstr ""
 
@@ -7994,17 +7994,17 @@ msgid "the process it called was cancelled"
 msgstr ""
 
 #: lib/potok_ide_web/live/group_live/show/processes_tab.ex:1113
-#, elixir-autogen, elixir-format, fuzzy
+#, elixir-autogen, elixir-format
 msgid "the process it calls is gone"
 msgstr ""
 
 #: lib/potok_ide_web/live/group_live/show/processes_tab.ex:1112
-#, elixir-autogen, elixir-format, fuzzy
+#, elixir-autogen, elixir-format
 msgid "the process it calls is off"
 msgstr ""
 
 #: lib/potok_ide_web/live/group_live/show/process_editor.ex:1943
-#, elixir-autogen, elixir-format, fuzzy
+#, elixir-autogen, elixir-format
 msgid "Another process of the group starts it with the step Call a process, which fills in these fields. When it ends, the caller learns which end it reached."
 msgstr ""
 
@@ -8034,7 +8034,7 @@ msgid "Could not delete the field."
 msgstr ""
 
 #: lib/potok_ide_web/live/group_live/show/processes_tab.ex:216
-#, elixir-autogen, elixir-format, fuzzy
+#, elixir-autogen, elixir-format
 msgid "Delete the field"
 msgstr ""
 
@@ -8050,7 +8050,7 @@ msgstr ""
 
 #: lib/potok_ide_web/live/group_live/show/process_editor.ex:517
 #: lib/potok_ide_web/live/group_live/show/processes_tab.ex:142
-#, elixir-autogen, elixir-format, fuzzy
+#, elixir-autogen, elixir-format
 msgid "Fields of the group"
 msgstr ""
 
@@ -8086,19 +8086,19 @@ msgid "The field is deleted."
 msgstr ""
 
 #: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2701
-#, elixir-autogen, elixir-format, fuzzy
+#, elixir-autogen, elixir-format
 msgid "The value is at most 1000 characters."
 msgstr ""
 
 #: lib/potok_ide_web/live/group_live/show/process_editor.ex:1422
 #: lib/potok_ide_web/live/group_live/show/process_editor.ex:1470
-#, elixir-autogen, elixir-format, fuzzy
+#, elixir-autogen, elixir-format
 msgid "What it does"
 msgstr ""
 
 #: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:787
 #: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:1613
-#, elixir-autogen, elixir-format, fuzzy
+#, elixir-autogen, elixir-format
 msgid "field"
 msgstr ""
 
@@ -8114,13 +8114,13 @@ msgstr ""
 
 #: lib/potok_ide_web/live/group_live/show/process_editor.ex:1331
 #: lib/potok_ide_web/live/group_live/show/templates_card.ex:339
-#, elixir-autogen, elixir-format, fuzzy
+#, elixir-autogen, elixir-format
 msgid "Add a field"
 msgstr ""
 
 #: lib/potok_ide_web/live/group_live/show/process_editor.ex:1189
 #: lib/potok_ide_web/live/group_live/show/process_editor.ex:1389
-#, elixir-autogen, elixir-format, fuzzy
+#, elixir-autogen, elixir-format
 msgid "Deadline, then go on without it"
 msgstr ""
 
@@ -8130,7 +8130,7 @@ msgid "It wakes the runs of the group's processes that wait for this signal righ
 msgstr ""
 
 #: lib/potok_ide_web/live/group_live/show/process_editor.ex:1296
-#, elixir-autogen, elixir-format, fuzzy
+#, elixir-autogen, elixir-format
 msgid "Name of the field"
 msgstr ""
 
@@ -8156,7 +8156,7 @@ msgstr ""
 
 #: lib/potok_ide_web/live/group_live/show/process_editor.ex:1308
 #: lib/potok_ide_web/live/group_live/show/templates_card.ex:315
-#, elixir-autogen, elixir-format, fuzzy
+#, elixir-autogen, elixir-format
 msgid "Remove the field"
 msgstr ""
 
@@ -8193,12 +8193,12 @@ msgid "The steps after it read who sent the signal as %{field}, and the fields i
 msgstr ""
 
 #: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2347
-#, elixir-autogen, elixir-format, fuzzy
+#, elixir-autogen, elixir-format
 msgid "Wait for %{name}"
 msgstr ""
 
 #: lib/potok_ide_web/live/group_live/show/process_editor.ex:864
-#, elixir-autogen, elixir-format, fuzzy
+#, elixir-autogen, elixir-format
 msgid "Wait for a signal"
 msgstr ""
 
@@ -8213,12 +8213,12 @@ msgid "Wakes the processes of the group that wait for it, and starts those that 
 msgstr ""
 
 #: lib/potok_ide_web/live/group_live/show/process_editor.ex:1272
-#, elixir-autogen, elixir-format, fuzzy
+#, elixir-autogen, elixir-format
 msgid "What it carries"
 msgstr ""
 
 #: lib/potok_ide_web/live/group_live/show/process_editor.ex:1316
-#, elixir-autogen, elixir-format, fuzzy
+#, elixir-autogen, elixir-format
 msgid "What it holds"
 msgstr ""
 
@@ -8228,7 +8228,7 @@ msgid "a signal is sent"
 msgstr ""
 
 #: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:1595
-#, elixir-autogen, elixir-format, fuzzy
+#, elixir-autogen, elixir-format
 msgid "ready"
 msgstr ""
 

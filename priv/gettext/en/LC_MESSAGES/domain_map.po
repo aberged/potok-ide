@@ -2552,7 +2552,7 @@ msgid "what starts it"
 msgstr ""
 
 #: lib/potok_ide_web/domain_copy.ex:1509
-#, elixir-autogen, elixir-format, fuzzy
+#, elixir-autogen, elixir-format
 msgid "A process starts on a value, a message, a sub-group, a schedule, by hand, when another process calls it or on a signal."
 msgstr ""
 
@@ -2562,7 +2562,7 @@ msgid "A run is never less than zero processes deep."
 msgstr ""
 
 #: lib/potok_ide_web/domain_copy.ex:1078
-#, elixir-autogen, elixir-format, fuzzy
+#, elixir-autogen, elixir-format
 msgid "One run of a process: the graph it started with, the element it stands on and when it wakes next. What set it going is a value of a collection or a chat message, a new sub-group, or nothing for a run started by hand or by a schedule, which keeps the fields its texts read. A run another process started, by a call or a signal, is one level deeper than that one, shares its subject and keeps the fields it was given; a caller that waits for it points at it, and what each wait brought back stays with the run that waited. A value or a sub-group has at most one instance of each process that its trigger started. Deleting it or the process takes the instance along, and what it wrote stays."
 msgstr ""
 
@@ -2592,7 +2592,7 @@ msgid "Processes talk to each other only on purpose"
 msgstr ""
 
 #: lib/potok_ide_web/domain_copy.ex:868
-#, elixir-autogen, elixir-format, fuzzy
+#, elixir-autogen, elixir-format
 msgid "Group field"
 msgstr ""
 
@@ -2843,7 +2843,7 @@ msgid "roles it inherits by"
 msgstr ""
 
 #: lib/potok_ide_web/domain_copy.ex:1835
-#, elixir-autogen, elixir-format, fuzzy
+#, elixir-autogen, elixir-format
 msgid "It gets the <Group>groups</Group> right under it that have a place on a map, with the pin each one shows, and whoever may make a sub-group there can add one where they tap. A tap on a pin opens that group's description over the app, where its own app, a form or a poll, works with that group's rights. Among them, groups that cover an area come with their borders, groups that run along a route with their lines and lengths, and each place with the areas it lies in or passes through, so the app draws the areas and routes and shows only the groups inside one area. A map of more than 2000 places gets only what its view shows, which the server gathers into numbered circles as on the root's map, filtered by name and by the pins the groups show. That is how a group becomes a map. The root needs no such app: it has a map of its own. Any app can also take the viewer to the root's map at a point it keeps in its own data, such as a farm or where goods are handed out, with the group's picture on the pin: the group's own place stays as it is."
 msgstr ""
 
