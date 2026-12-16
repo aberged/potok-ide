@@ -311,7 +311,7 @@ defmodule PotokIdeWeb.Router do
   end
 
   scope "/", PotokIdeWeb do
-    pipe_through [:browser, :require_unauthenticated_account]
+    pipe_through [:browser, :require_unauthenticated_account, :no_store]
 
     live_session :current_account,
       on_mount: [
@@ -334,4 +334,8 @@ defmodule PotokIdeWeb.Router do
 
     delete "/accounts/log-out", AccountSessionController, :delete
   end
+
+  # A page whose address carries a token is not to be kept: neither a browser
+  # nor a shared cache may hold the link's proof after it was used.
+  defp no_store(conn, _opts), do: put_resp_header(conn, "cache-control", "no-store")
 end

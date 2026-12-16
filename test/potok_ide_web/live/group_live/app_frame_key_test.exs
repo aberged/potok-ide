@@ -12,7 +12,9 @@ defmodule PotokIdeWeb.GroupLive.AppFrameKeyTest do
   import PotokIde.EventsFixtures
 
   alias PotokIde.Social
+  alias PotokIde.Social.{Access, AppBuilds, AppViewer}
   alias PotokIdeWeb.AppFrameKey
+  alias PotokIdeWeb.GroupLive.Show.AppApi
 
   defp unique, do: System.unique_integer([:positive])
 
@@ -130,5 +132,45 @@ defmodule PotokIdeWeb.GroupLive.AppFrameKeyTest do
     assert place.({:profile, 1}, 23, "") != place.({:profile, 12}, 3, "")
     assert place.({:profile, 1}, 2, "3") != place.({:profile, 1}, 23, "")
     assert place.({:guest, "1"}, 2, "") != place.({:profile, 1}, 2, "")
+  end
+
+  # A frame that sends no key is no document the page can vouch for: it is
+  # trusted with no more than an app of someone's own (`AppViewer`), while a
+  # build of Potok's own keeps its viewer's sight, as its code is known
+  # (`AppBuilds.shipped?/1`).
+  test "a call without a key is no more than an app of someone's own", %{
+    owner: owner,
+    group: group
+  } do
+    {:ok, group} =
+      Social.update_group_description(owner, group, %{
+        "description" => AppBuilds.current_html("potok-feed"),
+        "description_format" => "html"
+      })
+
+    assert app_viewer(group, owner) == {:ok, owner}
+
+    {:ok, group} =
+      Social.update_group_description(owner, group, %{
+        "description" => "<p>app</p>",
+        "description_format" => "html"
+      })
+
+    assert {:ok, %AppViewer{profile: %{id: id}}} = app_viewer(group, owner)
+    assert id == owner.id
+  end
+
+  # What the server decided the caller may see, for a call that names no key.
+  defp app_viewer(group, profile) do
+    socket =
+      %Phoenix.LiveView.Socket{}
+      |> Phoenix.Component.assign(:current_profile, profile)
+      |> Phoenix.Component.assign(:group, group)
+      |> Phoenix.Component.assign(:access, Access.for_profile(profile, group))
+      |> Phoenix.Component.assign(:active_alt_description, nil)
+
+    {_reply, socket} = AppApi.call("get_group", %{}, AppApi.sender(%{"frame_key" => nil}), socket)
+
+    socket.private.app_viewer
   end
 end

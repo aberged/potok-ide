@@ -71,10 +71,13 @@ defmodule PotokIdeWeb.GroupLive.Show.AppApi do
 
   A guest, a visitor without an account at a group that opened its
   description to guests (`PotokIdeWeb.GroupLive.GuestApp`), has no profile.
-  It gets the calls that only read (`@guest_methods`), with the sight of a
-  guest: the public groups, and the descriptions of those open to guests. A
-  sub-group opens over the app as text (`GuestSheet`). Everything that writes,
-  reacts, votes or reads members' values stays refused.
+  It gets only the calls of `@guest_methods`, with the sight of a guest: the
+  public groups, and the descriptions of those open to guests. A sub-group
+  opens over the app as text (`GuestSheet`). Everything else is refused, and
+  a method belongs to neither list only by being in `@open_methods`, whose own
+  checks decide (`insert_value`, `list_values`): `allowed_turn/2` refuses
+  every other method for a guest, so a new method is never a guest's by
+  accident.
   """
   use Gettext, backend: PotokIdeWeb.Gettext
   use PotokIdeWeb, :verified_routes
@@ -144,10 +147,12 @@ defmodule PotokIdeWeb.GroupLive.Show.AppApi do
   @default_subgroup_limit 20
   @max_subgroup_limit 50
 
+  # The methods that need a profile. A guest is refused every one of them by
+  # `allowed_turn/2`, before the method's own checks, whatever it asks there.
   @signed_in_methods ~w(
     list_subgroups get_subgroup search_subgroups open_group open_map get_group list_children
     get_child create_child create_children update_child withdraw_child move_child
-    preview_description apply_access_to_children
+    preview_description apply_access_to_children update_description
     list_templates render_template
     toggle_group_reaction share_group list_polls get_poll open_poll open_poll_form
     save_config update_value delete_value delete_values grade_value list_roles
@@ -160,15 +165,21 @@ defmodule PotokIdeWeb.GroupLive.Show.AppApi do
     join_live leave_live broadcast
   )
 
-  # What a guest may call of those: reads, with a guest's sight (`Social`
-  # takes nil for the viewer there). The rest stays refused for a guest.
+  # What a guest may call: reads, with a guest's sight (`Social` takes nil for
+  # the viewer there). Everything else is refused for a guest. A test reads
+  # this list against the methods of `run/3`, so a new method has to choose a
+  # side.
   @guest_methods ~w(
     get_group list_subgroups get_subgroup search_subgroups open_group share_group show_group
+    get_description current_profile get_config summarize_values aggregate_values
     list_polls get_poll
     map_config list_places list_places_at place_shapes
   )
 
-  @refused_to_guests @signed_in_methods -- @guest_methods
+  # Methods anyone may call, whose own checks decide: a member's, or a public
+  # rule's (`insert_value` and `list_values` ask `signed_in/1` and
+  # `require_member/2` themselves).
+  @open_methods ~w(insert_value list_values)
 
   # The calls that give an app groups other than its own, or act on them, and so
   # ask whose sight counts (`viewer/1`).
@@ -222,6 +233,12 @@ defmodule PotokIdeWeb.GroupLive.Show.AppApi do
 
   @doc "The methods a guest may call of those that otherwise take a signed-in profile."
   def guest_methods, do: @guest_methods
+
+  @doc "The methods that need a profile (`allowed_turn/2` refuses them to a guest)."
+  def signed_in_methods, do: @signed_in_methods
+
+  @doc "The methods whose own checks decide, a member's or a public rule's."
+  def open_methods, do: @open_methods
 
   @doc "The methods a guest's frame answers in the browser instead (`APP_FRAME_GUEST_LOCAL`)."
   def local_guest_methods, do: @local_guest_methods
@@ -281,6 +298,7 @@ defmodule PotokIdeWeb.GroupLive.Show.AppApi do
   def call(method, params, %{app_id: app_id, key: key}, socket) do
     # Hooks of pages loaded before apps had ids send none; they only ran the default app.
     with true <- (app_id || "") == app_id(socket.assigns.active_alt_description),
+         :ok <- allowed_turn(method, socket),
          :ok <- call_turn(method, socket) do
       run(method, params, put_viewer(method, key, socket))
     else
@@ -288,6 +306,20 @@ defmodule PotokIdeWeb.GroupLive.Show.AppApi do
       {:error, reply} -> {reply, socket}
     end
   end
+
+  # Whose calls a page may make: a profile's all of them, a guest's only what
+  # `@guest_methods` lists (and what `@open_methods` lets its own checks
+  # decide). A method added to `run/3` and to no list is a guest's by neither:
+  # `app_frame_methods_test.exs` reads the lists against the methods, and
+  # `guest_app_test.exs` calls every method of the SDK as a guest.
+  defp allowed_turn(_method, %{assigns: %{current_profile: %{}}}), do: :ok
+
+  defp allowed_turn(method, %{assigns: %{current_profile: nil}})
+       when method in @guest_methods or method in @open_methods,
+       do: :ok
+
+  defp allowed_turn(_method, %{assigns: %{current_profile: nil}}),
+    do: {:error, error("forbidden", gettext("Your roles in this group do not allow that."))}
 
   # Whose sight an app has of other groups: its viewer's in a build of Potok's
   # own, nil for a guest, and in any other app an `AppViewer`.
@@ -309,8 +341,10 @@ defmodule PotokIdeWeb.GroupLive.Show.AppApi do
   # Whether the caller is the document made of the code the app has now. The one
   # of before may stand in the frame a while longer, as LiveView leaves the frame
   # alone while a call of it is on its way, and is not trusted by what came after
-  # it. A page loaded before its hook sent the key has none to show.
-  defp of_document?(nil, _html, _socket), do: true
+  # it. A page loaded before its hook sent the key has none to show: it is
+  # trusted with no more than an app of someone's own, as only Potok's build is
+  # known by its code (`AppBuilds.shipped?/1`).
+  defp of_document?(nil, html, _socket), do: AppBuilds.shipped?(html)
 
   defp of_document?(key, html, %{assigns: assigns}) do
     %{current_profile: profile, group: group, active_alt_description: alt} = assigns
@@ -610,11 +644,6 @@ defmodule PotokIdeWeb.GroupLive.Show.AppApi do
   defp run("current_profile", _params, socket) do
     %{current_profile: profile, group: group, access: access} = socket.assigns
     {%{ok: true, profile: profile_payload(profile, group, access)}, socket}
-  end
-
-  defp run(method, _params, %{assigns: %{current_profile: nil}} = socket)
-       when method in @refused_to_guests do
-    {error("forbidden", gettext("Your roles in this group do not allow that.")), socket}
   end
 
   # The app's live room (`AppLive`): who else has it open, and messages that

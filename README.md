@@ -101,7 +101,7 @@ Files:
 * Members with `attach_files` can attach up to 10 files of up to 100 MB each to a value (limits from `ATTACHMENT_MAX_FILES` and `ATTACHMENT_MAX_FILE_SIZE_MB`). A value may carry only files.
 * Images, video and audio are shown in place; other files are download rows.
 * `GET /files/:id` serves a file only to members of its group, either by redirecting to a short-lived signed URL or by sending it with a sandboxing CSP.
-* A picture a description's template takes from the device is posted to the group's chat as a value with the file. `GET /pictures/:token` serves it by its signed address; a logged-in viewer's current access is checked too, while non-members and sandboxed apps that send no session keep the token as the proof. The token is signed with `SECRET_KEY_BASE` and opens that one picture, until its value is deleted.
+* A picture a description's template takes from the device is posted to the group's chat as a value with the file. `GET /pictures/:token` serves it by its signed address; a logged-in viewer's current access is checked too, while non-members and sandboxed apps that send no session keep the token as the proof. The description stores `/pictures/i/<id>`, and the page signs it while drawing the description, so the link works for 30 days and a copy someone kept dies days after it was last shown. An app's or a site's own picture keeps an address with no age, because Potok does not draw that code again.
 * The Files tab lists a group's files newest first, or shows the group and its visible sub-groups as folders.
 * `PotokIde.Storage.Local` keeps files in `./uploads` in dev and test. `PotokIde.Storage.S3` keeps them in an S3-compatible bucket (Tigris on Fly, R2, S3) when `BUCKET_NAME` is set; browsers upload to it directly with presigned URLs. Without an adapter attachments are off.
 * Deleting a value or a group deletes its stored files.
@@ -641,7 +641,7 @@ Authenticated routes:
 * `DELETE /accounts/push-subscriptions`
 * `POST /accounts/push-subscriptions/test`
 * `GET /files/:id` serves an attached file to members of its group (logged-out visitors go to the login page and come back)
-* `GET /pictures/:token` serves a picture used in a description by its signed address; a logged-in request also checks the viewer's current access, while a guest or sandboxed frame relies on the signature
+* `GET /pictures/:token` serves a picture used in a description by its signed address, which works for 30 days; a logged-in request also checks the viewer's current access, while a guest or sandboxed frame relies on the signature. An app's or a site's own picture carries an address with no age.
 * `GET /polls/:id/results.csv?part=results|voters` serves the results or the voters of a poll to those its rules show them to (logged-out visitors go to the login page and come back).
 * `GET /events/:id/event.ics` serves an event as an iCalendar file to members of its group (logged-out visitors go to the login page and come back)
 
@@ -757,7 +757,7 @@ A public group can open its description to guests (Edit group, Access, `Group.gu
 
 * `getCurrentProfile()` resolves to `null`, `getGroup()` has `signed_in: false`, and so does `viewer` in `getConfig()`.
 * `openLogin()` takes the page to Potok's log-in, which brings the guest back to the same group, for an app's own "Log in to vote" and the like. A frame cannot leave the page itself. Anywhere but a guest's page it answers `unavailable`.
-* A guest gets the calls that read, with a guest's sight: `getGroup`, `listSubgroups`, `openGroup` (a full page load), `shareGroup`, `showGroup` (a sheet of text over the app: the group's description when it is open to guests too, otherwise its card), `listPolls` and `getPoll` (public polls, with no vote), `getMapConfig`, `listPlaces`, `listPlacesAt` and `placeShapes`, and `getConfig` and `summarizeValues` where a rule is public.
+* A guest gets only the calls that read, with a guest's sight: `getGroup`, `getDescription`, `getCurrentProfile`, `listSubgroups`, `getSubgroup`, `searchSubgroups`, `openGroup` (a full page load), `shareGroup`, `showGroup` (a sheet of text over the app: the group's description when it is open to guests too, otherwise its card), `listPolls` and `getPoll` (public polls, with no vote), `getMapConfig`, `listPlaces`, `listPlacesAt` and `placeShapes`, and `getConfig`, `summarizeValues` and `aggregateValues` where a rule is public. Every other method is refused before its own checks, and `insertValue` and `listValues` answer `not_a_member`.
 * It sees the public groups only, and the `description_html` of a group only when that group opens its description to guests too; `creator_id` is `null`.
 * Everything else answers `forbidden` or `not_a_member`, as it would for a signed-in viewer who may not.
 * The calls from one address count against a limit of 600 a minute. The page listens to nothing live: it asks again, at most once a minute, whether guests may still see the description, and answers `unavailable` once they may not.

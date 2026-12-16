@@ -7,6 +7,8 @@ defmodule PotokIde.Accounts do
 
   import Ecto.Query, warn: false
 
+  require Logger
+
   # Devices one delivery job sends to at a time.
   @push_concurrency 16
   alias PotokIde.Repo
@@ -192,10 +194,33 @@ defmodule PotokIde.Accounts do
       |> PushSubscription.normalize_type()
       |> find_push_subscription(attrs)
 
+    if subscription.account_id && subscription.account_id != account.id do
+      # A device that another account had: someone signed in on it (a phone
+      # handed on, a shared tablet), and the newest account gets its pushes.
+      # The log names the kind of device, never its address, token or accounts.
+      Logger.info(
+        "push subscription moved to another account: " <>
+          "#{subscription.subscription_type}/#{subscription.device_platform} " <>
+          short_subscription_key(subscription)
+      )
+    end
+
     subscription
     |> PushSubscription.changeset(attrs)
     |> Ecto.Changeset.put_change(:account_id, account.id)
     |> Repo.insert_or_update()
+  end
+
+  # Which device moved, by a hash the log may keep.
+  defp short_subscription_key(%PushSubscription{} = subscription) do
+    identifier = subscription.endpoint || subscription.device_token || ""
+
+    key =
+      :crypto.hash(:sha256, identifier)
+      |> Base.encode16(case: :lower)
+      |> binary_part(0, 8)
+
+    "key=" <> key
   end
 
   @doc """
@@ -624,7 +649,10 @@ defmodule PotokIde.Accounts do
   """
   def deliver_login_instructions(%Account{} = account, magic_link_url_fun, opts \\ [])
       when is_function(magic_link_url_fun, 1) do
-    {encoded_token, account_token} = AccountToken.build_email_token(account, "login")
+    # An invitation may be opened days later; a sign-in link is good for
+    # minutes (`AccountToken.verify_magic_link_token_query/1`).
+    context = if opts[:invited_by], do: "invite", else: "login"
+    {encoded_token, account_token} = AccountToken.build_email_token(account, context)
     Repo.insert!(account_token)
 
     web_url = to_string(magic_link_url_fun.(encoded_token))

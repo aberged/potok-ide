@@ -6,6 +6,7 @@ defmodule PotokIdeWeb.GroupLive.DescriptionTemplatesTest do
 
   alias PotokIde.Accounts
   alias PotokIde.Social
+  alias PotokIdeWeb.PostTemplates.Picture
   alias PotokIdeWeb.PostTemplates.Post
 
   setup do
@@ -30,6 +31,13 @@ defmodule PotokIdeWeb.GroupLive.DescriptionTemplatesTest do
 
   defp submit(lv, form, template, attrs \\ %{}) do
     lv |> form(form, attrs) |> render_submit(%{"description_template" => template})
+  end
+
+  # The address the page shows for what a description stores: a stored path is
+  # signed when the description is drawn (`Picture.sign_html/1`).
+  defp shown_path(stored) do
+    [_, shown] = Regex.run(~r/src="([^"]+)"/, Picture.sign_html(~s(<img src="#{stored}">)))
+    URI.parse(shown).path
   end
 
   describe "the group's description" do
@@ -481,11 +489,11 @@ defmodule PotokIdeWeb.GroupLive.DescriptionTemplatesTest do
       assert [%{id: id}] = value.attachments
       assert id == attachment.id
 
-      assert %{scheme: "http", path: "/pictures/" <> _token} = URI.parse(url)
+      assert url == "/pictures/i/#{attachment.id}"
       assert has_element?(lv, "#group-panel-edit-group")
       refute has_element?(lv, "#group-description-template-field-image-failed")
 
-      conn = get(build_conn(), URI.parse(url).path)
+      conn = get(build_conn(), shown_path(url))
       assert response(conn, 200) == "jpeg-bytes"
     end
 
@@ -536,7 +544,7 @@ defmodule PotokIdeWeb.GroupLive.DescriptionTemplatesTest do
       assert_push_event(lv, "description_picture_ready", %{url: url, urls: [url]})
       assert {[value], _more?} = Social.list_group_values_page(ctx.group)
       assert value.content == "Picture for the group's description"
-      assert response(get(build_conn(), URI.parse(url).path), 200) == "jedan"
+      assert response(get(build_conn(), shown_path(url)), 200) == "jedan"
     end
 
     test "a video goes the same way, as it is, with an address that plays it", ctx do
@@ -553,7 +561,7 @@ defmodule PotokIdeWeb.GroupLive.DescriptionTemplatesTest do
       assert {[value], _more?} = Social.list_group_values_page(ctx.group)
       assert value.content == "Video for the group's description"
       assert [%{content_type: "video/mp4"}] = value.attachments
-      assert response(get(build_conn(), URI.parse(url).path), 200) == "mp4-bytes"
+      assert response(get(build_conn(), shown_path(url)), 200) == "mp4-bytes"
     end
 
     test "is only offered to whoever may post a file to the chat", ctx do

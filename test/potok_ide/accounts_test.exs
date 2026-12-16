@@ -36,6 +36,59 @@ defmodule PotokIde.AccountsTest do
     end
   end
 
+  describe "magic link and invitation tokens" do
+    test "a sign-in link works for minutes, also on an account that was invited" do
+      account = unconfirmed_account_fixture()
+      {token, hashed} = generate_account_magic_link_token(account)
+      offset_account_token(hashed, -30, :minute)
+
+      refute Accounts.get_account_by_magic_link_token(token)
+    end
+
+    test "an invitation stops working once the account is confirmed" do
+      account = account_fixture()
+      {token, _hashed} = generate_account_magic_link_token(account, "invite")
+
+      refute Accounts.get_account_by_magic_link_token(token)
+    end
+  end
+
+  describe "upsert_push_subscription/2" do
+    test "moves a device under the account that signed in, and says so without naming it" do
+      account = account_fixture()
+      {:ok, other} = Accounts.register_account(%{email: unique_account_email()})
+
+      attrs = %{
+        subscription_type: :web_push,
+        device_platform: :web,
+        endpoint:
+          "https://updates.push.services.mozilla.com/wpush/v2/#{System.unique_integer([:positive])}",
+        auth: Base.url_encode64(:crypto.strong_rand_bytes(16), padding: false),
+        p256dh:
+          Base.url_encode64(elem(:crypto.generate_key(:ecdh, :prime256v1), 0), padding: false)
+      }
+
+      {:ok, _subscription} = Accounts.upsert_push_subscription(other, attrs)
+
+      previous_level = Logger.level()
+      Logger.configure(level: :info)
+      on_exit(fn -> Logger.configure(level: previous_level) end)
+
+      log =
+        ExUnit.CaptureLog.capture_log(fn ->
+          assert {:ok, _subscription} = Accounts.upsert_push_subscription(account, attrs)
+        end)
+
+      assert log =~ "push subscription moved to another account"
+      assert log =~ "web_push/web"
+      refute log =~ attrs.endpoint
+
+      assert [%{account_id: account_id}] = PotokIde.Accounts.list_push_subscriptions(account)
+      assert account_id == account.id
+      assert PotokIde.Accounts.list_push_subscriptions(other) == []
+    end
+  end
+
   describe "get_account!/1" do
     test "raises if id is invalid" do
       assert_raise Ecto.NoResultsError, fn ->
@@ -455,9 +508,9 @@ defmodule PotokIde.AccountsTest do
       refute Accounts.get_account_by_magic_link_token(token)
     end
 
-    test "keeps an invitation's token for 7 days" do
+    test "keeps an invitation's token for 7 days, while the account is unconfirmed" do
       account = unconfirmed_account_fixture()
-      {token, hashed_token} = generate_account_magic_link_token(account)
+      {token, hashed_token} = generate_account_magic_link_token(account, "invite")
 
       offset_account_token(hashed_token, -6, :day)
       assert Accounts.get_account_by_magic_link_token(token).id == account.id

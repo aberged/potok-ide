@@ -5402,7 +5402,7 @@ defmodule PotokIdeWeb.GroupLive.Show do
       with {:ok, attachment} <- stored,
            {:ok, value} <-
              create_value_or_drop_files(profile, group, %{"content" => content}, [attachment]) do
-        url = PostTemplates.Picture.address(hd(value.attachments))
+        url = PostTemplates.Picture.path(hd(value.attachments))
 
         {:noreply,
          socket
@@ -5445,7 +5445,7 @@ defmodule PotokIdeWeb.GroupLive.Show do
     with {:ok, value} <-
            create_value_or_drop_files(profile, group, %{"content" => content}, attachments) do
       urls =
-        value.attachments |> Enum.sort_by(& &1.id) |> Enum.map(&PostTemplates.Picture.address/1)
+        value.attachments |> Enum.sort_by(& &1.id) |> Enum.map(&PostTemplates.Picture.path/1)
 
       socket
       |> schedule_refresh(:unread)

@@ -11,6 +11,7 @@ The app is a shell that loads the server (`server.url`). The server, [sw.js](/pr
 - The iOS workflow pins `runs-on: macos-15` and `DEVELOPER_DIR` to Xcode 26.3. From April 2027 App Store Connect takes only builds made with the iOS 27 SDK (Xcode 27 or later). Switch both, then make a trial build before a real one; the two extensions are the likely breakers.
 - [Info.plist](/assets/ios/App/App/Info.plist) has `ITSAppUsesNonExemptEncryption = false`, so TestFlight skips the export compliance question.
 - The shell uses Capacitor **8.7.1** at least: older releases let a frame navigate to `/_capacitor_http_interceptor_` and load an arbitrary document at the app origin, with the app's cookies and native plugins. A server deploy does not replace the installed shell; both the Android and iOS builds must be rebuilt and shipped. `npm audit --omit=dev` must stay clean after a dependency change.
+- Android keeps `allowBackup="false"` ([AndroidManifest.xml](/assets/android/app/src/main/AndroidManifest.xml)): the WebView's profile holds the session cookie, and an automatic or `adb` backup of it would hand the account to whoever restored it.
 
 ## Push payloads (server)
 
@@ -50,6 +51,7 @@ The [NotificationService](/assets/ios/App/NotificationService/NotificationServic
 - "Disable" in the settings sets `potok:push-off`, and nothing turns notifications back on while it is there. `keepOldPushSwitch` (first thing in `NativePushManager.setUp`) reads the older form of that switch: the old `potok:push-locale` key with no `potok:push-token`.
 - The browser asks only after a click in the settings; a permission given there is saved again on every page load (`syncWebPushSubscription`), so the account signed in now gets that browser's notifications.
 - Log-out takes the device off the account: the log-out form carries `push_device` (from `potok:push-device`, the FCM token or web push endpoint), and `AccountSessionController.delete` deletes that subscription of that account. A form field rather than a cookie, because the privacy policy promises login cookies only.
+- A device that presents an endpoint or a token another account had moves to the account that signed in (`Accounts.upsert_push_subscription/2`), as it does on a phone handed on or a shared tablet. The move is logged with the kind of device and a hash of its address (`key=<8 hex>`), never the endpoint, the token or either account: an operator sees that it happened, and the log never leads back to the device.
 
 Trap: Firebase hands over a token by itself (`registration`, onNewToken) after a reinstall or cleared data, before anyone is asked. Never save a token without checking that the permission is granted; the global listener checks `checkPermissions()` first.
 

@@ -12,6 +12,7 @@ defmodule PotokIdeWeb.GroupLive.GuestAppTest do
   import PotokIde.PollsFixtures
 
   alias PotokIde.Social
+  alias PotokIdeWeb.GroupLive.Show.AppApi, as: Api
 
   setup do
     {owner_account, owner} = account_with_profile!("ga-owner")
@@ -366,5 +367,44 @@ defmodule PotokIdeWeb.GroupLive.GuestAppTest do
     test "stays with members under a `.feed` that does, whatever the app asks", ctx do
       refute create_story(open_as_owner(ctx, ctx.preset_feed)).description_for_guests
     end
+  end
+
+  # Every method the SDK can send reaches a guest's page (`APP_FRAME_METHODS`
+  # in `app.js`). A guest gets a reply to each — never a crash on a profile it
+  # has not got — and only a method of `AppApi.guest_methods/0` may say `ok`.
+  # A new method that answers a guest without being on that list fails here.
+  test "answers every method the SDK can send, and only guest methods may succeed", ctx do
+    view = guest(~p"/groups/#{ctx.app.id}")
+
+    for method <- sdk_methods() do
+      reply = call(view, method)
+      assert is_map(reply), method
+
+      if method in Api.guest_methods() do
+        assert Map.has_key?(reply, :ok), method
+      else
+        assert reply.ok == false, "#{method} answered a guest"
+      end
+    end
+  end
+
+  # The frame the page lets through names only methods of the server, and a
+  # guest's list is a part of it (a guest's method the SDK cannot call would
+  # never run).
+  test "a guest's methods are methods the page lets through" do
+    assert MapSet.subset?(MapSet.new(Api.guest_methods()), sdk_methods())
+  end
+
+  defp sdk_methods do
+    [_, block] =
+      Regex.run(
+        ~r/const APP_FRAME_METHODS = new Set\(\[(.*?)\]\)/s,
+        File.read!("assets/js/app.js")
+      )
+
+    ~r/"([a-z_]+)"/
+    |> Regex.scan(block, capture: :all_but_first)
+    |> List.flatten()
+    |> MapSet.new()
   end
 end

@@ -70,6 +70,22 @@ defmodule PotokIde.LinkPreviews.HTTP do
     end
   end
 
+  @doc """
+  Whether `url` is an `http`/`https` address on port 80 or 443 whose host
+  resolves only to public addresses: the check every outbound request of
+  Potok's must pass, not only a link preview's.
+  """
+  def public_url?(url) when is_binary(url) do
+    with {:ok, uri} <- parse_url(url),
+         {:ok, _address} <- resolve_public(uri.host) do
+      true
+    else
+      _ -> false
+    end
+  end
+
+  def public_url?(_url), do: false
+
   defp resolve(host) do
     charlist = String.to_charlist(host)
 

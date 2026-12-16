@@ -114,7 +114,8 @@ defmodule PotokIdeWeb.GroupLive.GuestApp do
   @impl true
   def handle_event("app_api", %{"method" => method} = params, socket) when is_binary(method) do
     with {:ok, socket} <- still_open(socket),
-         :ok <- client_turn(socket) do
+         :ok <- client_turn(socket),
+         :ok <- allowed(method) do
       {reply, socket} =
         socket
         |> follow_polls(method)
@@ -164,6 +165,21 @@ defmodule PotokIdeWeb.GroupLive.GuestApp do
   end
 
   defp recheck_ms, do: Application.get_env(:potok_ide, :guest_recheck_ms, :timer.minutes(1))
+
+  # A guest's page answers only the methods `AppApi` answers a guest: the SDK's
+  # list (`APP_FRAME_METHODS`) keeps the rest from being sent, and this keeps a
+  # frame that sends anyway from reaching a method that needs a profile.
+  defp allowed(method) do
+    if method in AppApi.guest_methods() or method in AppApi.open_methods(),
+      do: :ok,
+      else:
+        {:error,
+         %{
+           ok: false,
+           error: "forbidden",
+           message: gettext("This description does not allow that.")
+         }}
+  end
 
   # What one address asks of the apps, all the pages of its guests together.
   defp client_turn(%{assigns: %{client: client}}) when is_binary(client) do

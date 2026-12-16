@@ -72,8 +72,8 @@ defmodule PotokIde.AccountsFixtures do
     )
   end
 
-  def generate_account_magic_link_token(account) do
-    {encoded_token, account_token} = Accounts.AccountToken.build_email_token(account, "login")
+  def generate_account_magic_link_token(account, context \\ "login") do
+    {encoded_token, account_token} = Accounts.AccountToken.build_email_token(account, context)
     PotokIde.Repo.insert!(account_token)
     {encoded_token, account_token.token}
   end

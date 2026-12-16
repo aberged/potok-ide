@@ -1266,19 +1266,20 @@ defmodule PotokIdeWeb.GroupLive.Show.Components do
       {@content
       |> cached_formatted_content(@content_format, @mentions)
       |> Galleries.decorate()
-      |> sign_group_pictures(@group_id)}
+      |> sign_pictures(@group_id)}
     </div>
     """
   end
 
   # A description shows its own group's picture by a signed address
-  # (`Avatars.sign_group_pictures/2`).
-  defp sign_group_pictures(html, nil), do: html
-
-  defp sign_group_pictures(html, group_id) do
+  # (`Avatars.sign_group_pictures/2`), and the pictures of its files by links
+  # signed now (`PostTemplates.Picture.sign_html/1`), which die days after a
+  # reader last saw them.
+  defp sign_pictures(html, group_id) do
     html
     |> Phoenix.HTML.safe_to_string()
     |> Avatars.sign_group_pictures(group_id)
+    |> PostTemplates.Picture.sign_html()
     |> Phoenix.HTML.raw()
   end
 
@@ -1330,6 +1331,7 @@ defmodule PotokIdeWeb.GroupLive.Show.Components do
       |> Galleries.decorate()
       |> Phoenix.HTML.safe_to_string()
       |> Avatars.sign_group_pictures(id)
+      |> PostTemplates.Picture.sign_html()
     end
   end
 

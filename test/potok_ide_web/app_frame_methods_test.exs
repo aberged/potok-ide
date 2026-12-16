@@ -83,4 +83,34 @@ defmodule PotokIdeWeb.AppFrameMethodsTest do
     assert "list_values" in readers
     assert MapSet.subset?(readers, frame_methods())
   end
+
+  # Every method the server has is on one side: what a guest may call, what
+  # needs a profile, or what decides for itself (`@open_methods`). A method in
+  # no list is a guest's by accident, which is what the server now refuses.
+  test "every method of the server is a guest's, a profile's, or open" do
+    names =
+      ~r/^  defp run\("([a-z_]+)"/m
+      |> Regex.scan(File.read!("lib/potok_ide_web/live/group_live/show/app_api.ex"),
+        capture: :all_but_first
+      )
+      |> List.flatten()
+      |> MapSet.new()
+
+    api = PotokIdeWeb.GroupLive.Show.AppApi
+
+    classified =
+      MapSet.new(api.guest_methods() ++ api.signed_in_methods() ++ api.open_methods())
+
+    assert MapSet.size(names) > 50
+    assert MapSet.difference(names, classified) == MapSet.new()
+  end
+
+  # The reads a guest got outside the signed-in list are named here: one more
+  # would have to be a decision, not a drift.
+  test "a guest's methods outside the signed-in list are reads only" do
+    api = PotokIdeWeb.GroupLive.Show.AppApi
+
+    assert api.guest_methods() -- api.signed_in_methods() ==
+             ~w(get_description current_profile get_config summarize_values aggregate_values)
+  end
 end

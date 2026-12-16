@@ -20,6 +20,12 @@ defmodule PotokIdeWeb.AccountDeletionController do
   alias PotokIdeWeb.AccountAuth
   alias PotokIdeWeb.RateLimited
 
+  # The page of a link, and the deletion it makes, carry the token in the
+  # address: neither is to be kept by a browser or a shared cache.
+  plug :no_store when action in [:show, :delete]
+
+  defp no_store(conn, _opts), do: put_resp_header(conn, "cache-control", "no-store")
+
   def new(conn, _params) do
     email =
       Phoenix.Flash.get(conn.assigns.flash, :email) ||

@@ -41,14 +41,19 @@ defmodule PotokIde.MixProject do
   defp deps do
     [
       {:pbkdf2_elixir, "~> 2.0"},
-      {:phoenix, "~> 1.8.3"},
+      {:phoenix, "~> 1.8.19"},
       {:phoenix_ecto, "~> 4.5"},
+      # The floor is a security floor: 1.20.4 fixed the multipart length
+      # accounting (CVE-2026-120287), 1.18.3 and 1.19.3 fixed nested params.
+      {:plug, "~> 1.20.6"},
       {:ecto_sql, "~> 3.14"},
       {:postgrex, ">= 0.0.0"},
       {:geo_postgis, "~> 3.7"},
       {:phoenix_html, "~> 4.1"},
       {:phoenix_live_reload, "~> 1.2", only: :dev},
-      {:phoenix_live_view, "~> 1.1.0"},
+      # 1.1.36 fixed the quadratic upload-entry registration and the sticky
+      # join parameter (CVE-2026-134907, CVE-2026-144882).
+      {:phoenix_live_view, "~> 1.1.36"},
       {:lazy_html, ">= 0.1.0"},
       {:phoenix_live_dashboard, "~> 0.8.3"},
       {:esbuild, "~> 0.10", runtime: Mix.env() == :dev},
@@ -69,11 +74,16 @@ defmodule PotokIde.MixProject do
       {:oban, "~> 2.20"},
       {:gettext, "~> 1.0"},
       {:jason, "~> 1.2"},
-      {:earmark, "~> 1.4"},
-      {:html_sanitize_ex, "~> 1.4"},
+      {:earmark, "~> 1.4.50"},
+      # Its CSS scrubber had bypasses until 1.5.4; the sanitizer is what stands
+      # between member HTML and the page (and the phone app's WebView).
+      {:html_sanitize_ex, "~> 1.5.6"},
       {:dns_cluster, "~> 0.2.0"},
       {:tz, "~> 0.28.4"},
-      {:bandit, "~> 1.5"}
+      {:bandit, "~> 1.16"},
+      # Audits the lock file against Hex's advisories (`mix deps.audit`), in the
+      # security workflow.
+      {:mix_audit, "~> 2.1", only: [:dev, :test], runtime: false}
     ]
   end
 

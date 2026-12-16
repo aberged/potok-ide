@@ -122,9 +122,11 @@ defmodule PotokIde.Accounts.AccountToken do
   If found, the query returns a tuple of the form `{account, token}`.
 
   The given token is valid if it matches its hashed counterpart in the
-  database. This function also checks whether the token has expired: after
-  @magic_link_validity_in_minutes, or @invitation_validity_in_days while the
-  account is unconfirmed. The context of a magic link token is always "login".
+  database. A sign-in link (`context` "login") works for
+  #{@magic_link_validity_in_minutes} minutes. An invitation (`context`
+  "invite", which people often open hours or days later) works for
+  #{@invitation_validity_in_days} days, and only while the account stays
+  unconfirmed.
   """
   def verify_magic_link_token_query(token) do
     case Base.url_decode64(token, padding: false) do
@@ -132,11 +134,13 @@ defmodule PotokIde.Accounts.AccountToken do
         hashed_token = :crypto.hash(@hash_algorithm, decoded_token)
 
         query =
-          from token in by_token_and_context_query(hashed_token, "login"),
+          from token in AccountToken,
             join: account in assoc(token, :account),
+            where: token.token == ^hashed_token and token.context in ["login", "invite"],
             where:
-              token.inserted_at > ago(^@magic_link_validity_in_minutes, "minute") or
-                (is_nil(account.confirmed_at) and
+              (token.context == "login" and
+                 token.inserted_at > ago(^@magic_link_validity_in_minutes, "minute")) or
+                (token.context == "invite" and is_nil(account.confirmed_at) and
                    token.inserted_at > ago(^@invitation_validity_in_days, "day")),
             where: token.sent_to == account.email,
             select: {account, token}

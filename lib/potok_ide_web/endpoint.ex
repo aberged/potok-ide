@@ -74,7 +74,7 @@ defmodule PotokIdeWeb.Endpoint do
     plug Phoenix.Ecto.CheckRepoStatus, otp_app: :potok_ide
   end
 
-  plug Phoenix.LiveDashboard.RequestLogger,
+  plug PotokIdeWeb.RequestLogger,
     param_key: "request_logger",
     cookie_key: "request_logger"
 

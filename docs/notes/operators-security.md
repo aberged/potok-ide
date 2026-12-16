@@ -13,9 +13,29 @@ Limits on what anyone can repeat, how the client's IP is known behind Fly's prox
 - New paths that send email or check a password go through `RateLimit`. The ETS sentence on `/stack` (`StackCopy`) says which counters live where: keep it true.
 - Test pushes (`POST /accounts/push-subscriptions/test`) are limited per account by `:push_test`; they make the server send an outbound request to a saved endpoint.
 
+### Tokens in an address
+
+- A sign-in link (`/accounts/log-in/<token>`) and an account-deletion link (`/brisanje-naloga/<token>`) carry their token in the path, so they live in the browser's history.
+  The log-in scope answers `cache-control: no-store` (the `:no_store` plug in [router.ex](/lib/potok_ide_web/router.ex)), the deletion page sets it itself
+  ([account_deletion_controller.ex](/lib/potok_ide_web/controllers/account_deletion_controller.ex)), and [PotokIdeWeb.RequestLogger](/lib/potok_ide_web/request_logger.ex) keeps those
+  requests out of the dashboard's request log, which an operator may turn on. The deletion token is good for an hour, and a sign-in link for 15 minutes: an invitation
+  (`context` "invite", only for an account that never logged in) is the one that lasts 7 days, and only while the account stays unconfirmed.
+- Moving a token out of the path (a fragment read by a hook, or a POST) would take it out of history too; until then, do not log paths without this plug in front of them.
+
+### Dependencies
+
+- The floors in [mix.exs](/mix.exs) are security floors: `phoenix ~> 1.8.19` (CVE-2026-121807, socket message decoding), `phoenix_live_view ~> 1.1.36` (CVE-2026-134907,
+  CVE-2026-144882), `plug ~> 1.20.6` (CVE-2026-120287), `earmark ~> 1.4.50` (CVE-2026-48591, stored XSS through attributes), `html_sanitize_ex ~> 1.5.6` (its CSS scrubber had
+  bypasses until 1.5.4). `mix deps.audit` runs in [security.yml](/.github/workflows/security.yml) on every push and every week, and [dependabot.yml](/.github/dependabot.yml)
+  raises the pull requests; `mix precommit` stays offline and does not run the audit.
+- The sanitizer and Earmark are the only things between member HTML and the page — and the phone app loads that page in a WebView with native plugins — so a change to either of them
+  is a security change, not an upgrade.
+
 ### Web Push endpoints
 
 [web_push.ex](/lib/potok_ide/push_notifications/web_push.ex) accepts only `https` on the default port, without user info, and [endpoint.ex](/lib/potok_ide/push_notifications/endpoint.ex) checks the resolved address, pins the connection to it, refuses redirects and bounds headers and body. The endpoint is saved input and must never be passed straight to `Req`: that would be SSRF to loopback, a private network or cloud metadata. Validate again before every send, not only when the subscription is saved, because DNS can change. The same adapter carries FCM's calls (`:json` or `:form` with a bearer `:auth`), whose URLs come from the Firebase credentials: every push leaves the server through one bounded, pinned request.
+
+Any other outbound request needs the same first step, `LinkPreviews.HTTP.public_url?/1`: it refuses a host that resolves to a private, shared, link-local or IPv6 unique-local address, and the request itself must not follow redirects blindly. [word_press.ex](/lib/potok_ide/social/site_import/word_press.ex) asks `public_url?/1` and follows a site's redirect itself, hop by hop, checking each one; it is run by `bin/potok_ide rpc` today, and that stays true if it ever takes an address from a member.
 
 ### The client's IP
 
