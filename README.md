@@ -674,7 +674,7 @@ The router uses separate LiveView sessions for:
 
 In groups with `uses_api`, the group description is an app: HTML that runs in a sandboxed iframe (`Components.app_frame/1`) instead of being rendered as formatted content. An alternative description with `uses_api` is an app too, so a group can have one app per description. Each app has its own data values, `localStorage` and API calls; the default description's app is the one that existed before (its values have no `description_id`). The iframe has no `allow-same-origin`, so it gets an opaque origin and cannot reach the page, its cookies or the LiveSocket. It has `allowfullscreen` and `allow-pointer-lock`, so a game can fill the screen (`element.requestFullscreen()`) and lock the mouse pointer. Potok's phone app refuses the full screen: Capacitor's Android WebView closes it at once and iOS's has it off. There the viewer folds the bars away with the tab under the group's header.
 
-The frame loads `assets/js/potok_app_sdk.js` first. The SDK talks to the `GroupAppFrame` hook in `assets/js/app.js` over `postMessage`. The hook forwards whitelisted methods to the LiveView (`app_api` event) together with the frame's app id (`data-app-id`), and `PotokIdeWeb.GroupLive.Show.AppApi` checks every call again on the server. Calls act on the description on screen; a call from an app the viewer has just switched away from is refused with `stale_app`.
+The frame loads `assets/js/potok_app_sdk.js` first. The SDK talks to the `GroupAppFrame` hook in `assets/js/app.js` over `postMessage`. The page listens only to the document it put in the frame itself: that document carries a key (`potok-frame`), which the SDK takes out before the app's own code runs and sends with every message, and the page answers over a `MessagePort` the SDK hands it. So an app talks to Potok through `window.potok`; what it posts to `window.parent` on its own is ignored. The hook forwards whitelisted methods to the LiveView (`app_api` event) together with the frame's app id (`data-app-id`), and `PotokIdeWeb.GroupLive.Show.AppApi` checks every call again on the server. Calls act on the description on screen; a call from an app the viewer has just switched away from is refused with `stale_app`.
 
 The frame document looks like this:
 
@@ -683,6 +683,7 @@ The frame document looks like this:
 <head>
   <link rel="stylesheet" href="/assets/css/app.css">  <!-- the page's daisyUI styles -->
   <meta name="potok-app" content="">  <!-- "" for the default description, else the alternative description's id -->
+  <meta name="potok-frame" content="…">  <!-- the key the page knows this document by; the SDK takes it out -->
   <script src="/assets/js/potok_app_sdk.js"></script>
 </head>
 <body><div id="group-panel-description"><!-- group description --></div></body>
@@ -912,6 +913,7 @@ Error codes (`error`):
 The frame environment:
 
 * `localStorage` in the frame is an in-memory `Storage`. The page keeps a copy per app and viewer (`potok-app:<group id>:p<profile id>` for the default description, `potok-app:<group id>:alt-<id>:p<profile id>` for an alternative one, `:guest` in place of the profile for a visitor without an account, at most 256 KB) and restores it, so it survives reloads. Logging out deletes all of them from the browser, so an app saves what has to last as a value. What a guest left goes to their profile when they log in from the app (`openLogin`) within an hour. `sessionStorage` is in memory only. The copy belongs to the place, not the app: after "Make default" swaps two apps, each finds the other's saved copy.
+* `window.open` opens a tab that has no tie to the app or to Potok's page (every page is sent with `Cross-Origin-Opener-Policy: same-origin`), and gives the app a stand-in for it. With an address the tab opens at once. An empty one waits for its address, so a click can ask for a file first: `const tab = window.open("", "_blank")`, then `tab.location.href = reply.url`, or `tab.close()` to give it up. Nothing can be written into the tab (`document`), and `postMessage` does not reach it. A frame of the app's own opens by its name as usual.
 * The frame follows the page's daisyUI theme (`data-theme`).
 * After a LiveSocket reconnect the frame reloads, because values pushed while offline never arrive. A description that only holds a site is the exception (below).
 * The app also restarts when the description or the viewer's access (profile, membership, roles) changes.

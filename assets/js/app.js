@@ -31,6 +31,7 @@ import { installDomainMap } from "./domain_map"
 import { installGalleries } from "./gallery"
 import { installHelpAccess } from "./help_access"
 import { DescriptionArchive } from "./description_archive"
+import {createBridge} from "./app_bridge"
 import { MAX_CHARS as APP_STORAGE_MAX_CHARS, clearAppStorage, leaveForLogin, takeOver } from "./app_storage"
 import { ComposerDraft, DraftMark, clearAllDrafts } from "./drafts"
 import { KeyboardMedia } from "./keyboard_media"
@@ -915,8 +916,9 @@ const PushNotifications = {
 
 // Bridge between a sandboxed app iframe (see `Components.app_frame/1` and
 // `potok_app_sdk.js`) and the LiveView. The iframe has an opaque origin, so
-// messages are matched by `event.source` and every method is checked again
-// on the server (`GroupLive.Show.AppApi`).
+// messages are matched by `event.source` and by the key of the document the
+// page put there (`app_bridge.js`), and every method is checked again on the
+// server (`GroupLive.Show.AppApi`).
 const APP_FRAME_METHODS = new Set([
   "insert_value",
   "list_values",
@@ -1189,14 +1191,16 @@ const GroupAppFrame = {
     // ref of a decision its person has in front of them -> resolve
     this.pendingDecisions = new Map()
     this.uploadQueue = Promise.resolve()
+    this.bridge = createBridge({
+      key: () => this.el.dataset.frameKey,
+      frame: () => this.iframe?.contentWindow,
+    })
 
     this.handleMessage = event => {
+      if (!this.bridge.accepts(event)) return
+
       const message = event.data
 
-      if (!this.iframe || event.source !== this.iframe.contentWindow) return
-      if (!message || message.potok !== 1) return
-
-      // The SDK may have loaded before this hook mounted; answer its hello.
       if (message.event === "hello") {
         this.postReady()
         return
@@ -1225,7 +1229,10 @@ const GroupAppFrame = {
 
     window.addEventListener("message", this.handleMessage)
     withAppStorage(store => takeOver(store, this.el.dataset.storageKey))
-    this.postReady()
+    // The SDK may have loaded before this hook mounted, and its hello is gone:
+    // it says another one. "*" is required, as a sandboxed frame without
+    // allow-same-origin has an opaque origin, so this tells nothing.
+    this.iframe?.contentWindow?.postMessage({potok: 1, event: "knock"}, "*")
 
     // Only the app of the page has the address to itself.
     if (this.host() === "page") {
@@ -1331,6 +1338,7 @@ const GroupAppFrame = {
     this.pendingUploads.forEach(({resolve}) => resolve({ok: false, error: "disconnected"}))
     this.pendingUploads.clear()
     this.dropDecisions()
+    this.bridge.close()
   },
 
   postReady() {
@@ -1597,8 +1605,7 @@ const GroupAppFrame = {
   },
 
   post(message) {
-    // "*" is required: a sandboxed frame without allow-same-origin has an opaque origin.
-    this.iframe?.contentWindow?.postMessage(message, "*")
+    this.bridge.post(message)
   },
 }
 

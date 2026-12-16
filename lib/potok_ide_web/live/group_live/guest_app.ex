@@ -53,6 +53,7 @@ defmodule PotokIdeWeb.GroupLive.GuestApp do
         group={@group}
         alt_descriptions={@visible_alt_descriptions}
         active_alt_description={@active_alt_description}
+        client={@client}
         switcher={false}
       />
       <GuestSheet.dialog :if={!@unavailable?} sheet={@guest_sheet} />

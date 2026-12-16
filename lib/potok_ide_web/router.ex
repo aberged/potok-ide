@@ -5,13 +5,17 @@ defmodule PotokIdeWeb.Router do
   import PotokIdeWeb.AccountAuth
   import PotokIdeWeb.OperatorAuth, only: [require_operator: 2]
 
+  # The opener policy cuts a page off from the windows that an app of a group
+  # opens from it, and from a window that opened it: none of them can lead the
+  # other away. The SDK gives apps a stand-in for such a window
+  # (`app_window.js`).
   pipeline :browser do
     plug :accepts, ["html"]
     plug :fetch_session
     plug :fetch_live_flash
     plug :put_root_layout, html: {PotokIdeWeb.Layouts, :root}
     plug :protect_from_forgery
-    plug :put_secure_browser_headers
+    plug :put_secure_browser_headers, %{"cross-origin-opener-policy" => "same-origin"}
     plug PotokIdeWeb.Locale, :put_locale
     plug :fetch_current_scope_for_account
   end

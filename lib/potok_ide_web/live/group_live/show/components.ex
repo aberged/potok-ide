@@ -1450,6 +1450,10 @@ defmodule PotokIdeWeb.GroupLive.Show.Components do
     default: "",
     doc: "which of the group's apps this is (`AppApi.app_id/1`); sent with every API call"
 
+  attr :frame_key, :string,
+    required: true,
+    doc: "by which the page knows the document it put in the frame (`AppFrameKey`)"
+
   attr :host, :string,
     default: "page",
     doc: "who runs the app (`AppHost`): its pushes, upload and emoji picker"
@@ -1460,7 +1464,8 @@ defmodule PotokIdeWeb.GroupLive.Show.Components do
   Runs an app group's HTML in a sandboxed iframe. Without `allow-same-origin`
   the frame gets an opaque origin: it cannot touch this page, its cookies or
   the LiveSocket, and talks to Potok only through `potok_app_sdk.js` and the
-  `GroupAppFrame` hook. The `srcdoc` only changes (and reloads the app) when
+  `GroupAppFrame` hook, which answers no document but this one (`frame_key`).
+  The `srcdoc` only changes (and reloads the app) when
   the HTML or `viewer_key` changes: apps load their data once, so one that
   started without access (before its viewer joined) must start again.
   """
@@ -1469,7 +1474,7 @@ defmodule PotokIdeWeb.GroupLive.Show.Components do
       assign(
         assigns,
         :srcdoc,
-        app_frame_srcdoc(assigns.html, assigns.viewer_key, assigns.app_id)
+        app_frame_srcdoc(assigns)
       )
 
     ~H"""
@@ -1480,6 +1485,7 @@ defmodule PotokIdeWeb.GroupLive.Show.Components do
       data-app-id={@app_id}
       data-storage-key={@storage_key}
       data-personal-key={@personal_key}
+      data-frame-key={@frame_key}
       data-host={@host}
       data-upload={AppHost.upload_name(@host)}
       data-picker={AppHost.picker_id(@host)}
@@ -1506,8 +1512,9 @@ defmodule PotokIdeWeb.GroupLive.Show.Components do
   # classes and theme, size themselves from the parent of
   # `#group-panel-description` and find the API on its `potok` property (set
   # by the SDK's legacy shim). `potok-app` tells the SDK which app it runs,
-  # so it can pick that app's values out of the group's.
-  defp app_frame_srcdoc(html, viewer_key, app_id) do
+  # so it can pick that app's values out of the group's, and `potok-frame` is
+  # the key it takes out before the app's code runs.
+  defp app_frame_srcdoc(%{html: html, viewer_key: viewer_key, app_id: app_id} = assigns) do
     css_url = ~p"/assets/css/app.css"
     sdk_url = ~p"/assets/js/potok_app_sdk.js"
 
@@ -1516,7 +1523,9 @@ defmodule PotokIdeWeb.GroupLive.Show.Components do
         ~s(<meta name="potok-viewer" content="#{escape_attr(viewer_key)}">)
       end
 
-    app_meta = ~s(<meta name="potok-app" content="#{escape_attr(app_id || "")}">)
+    app_meta =
+      ~s(<meta name="potok-app" content="#{escape_attr(app_id || "")}">) <>
+        ~s(<meta name="potok-frame" content="#{escape_attr(assigns.frame_key)}">)
 
     # An app reads its language off the page, as nothing else tells it.
     lang = Locale.html_lang(Gettext.get_locale(PotokIdeWeb.Gettext))

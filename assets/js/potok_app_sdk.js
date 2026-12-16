@@ -12,6 +12,7 @@
 // A site the description holds in a frame of its own talks to the SDK the
 // same way, one level in (see "A site in a frame of the app's own" below).
 
+import { windowOpener } from "./app_window"
 import { homePath, sitePath } from "./site_path"
 
 const CALL_TIMEOUT_MS = 10_000
@@ -42,12 +43,28 @@ const uploadProgress = new Map()
 const ownAppId = document.querySelector('meta[name="potok-app"]')?.content ?? ""
 const ownValue = value => String(value?.description_id ?? "") === ownAppId
 
+// The page listens only to the document it put here itself, which it knows by
+// this key, and what it says comes by a port that goes away with the document
+// (see `app_bridge.js`). The key is out of the document before the app's own
+// code runs.
+const keyTag = document.querySelector('meta[name="potok-frame"]')
+const frameKey = keyTag?.content ?? ""
+keyTag?.remove()
+
+const toPage = (message, transfer = []) =>
+  window.parent.postMessage({...message, potok: 1, key: frameKey}, "*", transfer)
+
+const sayHello = () => {
+  const {port1, port2} = new MessageChannel()
+  port1.onmessage = event => handlePageMessage(event.data)
+  toPage({event: "hello"}, [port2])
+}
+
 // The frame can start before the page's LiveView has connected and mounted
-// the hook, so calls wait for its "ready" (sent on mount and in reply to
-// our "hello", whichever comes last).
+// the hook, so calls wait for its "ready", the answer to our "hello". A hook
+// that comes later than the "hello" asks for another one ("knock").
 let markParentReady
 const parentReady = new Promise(resolve => { markParentReady = resolve })
-window.parent.postMessage({potok: 1, event: "hello"}, "*")
 
 // In Potok's phone app the WebView opens no windows, so a link to a new tab
 // (every link of an app, by `<base target="_blank">`) or `window.open` would
@@ -57,13 +74,16 @@ window.parent.postMessage({potok: 1, event: "hello"}, "*")
 let nativeApp = false
 const LINK_PROTOCOLS = /^(https?|mailto|tel):$/i
 
+const ownFrame = name =>
+  Array.from(document.querySelectorAll("iframe[name]")).find(frame => frame.name === name)
+
 const opensWindow = target => {
   const name = String(target ?? "").trim()
   if (name.toLowerCase() === "_blank") return true
   if (name === "" || name.startsWith("_")) return false
 
   // A frame of the app's own keeps the links that name it.
-  return !Array.from(document.querySelectorAll("iframe[name]")).some(frame => frame.name === name)
+  return !ownFrame(name)
 }
 
 const outsideUrl = href => {
@@ -75,7 +95,7 @@ const outsideUrl = href => {
   }
 }
 
-const openOutside = url => window.parent.postMessage({potok: 1, event: "open_link", url}, "*")
+const openOutside = url => toPage({event: "open_link", url})
 
 // On `window`, so the app's own handlers come first: a click it took for
 // itself stays its own.
@@ -96,20 +116,15 @@ window.addEventListener("click", event => {
   openOutside(url)
 })
 
-const openWindow = window.open
-
-window.open = function (url, target, ...rest) {
-  if (nativeApp && url != null && String(url) !== "") {
-    const href = opensWindow(target == null || target === "" ? "_blank" : target) ? outsideUrl(String(url)) : null
-
-    if (href) {
-      openOutside(href)
-      return null
-    }
-  }
-
-  return openWindow.call(window, url, target, ...rest)
-}
+window.open = windowOpener({
+  open: window.open.bind(window),
+  ownWindow: name => (name.toLowerCase() === "_self" ? window : ownFrame(name)?.contentWindow),
+  sendOut: address => {
+    const href = nativeApp ? outsideUrl(address) : null
+    if (href) openOutside(href)
+    return href !== null
+  },
+})
 
 // A sandboxed frame has an opaque origin, so reading `localStorage` throws.
 // Apps get an in-memory Storage instead: the parent keeps `localStorage` per
@@ -145,7 +160,7 @@ const saveLocalStorage = () => {
   storageSaveTimer = null
 
   void parentReady.then(() =>
-    window.parent.postMessage({potok: 1, event: "storage", items: Object.fromEntries(local.items)}, "*")
+    toPage({event: "storage", items: Object.fromEntries(local.items)})
   )
 }
 
@@ -253,8 +268,8 @@ const call = (method, params = {}, {waits = WAITING_METHODS.has(method), file = 
     pendingCalls.set(id, {resolve, timer})
     if (typeof onProgress === "function") uploadProgress.set(id, onProgress)
 
-    const message = file ? {potok: 1, id, method, params, file} : {potok: 1, id, method, params}
-    void parentReady.then(() => window.parent.postMessage(message, "*"))
+    const message = file ? {id, method, params, file} : {id, method, params}
+    void parentReady.then(() => toPage(message))
   })
 
 // A site in a frame of the app's own: `<iframe src="https://...">` in the
@@ -442,7 +457,7 @@ const sitePageMoved = (frame, page) => {
   if (pageSites()[0] === frame) {
     const atHome = path === homePath(state.home)
     void parentReady.then(() =>
-      window.parent.postMessage({potok: 1, event: "site_page", page: atHome ? null : path}, "*")
+      toPage({event: "site_page", page: atHome ? null : path})
     )
   }
 }
@@ -506,15 +521,20 @@ const handleSiteMessage = event => {
   }).then(reply, () => reply({ok: false, error: "timeout"}))
 }
 
+// A page that was open since before the port was there still speaks to the
+// window; the page is the only one who can, as it is the frame's parent.
 window.addEventListener("message", event => {
-  const message = event.data
+  if (event.source === window.parent) handlePageMessage(event.data)
+  else handleSiteMessage(event)
+})
 
-  if (event.source !== window.parent) {
-    handleSiteMessage(event)
+const handlePageMessage = message => {
+  if (!message || message.potok !== 1) return
+
+  if (message.event === "knock") {
+    sayHello()
     return
   }
-
-  if (!message || message.potok !== 1) return
 
   if (message.event === "ready") {
     nativeApp = message.native === true
@@ -683,7 +703,9 @@ window.addEventListener("message", event => {
 
   const {potok: _version, id: _id, ...reply} = message
   pending.resolve(reply)
-})
+}
+
+sayHello()
 
 const toData = data => (typeof data === "string" ? data : JSON.stringify(data ?? {}))
 

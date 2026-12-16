@@ -3,6 +3,7 @@ defmodule PotokIdeWeb.GroupLive.Show.GroupDescriptionTab do
 
   alias PotokIde.Social
   alias PotokIde.Social.{Group, GroupAreas}
+  alias PotokIdeWeb.AppFrameKey
   alias PotokIdeWeb.Distance
   alias PotokIdeWeb.GroupLive.Show.{AppApi, AppHost, Components}
   alias PotokIdeWeb.PostTemplates.Post
@@ -58,6 +59,10 @@ defmodule PotokIdeWeb.GroupLive.Show.GroupDescriptionTab do
 
   attr :reactions, :list, default: [], doc: "the group's reactions"
   attr :can_react, :boolean, default: false, doc: "may react to the group"
+
+  attr :client, :string,
+    default: nil,
+    doc: "where a guest comes from (`PublicPreview`), for the key of their app's frame"
 
   attr :app_upload, :any,
     default: nil,
@@ -241,6 +246,7 @@ defmodule PotokIdeWeb.GroupLive.Show.GroupDescriptionTab do
               if(is_nil(@current_profile), do: personal_key(@group, @active_alt_description))
             }
             viewer_key={"#{@current_profile && @current_profile.id}:#{@is_member}:#{@viewer_roles}"}
+            frame_key={frame_key(@group, @active_alt_description, @current_profile, @client)}
             host={@host}
           />
           <%!-- The frame cannot upload: its hook sends the file through here. --%>
@@ -314,6 +320,12 @@ defmodule PotokIdeWeb.GroupLive.Show.GroupDescriptionTab do
 
   defp app_frame_id(prefix, nil), do: "#{prefix}-app-frame"
   defp app_frame_id(prefix, %{id: id}), do: "#{prefix}-app-frame-alt-#{id}"
+
+  defp frame_key(group, alt, nil, client),
+    do: AppFrameKey.sign({:guest, client}, group.id, AppApi.app_id(alt))
+
+  defp frame_key(group, alt, profile, _client),
+    do: AppFrameKey.sign({:profile, profile.id}, group.id, AppApi.app_id(alt))
 
   # Each viewer's own, as people share browsers (`app_storage.js`).
   defp storage_key(group, alt, profile),

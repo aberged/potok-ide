@@ -111,7 +111,9 @@ defmodule PotokIdeWeb.HelpGuides do
       watch: ~w(
         assets/js/potok_app_sdk.js
         assets/js/app.js
+        assets/js/app_bridge.js
         assets/js/app_storage.js
+        assets/js/app_window.js
         lib/potok_ide_web/live/group_live/show/components.ex
         lib/potok_ide_web/live/group_live/show/app_api.ex
         lib/potok_ide_web/live/group_live/show/app_values.ex

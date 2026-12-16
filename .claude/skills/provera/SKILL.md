@@ -125,6 +125,8 @@ from `help_shots/node_modules`, as [shots.mjs](help_shots/shots.mjs) does. The
 
 **Playwright:**
 
+- Whatever touches the app's frame, windows or messages is checked in Firefox and
+  WebKit too: they differ there more than anywhere else.
 - `playwright-core` with the installed Chrome (`channel: "chrome"`). In a fresh
   folder write a `package.json` before `npm install playwright-core@1`, or npm
   installs into a parent folder without a word.
@@ -172,7 +174,9 @@ from [capacitor.config.ts](assets/capacitor.config.ts).
   with `CAPACITOR_SERVER_URL=https://potok.rs` afterwards.
 - Start the emulator in the background and wait on the device:
   `adb wait-for-device shell 'while [ "$(getprop sys.boot_completed)" != "1" ]; do sleep 2; done'`.
-  With little free memory give it `-memory 2048`.
+  With little free memory give it `-memory 2048`. An image with Google's services
+  then swaps until the WebView answers nothing: `adb shell pm disable-user --user 0`
+  on `com.google.android.gms` and the other big ones, `pm enable` afterwards.
 - Git Bash rewrites `/sdcard/...` arguments: prefix adb calls with
   `MSYS_NO_PATHCONV=1`, and then give `adb install` a `C:/...` path.
 - DevTools: find `webview_devtools_remote_<pid>` in `/proc/net/unix`, then
