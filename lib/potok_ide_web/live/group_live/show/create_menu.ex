@@ -223,9 +223,6 @@ defmodule PotokIdeWeb.GroupLive.Show.CreateMenu do
   defp created_message("site"),
     do: gettext("The site is ready. Give it a name and a theme, and write its first article.")
 
-  defp created_message("projekti"),
-    do: gettext("The board is ready. Add the columns you work with, then the first task.")
-
   defp created_message(_preset), do: gettext("Group created.")
 
   # Where the work goes on. An empty feed has nowhere to write from.
@@ -332,17 +329,6 @@ defmodule PotokIdeWeb.GroupLive.Show.CreateMenu do
           gettext(
             "It opens on the Site app: you pick a theme and who writes, it makes its sections in a sub-group %{name}, and articles and pages go under them, with menus, a home page and colors of your own.",
             name: GroupPresets.site_group_name()
-          )
-      },
-      %{
-        key: "projekti",
-        icon: "hero-clipboard-document-check",
-        mark: "hero-clipboard-document-check-micro",
-        title: gettext("Projects"),
-        hint: gettext("Tasks on a board, with due dates and people."),
-        summary:
-          gettext(
-            "It opens on the Projects app: a board with a column per status, tasks with due dates, checklists and comments, and the projects they add up to."
           )
       },
       %{

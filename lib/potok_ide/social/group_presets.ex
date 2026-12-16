@@ -21,10 +21,10 @@ defmodule PotokIde.Social.GroupPresets do
   alias PotokIde.Social.Group
 
   # The form's key is not "form", whose element id the menu's own form has.
-  @keys ~w(chat folder feed polls questionnaire map orders budget site page projekti)
+  @keys ~w(chat folder feed polls questionnaire map orders budget site page)
 
   # The presets whose group opens on an app.
-  @apps ~w(feed polls questionnaire map orders budget site projekti)a
+  @apps ~w(feed polls questionnaire map orders budget site)a
 
   @key_atoms Enum.map(@keys, &String.to_atom/1)
 
