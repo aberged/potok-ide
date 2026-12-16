@@ -16449,3 +16449,8 @@ msgstr ""
 #, elixir-autogen, elixir-format
 msgid "The board is ready. Add the columns you work with, then the first task."
 msgstr ""
+
+#: lib/potok_ide_web/live/group_live/guest_app.ex:180
+#, elixir-autogen, elixir-format
+msgid "This description does not allow that."
+msgstr ""
