@@ -26,7 +26,8 @@ defmodule PotokIde.Social.AppBuilds do
     "potok-mapa" => "mapa.html",
     "potok-mleko" => "narucivanje.html",
     "potok-budzet" => "budzet.html",
-    "potok-sajt" => "sajt.html"
+    "potok-sajt" => "sajt.html",
+    "potok-projekti" => "projekti.html"
   }
 
   # The preset each app comes with; FeedCreator comes with a feed's `.feed`.
@@ -37,7 +38,8 @@ defmodule PotokIde.Social.AppBuilds do
     "potok-mapa" => "map",
     "potok-mleko" => "orders",
     "potok-budzet" => "budget",
-    "potok-sajt" => "site"
+    "potok-sajt" => "site",
+    "potok-projekti" => "projekti"
   }
 
   @apps Map.keys(@files)

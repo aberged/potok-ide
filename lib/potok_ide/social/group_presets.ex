@@ -8,9 +8,10 @@ defmodule PotokIde.Social.GroupPresets do
   `Social.create_group/3` stays the way to set everything by hand.
 
   The apps of a feed, of a group for polls, of a form, of a map, of ordering,
-  of a budget and of a site are files in `priv/apps`, copied by `mix potok.sync_apps`. Each group keeps its own copy in
-  its description, as with a pasted app; a new build reaches an older group
-  when an editor refreshes it (`Social.refresh_app/3`, `AppBuilds`).
+  of a budget, of a site and of a board of projects are files in `priv/apps`,
+  copied by `mix potok.sync_apps`. Each group keeps its own copy in its
+  description, as with a pasted app; a new build reaches an older group when an
+  editor refreshes it (`Social.refresh_app/3`, `AppBuilds`).
 
   `Social.create_group_from_preset/4` puts a preset to work, and
   `Social.change_group_preset/4` gives a group that stands another kind
@@ -20,10 +21,10 @@ defmodule PotokIde.Social.GroupPresets do
   alias PotokIde.Social.Group
 
   # The form's key is not "form", whose element id the menu's own form has.
-  @keys ~w(chat folder feed polls questionnaire map orders budget site page)
+  @keys ~w(chat folder feed polls questionnaire map orders budget site page projekti)
 
   # The presets whose group opens on an app.
-  @apps ~w(feed polls questionnaire map orders budget site)a
+  @apps ~w(feed polls questionnaire map orders budget site projekti)a
 
   @key_atoms Enum.map(@keys, &String.to_atom/1)
 
@@ -368,6 +369,18 @@ defmodule PotokIde.Social.GroupPresets do
   defp kind_attrs_of("budget") do
     %{
       "description" => app("budzet.html"),
+      "description_format" => :html,
+      "uses_api" => true,
+      "home_page" => :description
+    }
+  end
+
+  # The Projects app keeps its columns, what the board has, and who writes and
+  # reads in its config, under rules it saves on its editors' first visit, and
+  # every task, project and comment in the group's app data.
+  defp kind_attrs_of("projekti") do
+    %{
+      "description" => app("projekti.html"),
       "description_format" => :html,
       "uses_api" => true,
       "home_page" => :description

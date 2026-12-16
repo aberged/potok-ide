@@ -16,6 +16,7 @@ defmodule PotokIde.Social.GroupPresetsTest do
   @map_build "priv/apps/mapa.html"
   @orders_build "priv/apps/narucivanje.html"
   @budget_build "priv/apps/budzet.html"
+  @projects_build "priv/apps/projekti.html"
   @site_build "priv/apps/sajt.html"
 
   setup do
@@ -178,6 +179,21 @@ defmodule PotokIde.Social.GroupPresetsTest do
 
       closed = group_with_members!(ctx.owner, [], %{"is_public" => false})
       refute GroupPresets.defaults("site", closed)["is_public"]
+    end
+
+    test "a board of projects opens on its app, closed, for the members of the parent", ctx do
+      assert {:ok, %{group: group, feed: nil}} = create(ctx, "projekti")
+
+      assert group.uses_api
+      assert group.preset == :projekti
+      assert group.home_page == :description
+      assert group.description_format == :html
+      assert group.description == File.read!(@projects_build)
+      assert group.description =~ ~s(<meta name="potok-app" content="potok-projekti">)
+      assert group.inherits_members
+      refute group.is_public
+      assert GroupPresets.shown(group) == :projekti
+      assert Social.list_child_groups(group) == []
     end
 
     test "takes from the viewer only what is theirs to pick", ctx do

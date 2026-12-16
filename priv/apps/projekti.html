@@ -1,0 +1,569 @@
+<!-- style goes here -->
+<style>
+/*! tailwindcss v4.3.5 | MIT License | https://tailwindcss.com */
+@layer properties{@supports (((-webkit-hyphens:none)) and (not (margin-trim:block))) or ((-moz-orient:inline) and (not (color:rgb(from red r g b)))){*,:before,:after,::backdrop{--tw-blur:initial;--tw-brightness:initial;--tw-contrast:initial;--tw-grayscale:initial;--tw-hue-rotate:initial;--tw-invert:initial;--tw-opacity:initial;--tw-saturate:initial;--tw-sepia:initial;--tw-drop-shadow:initial;--tw-drop-shadow-color:initial;--tw-drop-shadow-alpha:100%;--tw-drop-shadow-size:initial}}}@layer theme{:root,:host{--font-sans:-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";--font-mono:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;--default-font-family:var(--font-sans);--default-mono-font-family:var(--font-mono)}}@layer base{*,:after,:before,::backdrop{box-sizing:border-box;border:0 solid;margin:0;padding:0}::file-selector-button{box-sizing:border-box;border:0 solid;margin:0;padding:0}html,:host{-webkit-text-size-adjust:100%;tab-size:4;line-height:1.5;font-family:var(--default-font-family,-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji");font-feature-settings:var(--default-font-feature-settings,normal);font-variation-settings:var(--default-font-variation-settings,normal);-webkit-tap-highlight-color:transparent}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;-webkit-text-decoration:inherit;-webkit-text-decoration:inherit;-webkit-text-decoration:inherit;-webkit-text-decoration:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,samp,pre{font-family:var(--default-mono-font-family,ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace);font-feature-settings:var(--default-mono-font-feature-settings,normal);font-variation-settings:var(--default-mono-font-variation-settings,normal);font-size:1em}small{font-size:80%}sub,sup{vertical-align:baseline;font-size:75%;line-height:0;position:relative}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}:-moz-focusring:where(:not(iframe)){outline:auto}progress{vertical-align:baseline}summary{display:list-item}ol,ul,menu{list-style:none}img,svg,video,canvas,audio,iframe,embed,object{vertical-align:middle;display:block}img,video{max-width:100%;height:auto}button,input,select,optgroup,textarea{font:inherit;font-feature-settings:inherit;font-variation-settings:inherit;letter-spacing:inherit;color:inherit;opacity:1;background-color:#0000;border-radius:0}::file-selector-button{font:inherit;font-feature-settings:inherit;font-variation-settings:inherit;letter-spacing:inherit;color:inherit;opacity:1;background-color:#0000;border-radius:0}:where(select:is([multiple],[size])) optgroup{font-weight:bolder}:where(select:is([multiple],[size])) optgroup option{padding-inline-start:20px}::file-selector-button{margin-inline-end:4px}::placeholder{opacity:1}@supports (not ((-webkit-appearance:-apple-pay-button))) or (contain-intrinsic-size:1px){::placeholder{color:currentColor}@supports (color:color-mix(in lab, red, red)){::placeholder{color:color-mix(in oklab, currentcolor 50%, transparent)}}}textarea{resize:vertical}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-date-and-time-value{min-height:1lh;text-align:inherit}::-webkit-datetime-edit{display:inline-flex}::-webkit-datetime-edit-fields-wrapper{padding:0}::-webkit-datetime-edit{padding-block:0}::-webkit-datetime-edit-year-field{padding-block:0}::-webkit-datetime-edit-month-field{padding-block:0}::-webkit-datetime-edit-day-field{padding-block:0}::-webkit-datetime-edit-hour-field{padding-block:0}::-webkit-datetime-edit-minute-field{padding-block:0}::-webkit-datetime-edit-second-field{padding-block:0}::-webkit-datetime-edit-millisecond-field{padding-block:0}::-webkit-datetime-edit-meridiem-field{padding-block:0}::-webkit-calendar-picker-indicator{line-height:1}:-moz-ui-invalid{box-shadow:none}button,input:where([type=button],[type=reset],[type=submit]){appearance:button}::file-selector-button{appearance:button}::-webkit-inner-spin-button{height:auto}::-webkit-outer-spin-button{height:auto}[hidden]:where(:not([hidden=until-found])){display:none!important}}@layer components;@layer utilities{.visible{visibility:visible}.fixed{position:fixed}.inline-block{display:inline-block}.table{display:table}.shrink-0{flex-shrink:0}.filter{filter:var(--tw-blur, ) var(--tw-brightness, ) var(--tw-contrast, ) var(--tw-grayscale, ) var(--tw-hue-rotate, ) var(--tw-invert, ) var(--tw-saturate, ) var(--tw-sepia, ) var(--tw-drop-shadow, )}}html,body{background:0 0}.pj-root{--pj-accent:var(--color-primary,#0a5bc4);--pj-on-accent:var(--color-primary-content,#fff);--pj-surface:var(--color-base-100,#fff);--pj-sunken:var(--color-base-200,#f2f2f2)}@supports (color:color-mix(in lab, red, red)){.pj-root{--pj-sunken:color-mix(in oklab, var(--color-base-200,#f2f2f2) 70%, var(--color-base-100,#fff))}}.pj-root{--pj-ink:var(--color-base-content,#1f2937);--pj-muted:var(--pj-ink)}@supports (color:color-mix(in lab, red, red)){.pj-root{--pj-muted:color-mix(in oklab, var(--pj-ink) 62%, transparent)}}.pj-root{--pj-faint:var(--pj-ink)}@supports (color:color-mix(in lab, red, red)){.pj-root{--pj-faint:color-mix(in oklab, var(--pj-ink) 42%, transparent)}}.pj-root{--pj-line:var(--color-base-300,#d6d6d6)}@supports (color:color-mix(in lab, red, red)){.pj-root{--pj-line:color-mix(in oklab, var(--color-base-300,#d6d6d6) 80%, transparent)}}.pj-root{--pj-field-line:var(--pj-ink)}@supports (color:color-mix(in lab, red, red)){.pj-root{--pj-field-line:color-mix(in oklab, var(--pj-ink) 20%, transparent)}}.pj-root{--pj-hover:var(--pj-ink)}@supports (color:color-mix(in lab, red, red)){.pj-root{--pj-hover:color-mix(in oklab, var(--pj-ink) 7%, transparent)}}.pj-root{--pj-accent-soft:var(--pj-accent)}@supports (color:color-mix(in lab, red, red)){.pj-root{--pj-accent-soft:color-mix(in oklab, var(--pj-accent) 10%, transparent)}}.pj-root{--pj-accent-line:var(--pj-accent)}@supports (color:color-mix(in lab, red, red)){.pj-root{--pj-accent-line:color-mix(in oklab, var(--pj-accent) 34%, transparent)}}.pj-root{--pj-focus:0 0 0 3px var(--pj-accent)}@supports (color:color-mix(in lab, red, red)){.pj-root{--pj-focus:0 0 0 3px color-mix(in oklab, var(--pj-accent) 20%, transparent)}}.pj-root{--pj-error:var(--color-error,#b91c1c);--pj-good:#10b981;--pj-warn:#f59e0b;--pj-info:var(--color-info,#0e7490);--pj-shadow:0 1px 2px 0 #0000000f, 0 1px 3px 0 #00000014;--pj-shadow-lg:0 20px 25px -5px #0000001f, 0 8px 10px -6px #00000014;--pj-radius:1rem;min-height:100vh;color:var(--pj-ink);-webkit-tap-highlight-color:transparent;background:0 0;font-size:15px;line-height:1.5;display:block}@media (prefers-color-scheme:dark){:root:not([data-theme]) .pj-root{--pj-shadow:0 1px 2px 0 #0000004d;--pj-shadow-lg:0 20px 25px -5px #00000073}}.pj-shell{max-width:1200px;margin:0 auto;padding:12px 12px 32px}.pj-muted{color:var(--pj-muted)}.pj-small{font-size:13px}.pj-grow{flex:1;min-width:0}.pj-row{align-items:center;gap:8px;min-width:0;display:flex}.pj-row-wrap{flex-wrap:wrap}.pj-sep{background:var(--pj-line);height:1px;margin:12px 0}.pj-sr{clip-path:inset(50%);white-space:nowrap;width:1px;height:1px;position:absolute;overflow:hidden}.pj-head{flex-wrap:wrap;align-items:flex-start;gap:10px;margin-bottom:10px;display:flex}.pj-title{letter-spacing:-.01em;margin:0;font-size:22px;font-weight:700}.pj-sub{color:var(--pj-muted);margin:2px 0 0;font-size:13px}.pj-nav{border:1px solid var(--pj-line);background:var(--pj-sunken);scrollbar-width:none;border-radius:999px;gap:2px;margin:0 0 12px;padding:3px;display:flex;overflow-x:auto}.pj-nav::-webkit-scrollbar{display:none}.pj-nav-btn{color:var(--pj-muted);font:inherit;white-space:nowrap;cursor:pointer;background:0 0;border:0;border-radius:999px;flex:none;padding:7px 14px;font-weight:600}.pj-nav-btn:hover{color:var(--pj-ink);background:var(--pj-hover)}.pj-nav-btn.on{background:var(--pj-surface);color:var(--pj-ink);box-shadow:var(--pj-shadow)}.pj-btn,.pj-btn-primary,.pj-btn-ghost,.pj-btn-danger{font:inherit;white-space:nowrap;cursor:pointer;border:1px solid #0000;border-radius:999px;justify-content:center;align-items:center;gap:6px;padding:8px 14px;font-weight:600;line-height:1.2;transition:background .15s ease-out,border-color .15s ease-out,color .15s ease-out;display:inline-flex}.pj-btn{border-color:var(--pj-field-line);background:var(--pj-surface);color:var(--pj-ink)}.pj-btn:hover{border-color:var(--pj-muted)}.pj-btn-primary{background:var(--pj-accent);color:var(--pj-on-accent)}.pj-btn-primary:hover{filter:brightness(1.06)}.pj-btn-ghost{color:var(--pj-muted);background:0 0;padding-inline:10px}.pj-btn-ghost:hover{background:var(--pj-hover);color:var(--pj-ink)}.pj-btn-danger{color:var(--pj-error);border-color:var(--pj-error);background:0 0}@supports (color:color-mix(in lab, red, red)){.pj-btn-danger{border-color:color-mix(in oklab, var(--pj-error) 40%, transparent)}}.pj-btn-danger:hover{background:var(--pj-error)}@supports (color:color-mix(in lab, red, red)){.pj-btn-danger:hover{background:color-mix(in oklab, var(--pj-error) 10%, transparent)}}.pj-btn:disabled,.pj-btn-primary:disabled,.pj-btn-ghost:disabled,.pj-btn-danger:disabled{opacity:.5;cursor:not-allowed}.pj-icon-btn{width:30px;height:30px;color:var(--pj-muted);cursor:pointer;background:0 0;border:1px solid #0000;border-radius:50%;justify-content:center;align-items:center;padding:0;display:inline-flex}.pj-icon-btn:hover{background:var(--pj-hover);color:var(--pj-ink)}.pj-btn:focus-visible,.pj-btn-primary:focus-visible,.pj-btn-ghost:focus-visible,.pj-btn-danger:focus-visible,.pj-icon-btn:focus-visible,.pj-nav-btn:focus-visible,.pj-input:focus-visible,.pj-select:focus-visible,.pj-textarea:focus-visible,.pj-task:focus-visible,.pj-card:focus-visible{box-shadow:var(--pj-focus);outline:none}.pj-label{min-width:0;color:var(--pj-muted);flex-direction:column;gap:4px;font-size:13px;font-weight:600;display:flex}.pj-input,.pj-select,.pj-textarea{border:1px solid var(--pj-field-line);background:var(--pj-surface);width:100%;color:var(--pj-ink);font:inherit;border-radius:.65rem;padding:8px 10px;font-weight:400}.pj-input::placeholder,.pj-textarea::placeholder{color:var(--pj-faint)}.pj-textarea{resize:vertical;min-height:90px}.pj-search{max-width:240px}.pj-check{cursor:pointer;align-items:center;gap:7px;font-size:14px;font-weight:500;display:inline-flex}.pj-check input{width:16px;height:16px;accent-color:var(--pj-accent)}.pj-card{border:1px solid var(--pj-line);border-radius:var(--pj-radius);background:var(--pj-surface);box-shadow:var(--pj-shadow);padding:14px}.pj-card+.pj-card{margin-top:10px}.pj-card-title{margin:0 0 2px;font-size:16px;font-weight:700}.pj-chip{background:var(--pj-hover);color:var(--pj-muted);white-space:nowrap;border-radius:999px;align-items:center;gap:5px;padding:3px 9px;font-size:12px;font-weight:600;display:inline-flex}.pj-chip.on{background:var(--pj-accent-soft);color:var(--pj-accent)}.pj-chip-overdue{background:var(--pj-error)}@supports (color:color-mix(in lab, red, red)){.pj-chip-overdue{background:color-mix(in oklab, var(--pj-error) 12%, transparent)}}.pj-chip-overdue{color:var(--pj-error)}.pj-chip-done{background:var(--pj-good)}@supports (color:color-mix(in lab, red, red)){.pj-chip-done{background:color-mix(in oklab, var(--pj-good) 14%, transparent)}}.pj-chip-done{color:#047857}.pj-dot{background:currentColor;border-radius:50%;width:8px;height:8px}.pj-tag{background:var(--pj-sunken);color:var(--pj-muted);border-radius:6px;align-items:center;gap:4px;padding:2px 8px;font-size:12px;font-weight:600;display:inline-flex}.pj-status{color:var(--pj-muted);align-items:center;gap:6px;font-size:12px;font-weight:600;display:inline-flex}.pj-tone-neutral{color:var(--pj-muted)}.pj-tone-info{color:var(--pj-info)}.pj-tone-progress{color:#7c3aed}.pj-tone-success{color:#047857}.pj-tone-warning{color:#b45309}.pj-tone-error{color:var(--pj-error)}.pj-toolbar{flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:10px;display:flex}.pj-board{scroll-snap-type:x proximity;align-items:flex-start;gap:10px;padding-bottom:8px;display:flex;overflow-x:auto}.pj-col{border:1px solid var(--pj-line);border-radius:var(--pj-radius);background:var(--pj-sunken);scroll-snap-align:start;flex:1 0 260px;min-width:260px;max-width:340px}.pj-col-head{align-items:center;gap:8px;padding:10px 12px 8px;display:flex}.pj-col-name{text-overflow:ellipsis;white-space:nowrap;letter-spacing:.02em;text-transform:uppercase;min-width:0;color:var(--pj-muted);flex:1;font-size:13px;font-weight:700;overflow:hidden}.pj-col-count{background:var(--pj-hover);color:var(--pj-muted);border-radius:999px;padding:1px 7px;font-size:12px;font-weight:700}.pj-col-body{border-radius:0 var(--pj-radius) var(--pj-radius) 0;flex-direction:column;gap:8px;min-height:60px;padding:0 8px 8px;transition:background .12s ease-out;display:flex}.pj-col-body.over{background:var(--pj-accent-soft);box-shadow:inset 0 0 0 2px var(--pj-accent-line)}.pj-task{border:1px solid var(--pj-line);background:var(--pj-surface);box-shadow:var(--pj-shadow);text-align:left;cursor:pointer;border-radius:.75rem;flex-direction:column;gap:6px;padding:10px;display:flex}.pj-task:hover{border-color:var(--pj-accent-line)}.pj-task.dragging{opacity:.5}.pj-task-title{overflow-wrap:anywhere;font-size:14px;font-weight:600;line-height:1.35}.pj-task-meta{color:var(--pj-muted);flex-wrap:wrap;align-items:center;gap:6px;font-size:12px;display:flex}.pj-avatar{background:var(--pj-accent-soft);width:22px;height:22px;color:var(--pj-accent);border-radius:50%;justify-content:center;align-items:center;font-size:11px;font-weight:700;display:inline-flex}.pj-table{border-collapse:collapse;width:100%;font-size:14px}.pj-table th{border-bottom:1px solid var(--pj-line);color:var(--pj-muted);text-align:left;text-transform:uppercase;letter-spacing:.02em;white-space:nowrap;padding:8px;font-size:12px;font-weight:700}.pj-table td{border-bottom:1px solid var(--pj-line);vertical-align:top;padding:9px 8px}.pj-table tr:hover td{background:var(--pj-hover)}.pj-table tr.clickable{cursor:pointer}.pj-table .pj-title-cell{overflow-wrap:anywhere;font-weight:600}.pj-empty{border:1px dashed var(--pj-field-line);border-radius:var(--pj-radius);color:var(--pj-muted);text-align:center;padding:22px 14px}.pj-progress{background:var(--pj-hover);border-radius:999px;height:6px;overflow:hidden}.pj-progress-bar{border-radius:inherit;background:var(--pj-accent);height:100%;transition:width .2s ease-out}.pj-overlay{z-index:40;background:#00000059;justify-content:center;align-items:flex-end;display:flex;position:fixed;inset:0}.pj-sheet{background:var(--pj-surface);width:min(680px,100%);max-height:92vh;box-shadow:var(--pj-shadow-lg);border-radius:1rem 1rem 0 0;flex-direction:column;display:flex;overflow:hidden}@media (width>=720px){.pj-overlay{align-items:center;padding:24px}.pj-sheet{border-radius:1rem;max-height:min(86vh,900px)}}.pj-sheet-head{border-bottom:1px solid var(--pj-line);align-items:flex-start;gap:10px;padding:14px 14px 10px;display:flex}.pj-sheet-body{overscroll-behavior:contain;flex:1;padding:14px;overflow-y:auto}.pj-sheet-foot{border-top:1px solid var(--pj-line);background:var(--pj-sunken);flex-wrap:wrap;gap:8px;padding:10px 14px;display:flex}.pj-grid{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;display:grid}.pj-checklist{flex-direction:column;gap:4px;display:flex}.pj-checklist-row{align-items:center;gap:8px;padding:2px 0;font-size:14px;display:flex}.pj-checklist-row.done span{color:var(--pj-muted);text-decoration:line-through}.pj-comment{border-bottom:1px solid var(--pj-line);flex-direction:column;gap:2px;padding:8px 0;display:flex}.pj-comment:last-child{border-bottom:0}.pj-comment-head{color:var(--pj-muted);align-items:baseline;gap:8px;font-size:12px;display:flex}.pj-comment-author{color:var(--pj-ink);font-weight:600}.pj-comment-text{white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px}.pj-history{flex-direction:column;gap:6px;margin:0;padding:0;list-style:none;display:flex}.pj-history li{color:var(--pj-muted);flex-wrap:wrap;align-items:baseline;gap:6px;font-size:13px;display:flex}.pj-history b{color:var(--pj-ink);font-weight:600}.pj-toast{z-index:60;color:#fff;max-width:420px;box-shadow:var(--pj-shadow-lg);background:#111827;border-radius:.75rem;margin:0 auto;padding:10px 14px;font-size:14px;position:fixed;bottom:12px;left:12px;right:12px}.pj-toast.error{background:var(--pj-error)}.pj-center{text-align:center;flex-direction:column;align-items:center;gap:10px;padding:40px 16px;display:flex}.pj-big{font-size:18px;font-weight:700}.pj-linkish{color:var(--pj-accent);font:inherit;cursor:pointer;background:0 0;border:0;padding:0;font-weight:600;text-decoration:underline}.pj-edit-rows{flex-direction:column;gap:6px;margin-top:8px;display:flex}.pj-edit-row{min-width:0}.pj-off{opacity:.65}.pj-warn-text{color:#b45309}.pj-head{row-gap:8px}.pj-head>.pj-row{flex:none;margin-left:auto}.pj-toolbar>.pj-select{flex:0 auto;width:auto;min-width:150px;max-width:220px}.pj-search{flex:200px;max-width:320px}@media (width<=640px){.pj-title{font-size:20px}.pj-nav-btn{gap:4px;padding:6px 10px;font-size:13px}.pj-toolbar>.pj-select,.pj-search{flex:100%;max-width:none}.pj-col{flex-basis:82vw;min-width:82vw;max-width:82vw}}@property --tw-blur{syntax:"*";inherits:false}@property --tw-brightness{syntax:"*";inherits:false}@property --tw-contrast{syntax:"*";inherits:false}@property --tw-grayscale{syntax:"*";inherits:false}@property --tw-hue-rotate{syntax:"*";inherits:false}@property --tw-invert{syntax:"*";inherits:false}@property --tw-opacity{syntax:"*";inherits:false}@property --tw-saturate{syntax:"*";inherits:false}@property --tw-sepia{syntax:"*";inherits:false}@property --tw-drop-shadow{syntax:"*";inherits:false}@property --tw-drop-shadow-color{syntax:"*";inherits:false}@property --tw-drop-shadow-alpha{syntax:"<percentage>";inherits:false;initial-value:100%}@property --tw-drop-shadow-size{syntax:"*";inherits:false}
+</style>
+<!-- style ends here -->
+
+<!-- html goes here -->
+<meta name="potok-app" content="potok-projekti">
+  <meta name="description" content="Projekti grupe: tabla zadataka po kolonama, rokovi, zaduženja, ček-liste, komentari i istorija izmena.">
+  <div id="projekti" class="pj-root"></div>
+<!-- html ends here -->
+
+<!-- script wrapper -->
+<script type="module">
+/*! The packages bundled into this app and their licenses:
+
+lit-html 3.3.3 (BSD-3-Clause)
+
+BSD 3-Clause License
+
+Copyright (c) 2017 Google LLC. All rights reserved.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are met:
+
+1. Redistributions of source code must retain the above copyright notice, this
+   list of conditions and the following disclaimer.
+
+2. Redistributions in binary form must reproduce the above copyright notice,
+   this list of conditions and the following disclaimer in the documentation
+   and/or other materials provided with the distribution.
+
+3. Neither the name of the copyright holder nor the names of its
+   contributors may be used to endorse or promote products derived from
+   this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE
+FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR
+SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
+CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
+OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+*/
+(()=>{
+  console.debug("<#HOOK#> loading script -> wait for potok");
+  const interval = setInterval(() => {
+    const host = document.querySelector("#group-panel-description")
+    if (host && host.potok &&host.potok.insertGroupValue) {
+      clearInterval(interval);
+      console.debug("<#HOOK#> potok found, loading app");
+      const potok = host.potok;
+      potok.eventListenerOptions = {signal: potok.abortController.signal};
+//////////////////////
+// app code goes here
+//////////////////////
+
+(function(){let e=document.createElement(`link`).relList;if(e&&e.supports&&e.supports(`modulepreload`))return;for(let e of document.querySelectorAll(`link[rel="modulepreload"]`))n(e);new MutationObserver(e=>{for(let t of e)if(t.type===`childList`)for(let e of t.addedNodes)e.tagName===`LINK`&&e.rel===`modulepreload`&&n(e)}).observe(document,{childList:!0,subtree:!0});function t(e){let t={};return e.integrity&&(t.integrity=e.integrity),e.referrerPolicy&&(t.referrerPolicy=e.referrerPolicy),t.credentials=e.crossOrigin===`use-credentials`?`include`:e.crossOrigin===`anonymous`?`omit`:`same-origin`,t}function n(e){if(e.ep)return;e.ep=!0;let n=t(e);fetch(e.href,n)}})();
+/**
+* @license
+* Copyright 2017 Google LLC
+* SPDX-License-Identifier: BSD-3-Clause
+*/
+var e=globalThis,t=e=>e,n=e.trustedTypes,r=n?n.createPolicy(`lit-html`,{createHTML:e=>e}):void 0,i=`$lit$`,a=`lit$${Math.random().toFixed(9).slice(2)}$`,o=`?`+a,s=`<${o}>`,c=document,l=()=>c.createComment(``),u=e=>e===null||typeof e!=`object`&&typeof e!=`function`,d=Array.isArray,f=e=>d(e)||typeof e?.[Symbol.iterator]==`function`,p=`[ 	
+\f\r]`,m=/<(?:(!--|\/[^a-zA-Z])|(\/?[a-zA-Z][^>\s]*)|(\/?$))/g,ee=/-->/g,te=/>/g,h=RegExp(`>|${p}(?:([^\\s"'>=/]+)(${p}*=${p}*(?:[^ 	
+\r"'\`<>=]|("|')|))|$)`,`g`),ne=/'/g,re=/"/g,ie=/^(?:script|style|textarea|title)$/i,g=(e=>(t,...n)=>({_$litType$:e,strings:t,values:n}))(1),_=Symbol.for(`lit-noChange`),v=Symbol.for(`lit-nothing`),ae=new WeakMap,y=c.createTreeWalker(c,129);function oe(e,t){if(!d(e)||!e.hasOwnProperty(`raw`))throw Error(`invalid template strings array`);return r===void 0?t:r.createHTML(t)}var se=(e,t)=>{let n=e.length-1,r=[],o,c=t===2?`<svg>`:t===3?`<math>`:``,l=m;for(let t=0;t<n;t++){let n=e[t],u,d,f=-1,p=0;for(;p<n.length&&(l.lastIndex=p,d=l.exec(n),d!==null);)p=l.lastIndex,l===m?d[1]===`!--`?l=ee:d[1]===void 0?d[2]===void 0?d[3]!==void 0&&(l=h):(ie.test(d[2])&&(o=RegExp(`</`+d[2],`g`)),l=h):l=te:l===h?d[0]===`>`?(l=o??m,f=-1):d[1]===void 0?f=-2:(f=l.lastIndex-d[2].length,u=d[1],l=d[3]===void 0?h:d[3]===`"`?re:ne):l===re||l===ne?l=h:l===ee||l===te?l=m:(l=h,o=void 0);let g=l===h&&e[t+1].startsWith(`/>`)?` `:``;c+=l===m?n+s:f>=0?(r.push(u),n.slice(0,f)+i+n.slice(f)+a+g):n+a+(f===-2?t:g)}return[oe(e,c+(e[n]||`<?>`)+(t===2?`</svg>`:t===3?`</math>`:``)),r]},ce=class e{constructor({strings:t,_$litType$:r},s){let c;this.parts=[];let u=0,d=0,f=t.length-1,p=this.parts,[m,ee]=se(t,r);if(this.el=e.createElement(m,s),y.currentNode=this.el.content,r===2||r===3){let e=this.el.content.firstChild;e.replaceWith(...e.childNodes)}for(;(c=y.nextNode())!==null&&p.length<f;){if(c.nodeType===1){if(c.hasAttributes())for(let e of c.getAttributeNames())if(e.endsWith(i)){let t=ee[d++],n=c.getAttribute(e).split(a),r=/([.?@])?(.*)/.exec(t);p.push({type:1,index:u,name:r[2],strings:n,ctor:r[1]===`.`?de:r[1]===`?`?fe:r[1]===`@`?pe:x}),c.removeAttribute(e)}else e.startsWith(a)&&(p.push({type:6,index:u}),c.removeAttribute(e));if(ie.test(c.tagName)){let e=c.textContent.split(a),t=e.length-1;if(t>0){c.textContent=n?n.emptyScript:``;for(let n=0;n<t;n++)c.append(e[n],l()),y.nextNode(),p.push({type:2,index:++u});c.append(e[t],l())}}}else if(c.nodeType===8){if(c.data===o)p.push({type:2,index:u});else{let e=-1;for(;(e=c.data.indexOf(a,e+1))!==-1;)p.push({type:7,index:u}),e+=a.length-1}}u++}}static createElement(e,t){let n=c.createElement(`template`);return n.innerHTML=e,n}};function b(e,t,n=e,r){if(t===_)return t;let i=r===void 0?n._$Cl:n._$Co?.[r],a=u(t)?void 0:t._$litDirective$;return i?.constructor!==a&&(i?._$AO?.(!1),a===void 0?i=void 0:(i=new a(e),i._$AT(e,n,r)),r===void 0?n._$Cl=i:(n._$Co??=[])[r]=i),i!==void 0&&(t=b(e,i._$AS(e,t.values),i,r)),t}var le=class{constructor(e,t){this._$AV=[],this._$AN=void 0,this._$AD=e,this._$AM=t}get parentNode(){return this._$AM.parentNode}get _$AU(){return this._$AM._$AU}u(e){let{el:{content:t},parts:n}=this._$AD,r=(e?.creationScope??c).importNode(t,!0);y.currentNode=r;let i=y.nextNode(),a=0,o=0,s=n[0];for(;s!==void 0;){if(a===s.index){let t;s.type===2?t=new ue(i,i.nextSibling,this,e):s.type===1?t=new s.ctor(i,s.name,s.strings,this,e):s.type===6&&(t=new me(i,this,e)),this._$AV.push(t),s=n[++o]}a!==s?.index&&(i=y.nextNode(),a++)}return y.currentNode=c,r}p(e){let t=0;for(let n of this._$AV)n!==void 0&&(n.strings===void 0?n._$AI(e[t]):(n._$AI(e,n,t),t+=n.strings.length-2)),t++}},ue=class e{get _$AU(){return this._$AM?._$AU??this._$Cv}constructor(e,t,n,r){this.type=2,this._$AH=v,this._$AN=void 0,this._$AA=e,this._$AB=t,this._$AM=n,this.options=r,this._$Cv=r?.isConnected??!0}get parentNode(){let e=this._$AA.parentNode,t=this._$AM;return t!==void 0&&e?.nodeType===11&&(e=t.parentNode),e}get startNode(){return this._$AA}get endNode(){return this._$AB}_$AI(e,t=this){e=b(this,e,t),u(e)?e===v||e==null||e===``?(this._$AH!==v&&this._$AR(),this._$AH=v):e!==this._$AH&&e!==_&&this._(e):e._$litType$===void 0?e.nodeType===void 0?f(e)?this.k(e):this._(e):this.T(e):this.$(e)}O(e){return this._$AA.parentNode.insertBefore(e,this._$AB)}T(e){this._$AH!==e&&(this._$AR(),this._$AH=this.O(e))}_(e){this._$AH!==v&&u(this._$AH)?this._$AA.nextSibling.data=e:this.T(c.createTextNode(e)),this._$AH=e}$(e){let{values:t,_$litType$:n}=e,r=typeof n==`number`?this._$AC(e):(n.el===void 0&&(n.el=ce.createElement(oe(n.h,n.h[0]),this.options)),n);if(this._$AH?._$AD===r)this._$AH.p(t);else{let e=new le(r,this),n=e.u(this.options);e.p(t),this.T(n),this._$AH=e}}_$AC(e){let t=ae.get(e.strings);return t===void 0&&ae.set(e.strings,t=new ce(e)),t}k(t){d(this._$AH)||(this._$AH=[],this._$AR());let n=this._$AH,r,i=0;for(let a of t)i===n.length?n.push(r=new e(this.O(l()),this.O(l()),this,this.options)):r=n[i],r._$AI(a),i++;i<n.length&&(this._$AR(r&&r._$AB.nextSibling,i),n.length=i)}_$AR(e=this._$AA.nextSibling,n){for(this._$AP?.(!1,!0,n);e!==this._$AB;){let n=t(e).nextSibling;t(e).remove(),e=n}}setConnected(e){this._$AM===void 0&&(this._$Cv=e,this._$AP?.(e))}},x=class{get tagName(){return this.element.tagName}get _$AU(){return this._$AM._$AU}constructor(e,t,n,r,i){this.type=1,this._$AH=v,this._$AN=void 0,this.element=e,this.name=t,this._$AM=r,this.options=i,n.length>2||n[0]!==``||n[1]!==``?(this._$AH=Array(n.length-1).fill(new String),this.strings=n):this._$AH=v}_$AI(e,t=this,n,r){let i=this.strings,a=!1;if(i===void 0)e=b(this,e,t,0),a=!u(e)||e!==this._$AH&&e!==_,a&&(this._$AH=e);else{let r=e,o,s;for(e=i[0],o=0;o<i.length-1;o++)s=b(this,r[n+o],t,o),s===_&&(s=this._$AH[o]),a||=!u(s)||s!==this._$AH[o],s===v?e=v:e!==v&&(e+=(s??``)+i[o+1]),this._$AH[o]=s}a&&!r&&this.j(e)}j(e){e===v?this.element.removeAttribute(this.name):this.element.setAttribute(this.name,e??``)}},de=class extends x{constructor(){super(...arguments),this.type=3}j(e){this.element[this.name]=e===v?void 0:e}},fe=class extends x{constructor(){super(...arguments),this.type=4}j(e){this.element.toggleAttribute(this.name,!!e&&e!==v)}},pe=class extends x{constructor(e,t,n,r,i){super(e,t,n,r,i),this.type=5}_$AI(e,t=this){if((e=b(this,e,t,0)??v)===_)return;let n=this._$AH,r=e===v&&n!==v||e.capture!==n.capture||e.once!==n.once||e.passive!==n.passive,i=e!==v&&(n===v||r);r&&this.element.removeEventListener(this.name,this,n),i&&this.element.addEventListener(this.name,this,e),this._$AH=e}handleEvent(e){typeof this._$AH==`function`?this._$AH.call(this.options?.host??this.element,e):this._$AH.handleEvent(e)}},me=class{constructor(e,t,n){this.element=e,this.type=6,this._$AN=void 0,this._$AM=t,this.options=n}get _$AU(){return this._$AM._$AU}_$AI(e){b(this,e)}};(0,e.litHtmlPolyfillSupport)?.(ce,ue),(e.litHtmlVersions??=[]).push(`3.3.3`);var he=(e,t,n)=>{let r=n?.renderBefore??t,i=r._$litPart$;if(i===void 0){let e=n?.renderBefore??null;r._$litPart$=i=new ue(t.insertBefore(l(),e),e,void 0,n??{})}return i._$AI(e),i},ge=[`board`,`list`,`projects`,`settings`],_e={screen:`board`,project:null,task:null,mine:!1,overdue:!1,q:``};function S(e){let t=new URLSearchParams(e),n=t.get(`page`),r=t.get(`p`),i=t.get(`t`);return{screen:ge.includes(n)?n:`board`,project:r&&/^p\.[a-z0-9]{3,}$/.test(r)?r:null,task:i&&/^t\.[a-z0-9]{3,}$/.test(i)?i:null,mine:t.get(`mine`)===`1`,overdue:t.get(`late`)===`1`,q:(t.get(`q`)??``).slice(0,80)}}function ve(e){let t=new URLSearchParams;e.screen!==_e.screen&&t.set(`page`,e.screen),e.project&&t.set(`p`,e.project),e.task&&t.set(`t`,e.task),e.mine&&t.set(`mine`,`1`),e.overdue&&t.set(`late`,`1`),e.q.trim()!==``&&t.set(`q`,e.q.trim());let n=t.toString();return n===``?``:`?${n}`}var ye=`0123456789abcdefghijklmnopqrstuvwxyz`,be=/^[a-z][a-z0-9]*\.[a-z0-9]{2,31}$/;function C(e=6,t=Math.random){let n=``;for(let r=0;r<e;r+=1)n+=ye[Math.floor(t()*36)]??`0`;return n}function xe(e,t=Math.random){return`${e}.${C(5,t)}`}function Se(e,t){return typeof e!=`string`||!be.test(e)?!1:t===void 0||e.startsWith(`${t}.`)}var Ce=[`neutral`,`info`,`progress`,`success`,`warning`,`error`],we=[`low`,`normal`,`high`],w=`zadaci`,T=`projekti`,E=`komentari`,Te=[w,T,E],Ee=[`comments`,`checklists`,`due`,`points`,`calendar`,`presence`],D=[{key:`s.todo`,name:`Za rad`,tone:`neutral`,done:!1},{key:`s.doing`,name:`U radu`,tone:`info`,done:!1},{key:`s.done`,name:`Gotovo`,tone:`success`,done:!0}],O={name:`Projekti`,statuses:D,features:{comments:!0,checklists:!0,due:!0,points:!1,calendar:!0,presence:!0},write:[`everyone`],read:[`everyone`]};function De(e,t=`neutral`){return{key:`s.${C(5)}`,name:e.trim().slice(0,40),tone:t,done:!1}}var Oe=(e,t,n=80)=>typeof e==`string`&&e.trim()!==``?e.trim().slice(0,n):t,ke=e=>Ce.includes(e)?e:`neutral`,Ae=(e,t)=>Array.isArray(e)?[...new Set(e.filter(e=>typeof e==`string`&&e!==``))]:t;function je(e){if(!Array.isArray(e))return D;let t=new Set,n=[];for(let r of e){if(!r||typeof r!=`object`)continue;let e=r,i=Oe(e.key,``,24);i===``||t.has(i)||(t.add(i),n.push({key:i,name:Oe(e.name,i,40),tone:ke(e.tone),done:e.done===!0}))}return n.length>0?n:D}function k(e){if(!e)return O;let t=e.features??{};return{name:Oe(e.name,O.name,60),statuses:je(e.statuses),features:{comments:t.comments!==!1,checklists:t.checklists!==!1,due:t.due!==!1,points:t.points===!0,calendar:t.calendar!==!1,presence:t.presence!==!1},write:Ae(e.write,O.write),read:Ae(e.read,O.read)}}function Me(e){let t={write:e.write,read:e.read,edit_own:!0};return{[w]:t,[T]:t,[E]:t}}function Ne(e){return{v:1,name:e.name.trim().slice(0,60),statuses:e.statuses.map((e,t)=>({...e,position:t})),features:{...e.features},write:e.write,read:e.read,rules:Me(e)}}function Pe(e){let t=[];e.statuses.length===0&&t.push(`noColumns`),e.statuses.some(e=>e.name.trim()===``)&&t.push(`columnName`);let n=e.statuses.map(e=>e.name.trim().toLocaleLowerCase(`sr`));return new Set(n).size!==n.length&&t.push(`duplicateColumn`),e.write.length===0&&t.push(`noWriters`),t}function Fe(e,t){return e.statuses.find(e=>e.key===t)}function Ie(e,t){return Fe(e,t)?.name??t}function A(e,t){return Fe(e,t)?.done===!0}function Le(e){return e.statuses[0]??D[0]}function Re(e){return e.length===0?10:Math.max(...e)+10}var ze=/^\d{4}-\d{2}-\d{2}$/,Be=864e5,Ve=[`Jan`,`Feb`,`Mar`,`Apr`,`May`,`Jun`,`Jul`,`Aug`,`Sep`,`Oct`,`Nov`,`Dec`];function He(e){return Date.parse(`${e}T00:00:00Z`)}function j(e=new Date){let t=String(e.getMonth()+1).padStart(2,`0`),n=String(e.getDate()).padStart(2,`0`);return`${e.getFullYear()}-${t}-${n}`}function M(e){return typeof e==`string`&&ze.test(e)&&!Number.isNaN(He(e))}function Ue(e,t){return Math.round((He(t)-He(e))/Be)}function We(e,t){if(!M(e))return e;let[n,r,i]=e.split(`-`).map(Number);return t===`en`?`${Ve[r-1]} ${i}, ${n}`:`${i}. ${r}. ${n}.`}function Ge(e,t){return M(e)&&M(t)?Ue(t,e):null}var Ke=4e3;function qe(e){let t=new Map;for(let n of e){let e=t.get(n.key),r=n.rev>(e?.rev??-1)||n.rev===e?.rev&&(n.id??-1)>(e?.id??-1);(!e||r)&&t.set(n.key,n)}return t}function Je(e){return[...qe(e).values()].filter(e=>!e.deleted)}function Ye(e){return[...e].sort((e,t)=>e.order-t.order||e.title.localeCompare(t.title,`sr`))}function Xe(e){return Ye(Je(e))}function Ze(e){return Je(e).sort((e,t)=>e.name.localeCompare(t.name,`sr`))}function Qe(e,t){return Je(e).filter(e=>t===void 0||e.task===t).sort((e,t)=>(e.at??``).localeCompare(t.at??``)||e.key.localeCompare(t.key))}function $e(e,t){let n=(e.checklist??[]).slice(0,30).map(e=>et(e)),r=e.priority&&we.includes(e.priority)?e.priority:`normal`;return{v:1,key:e.key,rev:Math.max(0,Math.trunc(e.rev??0)),project:e.project&&Se(e.project,`p`)?e.project:null,title:(e.title??``).trim().slice(0,200),note:(e.note??``).trim().slice(0,Ke),status:(e.status??t).trim()||t,assignee:typeof e.assignee==`number`?e.assignee:null,assigneeName:e.assigneeName?e.assigneeName.slice(0,60):null,due:M(e.due)?e.due:null,priority:r,points:Math.max(0,Math.min(100,Math.trunc(e.points??0))),order:Number.isFinite(e.order)?Number(e.order):0,checklist:n,by:typeof e.by==`number`?e.by:null,byName:e.byName?e.byName.slice(0,60):null,...e.deleted?{deleted:!0}:{}}}function et(e){return{id:e.id&&/^[a-z0-9]{3,16}$/.test(e.id)?e.id:C(6),text:e.text.trim().slice(0,200),done:e.done===!0}}function tt(e){return{done:e.checklist.filter(e=>e.done).length,total:e.checklist.length}}var nt={appName:`Projekti`,loading:`Učitavam tablu…`,failed:`Aplikacija se nije učitala. Pokušaj ponovo.`,retry:`Pokušaj ponovo`,membersOnly:`Tablu vide samo članovi grupe.`,logIn:`Prijavi se`,setupPending:`Urednik grupe još nije podesio tablu. Kad to uradi, ovde ćeš moći da radiš na zadacima.`,setupTitle:`Podesi tablu`,setupIntro:`Izaberi ko piše i ko vidi sve zadatke. Kolone i ostalo menjaš posle u podešavanjima.`,setupSave:`Napravi tablu`,setupDone:`Tabla je napravljena.`,setupStatusesHint:`Tabla počinje sa kolonama „Za rad“, „U radu“ i „Gotovo“.`,whoWrites:`Ko piše`,whoReads:`Ko vidi sve zadatke`,writesHint:`Svako menja zadatke, a svoje može i da prepravi.`,readsHint:`Ostali vide samo svoje zadatke; urednici vide sve.`,editorsHint:`Ko sme da menja grupu uvek vidi sve i menja podešavanja.`,nav:`Delovi table`,tabBoard:`Tabla`,tabList:`Lista`,tabProjects:`Projekti`,tabSettings:`Podešavanja`,newTask:`Novi zadatak`,newProject:`Novi projekat`,searchLabel:`Traži zadatak`,searchPlaceholder:`Naslov ili opis…`,allProjects:`Svi projekti`,allAssignees:`Svi`,mine:`Moji zadaci`,overdueOnly:`Samo prekoračeni`,clearFilters:`Očisti filtere`,emptyBoard:`Još nema zadataka. Dodaj prvi.`,emptyColumn:`Prazno`,emptyList:`Nema zadataka koji odgovaraju filterima.`,emptyProjects:`Još nema projekata.`,emptyComments:`Još nema komentara.`,noProject:`Bez projekta`,unassigned:`Nedodeljeno`,me:`Ja`,due:`Rok`,dueToday:`danas`,overdueBy:`prekoračen {n} d`,noDue:`Bez roka`,priority:`Prioritet`,priorityLow:`Nizak`,priorityNormal:`Običan`,priorityHigh:`Visok`,status:`Status`,assignee:`Zadužen`,project:`Projekat`,title:`Naslov`,note:`Opis`,points:`Bodovi`,checklist:`Ček-lista`,addChecklist:`Dodaj stavku`,add:`Dodaj`,comments:`Komentari`,commentPlaceholder:`Napiši komentar…`,send:`Pošalji`,history:`Istorija`,createdOn:`napravljen`,movedTo:`premešten u {name}`,editedOn:`izmenjen`,deletedOn:`obrisan`,save:`Sačuvaj`,cancel:`Otkaži`,close:`Zatvori`,delete:`Obriši`,edit:`Uredi`,markDone:`Označi kao gotovo`,reopen:`Vrati u rad`,move:`Premesti`,moveTo:`Premesti u`,addToCalendar:`Dodaj rok u kalendar`,calendarAdded:`Rok je u kalendaru grupe.`,calendarFailed:`Rok nije dodat u kalendar. Pokušaj ponovo.`,calendarNeedsDue:`Prvo upiši rok zadatka.`,progressOf:`{done} od {total}`,tasksCount:`{n} zadataka`,openCount:`{n} otvorenih`,overdueCount:`{n} prekoračenih`,settingsTitle:`Podešavanja`,settingsName:`Naziv table`,columns:`Kolone`,columnName:`Ime kolone`,columnTone:`Boja`,addColumn:`Dodaj kolonu`,removeColumn:`Ukloni kolonu`,features:`Šta tabla ima`,featureComments:`Komentari`,featureChecklists:`Ček-liste`,featureDue:`Rokovi`,featurePoints:`Bodovi`,featureCalendar:`Kalendar grupe`,featurePresence:`Ko je tu`,rolesTitle:`Ko sme šta`,rolesHint:`Uloge dolaze iz grupe. Prazan spisak znači da niko osim urednika ne piše.`,saved:`Sačuvano.`,saveFailed:`Nije sačuvano.`,conflict:`Neko je u međuvremenu sačuvao izmene. Učitano je novo stanje.`,rateLimited:`Previše izmena u kratkom vremenu. Pokušaj malo kasnije.`,forbidden:`Nemaš pravo na to.`,offline:`Veza sa Potokom je prekinuta. Pokušaj ponovo.`,notMember:`Nisi član grupe.`,noRules:`Tabla još nema pravila. Urednik treba da je podesi.`,setRules:`Postavi pravila`,presenceHere:`{n} ovde`,limitedRead:`Vidiš samo svoje zadatke. Urednici vide sve.`,requiredTitle:`Naslov ne može biti prazan.`,noColumns:`Tabla treba bar jednu kolonu.`,noWriters:`Izaberi bar jednu ulogu koja piše.`,duplicateColumn:`Dve kolone imaju isto ime.`,deleteTask:`Obriši zadatak`,deleteConfirm:`Obrisati zadatak?`,cancelEdit:`Otkaži izmenu`,quickAdd:`Novi zadatak u ovoj koloni`,showDone:`Prikaži završene`,hideDone:`Sakrij završene`,toneNeutral:`Siva`,toneInfo:`Plava`,toneProgress:`Ljubičasta`,toneSuccess:`Zelena`,toneWarning:`Žuta`,toneError:`Crvena`,tomorrow:`sutra`,yesterday:`juče`,daysAgo:`pre {n} d`,inDays:`za {n} d`,fieldTitle:`Naslov`,fieldStatus:`Status`,fieldAssignee:`Zadužen`,fieldDue:`Rok`,fieldPriority:`Prioritet`,fieldProject:`Projekat`,fieldNote:`Opis`,fieldPoints:`Bodovi`,fieldChecklist:`Ček-lista`,fieldProjectName:`Ime projekta`,fieldProjectLead:`Vodi`,fieldProjectStart:`Početak`,fieldProjectDue:`Kraj`,fieldArchived:`Arhiva`,commentEmpty:`Komentar ne može biti prazan.`,projectName:`Naziv projekta`,projectLead:`Vodi`,projectStart:`Početak`,projectDue:`Kraj`,addProject:`Dodaj projekat`,projectTasks:`{n} zadataka`,noLead:`Bez voditelja`,archiveProject:`Skloni u arhivu`,unarchiveProject:`Vrati iz arhive`,dragHint:`Prevuci karticu u drugu kolonu, ili otvori zadatak i promeni status.`,tapForDetails:`Otvori zadatak`,errorRate:`Previše izmena u kratkom vremenu. Pokušaj malo kasnije.`,errorForbidden:`Nemaš pravo na to.`,errorNoConfig:`Tabla još nema pravila. Neka je urednik podesi.`,errorClosed:`Tabla više ne prima izmene.`,errorTooLarge:`Zapis je prevelik.`,errorInvalid:`Zapis nije ispravan.`,errorOffline:`Veza sa Potokom je prekinuta. Pokušaj ponovo.`,errorGeneric:`Nije sačuvano. Pokušaj ponovo.`,defaultTodo:`Za rad`,defaultDoing:`U radu`,defaultDone:`Gotovo`},rt={appName:`Projects`,loading:`Loading the board…`,failed:`The app did not load. Try again.`,retry:`Try again`,membersOnly:`Only group members see the board.`,logIn:`Log in`,setupPending:`The group’s editor has not set the board up yet. Once they do, you can work on tasks here.`,setupTitle:`Set the board up`,setupIntro:`Choose who writes and who sees every task. Columns and the rest are in the settings later.`,setupSave:`Create the board`,setupDone:`The board is ready.`,setupStatusesHint:`The board starts with the columns “To do”, “Doing” and “Done”.`,whoWrites:`Who writes`,whoReads:`Who sees every task`,writesHint:`Everyone changes tasks, and may edit their own.`,readsHint:`The others see only their own tasks; editors see all.`,editorsHint:`Whoever may edit the group always sees all and changes the settings.`,nav:`Parts of the board`,tabBoard:`Board`,tabList:`List`,tabProjects:`Projects`,tabSettings:`Settings`,newTask:`New task`,newProject:`New project`,searchLabel:`Search tasks`,searchPlaceholder:`Title or description…`,allProjects:`All projects`,allAssignees:`Everyone`,mine:`My tasks`,overdueOnly:`Overdue only`,clearFilters:`Clear filters`,emptyBoard:`No tasks yet. Add the first one.`,emptyColumn:`Empty`,emptyList:`No tasks match the filters.`,emptyProjects:`No projects yet.`,emptyComments:`No comments yet.`,noProject:`No project`,unassigned:`Unassigned`,me:`Me`,due:`Due`,dueToday:`today`,overdueBy:`{n} d overdue`,noDue:`No due date`,priority:`Priority`,priorityLow:`Low`,priorityNormal:`Normal`,priorityHigh:`High`,status:`Status`,assignee:`Assignee`,project:`Project`,title:`Title`,note:`Description`,points:`Points`,checklist:`Checklist`,addChecklist:`Add an item`,add:`Add`,comments:`Comments`,commentPlaceholder:`Write a comment…`,send:`Send`,history:`History`,createdOn:`created`,movedTo:`moved to {name}`,editedOn:`edited`,deletedOn:`deleted`,save:`Save`,cancel:`Cancel`,close:`Close`,delete:`Delete`,edit:`Edit`,markDone:`Mark as done`,reopen:`Reopen`,move:`Move`,moveTo:`Move to`,addToCalendar:`Add the due date to the calendar`,calendarAdded:`The due date is in the group’s calendar.`,calendarFailed:`The due date was not added. Try again.`,calendarNeedsDue:`Give the task a due date first.`,progressOf:`{done} of {total}`,tasksCount:`{n} tasks`,openCount:`{n} open`,overdueCount:`{n} overdue`,settingsTitle:`Settings`,settingsName:`Board name`,columns:`Columns`,columnName:`Column name`,columnTone:`Colour`,addColumn:`Add a column`,removeColumn:`Remove the column`,features:`What the board has`,featureComments:`Comments`,featureChecklists:`Checklists`,featureDue:`Due dates`,featurePoints:`Points`,featureCalendar:`Group calendar`,featurePresence:`Who is here`,rolesTitle:`Who may do what`,rolesHint:`Roles come from the group. An empty list means nobody but editors writes.`,saved:`Saved.`,saveFailed:`Not saved.`,conflict:`Someone saved meanwhile. The new state is loaded.`,rateLimited:`Too many changes in a short time. Try again shortly.`,forbidden:`You are not allowed to do that.`,offline:`The connection to Potok is lost. Try again.`,notMember:`You are not a member of the group.`,noRules:`The board has no rules yet. An editor should set it up.`,setRules:`Set the rules`,presenceHere:`{n} here`,limitedRead:`You see only your own tasks. Editors see all.`,requiredTitle:`The title cannot be empty.`,noColumns:`The board needs at least one column.`,noWriters:`Choose at least one role that writes.`,duplicateColumn:`Two columns have the same name.`,deleteTask:`Delete the task`,deleteConfirm:`Delete this task?`,cancelEdit:`Cancel the edit`,quickAdd:`New task in this column`,showDone:`Show done`,hideDone:`Hide done`,toneNeutral:`Grey`,toneInfo:`Blue`,toneProgress:`Purple`,toneSuccess:`Green`,toneWarning:`Amber`,toneError:`Red`,tomorrow:`tomorrow`,yesterday:`yesterday`,daysAgo:`{n} d ago`,inDays:`in {n} d`,fieldTitle:`Title`,fieldStatus:`Status`,fieldAssignee:`Assignee`,fieldDue:`Due`,fieldPriority:`Priority`,fieldProject:`Project`,fieldNote:`Description`,fieldPoints:`Points`,fieldChecklist:`Checklist`,fieldProjectName:`Project name`,fieldProjectLead:`Lead`,fieldProjectStart:`Start`,fieldProjectDue:`End`,fieldArchived:`Archive`,commentEmpty:`A comment cannot be empty.`,projectName:`Project name`,projectLead:`Lead`,projectStart:`Start`,projectDue:`End`,addProject:`Add the project`,projectTasks:`{n} tasks`,noLead:`No lead`,archiveProject:`Archive it`,unarchiveProject:`Take it out of the archive`,dragHint:`Drag a card to another column, or open the task and change its status.`,tapForDetails:`Open the task`,errorRate:`Too many changes in a short time. Try again shortly.`,errorForbidden:`You are not allowed to do that.`,errorNoConfig:`The board has no rules yet. Let an editor set it up.`,errorClosed:`The board no longer takes changes.`,errorTooLarge:`That is too much to save.`,errorInvalid:`That value is not valid.`,errorOffline:`The connection to Potok is lost. Try again.`,errorGeneric:`Not saved. Try again.`,defaultTodo:`To do`,defaultDoing:`Doing`,defaultDone:`Done`},it={a:`а`,b:`б`,c:`ц`,č:`ч`,ć:`ћ`,d:`д`,đ:`ђ`,e:`е`,f:`ф`,g:`г`,h:`х`,i:`и`,j:`ј`,k:`к`,l:`л`,m:`м`,n:`н`,o:`о`,p:`п`,r:`р`,s:`с`,š:`ш`,t:`т`,u:`у`,v:`в`,z:`з`,ž:`ж`},at={lj:`љ`,nj:`њ`,dž:`џ`},ot=/(\{[a-z]+\}|Potok|CSV)/g;function st(e){return e.split(ot).map((e,t)=>t%2==1?e===`Potok`?`Поток`:e:e.replace(/lj|nj|dž|[a-zčćđšž]/giu,e=>{let t=e.toLowerCase(),n=at[t]??it[t]??e;return e[0]===e[0].toUpperCase()&&e[0]!==e[0].toLowerCase()?n.toUpperCase():n})).join(``)}function ct(e){return e===`en`?`en`:e===`sr-Cyrl`?`sr-Cyrl`:`sr`}var lt=(e,t)=>t?e.replace(/\{([a-z]+)\}/g,(e,n)=>n in t?String(t[n]):e):e;function ut(e){let t=ct(e),n=e=>t===`en`?rt[e]:t===`sr-Cyrl`?st(nt[e]):nt[e],r=(e,t)=>lt(n(e),t);return r.lang=t,r}Object.keys(nt),Object.keys(rt);function dt(e){switch(e){case`rate_limited`:return`errorRate`;case`forbidden`:case`not_permitted`:return`errorForbidden`;case`not_a_member`:return`notMember`;case`no_config`:return`errorNoConfig`;case`closed`:return`errorClosed`;case`conflict`:return`conflict`;case`too_large`:case`too_big`:return`errorTooLarge`;case`disconnected`:return`errorOffline`;case`invalid_value`:case`invalid_collection`:case`invalid_rules`:case`invalid_description`:case`invalid_group`:case`invalid_key`:case`invalid_event`:case`invalid_match`:case`invalid_aggregate`:return`errorInvalid`;default:return`errorGeneric`}}function N(e,t){return ut(document.documentElement.lang||`sr`)(e,t)}function P(e){return N(dt(e))}var F={for:null,title:``,note:``,project:null,due:null,item:``,comment:``},I={status:`loading`,error:null,toast:null,me:null,manage:!1,limitedRead:!1,settings:O,config:null,roles:[],tasks:[],projects:[],comments:[],route:_e,presence:[],open:null,draft:F,creating:null,confirmDelete:null,saving:!1},ft=new Set;function L(){return I}function R(e){I={...I,...typeof e==`function`?e(I):e};for(let e of ft)e()}function pt(e){return ft.add(e),()=>ft.delete(e)}var mt;function z(e,t=`ok`){R({toast:{kind:t,text:e}}),clearTimeout(mt),mt=setTimeout(()=>R({toast:null}),4e3)}var ht=200,gt=3e3;async function _t(e){let t=[],n=0;for(;;){let r=await window.potok.listValues({collection:e,limit:ht,offset:n});if(!r.ok)throw r;for(let e of r.values)e.data!==null&&t.push({...e.data,id:e.id});if(n+=r.values.length,!r.has_more||r.values.length===0||t.length>=gt)break}return t}var vt;function yt(e=300){clearTimeout(vt),vt=setTimeout(()=>void bt(),e)}async function bt(){try{let[e,t,n]=await Promise.all([_t(w),_t(T),_t(E)]);R({tasks:e,projects:t,comments:n});let r=Xe(e),i=L().open;i&&R({open:r.find(e=>e.key===i.key)??null});let a=L().route.task;if(a&&!L().open){let e=r.find(e=>e.key===a);e&&R({open:e,draft:{for:e.key,title:e.title,note:e.note,project:e.project,due:e.due,item:``,comment:``}})}}catch(e){let t=e;t&&typeof t==`object`&&`error`in t&&R({toast:{kind:`error`,text:P(t.error)}})}}async function xt(){try{let e=await window.potok.joinLive();if(!e.ok)return;R({presence:e.profiles}),window.potok.onPresence(e=>R({presence:e}))}catch{}}async function St(){try{R({me:await window.potok.getCurrentProfile()});let e=await window.potok.getConfig();if(!e.ok){if(e.error===`not_a_member`){R({status:`guest`});return}R({status:`error`,error:P(e.error)});return}let t=e.config?.data.rules??{},n=Te.every(e=>!!t[e]),r=Te.some(t=>e.caps[t]?.read===`own`);R({manage:e.manage,limitedRead:r,config:e.config,settings:k(e.config?.data)});let i=await window.potok.listRoles();i.ok&&R({roles:i.roles}),await bt(),R({status:n?`ready`:`setup`}),typeof window.potok.onValues==`function`&&window.potok.onValues(()=>yt()),L().settings.features.presence&&await xt(),document.addEventListener(`visibilitychange`,()=>{document.visibilityState===`visible`&&yt(0)})}catch(e){console.error(`potok-projekti: boot failed`,e),R({status:`error`,error:P(`disconnected`)})}}function Ct(e,t){let n=window.potok;if(typeof n?.linkPage!=`function`)return;let r=ve(e),i=r===``?null:r.slice(1);try{n.linkPage(i,{push:t})?.catch(()=>{})}catch{}}function wt(e,t){R({route:e});let n=ve(e);n!==location.search&&history[t?`pushState`:`replaceState`]({},``,`${location.pathname}${n}`),Ct(e,t)}function B(e,t=!0){let n=L().route,r={...n,...e};r.screen!==n.screen&&e.task===void 0&&(r.task=null),wt(r,t)}function Tt(e,t=!0){B({screen:e,task:null},t)}function V(e){let t=Xe(L().tasks).find(t=>t.key===e);R({open:t??null,creating:null,draft:{...F,for:e,title:t?.title??``,note:t?.note??``}}),B({task:e},!0)}function H(){R({open:null,creating:null,draft:F}),B({task:null},!1)}function Et(){addEventListener(`popstate`,()=>R({route:S(location.search)}));let e=window.potok;typeof e?.getLinkedPage==`function`&&e.getLinkedPage().then(e=>{e.ok&&e.page&&R({route:S(`?${e.page}`)})}).catch(()=>{}),typeof e?.onLinkedPageChange==`function`&&e.onLinkedPageChange(e=>{R({route:e.page?S(`?${e.page}`):_e})})}function Dt(e,t,n){if(A(t,e.status)||e.due===null)return!1;let r=Ge(e.due,n);return r!==null&&r<0}function Ot(e,t,n,r,i){if(t.project!==null&&e.project!==t.project||t.mine&&(n===null||e.assignee!==n))return!1;if(t.assignee!==null){let r=t.assignee===`me`?n:t.assignee;if(r===null||e.assignee!==r)return!1}if(t.overdue&&!Dt(e,i,r))return!1;let a=t.q.trim().toLocaleLowerCase(`sr`);return!(a!==``&&!`${e.title} ${e.note}`.toLocaleLowerCase(`sr`).includes(a))}function kt(e,t,n,r,i){return e.filter(e=>Ot(e,t,n,r,i))}function At(e,t){let n=t.statuses.map(t=>({status:t,tasks:e.filter(e=>e.status===t.key)})),r=e.filter(e=>Fe(t,e.status)===void 0);return r.length>0&&n.push({status:{key:Le(t).key,name:`—`,tone:`neutral`,done:!1},tasks:r}),n}function jt(e,t,n){let r=e.filter(e=>A(t,e.status)).length;return{total:e.length,done:r,open:e.length-r,overdue:e.filter(e=>Dt(e,t,n)).length}}function Mt(e,t,n){let r=e.filter(e=>e.project===n);return{done:r.filter(e=>A(t,e.status)).length,total:r.length}}function Nt(e,t){return e.filter(e=>e.key===t).sort((e,t)=>e.rev-t.rev)}var Pt=e=>e==null?``:String(e);function U(e,t,n,r=Pt){return r(t)===r(n)?[]:[{field:e,from:r(t),to:r(n)}]}var Ft=e=>{let{done:t,total:n}=tt(e);return`${t}/${n}`};function It(e,t){return[...U(`title`,e.title,t.title),...U(`note`,e.note,t.note),...U(`status`,e.status,t.status),...U(`assignee`,e.assignee,t.assignee,e=>Pt(e)),...U(`due`,e.due,t.due),...U(`priority`,e.priority,t.priority),...U(`points`,e.points,t.points),...U(`checklist`,e,t,Ft),...U(`project`,e.project,t.project),...U(`deleted`,e.deleted===!0,t.deleted===!0,e=>e?`yes`:`no`)]}function W(){return Xe(L().tasks)}function G(){return Ze(L().projects)}function Lt(e){return Qe(L().comments,e)}function Rt(e){return e===null?void 0:G().find(t=>t.key===e)}function zt(e){return Nt(L().tasks,e)}function Bt(){let e=new Map;for(let t of W())t.assignee!==null&&!e.has(t.assignee)&&e.set(t.assignee,t.assigneeName??`#${t.assignee}`);return[...e.entries()].map(([e,t])=>({id:e,name:t}))}function Vt(e){z(P(e.error),`error`)}async function K(e,t){let n=await window.potok.insertValue(t,{collection:e});return n.ok?(yt(0),!0):(Vt(n),!1)}async function q(e,t){let n=$e({...e,...t,rev:e.rev+1,by:J(),byName:Y()},e.status),r=await K(w,n);return r&&L().open?.key===n.key&&R({open:n}),r}var J=()=>L().me?.id??null,Y=()=>L().me?.username??null;async function Ht(e){let t=xe(`t`),n=L().tasks.filter(t=>t.status===e.status).map(e=>e.order);return K(w,$e({key:t,project:e.project??null,title:e.title.slice(0,200),note:(e.note??``).slice(0,Ke),status:e.status,assignee:J(),assigneeName:Y(),due:e.due??null,priority:e.priority??`normal`,order:Re(n),by:J(),byName:Y()},e.status))}function Ut(e,t,n){return q(e,{title:t.slice(0,200),note:n.slice(0,Ke)})}async function Wt(e,t){return q(e,{status:t,order:Re(L().tasks.filter(n=>n.key!==e.key&&n.status===t).map(e=>e.order))})}function Gt(e,t,n){return q(e,{assignee:t,assigneeName:n})}function Kt(e,t){return q(e,{due:t})}function qt(e,t){return q(e,{priority:t})}function Jt(e,t){return q(e,{points:t})}function Yt(e,t){return q(e,{project:t})}function Xt(e,t){return q(e,{checklist:e.checklist.map(e=>e.id===t?{...e,done:!e.done}:e)})}function Zt(e,t){let n=t.trim().slice(0,200);return n===``?Promise.resolve(!1):q(e,{checklist:[...e.checklist,{id:C(6),text:n,done:!1}]})}function Qt(e,t){return q(e,{checklist:e.checklist.filter(e=>e.id!==t)})}function $t(e){return q(e,{deleted:!0})}async function en(e,t){let n=t.trim().slice(0,2e3);return n===``?(z(N(`commentEmpty`),`error`),!1):K(E,{v:1,key:xe(`c`),rev:0,task:e,text:n,author:J(),authorName:Y(),at:new Date().toISOString()})}function tn(e){return K(E,{...e,rev:e.rev+1,deleted:!0})}async function nn(e){let t=e.name.trim().slice(0,120);if(t===``)return!1;let n=e.key?L().projects.find(t=>t.key===e.key):void 0;return K(T,{v:1,key:n?.key??xe(`p`),rev:(n?.rev??0)+1,name:t,note:(e.note??n?.note??``).trim().slice(0,2e3),lead:e.lead??n?.lead??J(),leadName:e.leadName??n?.leadName??Y(),start:M(e.start)?e.start:n?.start??null,due:M(e.due)?e.due:n?.due??null,archived:n?.archived??!1})}function rn(e,t){return K(T,{...e,rev:e.rev+1,archived:t})}async function an(e){let t=L().config?.revision??0,n=await window.potok.saveConfig(Ne(e),{revision:t});if(!n.ok){if(n.error===`conflict`&&n.current){let e=n.current;R({config:e,settings:k(e.data)})}return Vt(n),!1}return R({config:n.config,settings:k(n.config.data),status:`ready`}),z(N(`saved`)),!0}async function on(e){if(!e.due)return z(N(`calendarNeedsDue`),`error`),!1;let t={title:e.title.slice(0,120),startsAt:`${e.due}T09:00:00`,description:e.note?e.note.slice(0,500):null,reminders:[1440]};return(await window.potok.saveEvent(`zadatak:${e.key}`,t)).ok?(z(N(`calendarAdded`)),!0):(z(N(`calendarFailed`),`error`),!1)}function X(e,t){return ut(document.documentElement.lang||`sr`)(e,t)}function sn(){return ut(document.documentElement.lang||`sr`).lang}var cn={plus:`M12 5v14M5 12h14`,close:`M6 18 18 6M6 6l12 12`,search:`M10.5 18a7.5 7.5 0 1 0 0-15 7.5 7.5 0 0 0 0 15Zm10.5 3-4.6-4.6`,calendar:`M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25m-18 0A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75m-18 0V11.25h18v7.5`,trash:`M4 7h16M9 7V5h6v2m-8 0 1 13h8l1-13M10 11v6M14 11v6`,check:`m4.5 12.75 6 6 9-13.5`,comment:`M8 10h8M8 14h5m-9 6V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H8l-4 4Z`,clock:`M12 6v6l4 2m6-2a10 10 0 1 1-20 0 10 10 0 0 1 20 0Z`,user:`M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.5 20.25a7.5 7.5 0 0 1 15 0`,board:`M4 5h5v14H4zM10 5h4v9h-4zM15 5h5v6h-5z`,list:`M4 6h16M4 12h16M4 18h16`,folder:`M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z`,settings:`M10.343 3.94c.09-.542.56-.94 1.11-.94h1.093c.55 0 1.02.398 1.11.94l.149.894c.07.424.384.764.78.93.398.164.855.142 1.205-.108l.737-.527a1.125 1.125 0 0 1 1.45.12l.773.774c.39.389.44 1.002.12 1.45l-.527.737c-.25.35-.272.806-.107 1.204.165.397.505.71.93.78l.893.15c.543.09.94.559.94 1.109v1.094c0 .55-.397 1.02-.94 1.11l-.894.149c-.424.07-.764.383-.929.78-.165.398-.143.854.107 1.204l.527.738c.32.447.269 1.06-.12 1.45l-.774.773a1.125 1.125 0 0 1-1.449.12l-.738-.527c-.35-.25-.806-.272-1.203-.107-.398.165-.71.505-.781.929l-.149.894c-.09.542-.56.94-1.11.94h-1.094c-.55 0-1.019-.398-1.11-.94l-.148-.894c-.071-.424-.384-.764-.781-.93-.398-.164-.854-.142-1.204.108l-.738.527c-.447.32-1.06.269-1.45-.12l-.773-.774a1.125 1.125 0 0 1-.12-1.45l.527-.737c.25-.35.272-.806.108-1.204-.165-.397-.506-.71-.93-.78l-.894-.15c-.542-.09-.94-.56-.94-1.109v-1.094c0-.55.398-1.02.94-1.11l.894-.149c.424-.07.765-.383.93-.78.165-.398.143-.854-.108-1.204l-.526-.738a1.125 1.125 0 0 1 .12-1.45l.773-.773a1.125 1.125 0 0 1 1.45-.12l.737.527c.35.25.807.272 1.204.107.397-.165.71-.505.78-.929l.15-.894Z`,left:`M15 6l-6 6 6 6`,right:`M9 6l6 6-6 6`,dots:`M6 12h.01M12 12h.01M18 12h.01`};function Z(e,t=16){return g`<svg
+    class="inline-block shrink-0"
+    width=${t}
+    height=${t}
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.8"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    aria-hidden="true"
+  >
+    <path d=${cn[e]}></path>
+  </svg>`}function ln(e){return`pj-tone-${e}`}function un(e){let t=(e??`?`).trim().charAt(0).toUpperCase()||`?`;return g`<span class="pj-avatar" title=${e??``} aria-hidden="true">${t}</span>`}function dn(e,t=!0){if(e===null)return v;let n=Ge(e,j()),r;return r=n===0?X(`dueToday`):n===1?X(`tomorrow`):n===-1?X(`yesterday`):n!==null&&n<-1?X(`daysAgo`,{n:-n}):We(e,sn()),g`<span class=${t&&n!==null&&n<0?`pj-chip pj-chip-overdue`:`pj-chip`} title=${We(e,sn())}
+    >${Z(`clock`,12)}${r}</span
+  >`}function Q(e){return g`<div class="pj-empty pj-small">${e}</div>`}function fn(){let e=L(),t=W(),n=kt(t,pn(),e.me?.id??null,j(),e.settings);return g`
+    ${t.length===0?Q(X(`emptyBoard`)):v}
+    <div class="pj-board">${At(n,e.settings).map(t=>mn(t.status,t.tasks,e.settings))}</div>
+    <p class="pj-small pj-muted" style="margin-top:8px">${X(`dragHint`)}</p>
+  `}function pn(){let e=L().route;return{project:e.project,assignee:null,q:e.q,mine:e.mine,overdue:e.overdue}}function mn(e,t,n){return g`<section class="pj-col" aria-label=${e.name}>
+    <header class="pj-col-head">
+      <span class="pj-status ${ln(e.tone)}"><span class="pj-dot"></span></span>
+      <h2 class="pj-col-name">${e.name}</h2>
+      <span class="pj-col-count">${t.length}</span>
+      <button
+        class="pj-icon-btn"
+        title=${X(`quickAdd`)}
+        aria-label=${X(`quickAdd`)}
+        @click=${()=>R({creating:e.key,draft:F,open:null})}
+      >
+        ${Z(`plus`,14)}
+      </button>
+    </header>
+    <div
+      class="pj-col-body"
+      @dragover=${e=>{e.preventDefault(),e.currentTarget.classList.add(`over`)}}
+      @dragleave=${e=>e.currentTarget.classList.remove(`over`)}
+      @drop=${t=>void gn(t,e.key)}
+    >
+      ${t.length===0?g`<p class="pj-small pj-muted" style="padding:8px">${X(`emptyColumn`)}</p>`:v}
+      ${t.map(e=>hn(e,n))}
+    </div>
+  </section>`}function hn(e,t){let n=Rt(e.project),r=tt(e),i=t.features.comments?Lt(e.key):[];return g`<article
+    class="pj-task"
+    tabindex="0"
+    role="button"
+    aria-label=${`${e.title} — ${X(`tapForDetails`)}`}
+    draggable="true"
+    @dragstart=${t=>{t.dataTransfer?.setData(`text/plain`,e.key),t.dataTransfer&&(t.dataTransfer.effectAllowed=`move`),t.currentTarget.classList.add(`dragging`)}}
+    @dragend=${e=>e.currentTarget.classList.remove(`dragging`)}
+    @click=${()=>V(e.key)}
+    @keydown=${t=>{(t.key===`Enter`||t.key===` `)&&(t.preventDefault(),V(e.key))}}
+  >
+    <div class="pj-task-title">${e.title}</div>
+    <div class="pj-task-meta">
+      ${n?g`<span class="pj-tag">${Z(`folder`,12)}${n.name}</span>`:v}
+      ${t.features.due?dn(e.due,!A(t,e.status)):v}
+      ${e.priority===`normal`?v:g`<span class="pj-chip ${e.priority===`high`?`pj-chip-overdue`:``}"
+            >${X(e.priority===`high`?`priorityHigh`:`priorityLow`)}</span
+          >`}
+      ${t.features.checklists&&r.total>0?g`<span class="pj-chip">${Z(`check`,11)}${r.done}/${r.total}</span>`:v}
+      ${t.features.comments&&i.length>0?g`<span class="pj-chip">${Z(`comment`,11)}${i.length}</span>`:v}
+      <span class="pj-grow"></span>
+      ${e.assignee===null?v:un(e.assigneeName??`#${e.assignee}`)}
+    </div>
+  </article>`}async function gn(e,t){e.preventDefault(),e.currentTarget.classList.remove(`over`);let n=e.dataTransfer?.getData(`text/plain`),r=W().find(e=>e.key===n);r&&r.status!==t&&await Wt(r,t)}function _n(e){return g`<option value="">${X(`noProject`)}</option>
+    ${G().map(t=>g`<option value=${t.key} .selected=${t.key===e}>${t.name}</option>`)}`}function vn(){let e=L(),t=kt(W(),pn(),e.me?.id??null,j(),e.settings);return t.length===0?Q(X(`emptyList`)):g`<div class="pj-card" style="padding:0;overflow-x:auto">
+    <table class="pj-table">
+      <thead>
+        <tr>
+          <th>${X(`title`)}</th>
+          <th>${X(`project`)}</th>
+          <th>${X(`status`)}</th>
+          <th>${X(`assignee`)}</th>
+          <th>${X(`due`)}</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${t.map(t=>{let n=Rt(t.project);return g`<tr
+            class="clickable"
+            tabindex="0"
+            @click=${()=>V(t.key)}
+            @keydown=${e=>{e.key===`Enter`&&V(t.key)}}
+          >
+            <td class="pj-title-cell">${t.title}</td>
+            <td>${n?n.name:X(`noProject`)}</td>
+            <td>${Ie(e.settings,t.status)}</td>
+            <td>
+              ${t.assignee===null?g`<span class="pj-muted">${X(`unassigned`)}</span>`:g`<span class="pj-row">${un(t.assigneeName??`#${t.assignee}`)}
+                    <span>${t.assigneeName??`#${t.assignee}`}</span></span>`}
+            </td>
+            <td>${e.settings.features.due?dn(t.due):v}</td>
+          </tr>`})}
+      </tbody>
+    </table>
+  </div>`}function yn(){let e=L(),t=G();return g`
+    ${t.length===0?Q(X(`emptyProjects`)):v}
+    ${t.map(t=>{let{done:n,total:r}=Mt(W(),e.settings,t.key),i=r===0?0:Math.round(n/r*100);return g`<article class="pj-card ${t.archived?`pj-off`:``}">
+        <div class="pj-row pj-row-wrap">
+          <div class="pj-grow">
+            <h2 class="pj-card-title">${t.name}</h2>
+            <p class="pj-small pj-muted">
+              ${X(`progressOf`,{done:n,total:r})} · ${X(`projectTasks`,{n:r})}
+              ${t.due?g` · ${dn(t.due)}`:v}
+            </p>
+          </div>
+          ${t.lead===null?v:un(t.leadName??`#${t.lead}`)}
+          ${e.manage||t.lead===e.me?.id?g`<button class="pj-btn-ghost pj-small" @click=${()=>void rn(t,!t.archived)}>
+                ${X(t.archived?`unarchiveProject`:`archiveProject`)}
+              </button>`:v}
+        </div>
+        ${t.note?g`<p class="pj-small">${t.note}</p>`:v}
+        <div class="pj-progress" style="margin-top:10px" role="img" aria-label=${`${i}%`}>
+          <div class="pj-progress-bar" style=${`width:${i}%`}></div>
+        </div>
+      </article>`})}
+
+    <form class="pj-card" style="margin-top:12px" @submit=${bn}>
+      <h2 class="pj-card-title">${X(`newProject`)}</h2>
+      <div class="pj-grid" style="margin-top:8px">
+        <label class="pj-label"
+          >${X(`projectName`)}
+          <input class="pj-input" name="name" maxlength="120" required />
+        </label>
+        <label class="pj-label"
+          >${X(`projectDue`)}
+          <input class="pj-input" type="date" name="due" value=${j()} />
+        </label>
+      </div>
+      <div class="pj-row" style="margin-top:10px">
+        <button class="pj-btn-primary" type="submit">${Z(`plus`,14)}${X(`addProject`)}</button>
+      </div>
+    </form>
+  `}function bn(e){e.preventDefault();let t=e.currentTarget,n=new FormData(t),r=String(n.get(`name`)??``).trim(),i=String(n.get(`due`)??``).trim();r!==``&&nn({name:r,due:i===``?null:i}).then(e=>{e&&t.reset()})}var xn={neutral:`toneNeutral`,info:`toneInfo`,progress:`toneProgress`,success:`toneSuccess`,warning:`toneWarning`,error:`toneError`},Sn={comments:`featureComments`,checklists:`featureChecklists`,due:`featureDue`,points:`featurePoints`,calendar:`featureCalendar`,presence:`featurePresence`};function Cn(){let e=L().settings,t=Pe(e),n=e=>R({settings:{...L().settings,...e}}),r=(t,r)=>n({statuses:e.statuses.map((e,n)=>n===t?{...e,...r}:e)});return g`
+    <div class="pj-card">
+      <h2 class="pj-card-title">${X(`settingsTitle`)}</h2>
+
+      <label class="pj-label" style="margin-top:10px">
+        ${X(`settingsName`)}
+        <input class="pj-input" .value=${e.name} maxlength="60" @change=${e=>n({name:e.target.value})} />
+      </label>
+
+      <h3 class="pj-small" style="margin-top:14px;font-weight:700">${X(`columns`)}</h3>
+      <div class="pj-edit-rows">
+        ${e.statuses.map((t,i)=>g`<div class="pj-edit-row pj-row">
+            <span class="pj-status ${ln(t.tone)}"><span class="pj-dot"></span></span>
+            <input
+              class="pj-input pj-grow"
+              .value=${t.name}
+              maxlength="40"
+              aria-label=${X(`columnName`)}
+              @change=${e=>r(i,{name:e.target.value})}
+            />
+            <select class="pj-select" style="max-width:130px" aria-label=${X(`columnTone`)} @change=${e=>r(i,{tone:e.target.value})}>
+              ${Ce.map(e=>g`<option value=${e} .selected=${e===t.tone}>${X(xn[e])}</option>`)}
+            </select>
+            <label class="pj-check" title=${X(`markDone`)}>
+              <input type="checkbox" .checked=${t.done} @change=${e=>r(i,{done:e.target.checked})} />
+              ${Z(`check`,12)}
+            </label>
+            <button
+              class="pj-icon-btn"
+              title=${X(`removeColumn`)}
+              aria-label=${X(`removeColumn`)}
+              @click=${()=>n({statuses:e.statuses.filter((e,t)=>t!==i)})}
+            >
+              ${Z(`close`,14)}
+            </button>
+          </div>`)}
+      </div>
+      <button class="pj-btn" style="margin-top:8px" @click=${()=>n({statuses:[...e.statuses,De(``,`neutral`)]})}>
+        ${Z(`plus`,14)}${X(`addColumn`)}
+      </button>
+
+      <h3 class="pj-small" style="margin-top:14px;font-weight:700">${X(`features`)}</h3>
+      <div class="pj-row pj-row-wrap">
+        ${Ee.map(t=>g`<label class="pj-check">
+            <input
+              type="checkbox"
+              .checked=${e.features[t]}
+              @change=${r=>n({features:{...e.features,[t]:r.target.checked}})}
+            />
+            ${X(Sn[t])}
+          </label>`)}
+      </div>
+
+      <h3 class="pj-small" style="margin-top:14px;font-weight:700">${X(`rolesTitle`)}</h3>
+      <p class="pj-small pj-muted">${X(`rolesHint`)}</p>
+      <div class="pj-grid">
+        <div>
+          <p class="pj-small" style="font-weight:700">${X(`whoWrites`)}</p>
+          <p class="pj-small pj-muted">${X(`writesHint`)}</p>
+          ${Tn(wn(),e.write,e=>n({write:e}))}
+        </div>
+        <div>
+          <p class="pj-small" style="font-weight:700">${X(`whoReads`)}</p>
+          <p class="pj-small pj-muted">${X(`readsHint`)}</p>
+          ${Tn(wn(),e.read,e=>n({read:e}))}
+        </div>
+      </div>
+      <p class="pj-small pj-muted" style="margin-top:8px">${X(`editorsHint`)}</p>
+
+      ${t.length>0?g`<p class="pj-small" style="color:var(--pj-error);margin-top:10px">${t.map(e=>X(e)).join(` · `)}</p>`:v}
+
+      <div class="pj-row" style="margin-top:14px">
+        <button class="pj-btn-primary" ?disabled=${t.length>0} @click=${()=>void an(L().settings)}>${X(`save`)}</button>
+        <button class="pj-btn-ghost" @click=${()=>R({settings:k(L().config?.data)})}>${X(`cancel`)}</button>
+      </div>
+    </div>
+  `}function wn(){let e=L().roles;return[{key:`everyone`,name:X(`allAssignees`),builtin:!0},...e.filter(e=>e.key!==`everyone`)]}function Tn(e,t,n){return g`<div class="pj-row pj-row-wrap" style="margin-top:6px">
+    ${e.map(e=>g`<label class="pj-check">
+        <input
+          type="checkbox"
+          .checked=${t.includes(e.key)}
+          @change=${r=>{n(r.target.checked?[...t,e.key]:t.filter(t=>t!==e.key))}}
+        />
+        ${e.name}
+      </label>`)}
+  </div>`}function En(){return L().manage?g`<div class="pj-card">
+    <h1 class="pj-title">${X(`setupTitle`)}</h1>
+    <p class="pj-small pj-muted">${X(`setupIntro`)}</p>
+
+    <p class="pj-chip" style="margin-top:10px">${X(`setupStatusesHint`)}</p>
+
+    <h2 class="pj-small" style="margin-top:14px;font-weight:700">${X(`whoWrites`)}</h2>
+    <p class="pj-small pj-muted">${X(`writesHint`)}</p>
+    ${On(`write`,Dn(),[`everyone`])}
+
+    <h2 class="pj-small" style="margin-top:14px;font-weight:700">${X(`whoReads`)}</h2>
+    <p class="pj-small pj-muted">${X(`readsHint`)}</p>
+    ${On(`read`,Dn(),[`everyone`])}
+
+    <p class="pj-small pj-muted" style="margin-top:10px">${X(`editorsHint`)}</p>
+
+    <div class="pj-row" style="margin-top:14px">
+      <button class="pj-btn-primary" @click=${An}>${Z(`check`,14)}${X(`setupSave`)}</button>
+    </div>
+  </div>`:g`<div class="pj-center">
+      <p class="pj-big">${X(`setupTitle`)}</p>
+      <p class="pj-small pj-muted">${X(`setupPending`)}</p>
+    </div>`}function Dn(){let e=L().roles;return[{key:`everyone`,name:X(`allAssignees`),builtin:!0},...e.filter(e=>e.key!==`everyone`)]}function On(e,t,n){return g`<div class="pj-row pj-row-wrap" style="margin-top:6px">
+    ${t.map(t=>g`<label class="pj-check">
+        <input type="checkbox" data-group=${e} value=${t.key} .checked=${n.includes(t.key)} />
+        ${t.name}
+      </label>`)}
+  </div>`}function kn(e){return[...document.querySelectorAll(`input[data-group="${e}"]:checked`)].map(e=>e.value)}function An(){let e=kn(`write`);if(e.length===0){z(X(`noWriters`),`error`);return}let t=[{key:`s.todo`,name:X(`defaultTodo`),tone:`neutral`,done:!1},{key:`s.doing`,name:X(`defaultDoing`),tone:`info`,done:!1},{key:`s.done`,name:X(`defaultDone`),tone:`success`,done:!0}];an({...O,name:X(`appName`),statuses:t,write:e,read:kn(`read`)})}var jn={title:`fieldTitle`,note:`fieldNote`,status:`fieldStatus`,assignee:`fieldAssignee`,due:`fieldDue`,priority:`fieldPriority`,points:`fieldPoints`,checklist:`fieldChecklist`,project:`fieldProject`,deleted:`deletedOn`},Mn={low:`priorityLow`,normal:`priorityNormal`,high:`priorityHigh`};function Nn(){let e=L(),t=e.creating!==null,n=e.open,r=t?e.creating:n?.status??``;return g`<div
+    class="pj-overlay"
+    @click=${e=>{e.target===e.currentTarget&&H()}}
+  >
+    <section class="pj-sheet" role="dialog" aria-modal="true" aria-label=${t?X(`newTask`):n?.title??``}>
+      <header class="pj-sheet-head">
+        <div class="pj-grow">
+          <p class="pj-small pj-muted">${Ie(e.settings,r)}</p>
+          <h2 class="pj-card-title">${t?X(`newTask`):n?.title??``}</h2>
+        </div>
+        <button class="pj-icon-btn" aria-label=${X(`close`)} title=${X(`close`)} @click=${H}>
+          ${Z(`close`,18)}
+        </button>
+      </header>
+
+      <div class="pj-sheet-body">${t?Pn(r):n?In(n):v}</div>
+      ${t?Fn(r):n?zn(n):v}
+    </section>
+  </div>`}function $(e){R(t=>({draft:{...t.draft,...e}}))}function Pn(e){let t=L(),n=t.draft;return g`
+    <div class="pj-grid">
+      <label class="pj-label">
+        ${X(`title`)}
+        <input class="pj-input" .value=${n.title} maxlength="200" @change=${e=>$({title:e.target.value})} />
+      </label>
+      <label class="pj-label">
+        ${X(`project`)}
+        <select class="pj-select" @change=${e=>$({project:e.target.value})}>
+          ${_n(null)}
+        </select>
+      </label>
+      ${t.settings.features.due?g`<label class="pj-label">
+            ${X(`due`)}
+            <input class="pj-input" type="date" .value=${n.due??``} @change=${e=>$({due:e.target.value})} />
+          </label>`:v}
+      <label class="pj-label">
+        ${X(`status`)}
+        <select class="pj-select" .value=${e} @change=${e=>R({creating:e.target.value})}>
+          ${t.settings.statuses.map(t=>g`<option value=${t.key} .selected=${t.key===e}>${t.name}</option>`)}
+        </select>
+      </label>
+    </div>
+    <label class="pj-label" style="margin-top:10px">
+      ${X(`note`)}
+      <textarea class="pj-textarea" .value=${n.note} maxlength="4000" @change=${e=>$({note:e.target.value})}></textarea>
+    </label>`}function Fn(e){let t=L().draft;return g`<footer class="pj-sheet-foot">
+    <button class="pj-btn-primary" @click=${async()=>{t.title.trim()===``?R({toast:{kind:`error`,text:X(`requiredTitle`)}}):await Ht({title:t.title,status:e,note:t.note,project:t.project??null,due:t.due??null})&&H()}}>${X(`add`)}</button>
+    <button class="pj-btn-ghost" @click=${H}>${X(`cancel`)}</button>
+  </footer>`}function In(e){let t=L(),n=t.settings,r=t.draft,i=Bt(),a=r.title!==e.title||r.note!==e.note;return g`
+    <div class="pj-grid">
+      <label class="pj-label">
+        ${X(`status`)}
+        <select class="pj-select" .value=${e.status} @change=${t=>void Wt(e,t.target.value)}>
+          ${n.statuses.map(t=>g`<option value=${t.key} .selected=${t.key===e.status}>${t.name}</option>`)}
+        </select>
+      </label>
+
+      <label class="pj-label">
+        ${X(`assignee`)}
+        <select class="pj-select" @change=${t=>void Rn(e,t.target.value)}>
+          <option value="">${X(`unassigned`)}</option>
+          ${t.me?g`<option value=${String(t.me.id)} .selected=${e.assignee===t.me.id}>${`${t.me.username} (${X(`me`)})`}</option>`:v}
+          ${i.filter(e=>e.id!==t.me?.id).map(t=>g`<option value=${String(t.id)} .selected=${e.assignee===t.id}>${t.name}</option>`)}
+        </select>
+      </label>
+
+      <label class="pj-label">
+        ${X(`project`)}
+        <select class="pj-select" @change=${t=>void Yt(e,t.target.value||null)}>
+          ${_n(e.project)}
+        </select>
+      </label>
+
+      ${n.features.due?g`<label class="pj-label">
+            ${X(`due`)}
+            <input class="pj-input" type="date" .value=${e.due??``} @change=${t=>void Kt(e,t.target.value||null)} />
+          </label>`:v}
+
+      <label class="pj-label">
+        ${X(`priority`)}
+        <select class="pj-select" .value=${e.priority} @change=${t=>void qt(e,t.target.value)}>
+          ${[`low`,`normal`,`high`].map(t=>g`<option value=${t} .selected=${t===e.priority}>${X(Mn[t])}</option>`)}
+        </select>
+      </label>
+
+      ${n.features.points?g`<label class="pj-label">
+            ${X(`points`)}
+            <input class="pj-input" type="number" min="0" max="100" .value=${String(e.points)} @change=${t=>void Jt(e,Number(t.target.value))} />
+          </label>`:v}
+    </div>
+
+    <div class="pj-sep"></div>
+
+    <label class="pj-label">
+      ${X(`title`)}
+      <input class="pj-input" .value=${r.title} maxlength="200" @change=${e=>$({title:e.target.value})} />
+    </label>
+    <label class="pj-label" style="margin-top:8px">
+      ${X(`note`)}
+      <textarea class="pj-textarea" .value=${r.note} maxlength="4000" @change=${e=>$({note:e.target.value})}></textarea>
+    </label>
+    <div class="pj-row" style="margin-top:8px">
+      <button class="pj-btn" ?disabled=${!a} @click=${()=>void Ln(e)}>${X(`save`)}</button>
+    </div>
+
+    ${n.features.checklists?Vn(e):v}
+    ${n.features.comments?Un(e):v}
+    ${Gn(e)}
+  `}function Ln(e){let t=L().draft;Ut(e,t.title,t.note)}function Rn(e,t){let n=L();if(t===``){Gt(e,null,null);return}let r=Number(t);Gt(e,r,r===n.me?.id?n.me.username:Bt().find(e=>e.id===r)?.name??`#${r}`)}function zn(e){return g`<footer class="pj-sheet-foot">
+    ${L().settings.features.calendar&&e.due?g`<button class="pj-btn" @click=${()=>void on(e)}>${Z(`calendar`,14)}${X(`addToCalendar`)}</button>`:v}
+    <span class="pj-grow"></span>
+    <button
+      class="pj-btn-danger"
+      @click=${()=>Bn(e)}
+    >
+      ${Z(`trash`,14)}${L().confirmDelete===e.key?X(`deleteConfirm`):X(`deleteTask`)}
+    </button>
+    <button class="pj-btn-ghost" @click=${H}>${X(`close`)}</button>
+  </footer>`}function Bn(e){L().confirmDelete===e.key?(R({confirmDelete:null}),$t(e).then(e=>{e&&H()})):(R({confirmDelete:e.key}),setTimeout(()=>{L().confirmDelete===e.key&&R({confirmDelete:null})},5e3))}function Vn(e){let t=L().draft;return g`<div class="pj-sep"></div>
+    <h3 class="pj-small" style="font-weight:700">${X(`checklist`)}</h3>
+    <div class="pj-checklist">
+      ${e.checklist.map(t=>g`<div class="pj-checklist-row ${t.done?`done`:``}">
+          <input type="checkbox" .checked=${t.done} @change=${()=>void Xt(e,t.id)} />
+          <span class="pj-grow">${t.text}</span>
+          <button class="pj-icon-btn" title=${X(`delete`)} aria-label=${X(`delete`)} @click=${()=>void Qt(e,t.id)}>
+            ${Z(`close`,12)}
+          </button>
+        </div>`)}
+    </div>
+    <div class="pj-row" style="margin-top:6px">
+      <input
+        class="pj-input"
+        placeholder=${X(`addChecklist`)}
+        .value=${t.item}
+        maxlength="200"
+        @change=${e=>$({item:e.target.value})}
+      />
+      <button class="pj-btn" @click=${()=>void Hn(e)}>${Z(`plus`,14)}</button>
+    </div>`}function Hn(e){Zt(e,L().draft.item).then(e=>{e&&$({item:``})})}function Un(e){let t=L(),n=t.draft,r=Lt(e.key);return g`<div class="pj-sep"></div>
+    <h3 class="pj-small" style="font-weight:700">${X(`comments`)}</h3>
+    ${r.length===0?g`<p class="pj-small pj-muted">${X(`emptyComments`)}</p>`:v}
+    ${r.map(e=>g`<div class="pj-comment">
+        <div class="pj-comment-head">
+          <span class="pj-comment-author">${e.authorName??`—`}</span>
+          ${t.manage||e.author===t.me?.id?g`<button class="pj-icon-btn" style="margin-left:auto" title=${X(`delete`)} aria-label=${X(`delete`)} @click=${()=>void tn(e)}>
+                ${Z(`close`,12)}
+              </button>`:v}
+        </div>
+        <div class="pj-comment-text">${e.text}</div>
+      </div>`)}
+    <div class="pj-row" style="margin-top:8px">
+      <input
+        class="pj-input"
+        placeholder=${X(`commentPlaceholder`)}
+        .value=${n.comment}
+        maxlength="2000"
+        @change=${e=>$({comment:e.target.value})}
+      />
+      <button class="pj-btn-primary" @click=${()=>void Wn(e)}>${X(`send`)}</button>
+    </div>`}function Wn(e){let t=L().draft.comment;en(e.key,t).then(e=>{e&&$({comment:``})})}function Gn(e){let t=zt(e.key).slice().reverse();return g`<div class="pj-sep"></div>
+    <h3 class="pj-small" style="font-weight:700">${X(`history`)}</h3>
+    <ul class="pj-history">
+      ${t.map(e=>{let t=Kn(e);return g`<li>
+          <b>${e.byName??`—`}</b>
+          ${t.length===0?g`<span>${X(`createdOn`)}</span>`:t.map(e=>g`<span>${qn(e)}</span>`)}
+        </li>`})}
+    </ul>`}function Kn(e){let t=zt(e.key),n=t.findIndex(t=>t.rev===e.rev);return n<=0?[]:It(t[n-1],t[n])}function qn(e){let t=L().settings,n=X(jn[e.field]);if(e.field===`deleted`)return X(`deletedOn`);let r=n=>{switch(e.field){case`status`:return n===``?`—`:Ie(t,n);case`priority`:return n===``?`—`:X(Mn[n]??`priorityNormal`);case`due`:return M(n)?We(n,sn()):`—`;case`project`:return Rt(n)?.name??`—`;default:return n===``?`—`:n}};return`${n}: ${r(e.from)} → ${r(e.to)}`}var Jn=[{screen:`board`,key:`tabBoard`,icon:`board`},{screen:`list`,key:`tabList`,icon:`list`},{screen:`projects`,key:`tabProjects`,icon:`folder`},{screen:`settings`,key:`tabSettings`,icon:`settings`}];function Yn(){let e=L();return g`
+    <div class="pj-shell">
+      ${e.status===`loading`?g`<div class="pj-center"><p class="pj-big">${X(`loading`)}</p></div>`:e.status===`error`?Xn(e.error):e.status===`guest`?Zn():e.status===`setup`?En():Qn()}
+    </div>
+    ${e.toast?g`<div class="pj-toast ${e.toast.kind===`error`?`error`:``}" role="status">${e.toast.text}</div>`:v}
+    ${e.open||e.creating?Nn():v}
+  `}function Xn(e){return g`<div class="pj-center">
+    <p class="pj-big">${X(`failed`)}</p>
+    ${e?g`<p class="pj-small pj-muted">${e}</p>`:v}
+    <button class="pj-btn-primary" @click=${()=>location.reload()}>${X(`retry`)}</button>
+  </div>`}function Zn(){return g`<div class="pj-center">
+    <p class="pj-big">${X(`membersOnly`)}</p>
+    <button class="pj-btn-primary" @click=${()=>void window.potok.openLogin()}>${X(`logIn`)}</button>
+  </div>`}function Qn(){let e=L(),t=jt(W(),e.settings,j());return g`
+    <header class="pj-head">
+      <div class="pj-grow">
+        <h1 class="pj-title">${e.settings.name}</h1>
+        <p class="pj-sub">
+          ${X(`openCount`,{n:t.open})} · ${X(`overdueCount`,{n:t.overdue})}
+          ${e.limitedRead?g`· <span class="pj-warn-text">${X(`limitedRead`)}</span>`:v}
+        </p>
+      </div>
+      <div class="pj-row">
+        ${e.presence.length>1&&e.settings.features.presence?g`<span class="pj-chip" title=${e.presence.map(e=>e.username).join(`, `)}
+              >${Z(`user`,12)}${X(`presenceHere`,{n:e.presence.length})}</span
+            >`:v}
+        <button class="pj-btn-primary" @click=${ir}>
+          ${Z(`plus`,14)}<span>${X(`newTask`)}</span>
+        </button>
+      </div>
+    </header>
+
+    <nav class="pj-nav" aria-label=${X(`nav`)}>${$n()}</nav>
+
+    ${e.route.screen===`board`||e.route.screen===`list`?tr():v}
+
+    <main>${er()}</main>
+  `}function $n(){let e=L();return Jn.filter(t=>t.screen!==`settings`||e.manage).map(t=>g`<button
+      class="pj-nav-btn ${e.route.screen===t.screen?`on`:``}"
+      aria-current=${e.route.screen===t.screen?`page`:`false`}
+      @click=${()=>Tt(t.screen)}
+    >
+      ${Z(t.icon,14)}<span>${X(t.key)}</span>
+    </button>`)}function er(){switch(L().route.screen){case`list`:return vn();case`projects`:return yn();case`settings`:return L().manage?Cn():Q(X(`forbidden`));default:return fn()}}function tr(){let e=L().route,t=G();return g`
+    <div class="pj-toolbar">
+      <label class="pj-row pj-grow pj-search">
+        <span class="pj-sr">${X(`searchLabel`)}</span>
+        ${Z(`search`,15)}
+        <input
+          class="pj-input"
+          type="search"
+          .value=${e.q}
+          placeholder=${X(`searchPlaceholder`)}
+          @change=${e=>B({q:e.target.value},!1)}
+        />
+      </label>
+
+      <select class="pj-select" aria-label=${X(`project`)} .value=${e.project??``} @change=${e=>{let t=e.target.value;B({project:t===``?null:t},!1)}}>
+        <option value="">${X(`allProjects`)}</option>
+        ${t.map(e=>g`<option value=${e.key}>${e.name}</option>`)}
+      </select>
+
+      <button
+        class="pj-chip ${e.mine?`on`:``}"
+        aria-pressed=${e.mine?`true`:`false`}
+        @click=${()=>B({mine:!e.mine},!1)}
+      >
+        ${Z(`user`,12)}${X(`mine`)}
+      </button>
+
+      <button
+        class="pj-chip ${e.overdue?`on`:``}"
+        aria-pressed=${e.overdue?`true`:`false`}
+        @click=${()=>B({overdue:!e.overdue},!1)}
+      >
+        ${Z(`clock`,12)}${X(`overdueOnly`)}
+      </button>
+
+      ${nr(e)?g`<button class="pj-btn-ghost pj-small" @click=${rr}>${X(`clearFilters`)}</button>`:v}
+    </div>
+  `}function nr(e){return e.project!==null||e.mine||e.overdue||e.q.trim()!==``}function rr(){B({project:null,mine:!1,overdue:!1,q:``},!1)}function ir(){R({creating:Le(L().settings).key,draft:F}),B({task:null},!1)}R({route:S(location.search)});var ar=document.querySelector(`#projekti`);pt(()=>he(Yn(),ar)),he(Yn(),ar),document.addEventListener(`keydown`,e=>{e.key===`Escape`&&(L().open||L().creating)&&H()}),St().then(()=>Et());
+
+//////////////////////
+// end of app code
+/////////////////////
+    }
+  }, 300);
+})();
+</script>
+<!-- script wrapper ends here -->
