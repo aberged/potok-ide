@@ -14,7 +14,7 @@
   },
   "dependencies": {
     "@capacitor/android": "8.7.1",
-    "@capacitor/app": "^8.1.0",
+    "@capacitor/app": "^9.0.2",
     "@capacitor/browser": "^8.x",
     "@capacitor/core": "8.7.1",
     "@capacitor/ios": "8.7.1",
