@@ -1425,7 +1425,7 @@ const GroupAppFrame = {
     }
   },
 
-  async handleCall({id, method, params, file}) {
+  async handleCall({id, method, params, file, key}) {
     if (this.el.dataset.api !== "true") {
       this.post({potok: 1, id, ok: false, error: "preview"})
       return
@@ -1438,7 +1438,7 @@ const GroupAppFrame = {
 
     if (APP_FRAME_UPLOADS.has(method)) {
       // One file at a time: the page keeps one upload for the frame.
-      const run = this.uploadQueue.then(() => this.sendFile(id, method, params, file))
+      const run = this.uploadQueue.then(() => this.sendFile(id, method, params, file, key))
       this.uploadQueue = run.catch(() => {})
       await run
       return
@@ -1507,11 +1507,13 @@ const GroupAppFrame = {
     }
 
     try {
-      // The server refuses calls whose app is no longer the one on screen.
+      // The server refuses calls whose app is no longer the one on screen, and
+      // tells by the key whether they are of its present code.
       let reply = await this.pushEvent("app_api", {
         method,
         params: params || {},
         app_id: this.el.dataset.appId || "",
+        frame_key: key,
       })
       // A decision waits for the viewer, who confirms it in Potok's dialog
       // (`AppDecision`); the app gets what came of it.
@@ -1531,7 +1533,7 @@ const GroupAppFrame = {
   // The server first says whether the file may go and where; the file then goes
   // through the page's own upload (`:app_file`), straight to the bucket when it
   // can, and the answer comes back as `app_upload_done`.
-  async sendFile(id, method, params, file) {
+  async sendFile(id, method, params, file, key) {
     if (!(file instanceof Blob)) {
       this.post({potok: 1, id, ok: false, error: "invalid_files"})
       return
@@ -1564,6 +1566,7 @@ const GroupAppFrame = {
           type: named.type || "",
         },
         app_id: this.el.dataset.appId || "",
+        frame_key: key,
       })
     } catch (_error) {
       this.post({potok: 1, id, ok: false, error: "disconnected"})

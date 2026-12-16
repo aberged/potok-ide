@@ -602,6 +602,8 @@ Opis bilo koje grupe možeš da napišeš iz šablona: vest, slika, citat, doga�
 
 Ko piše HTML, može od opisa da napravi svoju aplikaciju (Uredi grupu, Opis, „Opis je aplikacija (API)“). Aplikaciju tada ne pišeš u polje, nego je otpremaš kao ZIP sa jednim HTML fajlom, ili kao sam HTML fajl, a postojeću preuzimaš kao ZIP. Fajl ne ide na server, u opis ide samo njen HTML. Isto važi i za alternativne opise. Takva aplikacija može da vodi i proces: kad stigne odgovor, objavi ga u razgovoru, otvori podgrupu za njega i čeka da neko sa ulogom odluči, a podseti ga kad kasni. U takav opis može da stane i sajt sa druge adrese, u okviru: sajt koji je za to napravljen prati temu i jezik koje biraš u Potoku, otvara se tamo gde je čitanje stalo, a adresa grupe vodi na to poglavlje. Aplikacija i sajt mogu da pamte nešto samo za tebe, recimo poslednju pročitanu stranicu; to ne vide ni urednici, a vidiš i brišeš u Podešavanjima naloga, u delu „Šta aplikacije pamte za tebe“. Šta aplikacija sme, a šta ne, opisano je u [mapi domena](/domain#domain-apps). Kako je aplikacija građena i kuda ide svaki njen poziv, crta strana [Arhitektura Potok aplikacije](/pomoc/arhitektura-aplikacije).
 
+Aplikaciju koja nije Potokova pišu oni koji uređuju grupu. Kad je otvoriš, ona zna koji profil je gleda i dobija ono što Potok daje aplikacijama, a to može i da pošalje dalje. Zato otvaraj aplikacije ljudi kojima veruješ. Zatvorenu podgrupu takva aplikacija dobija samo kad je vide i svi koji uređuju njenu grupu. Ako ti u njoj neka podgrupa nedostaje, neka urednici uđu u tu podgrupu.
+
 ![Šabloni za opis grupe](opis-sablon)
 
 ### Sajt {:#sajt}

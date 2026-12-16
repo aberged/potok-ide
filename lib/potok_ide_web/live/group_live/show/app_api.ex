@@ -27,6 +27,14 @@ defmodule PotokIdeWeb.GroupLive.Show.AppApi do
   voting and the form open on the page itself, over the app (`open_poll`,
   `open_poll_form`).
 
+  What an app gets, its editors may come to have, as its code is theirs. So an
+  app that is not one of Potok's builds gets a closed group below it, or the
+  name of the one above, only when they all see that group too, whatever its
+  viewer sees (`AppViewer`, `viewer/1`); any other is `not_found` and in no list
+  or count. Where it only sends its viewer (`open_group`, `show_group`,
+  `share_group`), the viewer's own rights count, as Potok opens the group and
+  the app gets nothing of it.
+
   Values in a collection (`collection` on `insert_value` and `list_values`, and
   the calls after them) go through `PotokIde.Social.AppData`, under the rules
   the app's editors keep in its config: who writes, who reads all and who only
@@ -72,7 +80,7 @@ defmodule PotokIdeWeb.GroupLive.Show.AppApi do
   use PotokIdeWeb, :verified_routes
 
   import Phoenix.Component, only: [assign: 3]
-  import Phoenix.LiveView, only: [push_navigate: 2, redirect: 2]
+  import Phoenix.LiveView, only: [push_navigate: 2, put_private: 3, redirect: 2]
 
   alias PotokIde.Events.AppEvents
   alias PotokIde.Polls
@@ -83,10 +91,12 @@ defmodule PotokIdeWeb.GroupLive.Show.AppApi do
 
   alias PotokIde.Social.{
     Access,
+    AppBuilds,
     AppData,
     AppFiles,
     AppProcesses,
     AppProfileStore,
+    AppViewer,
     DrawnProcesses,
     Group,
     GroupAreas,
@@ -102,6 +112,7 @@ defmodule PotokIdeWeb.GroupLive.Show.AppApi do
   }
 
   alias PotokIdeWeb.AppFileToken
+  alias PotokIdeWeb.AppFrameKey
   alias PotokIdeWeb.Avatars
   alias PotokIdeWeb.GroupLive.GuestSheet
   alias PotokIdeWeb.GroupLive.Show
@@ -158,6 +169,18 @@ defmodule PotokIdeWeb.GroupLive.Show.AppApi do
   )
 
   @refused_to_guests @signed_in_methods -- @guest_methods
+
+  # The calls that give an app groups other than its own, or act on them, and so
+  # ask whose sight counts (`viewer/1`).
+  @group_methods ~w(
+    get_group list_subgroups get_subgroup search_subgroups toggle_group_reaction
+    list_places list_places_at place_shapes create_place list_templates
+    list_children get_child create_child create_children update_child withdraw_child
+    move_child apply_access_to_children
+  )
+
+  # Closed groups an app made that its page remembers for it (`viewer/1`).
+  @max_made 1_000
 
   # What a guest's frame answers itself, in the browser (`GroupAppFrame`): the
   # app's personal memory, which a guest without a profile keeps there.
@@ -240,24 +263,96 @@ defmodule PotokIdeWeb.GroupLive.Show.AppApi do
   def app_id(%{id: id}), do: Integer.to_string(id)
 
   @doc """
-  Runs an API method for the app `app_id` and returns `{reply, socket}`. The
-  frame may post anything, so parameters that are no object stop here.
+  Which document calls, as the hook (`GroupAppFrame`) tells it: the app's id and
+  the key of the frame's document (`AppFrameKey`).
   """
-  def call(method, params, app_id, socket)
+  def sender(params), do: %{app_id: params["app_id"], key: params["frame_key"]}
 
-  def call(_method, params, _app_id, socket) when not is_map(params),
+  @doc """
+  Runs an API method for the app of `sender` (`sender/1`) and returns
+  `{reply, socket}`. The frame may post anything, so parameters that are no
+  object stop here.
+  """
+  def call(method, params, sender, socket)
+
+  def call(_method, params, _sender, socket) when not is_map(params),
     do: {error("invalid_params", nil), socket}
 
-  def call(method, params, app_id, socket) do
+  def call(method, params, %{app_id: app_id, key: key}, socket) do
     # Hooks of pages loaded before apps had ids send none; they only ran the default app.
     with true <- (app_id || "") == app_id(socket.assigns.active_alt_description),
          :ok <- call_turn(method, socket) do
-      run(method, params, socket)
+      run(method, params, put_viewer(method, key, socket))
     else
       false -> {error("stale_app", nil), socket}
       {:error, reply} -> {reply, socket}
     end
   end
+
+  # Whose sight an app has of other groups: its viewer's in a build of Potok's
+  # own, nil for a guest, and in any other app an `AppViewer`.
+  defp put_viewer(method, key, socket) when method in @group_methods do
+    socket = put_shipped(socket)
+    %{current_profile: profile, group: group} = socket.assigns
+    {html, shipped?} = socket.private.app_shipped
+
+    viewer =
+      if is_nil(profile) or (shipped? and of_document?(key, html, socket)),
+        do: profile,
+        else: AppViewer.new(profile, group, made_ids(socket))
+
+    put_private(socket, :app_viewer, {:ok, viewer})
+  end
+
+  defp put_viewer(_method, _key, socket), do: put_private(socket, :app_viewer, :none)
+
+  # Whether the caller is the document made of the code the app has now. The one
+  # of before may stand in the frame a while longer, as LiveView leaves the frame
+  # alone while a call of it is on its way, and is not trusted by what came after
+  # it. A page loaded before its hook sent the key has none to show.
+  defp of_document?(nil, _html, _socket), do: true
+
+  defp of_document?(key, html, %{assigns: assigns}) do
+    %{current_profile: profile, group: group, active_alt_description: alt} = assigns
+    key == AppFrameKey.sign({:profile, profile.id}, group.id, app_id(alt), html)
+  end
+
+  defp viewer(%{private: %{app_viewer: {:ok, viewer}}}), do: viewer
+
+  # An app's code is read once, for as long as the page holds it.
+  defp put_shipped(socket) do
+    html = description_source(socket.assigns).description
+
+    case socket.private do
+      %{app_shipped: {^html, _shipped?}} -> socket
+      _other -> put_private(socket, :app_shipped, {html, AppBuilds.shipped?(html)})
+    end
+  end
+
+  # The closed groups this app made or closed itself while the page is open: it
+  # had them in hand, and finishes what it began with them, as a draft that is
+  # made, filled in and opened.
+  defp made_ids(socket), do: Map.get(socket.private[:app_made] || %{}, made_key(socket), [])
+
+  defp remember_made(socket, []), do: socket
+
+  defp remember_made(socket, ids) do
+    case viewer(socket) do
+      %AppViewer{} ->
+        made = (ids ++ (made_ids(socket) -- ids)) |> Enum.take(@max_made)
+        all = Map.put(socket.private[:app_made] || %{}, made_key(socket), made)
+        put_private(socket, :app_made, all)
+
+      _sees_them_anyway ->
+        socket
+    end
+  end
+
+  defp made_key(%{assigns: %{group: group, active_alt_description: alt}}),
+    do: {group.id, app_id(alt)}
+
+  defp closed_ids(%Group{is_public: true}), do: []
+  defp closed_ids(%Group{id: id}), do: [id]
 
   # A guest's calls are counted by address (`GuestApp`), and the messages of a
   # live room by the room (`AppLive`).
@@ -939,15 +1034,12 @@ defmodule PotokIdeWeb.GroupLive.Show.AppApi do
     end
   end
 
-  # An app runs for every viewer and with the viewer's sight, so it reaches
-  # below its group only through what that viewer can see: the groups under a
-  # direct sub-group (by its id or name), or under a group right below one (by
-  # its id), as a site's articles stand in a section of its `.site`.
+  # An app reaches below its group only through what `viewer/1` can see: the
+  # groups under a direct sub-group (by its id or name), or under a group right
+  # below one (by its id), as a site's articles stand in a section of its `.site`.
   defp run("list_subgroups", params, socket) do
-    %{group: group, current_profile: profile} = socket.assigns
-
-    with %Group{} = parent <- subgroups_parent(group, profile, params),
-         {:ok, reply} <- subgroups_reply(parent, profile, params) do
+    with %Group{} = parent <- subgroups_parent(socket.assigns.group, viewer(socket), params),
+         {:ok, reply} <- subgroups_reply(parent, params, socket) do
       {reply, socket}
     else
       {:error, reply} -> {reply, socket}
@@ -968,7 +1060,7 @@ defmodule PotokIdeWeb.GroupLive.Show.AppApi do
       {groups, has_more?} =
         Social.search_visible_children(
           parent_ids,
-          profile,
+          viewer(socket),
           term,
           Keyword.put(page, :except, Social.app_file_group_ids(group))
         )
@@ -987,7 +1079,7 @@ defmodule PotokIdeWeb.GroupLive.Show.AppApi do
     %{group: group, current_profile: profile} = socket.assigns
 
     with id when is_integer(id) <- non_negative_integer(params["id"]),
-         %Group{} = found <- Social.get_visible_descendant_group(group, profile, id),
+         %Group{} = found <- Social.get_visible_descendant_group(group, viewer(socket), id),
          false <- found.id in Social.app_file_group_ids(group) do
       [payload] = subgroup_payloads([found], profile, params["brief"] == true)
       {%{ok: true, group: Map.put(payload, :parent_id, found.parent_id)}, socket}
@@ -1085,7 +1177,7 @@ defmodule PotokIdeWeb.GroupLive.Show.AppApi do
     %{group: group, current_profile: profile} = socket.assigns
 
     with id when is_integer(id) <- non_negative_integer(params["id"]),
-         %Group{} = target <- Social.get_visible_descendant_group(group, profile, id),
+         %Group{} = target <- Social.get_visible_descendant_group(group, viewer(socket), id),
          {:ok, socket} <- take_write_token(socket) do
       case Social.toggle_group_reaction(profile, target, params["emoji"]) do
         {:ok, reactions} ->
@@ -1166,7 +1258,7 @@ defmodule PotokIdeWeb.GroupLive.Show.AppApi do
   end
 
   defp run("get_group", _params, socket) do
-    {%{ok: true, group: group_payload(socket.assigns)}, socket}
+    {%{ok: true, group: group_payload(socket.assigns, viewer(socket))}, socket}
   end
 
   # What a map needs before its first pin: where tiles come from, where it
@@ -1194,10 +1286,8 @@ defmodule PotokIdeWeb.GroupLive.Show.AppApi do
   # as without one, and says so (`mode: "all"`); a bigger one gets what its
   # view shows, gathered into cells on the server (`mode: "view"`).
   defp run("list_places", %{"bbox" => _bbox} = params, socket) do
-    %{group: group, current_profile: profile} = socket.assigns
-
     with {:ok, view} <- places_view(params) do
-      if Social.placed_children_more_than?(group, profile, max_places()),
+      if Social.placed_children_more_than?(socket.assigns.group, viewer(socket), max_places()),
         do: places_in_view(view, socket),
         else: all_places(socket, %{mode: "all"})
     else
@@ -1209,14 +1299,13 @@ defmodule PotokIdeWeb.GroupLive.Show.AppApi do
 
   # A cluster of a big map that cannot spread any further.
   defp run("list_places_at", params, socket) do
-    %{group: group, current_profile: profile} = socket.assigns
-
     with [[south, west], [north, east]] <- params["bounds"],
          [_, _, _, _] <- map_numbers([south, west, north, east]),
-         {:ok, filters} <- places_filters(params, group),
+         {:ok, filters} <- places_filters(params, socket.assigns.group),
          :ok <- map_view_turn(socket),
+         bounds = [[south, west], [north, east]],
          {:ok, {places, more?}} <-
-           Social.list_map_spot(profile, filters, [[south, west], [north, east]], @max_spot) do
+           Social.list_map_spot(viewer(socket), filters, bounds, @max_spot) do
       areas = GroupAreas.among(places)
 
       {%{ok: true, places: Enum.map(places, &map_place_payload(&1, areas)), has_more: more?},
@@ -1231,7 +1320,7 @@ defmodule PotokIdeWeb.GroupLive.Show.AppApi do
   # The borders of areas and the lines of routes right under the group,
   # simplified for a zoom.
   defp run("place_shapes", params, socket) do
-    %{group: group, current_profile: profile} = socket.assigns
+    group = socket.assigns.group
 
     with ids when is_list(ids) <- params["ids"],
          zoom when is_integer(zoom) and zoom in 0..24 <- params["zoom"],
@@ -1239,7 +1328,7 @@ defmodule PotokIdeWeb.GroupLive.Show.AppApi do
       ids = ids |> Enum.filter(&is_integer/1) |> Enum.uniq() |> Enum.take(@max_shapes)
 
       shapes =
-        for shape <- GroupAreas.shapes(profile, ids, zoom, parent_id: group.id) do
+        for shape <- GroupAreas.shapes(viewer(socket), ids, zoom, parent_id: group.id) do
           %{id: shape.id, v: shape.version, geojson: Jason.Fragment.new(shape.geojson)}
         end
 
@@ -1259,7 +1348,7 @@ defmodule PotokIdeWeb.GroupLive.Show.AppApi do
          {:ok, socket} <- take_write_token(socket) do
       case Social.create_group_from_preset(profile, group, preset, choices, place) do
         {:ok, %{group: created}} ->
-          {%{ok: true, place: place_payload(created)}, socket}
+          {%{ok: true, place: place_payload(created)}, remember_made(socket, closed_ids(created))}
 
         {:error, %Ecto.Changeset{}} ->
           {error("invalid_place", gettext("Could not save the group.")), socket}
@@ -1298,11 +1387,9 @@ defmodule PotokIdeWeb.GroupLive.Show.AppApi do
   end
 
   defp run("list_children", params, socket) do
-    profile = socket.assigns.current_profile
-
     with :ok <- require_child_manager(socket),
          {:ok, parent} <- children_parent(params, socket),
-         {:ok, reply} <- subgroups_reply(parent, profile, params) do
+         {:ok, reply} <- subgroups_reply(parent, params, socket) do
       {Map.update!(reply, :groups, &(&1 |> with_publications() |> with_role_keys())), socket}
     else
       {:error, reply} -> {reply, socket}
@@ -1348,7 +1435,13 @@ defmodule PotokIdeWeb.GroupLive.Show.AppApi do
       case Social.create_children(profile, group, children) do
         {:ok, rows} ->
           groups = Enum.map(rows, &%{id: &1.id, key: &1.key, created: &1.created?})
-          {%{ok: true, groups: groups}, socket}
+
+          made =
+            for {row, child} <- Enum.zip(rows, children),
+                row.created? and child["is_public"] != true,
+                do: row.id
+
+          {%{ok: true, groups: groups}, remember_made(socket, made)}
 
         {:error, {:invalid, index, _changeset}} ->
           {invalid_child(index), socket}
@@ -1402,7 +1495,12 @@ defmodule PotokIdeWeb.GroupLive.Show.AppApi do
          {:ok, base, opts} <- access_base(params, socket),
          {:ok, socket} <- take_write_token(socket) do
       %{updated: updated, skipped: skipped} =
-        Social.align_children_access(profile, base, access_flags(group), opts)
+        Social.align_children_access(
+          profile,
+          base,
+          access_flags(group),
+          Keyword.put(opts, :viewer, viewer(socket))
+        )
 
       {%{ok: true, updated: updated, skipped: skipped}, socket}
     else
@@ -1461,12 +1559,10 @@ defmodule PotokIdeWeb.GroupLive.Show.AppApi do
   # built-in ones: the group's own, then those of each group above it, each
   # with its thumbnail drawn through the sanitizer.
   defp run("list_templates", _params, socket) do
-    %{group: group, current_profile: profile} = socket.assigns
-
     case require_child_manager(socket) do
       :ok ->
-        templates = for entry <- GroupTemplates.catalog(group, profile), do: template_json(entry)
-        {%{ok: true, templates: templates}, socket}
+        entries = GroupTemplates.catalog(socket.assigns.group, viewer(socket))
+        {%{ok: true, templates: Enum.map(entries, &template_json/1)}, socket}
 
       {:error, reply} ->
         {reply, socket}
@@ -1985,11 +2081,9 @@ defmodule PotokIdeWeb.GroupLive.Show.AppApi do
   end
 
   defp fetch_child(params, socket) do
-    profile = socket.assigns.current_profile
-
     with {:ok, parent} <- children_parent(params, socket),
          id when is_integer(id) <- non_negative_integer(params["id"]),
-         %Group{} = child <- Social.get_visible_child_group(parent, profile, id) do
+         %Group{} = child <- Social.get_visible_child_group(parent, viewer(socket), id) do
       {:ok, child}
     else
       {:error, reply} -> {:error, reply}
@@ -2000,13 +2094,11 @@ defmodule PotokIdeWeb.GroupLive.Show.AppApi do
   # Where the calls that keep groups below act: the app's own group, or with
   # `under` a group one or two levels below it, as a site writes its sections
   # into its `.site` and its articles into a section there. `under` is the
-  # group's id, or the name of a direct sub-group (`".site"`), the oldest the
-  # viewer sees. Never a sub-group that is an app or keeps the app's files,
+  # group's id, or the name of a direct sub-group (`".site"`), the oldest that
+  # `viewer/1` sees. Never a sub-group that is an app or keeps the app's files,
   # nor one under such a group: those belong to code and to Potok.
   defp children_parent(%{"under" => under}, socket) when not is_nil(under) do
-    %{group: group, current_profile: profile} = socket.assigns
-
-    case section_group(group, profile, under, :one_or_two) do
+    case section_group(socket.assigns.group, viewer(socket), under, :one_or_two) do
       %Group{} = section -> {:ok, section}
       nil -> {:error, error("not_found", nil)}
     end
@@ -2018,9 +2110,9 @@ defmodule PotokIdeWeb.GroupLive.Show.AppApi do
   # direct sub-group or (`:one_or_two`) a group under one
   # (`Social.get_visible_section_group/3`). Neither an app nor one of the
   # app's file groups.
-  defp section_group(group, profile, name, _depth) when is_binary(name) do
+  defp section_group(group, viewer, name, _depth) when is_binary(name) do
     with %Group{uses_api: false} = found <-
-           Social.get_visible_child_group_by_name(group, profile, name),
+           Social.get_visible_child_group_by_name(group, viewer, name),
          false <- found.id in Social.app_file_group_ids(group) do
       found
     else
@@ -2028,11 +2120,11 @@ defmodule PotokIdeWeb.GroupLive.Show.AppApi do
     end
   end
 
-  defp section_group(group, profile, id, :one_or_two) when is_integer(id) and id >= 0,
-    do: Social.get_visible_section_group(group, profile, id)
+  defp section_group(group, viewer, id, :one_or_two) when is_integer(id) and id >= 0,
+    do: Social.get_visible_section_group(group, viewer, id)
 
-  defp section_group(group, profile, id, :one) when is_integer(id) and id >= 0 do
-    with %Group{uses_api: false} = found <- Social.get_visible_child_group(group, profile, id),
+  defp section_group(group, viewer, id, :one) when is_integer(id) and id >= 0 do
+    with %Group{uses_api: false} = found <- Social.get_visible_child_group(group, viewer, id),
          false <- found.id in Social.app_file_group_ids(group) do
       found
     else
@@ -2040,14 +2132,12 @@ defmodule PotokIdeWeb.GroupLive.Show.AppApi do
     end
   end
 
-  defp section_group(_group, _profile, _other, _depth), do: nil
+  defp section_group(_group, _viewer, _other, _depth), do: nil
 
   # The group `apply_access_to_children` aligns below: the app's own, or with
   # `root` the direct sub-group it keeps its groups in, which it aligns too.
   defp access_base(%{"root" => root}, socket) when not is_nil(root) do
-    %{group: group, current_profile: profile} = socket.assigns
-
-    case section_group(group, profile, root, :one) do
+    case section_group(socket.assigns.group, viewer(socket), root, :one) do
       %Group{} = base -> {:ok, base, with_self: true}
       nil -> {:error, error("not_found", nil)}
     end
@@ -2058,14 +2148,14 @@ defmodule PotokIdeWeb.GroupLive.Show.AppApi do
   # The group `listSubgroups` reads under: a direct sub-group by its id, which
   # stays when it is renamed, or by its name, or a group right under one by
   # its id.
-  defp subgroups_parent(group, profile, params) do
+  defp subgroups_parent(group, viewer, params) do
     case {non_negative_integer(params["id"]), params["name"]} do
       {id, _name} when is_integer(id) ->
-        Social.get_visible_child_group(group, profile, id) ||
-          Social.get_visible_grandchild_group(group, profile, id)
+        Social.get_visible_child_group(group, viewer, id) ||
+          Social.get_visible_grandchild_group(group, viewer, id)
 
       {nil, name} when is_binary(name) ->
-        Social.get_visible_child_group_by_name(group, profile, name)
+        Social.get_visible_child_group_by_name(group, viewer, name)
 
       _neither ->
         nil
@@ -2156,18 +2246,14 @@ defmodule PotokIdeWeb.GroupLive.Show.AppApi do
   end
 
   defp search_parents(%{"root" => root}, socket) when not is_nil(root) do
-    %{group: group, current_profile: profile} = socket.assigns
-
-    case section_group(group, profile, root, :one) do
-      %Group{} = base -> {:ok, Social.visible_section_ids(base, profile)}
+    case section_group(socket.assigns.group, viewer(socket), root, :one) do
+      %Group{} = base -> {:ok, Social.visible_section_ids(base, viewer(socket))}
       nil -> {:error, error("not_found", nil)}
     end
   end
 
-  defp search_parents(_params, socket) do
-    %{group: group, current_profile: profile} = socket.assigns
-    {:ok, Social.visible_section_ids(group, profile)}
-  end
+  defp search_parents(_params, socket),
+    do: {:ok, Social.visible_section_ids(socket.assigns.group, viewer(socket))}
 
   defp insert_child(profile, parent, attrs, true),
     do: Social.create_editors_only_group(profile, parent, attrs)
@@ -2369,10 +2455,10 @@ defmodule PotokIdeWeb.GroupLive.Show.AppApi do
 
   # Every place of a map that holds few enough, as a map got them before views.
   defp all_places(socket, extra) do
-    %{group: group, current_profile: profile} = socket.assigns
-
     with :ok <- heavy_read(socket) do
-      {places, truncated?} = Social.list_visible_placed_children(group, profile, max_places())
+      {places, truncated?} =
+        Social.list_visible_placed_children(socket.assigns.group, viewer(socket), max_places())
+
       areas = GroupAreas.among(places)
 
       {%{ok: true, places: Enum.map(places, &map_place_payload(&1, areas)), truncated: truncated?}
@@ -2419,12 +2505,13 @@ defmodule PotokIdeWeb.GroupLive.Show.AppApi do
   end
 
   defp places_in_view(view, socket) do
-    %{group: group, current_profile: profile} = socket.assigns
+    group = socket.assigns.group
+    viewer = viewer(socket)
     filters = %{view.filters | parent_id: group.id}
 
     with :ok <- map_view_turn(socket),
-         {:ok, %{view: cells, extent: extent}} <- load_child_map(profile, filters, view),
-         {:ok, pins} <- child_pin_counts(group, profile, view.counts?) do
+         {:ok, %{view: cells, extent: extent}} <- load_child_map(viewer, filters, view),
+         {:ok, pins} <- child_pin_counts(group, viewer, view.counts?) do
       areas = GroupAreas.among(cells.places)
 
       reply =
@@ -2446,20 +2533,20 @@ defmodule PotokIdeWeb.GroupLive.Show.AppApi do
     end
   end
 
-  defp load_child_map(profile, filters, %{extent?: true} = view) do
-    Social.load_map(profile, filters, %{bbox: view.bbox, zoom: view.zoom})
+  defp load_child_map(viewer, filters, %{extent?: true} = view) do
+    Social.load_map(viewer, filters, %{bbox: view.bbox, zoom: view.zoom})
   end
 
-  defp load_child_map(profile, filters, view) do
-    with {:ok, cells} <- Social.list_map_cells(profile, filters, view.bbox, view.zoom) do
+  defp load_child_map(viewer, filters, view) do
+    with {:ok, cells} <- Social.list_map_cells(viewer, filters, view.bbox, view.zoom) do
       {:ok, %{view: cells, extent: nil}}
     end
   end
 
-  defp child_pin_counts(_group, _profile, false), do: {:ok, nil}
+  defp child_pin_counts(_group, _viewer, false), do: {:ok, nil}
 
-  defp child_pin_counts(group, profile, true) do
-    with {:ok, counts} <- Social.count_child_places_by_pin(group, profile) do
+  defp child_pin_counts(group, viewer, true) do
+    with {:ok, counts} <- Social.count_child_places_by_pin(group, viewer) do
       {:ok, Enum.map(counts, fn {pin, count} -> %{pin: pin, count: count} end)}
     end
   end
@@ -2476,7 +2563,8 @@ defmodule PotokIdeWeb.GroupLive.Show.AppApi do
   defp map_numbers(_other), do: nil
 
   defp child_reply({:ok, %Group{} = child}, socket) do
-    {%{ok: true, group: child_payload(child, socket.assigns.current_profile)}, socket}
+    {%{ok: true, group: child_payload(child, socket.assigns.current_profile)},
+     remember_made(socket, closed_ids(child))}
   end
 
   defp child_reply({:error, %Ecto.Changeset{}}, socket) do
@@ -2655,16 +2743,16 @@ defmodule PotokIdeWeb.GroupLive.Show.AppApi do
 
   defp group_tab_path(group, _chat), do: ~p"/groups/#{group.id}/values"
 
-  # What an app needs to know about the place it stands in. `parent` is nil for
-  # a viewer who cannot see that group.
-  defp group_payload(%{group: group, access: access, current_profile: profile}) do
+  # What an app needs to know about the place it stands in. `parent` is nil
+  # where `viewer` cannot see that group.
+  defp group_payload(%{group: group, access: access, current_profile: profile}, viewer) do
     %{
       id: group.id,
       name: group.name,
       is_public: group.is_public,
       inherits_members: group.inherits_members,
       inherit_role_keys: group.inherit_role_keys,
-      parent: parent_payload(group, profile),
+      parent: parent_payload(group, viewer),
       can_manage_children: manages_children?(access),
       can_create_children: manages_children?(access) and Access.can?(access, :create_subgroups),
       # Then any member can put a group here by hand, past the app.
@@ -2678,10 +2766,10 @@ defmodule PotokIdeWeb.GroupLive.Show.AppApi do
     }
   end
 
-  defp parent_payload(%Group{parent_id: nil}, _profile), do: nil
+  defp parent_payload(%Group{parent_id: nil}, _viewer), do: nil
 
-  defp parent_payload(%Group{parent_id: parent_id}, profile) do
-    case Social.get_visible_group(profile, parent_id) do
+  defp parent_payload(%Group{parent_id: parent_id}, viewer) do
+    case Social.get_visible_group(viewer, parent_id) do
       %Group{} = parent ->
         %{
           id: parent.id,
@@ -2809,26 +2897,28 @@ defmodule PotokIdeWeb.GroupLive.Show.AppApi do
 
   # `around_id` starts from a group that can lie any number of pages down. The
   # groups an app keeps its files in are no posts or places of it.
-  defp subgroups_reply(parent, profile, params) do
+  defp subgroups_reply(parent, params, socket) do
     with {:ok, page} <- subgroup_page(params) do
       page = Keyword.put(page, :except, Social.app_file_group_ids(parent))
+      viewer = viewer(socket)
 
       {groups, has_more?, has_newer?} =
         case non_negative_integer(params["around_id"]) do
           nil ->
             {groups, has_more?} =
-              Social.list_visible_child_groups_newest_first(parent, profile, page)
+              Social.list_visible_child_groups_newest_first(parent, viewer, page)
 
             {groups, has_more?, false}
 
           id ->
-            Social.list_visible_child_groups_around(parent, profile, id, page)
+            Social.list_visible_child_groups_around(parent, viewer, id, page)
         end
 
       {:ok,
        %{
          ok: true,
-         groups: subgroup_payloads(groups, profile, params["brief"] == true),
+         groups:
+           subgroup_payloads(groups, socket.assigns.current_profile, params["brief"] == true),
          has_more: has_more?,
          has_newer: has_newer?
        }}

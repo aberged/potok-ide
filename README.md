@@ -693,6 +693,8 @@ The frame document looks like this:
 
 Every call resolves to the server reply, `{ok: true, ...}` or `{ok: false, error, message?}`, and rejects if the page does not answer within 10 seconds.
 
+An app's code belongs to whoever may edit its group, and an app can send on whatever it gets. So which other groups it gets depends on whose app it is. One of Potok's builds (`priv/apps`, known by its fingerprint: `AppBuilds.shipped?/1`) gets what its viewer sees. Any other app gets a public group, and a closed one only when the viewer sees it **and so does everyone with the `edit_group` permission in the app's group** (`PotokIde.Social.AppViewer`). Every other group is `not_found`, and no list, count or map tells of it. It holds for every call below that gives groups or acts on them, and wherever this page says what "the viewer sees". If a sub-group is missing from your app, its editors have to join that sub-group; a draft shared by roles (`inheritRoleKeys`) has to name every role that may edit, `"admin"` too. A closed group the app made or closed itself it keeps until the page is left. `openGroup`, `showGroup` and `shareGroup` go by the viewer's rights, as Potok opens the group and the app gets nothing of it.
+
 * `insertValue(data, options)` creates a data value of this app and resolves to `{ok: true, value}`.
   * `data` is an object or a JSON object string; anything else is refused with `invalid_value`. It holds at most 64 KB as JSON (`too_large` past that), as in a collection.
   * `options.contentFormat`: `"markdown"` (default) or `"html"`.

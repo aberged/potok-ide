@@ -30,6 +30,7 @@ defmodule PotokIde.Social do
     Access,
     AccountProfile,
     AppBuilds,
+    AppViewer,
     AppData,
     AppProcesses,
     AppScope,
@@ -77,17 +78,19 @@ defmodule PotokIde.Social do
     Visibility
   }
 
-  # Who looks at what an app shows: a profile, or nil for a guest, a visitor
+  # Who looks at what an app shows: a profile, a profile through an app that is
+  # not Potok's (`AppViewer`), who sees less, or nil for a guest, a visitor
   # without an account at a group that opened its description to guests, who
   # sees the public groups only (`Visibility.plain_groups/1`).
-  defguardp is_viewer(viewer) when is_nil(viewer) or is_struct(viewer, Profile)
+  defguardp is_viewer(viewer)
+            when is_nil(viewer) or is_struct(viewer, Profile) or is_struct(viewer, AppViewer)
 
-  # A guest reads the places of a map app only, the direct sub-groups of one
-  # group (`:parent_id`), never the root's map, which follows a profile's
+  # A guest and an app read the places of a map app only, the direct sub-groups
+  # of one group (`:parent_id`), never the root's map, which follows a profile's
   # memberships and the groups it follows.
   defguardp is_map_viewer(viewer, filters)
             when is_struct(viewer, Profile) or
-                   (is_nil(viewer) and is_map_key(filters, :parent_id) and
+                   (is_viewer(viewer) and is_map_key(filters, :parent_id) and
                       is_integer(:erlang.map_get(:parent_id, filters)))
 
   def subscribe_account(%Account{id: account_id}) when is_integer(account_id) do
@@ -588,8 +591,12 @@ defmodule PotokIde.Social do
 
   @doc """
   The group when `profile` can see it: a member, or anyone for a public group.
-  A guest (nil) sees the groups it gets a preview of (`get_public_group/1`).
+  A guest (nil) sees the groups it gets a preview of (`get_public_group/1`), and
+  an `AppViewer` the plain groups its app may have.
   """
+  def get_visible_group(%AppViewer{} = viewer, id) when is_integer(id),
+    do: Repo.one(from(g in Visibility.plain_groups(viewer), where: g.id == ^id))
+
   def get_visible_group(nil, id) when is_integer(id), do: get_public_group(id)
 
   def get_visible_group(%Profile{} = profile, id) when is_integer(id) do
@@ -1692,17 +1699,20 @@ defmodule PotokIde.Social do
   those, as a site keeps sections and their articles. With `with_self: true`
   `group` itself too, when it is the sub-group the app keeps them in (a
   site's `.site`). Each goes through `update_group/3`, so one that `editor`
-  may not edit is skipped. Returns `%{updated: count, skipped: count}`.
+  may not edit is skipped. An app that is not Potok's passes its `:viewer`
+  (`AppViewer`), and a group it may not have is neither touched nor counted.
+  Returns `%{updated: count, skipped: count}`.
   """
   def align_children_access(%Profile{} = editor, %Group{} = group, flags, opts \\ [])
       when is_map(flags) do
-    section_ids = visible_section_ids(group, editor)
+    viewer = Keyword.get(opts, :viewer, editor)
+    section_ids = visible_section_ids(group, viewer)
     self_ids = if Keyword.get(opts, :with_self, false), do: [group.id], else: []
 
     has_public_chat = Map.fetch!(flags, "has_public_chat")
     for_guests = Map.fetch!(flags, "description_for_guests")
 
-    visible_plain_groups(editor)
+    visible_plain_groups(viewer)
     |> where(
       [g],
       g.id in ^section_ids or g.parent_id in ^section_ids or g.id in ^self_ids
@@ -5877,9 +5887,18 @@ defmodule PotokIde.Social do
   @doc """
   The path from the root down to `group` (see `list_group_path/1`), keeping
   only the groups the profile can see: the group itself, public ones and its
-  memberships. The root's path is the root alone, so it costs no query.
+  memberships. The root's path is the root alone, so it costs no query. For an
+  `AppViewer`, only those its app may know of.
   """
   def list_visible_group_path_for_profile(%Group{} = group, nil), do: [group]
+
+  def list_visible_group_path_for_profile(%Group{} = group, %AppViewer{} = viewer) do
+    path = list_visible_group_path_for_profile(group, viewer.profile)
+    ids = Enum.map(path, & &1.id)
+    seen = Repo.all(from(g in Visibility.plain_groups(viewer), where: g.id in ^ids, select: g.id))
+
+    Enum.filter(path, &(&1.id == group.id or &1.id in seen))
+  end
 
   def list_visible_group_path_for_profile(%Group{parent_id: nil} = group, %Profile{}),
     do: maybe_preload_group_members([group])
@@ -6409,9 +6428,10 @@ defmodule PotokIde.Social do
   # as borders, while `:shapes?` is on, and `route_drawn` the routes wide
   # enough to be drawn as lines, while `:routes?` is; otherwise each is a pin.
   # A guest's NULL profile leaves the membership tables empty, so only public
-  # groups pass `Visibility.may_see_sql/2`, with the same SQL text.
-  defp map_placed(scope, profile, filters, extra) do
-    profile_id = profile && profile.id
+  # groups pass `Visibility.may_see_sql/2`, with the same SQL text. For an app
+  # that is not Potok's (`AppViewer`) its editors are asked as well.
+  defp map_placed(scope, viewer, filters, extra) do
+    {profile_id, may_see} = map_viewer(viewer)
     zoom = Map.get(filters, :zoom)
     shapes? = scope != :extent and Map.get(filters, :shapes?) == true and is_integer(zoom)
     routes? = scope != :extent and Map.get(filters, :routes?) == true and is_integer(zoom)
@@ -6445,7 +6465,7 @@ defmodule PotokIde.Social do
         "g.parent_value_id IS NULL",
         "g.is_direct = FALSE",
         if(parent_id,
-          do: Visibility.may_see_sql("g", "$profile"),
+          do: may_see.("g"),
           else: Visibility.listed_sql("g", Map.get(filters, :public?) == true)
         ),
         !places? &&
@@ -6463,7 +6483,7 @@ defmodule PotokIde.Social do
         to && "#{moment} < $to::timestamp",
         map_pins_sql(pins, kind_pin?),
         areas && "g.id <> ALL($areas::bigint[])",
-        areas && map_inside_areas_sql(is_nil(parent_id)),
+        areas && map_inside_areas_sql(is_nil(parent_id), may_see),
         map_scope_sql(scope, shapes?, routes?)
       ]
       |> Enum.filter(& &1)
@@ -6491,6 +6511,8 @@ defmodule PotokIde.Social do
     values =
       Map.merge(extra, %{
         profile: profile_id,
+        editors: if(is_struct(viewer, AppViewer), do: viewer.editor_ids),
+        made: if(is_struct(viewer, AppViewer), do: viewer.made_ids),
         parent: parent_id,
         search: search,
         kind: kind,
@@ -6504,6 +6526,14 @@ defmodule PotokIde.Social do
 
     {sql, values}
   end
+
+  # The profile of the map's viewer, and the SQL of what they may see.
+  defp map_viewer(%AppViewer{profile: profile}) do
+    {profile.id, &Visibility.app_may_see_sql(&1, "$profile", "$editors", "$made")}
+  end
+
+  defp map_viewer(profile),
+    do: {profile && profile.id, &Visibility.may_see_sql(&1, "$profile")}
 
   # With the places' layer off: the groups whose shape has its layer on.
   defp map_shapes_only_sql(true, true), do: "(g.area IS NOT NULL OR g.route IS NOT NULL)"
@@ -6552,7 +6582,7 @@ defmodule PotokIde.Social do
   # through (its pin is its start). One join from the areas to the pins
   # (`groups_pin_index`) and one to the routes (`groups_route_index`), not
   # one test per group.
-  defp map_inside_areas_sql(root?) do
+  defp map_inside_areas_sql(root?, may_see) do
     # The root's map reads the pins through `groups_pin_index`, which holds no records.
     records = if root?, do: " AND p.external_key IS NULL", else: ""
 
@@ -6563,12 +6593,12 @@ defmodule PotokIde.Social do
         AND ST_Intersects(fa.area, ST_SetSRID(ST_MakePoint(p.longitude, p.latitude), 4326))
         AND (p.area_size IS NULL OR p.area_size < fa.area_size)
       WHERE fa.id = ANY($areas::bigint[]) AND fa.area IS NOT NULL
-        AND #{Visibility.may_see_sql("fa", "$profile")}
+        AND #{may_see.("fa")}
       UNION ALL
       SELECT p.id FROM groups fa
       JOIN groups p ON p.route IS NOT NULL AND ST_Intersects(fa.area, p.route)
       WHERE fa.id = ANY($areas::bigint[]) AND fa.area IS NOT NULL
-        AND #{Visibility.may_see_sql("fa", "$profile")})
+        AND #{may_see.("fa")})
     """
   end
 

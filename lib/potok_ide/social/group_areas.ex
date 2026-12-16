@@ -28,7 +28,7 @@ defmodule PotokIde.Social.GroupAreas do
   import Ecto.Query
 
   alias PotokIde.Repo
-  alias PotokIde.Social.{AreaShapes, Group, NameSearch, Profile, Visibility}
+  alias PotokIde.Social.{AppViewer, AreaShapes, Group, NameSearch, Profile, Visibility}
 
   # Big enough for an official border; a drawn one stays far below.
   @max_points 10_000
@@ -463,11 +463,12 @@ defmodule PotokIde.Social.GroupAreas do
   `[%{id, version, geojson}]`, where `version` changes whenever the group
   does. `:parent_id` keeps only the groups right under that group, as a map
   app shows. Shapes come from `AreaShapes`, which keeps the ones already made.
-  A guest (nil) gets the shapes of public groups (`Visibility.plain_groups/1`).
+  A guest (nil) gets the shapes of public groups and an `AppViewer` those its
+  app may have (`Visibility.plain_groups/1`).
   """
   def shapes(profile, ids, zoom, opts \\ [])
-      when (is_nil(profile) or is_struct(profile, Profile)) and is_list(ids) and
-             is_integer(zoom) do
+      when (is_nil(profile) or is_struct(profile, Profile) or is_struct(profile, AppViewer)) and
+             is_list(ids) and is_integer(zoom) do
     level = level(zoom)
 
     Visibility.plain_groups(profile)

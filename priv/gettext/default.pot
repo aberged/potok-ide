@@ -1048,8 +1048,8 @@ msgstr ""
 msgid "Could not update access request."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:504
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:2495
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:599
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:2583
 #, elixir-autogen, elixir-format
 msgid "Could not update group description."
 msgstr ""
@@ -1260,12 +1260,12 @@ msgstr ""
 msgid "You are already a group member."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:352
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:402
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:423
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:456
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:838
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:1736
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:447
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:497
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:518
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:551
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:933
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:1832
 #, elixir-autogen, elixir-format
 msgid "You must be a group member to access group data values."
 msgstr ""
@@ -1717,11 +1717,11 @@ msgstr ""
 msgid "Show password"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:1748
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:1848
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:1867
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:2364
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:2591
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:1844
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:1944
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:1963
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:2450
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:2679
 #, elixir-autogen, elixir-format
 msgid "Too many changes in a short time. Try again shortly."
 msgstr ""
@@ -2303,18 +2303,18 @@ msgid "Your roles in this group do not allow posting messages."
 msgstr ""
 
 #: lib/potok_ide_web/live/group_live/show.ex:7504
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:483
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:522
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:1095
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:1268
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:1363
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:1603
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:1733
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:1824
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:1837
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:1881
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:2210
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:2487
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:578
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:617
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:1187
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:1357
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:1456
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:1699
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:1829
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:1920
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:1933
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:1977
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:2296
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:2575
 #: lib/potok_ide_web/live/group_live/show/group_deletion_dialog.ex:393
 #: lib/potok_ide_web/live/group_live/show/group_deletion_dialog.ex:524
 #: lib/potok_ide_web/live/group_live/show/request_dialogs.ex:574
@@ -4572,8 +4572,8 @@ msgstr ""
 msgid "Copy"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:445
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:1794
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:540
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:1890
 #, elixir-autogen, elixir-format
 msgid "Could not save the data value."
 msgstr ""
@@ -4654,13 +4654,13 @@ msgstr ""
 msgid "Conversations, events, files, roles, notifications, groups, sub-groups and apps. On your computer and on your phone."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:1265
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:1915
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:2246
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:2287
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:2317
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:2352
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:2483
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:1354
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:2011
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:2332
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:2373
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:2403
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:2438
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:2571
 #, elixir-autogen, elixir-format
 msgid "Could not save the group."
 msgstr ""
@@ -4980,7 +4980,7 @@ msgstr ""
 msgid "You cannot send pictures in this group."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:1766
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:1862
 #, elixir-autogen, elixir-format
 msgid "A file is missing or does not fit."
 msgstr ""
@@ -5000,32 +5000,32 @@ msgstr ""
 msgid "Private files"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:1751
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:1847
 #, elixir-autogen, elixir-format
 msgid "That is too much to save."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:1772
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:1868
 #, elixir-autogen, elixir-format
 msgid "The group for private files is no longer closed."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:1769
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:1865
 #, elixir-autogen, elixir-format
 msgid "The group that keeps the files is gone."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:1745
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:1841
 #, elixir-autogen, elixir-format
 msgid "The scores are out, so the answer can no longer change."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:1739
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:1835
 #, elixir-autogen, elixir-format
 msgid "This no longer takes answers."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:1742
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:1838
 #, elixir-autogen, elixir-format
 msgid "You have already answered."
 msgstr ""
@@ -5062,8 +5062,8 @@ msgstr ""
 msgid "Too many requests in a short time. Try again in %{minutes} min."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/guest_app.ex:181
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:2606
+#: lib/potok_ide_web/live/group_live/guest_app.ex:179
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:2694
 #, elixir-autogen, elixir-format
 msgid "Too many requests in a short time. Try again shortly."
 msgstr ""
@@ -6382,17 +6382,17 @@ msgid_plural "reached %{count} followers"
 msgstr[0] ""
 msgstr[1] ""
 
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:2312
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:2398
 #, elixir-autogen, elixir-format
 msgid "From 1 to %{count} groups at a time."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:1359
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:1452
 #, elixir-autogen, elixir-format
 msgid "Some of these groups were saved in between. Send them again."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:2470
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:2557
 #, elixir-autogen, elixir-format
 msgid "The map took too long. Zoom in and try again."
 msgstr ""
@@ -9513,17 +9513,17 @@ msgstr ""
 msgid "holds too many items"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:776
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:871
 #, elixir-autogen, elixir-format
 msgid "Only the group's members are asked by its processes."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:803
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:898
 #, elixir-autogen, elixir-format
 msgid "Only the group's members start its processes."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:2535
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:2623
 #, elixir-autogen, elixir-format
 msgid "Open the group's page to do that."
 msgstr ""
@@ -10727,12 +10727,12 @@ msgstr ""
 msgid "with **bold**, *italics* and links"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:1553
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:1649
 #, elixir-autogen, elixir-format
 msgid "The fields must be an object."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:1536
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:1632
 #, elixir-autogen, elixir-format
 msgid "This group has no such template."
 msgstr ""
@@ -15038,7 +15038,7 @@ msgstr ""
 msgid "Share this page's link"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:2193
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:2279
 #, elixir-autogen, elixir-format
 msgid "Someone else saved this in the meantime."
 msgstr ""
@@ -15068,7 +15068,7 @@ msgstr ""
 msgid "%{actor} publishes the group at the time they set for it."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:2103
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:2193
 #, elixir-autogen, elixir-format
 msgid "Pick a time ahead, within a year."
 msgstr ""
@@ -15283,13 +15283,13 @@ msgstr ""
 msgid "This group belongs to an app (it keeps its files, a feed's posts or a site's sections), so its kind stays."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:1884
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:1888
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:1980
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:1984
 #, elixir-autogen, elixir-format
 msgid "Could not save the event."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:1856
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:1952
 #, elixir-autogen, elixir-format
 msgid "Only the group's members use its calendar."
 msgstr ""
@@ -15299,18 +15299,18 @@ msgstr ""
 msgid "The group's app keeps this event and changes it when something changes there."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:534
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:550
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:629
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:645
 #, elixir-autogen, elixir-format
 msgid "Only the group's members join its apps' live rooms."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:557
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:652
 #, elixir-autogen, elixir-format
 msgid "Too many messages in a short time. Try again shortly."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:561
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:656
 #, elixir-autogen, elixir-format
 msgid "A message is a JSON object of at most 4 KB."
 msgstr ""
@@ -16390,7 +16390,7 @@ msgstr ""
 msgid "Use another address"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:1719
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:1815
 #, elixir-autogen, elixir-format
 msgid "Another decision is open already."
 msgstr ""
@@ -16400,7 +16400,7 @@ msgstr ""
 msgid "Confirm"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:742
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:837
 #, elixir-autogen, elixir-format
 msgid "Confirm the decision in the window that opened."
 msgstr ""
@@ -16425,7 +16425,7 @@ msgstr ""
 msgid "The decision was not confirmed."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:1791
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:1887
 #, elixir-autogen, elixir-format
 msgid "This took too long. Try narrowing it down."
 msgstr ""

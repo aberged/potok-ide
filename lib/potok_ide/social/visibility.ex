@@ -18,16 +18,21 @@ defmodule PotokIde.Social.Visibility do
   A guest, nil in place of a profile, may see the public plain groups, the ones
   it gets a preview of (`Group.guest_preview?/1`): what an app shows a visitor
   without an account at a group that opened its description to guests.
+
+  An `AppViewer`, a profile looking through an app that is not one of Potok's
+  builds, sees less than the profile: of the closed groups only those that
+  everyone who may edit the app sees too.
   """
 
   import Ecto.Query
 
   alias PotokIde.Events.Event
-  alias PotokIde.Social.{Group, GroupMembership, Profile}
+  alias PotokIde.Social.{AppViewer, Group, GroupMembership, Profile}
 
   @doc """
   The plain groups the profile may see: public ones and its memberships. A
-  guest (nil) sees the public ones; the root is never public.
+  guest (nil) sees the public ones; the root is never public. An `AppViewer`
+  sees of its profile's closed groups those its app's editors are all in.
   """
   def plain_groups(nil) do
     from(g in Group,
@@ -48,6 +53,23 @@ defmodule PotokIde.Social.Visibility do
               where: m.group_id == parent_as(:group).id and m.profile_id == ^profile_id
             )
           )
+    )
+  end
+
+  # An app without editors gets the public groups alone.
+  def plain_groups(%AppViewer{profile: profile, editor_ids: editor_ids, made_ids: made_ids}) do
+    editors = length(editor_ids)
+
+    editors_inside =
+      from(m in GroupMembership,
+        where: m.group_id == parent_as(:group).id and m.profile_id in ^editor_ids,
+        select: count()
+      )
+
+    from(g in plain_groups(profile),
+      where:
+        g.is_public or g.id in ^made_ids or
+          (^(editors > 0) and subquery(editors_inside) == ^editors)
     )
   end
 
@@ -108,6 +130,18 @@ defmodule PotokIde.Social.Visibility do
   def may_see_sql(table, profile) do
     "(#{table}.is_public OR EXISTS (SELECT 1 FROM group_memberships vm " <>
       "WHERE vm.group_id = #{table}.id AND vm.profile_id = #{profile}))"
+  end
+
+  @doc """
+  `may_see_sql/2` for an `AppViewer`: `editors` and `made` are parameters with
+  its `editor_ids` and `made_ids`. The rule of `plain_groups/1`.
+  """
+  def app_may_see_sql(table, profile, editors, made) do
+    "(#{may_see_sql(table, profile)} AND (#{table}.is_public " <>
+      "OR #{table}.id = ANY(#{made}::bigint[]) " <>
+      "OR (cardinality(#{editors}::bigint[]) > 0 AND (SELECT count(*) " <>
+      "FROM group_memberships em WHERE em.group_id = #{table}.id " <>
+      "AND em.profile_id = ANY(#{editors}::bigint[])) = cardinality(#{editors}::bigint[]))))"
   end
 
   @doc """

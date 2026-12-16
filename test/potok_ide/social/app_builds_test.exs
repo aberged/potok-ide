@@ -43,6 +43,28 @@ defmodule PotokIde.Social.AppBuildsTest do
     assert AppBuilds.identify(nil) == nil
   end
 
+  test "shipped?/1 trusts what a build is, not what it says of itself" do
+    html = build("potok-feed")
+    tag = ~s(<meta name="potok-app" content="potok-feed">)
+
+    for same <- [html, tag <> html, String.replace(html, "\n", "\r\n")] do
+      assert AppBuilds.shipped?(same)
+    end
+
+    # A fingerprint leaves the tag out, whatever else stands in it.
+    for other <- [
+          nil,
+          "<p>own</p>",
+          tag <> "<p>own</p>",
+          html <> "<script>1</script>",
+          ~s|<meta name="potok-app" content="potok-feed" onclick="own()">| <> html,
+          ~s(<meta name="potok-app" http-equiv="refresh" content="0;url=//x">) <> html,
+          ~s(<meta name="potok-app<meta name="potok-app" content="x">" onclick="1">) <> html
+        ] do
+      refute AppBuilds.shipped?(other)
+    end
+  end
+
   test "says which preset each app comes with" do
     assert AppBuilds.preset("potok-feed") == "feed"
     assert AppBuilds.preset("potok-mleko") == "orders"

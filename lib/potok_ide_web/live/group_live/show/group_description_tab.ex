@@ -246,7 +246,7 @@ defmodule PotokIdeWeb.GroupLive.Show.GroupDescriptionTab do
               if(is_nil(@current_profile), do: personal_key(@group, @active_alt_description))
             }
             viewer_key={"#{@current_profile && @current_profile.id}:#{@is_member}:#{@viewer_roles}"}
-            frame_key={frame_key(@group, @active_alt_description, @current_profile, @client)}
+            frame_key={frame_key(@group, @active_alt_description, @current_profile, @client, @source)}
             host={@host}
           />
           <%!-- The frame cannot upload: its hook sends the file through here. --%>
@@ -321,11 +321,10 @@ defmodule PotokIdeWeb.GroupLive.Show.GroupDescriptionTab do
   defp app_frame_id(prefix, nil), do: "#{prefix}-app-frame"
   defp app_frame_id(prefix, %{id: id}), do: "#{prefix}-app-frame-alt-#{id}"
 
-  defp frame_key(group, alt, nil, client),
-    do: AppFrameKey.sign({:guest, client}, group.id, AppApi.app_id(alt))
-
-  defp frame_key(group, alt, profile, _client),
-    do: AppFrameKey.sign({:profile, profile.id}, group.id, AppApi.app_id(alt))
+  defp frame_key(group, alt, profile, client, source) do
+    viewer = if profile, do: {:profile, profile.id}, else: {:guest, client}
+    AppFrameKey.sign(viewer, group.id, AppApi.app_id(alt), source.description)
+  end
 
   # Each viewer's own, as people share browsers (`app_storage.js`).
   defp storage_key(group, alt, profile),

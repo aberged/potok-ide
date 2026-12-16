@@ -1040,8 +1040,8 @@ msgstr "Nije moguće poslati zahtev za pristup."
 msgid "Could not update access request."
 msgstr "Nije moguće ažurirati zahtev za pristup."
 
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:504
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:2495
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:599
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:2583
 #, elixir-autogen, elixir-format
 msgid "Could not update group description."
 msgstr "Nije moguće ažurirati opis grupe."
@@ -1252,12 +1252,12 @@ msgstr "Već imaš pozivnicu za ovu grupu na čekanju."
 msgid "You are already a group member."
 msgstr "Već si član grupe."
 
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:352
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:402
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:423
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:456
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:838
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:1736
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:447
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:497
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:518
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:551
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:933
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:1832
 #, elixir-autogen, elixir-format
 msgid "You must be a group member to access group data values."
 msgstr "Vrednostima podataka grupe pristupaju samo njeni članovi."
@@ -1710,11 +1710,11 @@ msgstr "Osveži"
 msgid "Show password"
 msgstr "Prikaži lozinku"
 
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:1748
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:1848
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:1867
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:2364
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:2591
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:1844
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:1944
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:1963
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:2450
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:2679
 #, elixir-autogen, elixir-format
 msgid "Too many changes in a short time. Try again shortly."
 msgstr "Previše izmena za kratko vreme. Pokušaj ponovo uskoro."
@@ -2297,18 +2297,18 @@ msgid "Your roles in this group do not allow posting messages."
 msgstr "Tvoje uloge u ovoj grupi ne dozvoljavaju pisanje poruka."
 
 #: lib/potok_ide_web/live/group_live/show.ex:7504
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:483
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:522
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:1095
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:1268
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:1363
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:1603
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:1733
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:1824
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:1837
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:1881
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:2210
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:2487
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:578
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:617
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:1187
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:1357
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:1456
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:1699
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:1829
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:1920
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:1933
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:1977
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:2296
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:2575
 #: lib/potok_ide_web/live/group_live/show/group_deletion_dialog.ex:393
 #: lib/potok_ide_web/live/group_live/show/group_deletion_dialog.ex:524
 #: lib/potok_ide_web/live/group_live/show/request_dialogs.ex:574
@@ -4571,8 +4571,8 @@ msgstr "Poruke"
 msgid "Copy"
 msgstr "Kopiraj"
 
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:445
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:1794
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:540
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:1890
 #, elixir-autogen, elixir-format
 msgid "Could not save the data value."
 msgstr "Nije moguće sačuvati vrednost podataka."
@@ -4653,13 +4653,13 @@ msgstr "Potok ume da misli da vrednosti nastaju u grupama i da grupe nastaju iz 
 msgid "Conversations, events, files, roles, notifications, groups, sub-groups and apps. On your computer and on your phone."
 msgstr "Razgovori, događaji, fajlovi, uloge, notifikacije, grupe, podgrupe i aplikacije. Na računaru i na telefonu."
 
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:1265
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:1915
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:2246
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:2287
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:2317
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:2352
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:2483
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:1354
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:2011
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:2332
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:2373
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:2403
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:2438
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:2571
 #, elixir-autogen, elixir-format
 msgid "Could not save the group."
 msgstr "Nije moguće sačuvati grupu."
@@ -4980,7 +4980,7 @@ msgstr "Do 10 fajlova po poruci, do 100 MB svaki. Slike, video i zvuk otvaraju s
 msgid "You cannot send pictures in this group."
 msgstr "U ovoj grupi ne možeš da šalješ slike."
 
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:1766
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:1862
 #, elixir-autogen, elixir-format
 msgid "A file is missing or does not fit."
 msgstr "Fajl nedostaje ili ne odgovara."
@@ -5000,32 +5000,32 @@ msgstr "Fajlovi poslati kroz %{name}. Otvaraju ih samo članovi ove grupe."
 msgid "Private files"
 msgstr "Privatni fajlovi"
 
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:1751
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:1847
 #, elixir-autogen, elixir-format
 msgid "That is too much to save."
 msgstr "To je previše za čuvanje."
 
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:1772
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:1868
 #, elixir-autogen, elixir-format
 msgid "The group for private files is no longer closed."
 msgstr "Grupa za privatne fajlove više nije zatvorena."
 
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:1769
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:1865
 #, elixir-autogen, elixir-format
 msgid "The group that keeps the files is gone."
 msgstr "Grupe koja čuva fajlove više nema."
 
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:1745
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:1841
 #, elixir-autogen, elixir-format
 msgid "The scores are out, so the answer can no longer change."
 msgstr "Ocene su objavljene, pa odgovor više ne može da se menja."
 
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:1739
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:1835
 #, elixir-autogen, elixir-format
 msgid "This no longer takes answers."
 msgstr "Odgovori se više ne primaju."
 
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:1742
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:1838
 #, elixir-autogen, elixir-format
 msgid "You have already answered."
 msgstr "Tvoj odgovor je već poslat."
@@ -5062,8 +5062,8 @@ msgstr "Forma je spremna. Napiši pitanja, pa je objavi."
 msgid "Too many requests in a short time. Try again in %{minutes} min."
 msgstr "Previše zahteva u kratkom roku. Pokušaj ponovo za %{minutes} min."
 
-#: lib/potok_ide_web/live/group_live/guest_app.ex:181
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:2606
+#: lib/potok_ide_web/live/group_live/guest_app.ex:179
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:2694
 #, elixir-autogen, elixir-format
 msgid "Too many requests in a short time. Try again shortly."
 msgstr "Previše zahteva u kratkom roku. Pokušaj ponovo uskoro."
@@ -6391,17 +6391,17 @@ msgstr[0] "stiglo do %{count} pratioca"
 msgstr[1] "stiglo do %{count} pratioca"
 msgstr[2] "stiglo do %{count} pratilaca"
 
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:2312
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:2398
 #, elixir-autogen, elixir-format
 msgid "From 1 to %{count} groups at a time."
 msgstr "Od 1 do %{count} grupa odjednom."
 
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:1359
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:1452
 #, elixir-autogen, elixir-format
 msgid "Some of these groups were saved in between. Send them again."
 msgstr "Neke od ovih grupa su u međuvremenu sačuvane. Pošalji ih ponovo."
 
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:2470
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:2557
 #, elixir-autogen, elixir-format
 msgid "The map took too long. Zoom in and try again."
 msgstr "Mapa se predugo učitava. Približi je i pokušaj ponovo."
@@ -9527,17 +9527,17 @@ msgstr "Ukloni"
 msgid "holds too many items"
 msgstr "ima previše stavki"
 
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:776
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:871
 #, elixir-autogen, elixir-format
 msgid "Only the group's members are asked by its processes."
 msgstr "Procesi grupe pitaju samo njene članove."
 
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:803
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:898
 #, elixir-autogen, elixir-format
 msgid "Only the group's members start its processes."
 msgstr "Procese grupe pokreću samo njeni članovi."
 
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:2535
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:2623
 #, elixir-autogen, elixir-format
 msgid "Open the group's page to do that."
 msgstr "Za to otvori stranicu grupe."
@@ -10744,12 +10744,12 @@ msgstr "red liste"
 msgid "with **bold**, *italics* and links"
 msgstr "sa **masnim**, *kurzivom* i linkovima"
 
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:1553
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:1649
 #, elixir-autogen, elixir-format
 msgid "The fields must be an object."
 msgstr "Polja moraju biti objekat."
 
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:1536
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:1632
 #, elixir-autogen, elixir-format
 msgid "This group has no such template."
 msgstr "Ova grupa nema takav šablon."
@@ -15072,7 +15072,7 @@ msgstr "Link poruke"
 msgid "Share this page's link"
 msgstr "Podeli link ove stranice"
 
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:2193
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:2279
 #, elixir-autogen, elixir-format
 msgid "Someone else saved this in the meantime."
 msgstr "Neko drugi je ovo sačuvao u međuvremenu."
@@ -15102,7 +15102,7 @@ msgstr "%{actor} premešta podgrupu „%{name}“ u „%{place}“."
 msgid "%{actor} publishes the group at the time they set for it."
 msgstr "%{actor} objavljuje grupu u zakazano vreme."
 
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:2103
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:2193
 #, elixir-autogen, elixir-format
 msgid "Pick a time ahead, within a year."
 msgstr "Izaberi vreme unapred, najviše godinu dana."
@@ -15332,13 +15332,13 @@ msgstr "Podgrupa %{name} i rubrike u njoj ostaju. Obriši ih ako ti više ne tre
 msgid "This group belongs to an app (it keeps its files, a feed's posts or a site's sections), so its kind stays."
 msgstr "Ova grupa pripada aplikaciji (čuva njene fajlove, objave feed-a ili rubrike sajta), pa joj vrsta ostaje."
 
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:1884
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:1888
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:1980
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:1984
 #, elixir-autogen, elixir-format
 msgid "Could not save the event."
 msgstr "Događaj nije sačuvan."
 
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:1856
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:1952
 #, elixir-autogen, elixir-format
 msgid "Only the group's members use its calendar."
 msgstr "Kalendar grupe koriste samo njeni članovi."
@@ -15348,18 +15348,18 @@ msgstr "Kalendar grupe koriste samo njeni članovi."
 msgid "The group's app keeps this event and changes it when something changes there."
 msgstr "Ovaj događaj vodi aplikacija grupe i menja ga kad se u njoj nešto promeni."
 
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:534
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:550
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:629
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:645
 #, elixir-autogen, elixir-format
 msgid "Only the group's members join its apps' live rooms."
 msgstr "Samo članovi grupe ulaze u uživo sobe njenih aplikacija."
 
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:557
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:652
 #, elixir-autogen, elixir-format
 msgid "Too many messages in a short time. Try again shortly."
 msgstr "Previše poruka za kratko vreme. Pokušaj ponovo uskoro."
 
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:561
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:656
 #, elixir-autogen, elixir-format
 msgid "A message is a JSON object of at most 4 KB."
 msgstr "Poruka je JSON objekat od najviše 4 KB."
@@ -16442,7 +16442,7 @@ msgstr "Pošalji mi novi link"
 msgid "Use another address"
 msgstr "Unesi drugu adresu"
 
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:1719
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:1815
 #, elixir-autogen, elixir-format
 msgid "Another decision is open already."
 msgstr "Druga odluka je već otvorena."
@@ -16452,7 +16452,7 @@ msgstr "Druga odluka je već otvorena."
 msgid "Confirm"
 msgstr "Potvrdi"
 
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:742
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:837
 #, elixir-autogen, elixir-format
 msgid "Confirm the decision in the window that opened."
 msgstr "Potvrdi odluku u prozoru koji se otvorio."
@@ -16477,7 +16477,7 @@ msgstr "Aplikacija traži da odlučiš:"
 msgid "The decision was not confirmed."
 msgstr "Odluka nije potvrđena."
 
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:1791
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:1887
 #, elixir-autogen, elixir-format
 msgid "This took too long. Try narrowing it down."
 msgstr "Ovo je trajalo predugo. Pokušaj da suziš izbor."

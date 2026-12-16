@@ -3,7 +3,7 @@ defmodule PotokIdeWeb.GroupLive.AppFrameKeyTest do
   The key by which the page knows the document it put in an app's frame
   (`PotokIdeWeb.AppFrameKey`, `app_bridge.js`): the same in the frame's head
   and on the hook, the same when the page connects and connects again, or the
-  app would load anew, and another one for every viewer, group and app.
+  app would load anew, and another one for every viewer, group, app and code.
   """
 
   use PotokIdeWeb.ConnCase, async: true
@@ -96,6 +96,22 @@ defmodule PotokIdeWeb.GroupLive.AppFrameKeyTest do
     assert keys == Enum.uniq(keys)
   end
 
+  test "is another one once the app's code changes, at the same place", context do
+    %{account: account, owner: owner, group: group} = context
+    path = ~p"/groups/#{group.id}/group_home"
+    {:ok, view, html} = build_conn() |> log_in_account(account) |> live(path)
+
+    {:ok, _group} =
+      Social.update_group_description(owner, group, %{
+        "description" => "<p>new</p>",
+        "description_format" => "html"
+      })
+
+    [before, now] = [key(html), key(render(view))]
+    assert before != now
+    assert hd(String.split(before, ".")) == hd(String.split(now, "."))
+  end
+
   test "a guest's goes by where they come from", %{group: group} do
     page = fn ip ->
       %{build_conn() | remote_ip: ip} |> get(~p"/groups/#{group.id}") |> html_response(200)
@@ -106,8 +122,13 @@ defmodule PotokIdeWeb.GroupLive.AppFrameKeyTest do
   end
 
   test "parts of it cannot run into each other" do
-    assert AppFrameKey.sign({:profile, 1}, 23, "") != AppFrameKey.sign({:profile, 12}, 3, "")
-    assert AppFrameKey.sign({:profile, 1}, 2, "3") != AppFrameKey.sign({:profile, 1}, 23, "")
-    assert AppFrameKey.sign({:guest, "1"}, 2, "") != AppFrameKey.sign({:profile, 1}, 2, "")
+    place = fn viewer, group_id, app_id ->
+      [place, _document] = viewer |> AppFrameKey.sign(group_id, app_id, "x") |> String.split(".")
+      place
+    end
+
+    assert place.({:profile, 1}, 23, "") != place.({:profile, 12}, 3, "")
+    assert place.({:profile, 1}, 2, "3") != place.({:profile, 1}, 23, "")
+    assert place.({:guest, "1"}, 2, "") != place.({:profile, 1}, 2, "")
   end
 end

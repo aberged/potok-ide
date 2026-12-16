@@ -79,6 +79,32 @@ test("what the page says goes only to the document that gave the key", () => {
   assert.deepEqual(foreign.heard, [])
 })
 
+test("a document whose code the page has since replaced gets nothing more", () => {
+  let key = "place.one"
+  const bridge = createBridge({key: () => key, frame: () => FRAME})
+  const [before, after] = [port(), port()]
+  bridge.accepts(hello("place.one", before))
+
+  // The editors changed the app: the old document stands there a moment longer.
+  key = "place.two"
+  bridge.post({id: 1, ok: true})
+  assert.deepEqual(before.heard, [])
+  assert.equal(before.closed, true)
+
+  assert.equal(bridge.accepts(event({potok: 1, id: 2, method: "list_children", key: "place.one"})), false)
+  assert.equal(bridge.accepts(hello("place.one", port())), false)
+
+  // Its last save still counts, as the place is the same, but not of another viewer.
+  const save = {potok: 1, event: "storage", items: {}}
+  assert.equal(bridge.accepts(event({...save, key: "place.one"}, {source: null})), true)
+  assert.equal(bridge.accepts(event({...save, key: "place.one"})), true)
+  assert.equal(bridge.accepts(event({...save, key: "other.one"}, {source: null})), false)
+
+  bridge.accepts(hello("place.two", after))
+  bridge.post({event: "ready"})
+  assert.deepEqual(after.heard, [{event: "ready"}])
+})
+
 test("an app that loaded again takes the place of the one before", () => {
   const bridge = bridgeOf("k1")
   const [before, after] = [port(), port()]

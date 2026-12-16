@@ -8,6 +8,9 @@ defmodule PotokIde.Social.AppBuilds.Fingerprint do
 
   @tag ~r/<meta\s+name="potok-app"[^>]*>\s*/i
 
+  @doc "Whether `html` holds the tag a fingerprint leaves out, in any form."
+  def tagged?(html) when is_binary(html), do: Regex.match?(@tag, html)
+
   def of(html) when is_binary(html) do
     html
     |> String.replace(@tag, "")

@@ -124,6 +124,8 @@ Vidljivost ide posebnim putem. Feed čita kroz `.feed`, pa gledalac mora da vidi
 | `.feed` javna, objava privatna | objavu vide samo njeni članovi, a to je način za objave samo za članove |
 | `.feed` privatna, objava javna | u Feed-u je vide samo članovi `.feed`, ali svako sa linkom same objave (`/groups/<id>`) je vidi van Potoka; link iz Feed-a (`?at=`) tada pokazuje karticu Feed-a, jer gost do objave ne stiže kroz Feed |
 
+Ovo važi za Potokov Feed. Ako mu promeniš kod, postaje tvoja aplikacija, a ona zatvorenu objavu dobija samo kad je vide i svi koji smeju da uređuju grupu u kojoj aplikacija stoji (README, „window.potok“).
+
 Chat podrazumevano vide samo članovi grupe. Nečlan koji klikne Komentari vidi broj komentara, opis objave i dugme za pristup, ali ne i same komentare. Ko želi da razgovara o svim objavama, treba da uđe u roditeljsku grupu, a ne u pojedinačnu objavu.
 
 Izuzetak je otvoren razgovor. Kad je u **Uredi grupu** uključeno **Nečlanovi mogu da pišu**, prijavljen nečlan javne grupe čita poruke i slike, piše i reaguje, bez učlanjenja. Fajlove ne šalje, a niti ostaju samo za članove. Nova objava preuzima prekidač od `.feed` u trenutku kad nastane, pa se za otvorene komentare pali na `.feed`. Postojeće objave ostaju kakve jesu dok im se prekidač ne promeni ručno. Povlačenje zatvara razgovor, ali prekidač ostaje, pa ponovno objavljivanje vraća otvorene komentare.
@@ -238,5 +240,7 @@ Ništa ovde nije vezano za vesti. Isti raspored radi kad god sadržaj treba da i
 | Događaji | program | događaj sa vremenom i mestom |
 
 Šta menjaš: ime podgrupe, šablone i način prikaza. Šta dobijaš bez koda: razgovor uz svaku stavku, članstvo, uloge, nepročitano, datoteke i deljene linkove sa karticom.
+
+Ako stavke nisu javne, pozovi u njih i sve koji smeju da uređuju aplikaciju. Bez njih ih tvoja aplikacija ne dobija, ni za gledaoca koji ih vidi.
 
 Dobra provera da li je obrazac prikladan: ako stavci treba razgovor ili sopstvena publika, neka bude grupa. Ako je samo red podataka, dovoljna je data vrednost u jednoj aplikaciji (`insertValue`), koja je mnogo jeftinija.

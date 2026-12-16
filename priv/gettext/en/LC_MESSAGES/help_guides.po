@@ -11,7 +11,7 @@ msgstr ""
 "Language: en\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:619
+#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:625
 #, elixir-autogen, elixir-format
 msgid "%{c1} a copy of the prices"
 msgstr ""
@@ -21,17 +21,17 @@ msgstr ""
 msgid "%{c1} in %{c2}"
 msgstr ""
 
-#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:675
+#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:681
 #, elixir-autogen, elixir-format
 msgid "%{c1} is only a number in the data;"
 msgstr ""
 
-#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:552
+#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:558
 #, elixir-autogen, elixir-format
 msgid "%{c1} · one value"
 msgstr ""
 
-#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:343
+#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:349
 #, elixir-autogen, elixir-format
 msgid "%{c1}, a transaction"
 msgstr ""
@@ -41,7 +41,7 @@ msgstr ""
 msgid "%{c1}, put together by Potok"
 msgstr ""
 
-#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:346
+#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:352
 #, elixir-autogen, elixir-format
 msgid "%{c1}, the rule of %{c2}"
 msgstr ""
@@ -56,7 +56,7 @@ msgstr ""
 msgid "%{c1}, without %{c2}"
 msgstr ""
 
-#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:359
+#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:365
 #, elixir-autogen, elixir-format
 msgid "%{c2}, %{c3}, %{c4} up to %{kb} KB"
 msgstr ""
@@ -101,7 +101,7 @@ msgstr ""
 msgid "2. The roles, R"
 msgstr ""
 
-#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:293
+#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:299
 #, elixir-autogen, elixir-format
 msgid "3 l of milk in round 812"
 msgstr ""
@@ -126,7 +126,7 @@ msgstr ""
 msgid "<b>A direct conversation</b> stands under the root and uses the root's manifest. Whoever opens it is recorded as Admin, but roles are not assigned in it and it gets no manifest of its own."
 msgstr ""
 
-#: lib/potok_ide_web/controllers/page_html/help_access.html.heex:1060
+#: lib/potok_ide_web/controllers/page_html/help_access.html.heex:1068
 #, elixir-autogen, elixir-format
 msgid "<b>A guest</b> has no profile, and so no permissions. They see a public group's name, picture and part of its description, and the whole description only if the group opened it to guests."
 msgstr ""
@@ -166,7 +166,7 @@ msgstr ""
 msgid "A guest with no account"
 msgstr ""
 
-#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:1115
+#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:1121
 #, elixir-autogen, elixir-format
 msgid "A loop goes through at most %{items} items."
 msgstr ""
@@ -181,12 +181,12 @@ msgstr ""
 msgid "A message in the chat"
 msgstr ""
 
-#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:236
+#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:242
 #, elixir-autogen, elixir-format
 msgid "A neighbor in round 812 orders 3 liters of milk and taps “Save the order”. Mleko calls `insertValue` for the collection `orders`. Here is what that call goes through and how it reaches another neighbor who has the same round open on their phone."
 msgstr ""
 
-#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:290
+#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:296
 #, elixir-autogen, elixir-format
 msgid "A neighbor orders"
 msgstr ""
@@ -206,12 +206,12 @@ msgstr ""
 msgid "A person and a role"
 msgstr ""
 
-#: lib/potok_ide_web/controllers/page_html/help_access.html.heex:1176
+#: lib/potok_ide_web/controllers/page_html/help_access.html.heex:1184
 #, elixir-autogen, elixir-format
 msgid "A poll says which roles vote, which see the results and the details, and how unique and shared profiles vote."
 msgstr ""
 
-#: lib/potok_ide_web/controllers/page_html/help_access.html.heex:1182
+#: lib/potok_ide_web/controllers/page_html/help_access.html.heex:1190
 #, elixir-autogen, elixir-format
 msgid "A process asks a role by a form or a decision, and sends it a push, if it may mention roles."
 msgstr ""
@@ -289,7 +289,7 @@ msgstr ""
 msgid "Alternative description"
 msgstr ""
 
-#: lib/potok_ide_web/controllers/page_html/help_access.html.heex:1164
+#: lib/potok_ide_web/controllers/page_html/help_access.html.heex:1172
 #, elixir-autogen, elixir-format
 msgid "An alternative description can be seen by some roles only, along with those who may edit the group."
 msgstr ""
@@ -299,7 +299,7 @@ msgstr ""
 msgid "An entity and a group field"
 msgstr ""
 
-#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:1128
+#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:1134
 #, elixir-autogen, elixir-format
 msgid "An instance carries a copy of the drawing, so a change holds only for new instances."
 msgstr ""
@@ -319,7 +319,7 @@ msgstr ""
 msgid "Ana · Admin"
 msgstr ""
 
-#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:297
+#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:303
 #, elixir-autogen, elixir-format
 msgid "Another neighbor watches round 812"
 msgstr ""
@@ -352,7 +352,7 @@ msgstr ""
 msgid "Assigns and takes away roles"
 msgstr ""
 
-#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:1106
+#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:1112
 #, elixir-autogen, elixir-format
 msgid "At most %{run} steps in a row without waiting, %{steps} in its whole life and %{writes} writes a minute."
 msgstr ""
@@ -392,7 +392,7 @@ msgstr ""
 msgid "Data in collections"
 msgstr ""
 
-#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:285
+#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:291
 #, elixir-autogen, elixir-format
 msgid "Database"
 msgstr ""
@@ -407,7 +407,7 @@ msgstr ""
 msgid "Description"
 msgstr ""
 
-#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:281
+#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:287
 #, elixir-autogen, elixir-format
 msgid "Domain"
 msgstr ""
@@ -438,7 +438,7 @@ msgstr ""
 msgid "Every permission, all %{n}"
 msgstr ""
 
-#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:1134
+#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:1140
 #, elixir-autogen, elixir-format
 msgid "Every step goes in its own transaction, so what it writes happens once."
 msgstr ""
@@ -483,12 +483,12 @@ msgstr ""
 msgid "Files, description, sign-in"
 msgstr ""
 
-#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:1075
+#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:1081
 #, elixir-autogen, elixir-format
 msgid "For a guest it only reads."
 msgstr ""
 
-#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:1140
+#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:1146
 #, elixir-autogen, elixir-format
 msgid "From a process nobody learns who wrote an anonymous value."
 msgstr ""
@@ -587,7 +587,7 @@ msgstr ""
 msgid "It also deletes its assignments in every group that uses that manifest. Groups with a copy of their own keep their role."
 msgstr ""
 
-#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:1125
+#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:1131
 #, elixir-autogen, elixir-format
 msgid "It checks every call again, whatever the app asked for."
 msgstr ""
@@ -597,12 +597,12 @@ msgstr ""
 msgid "It does not see Potok's page,"
 msgstr ""
 
-#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:1088
+#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:1094
 #, elixir-autogen, elixir-format
 msgid "It sends a push to a role only with the right to mention roles."
 msgstr ""
 
-#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:1082
+#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:1088
 #, elixir-autogen, elixir-format
 msgid "It writes in its own group and in the sub-groups it made itself, as far as the permissions there let it."
 msgstr ""
@@ -622,12 +622,12 @@ msgstr ""
 msgid "Jelena · only Everyone"
 msgstr ""
 
-#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:683
+#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:689
 #, elixir-autogen, elixir-format
 msgid "Kept by Potok, by the rules"
 msgstr ""
 
-#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:699
+#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:705
 #, elixir-autogen, elixir-format
 msgid "Kept by the app itself"
 msgstr ""
@@ -637,7 +637,7 @@ msgstr ""
 msgid "Lift"
 msgstr ""
 
-#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:775
+#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:781
 #, elixir-autogen, elixir-format
 msgid "Limits the server keeps"
 msgstr ""
@@ -714,7 +714,7 @@ msgstr ""
 msgid "Membership"
 msgstr ""
 
-#: lib/potok_ide_web/controllers/page_html/help_access.html.heex:1188
+#: lib/potok_ide_web/controllers/page_html/help_access.html.heex:1196
 #, elixir-autogen, elixir-format
 msgid "Mentioning a role in a message tells everyone who holds it, with the permission Mention roles."
 msgstr ""
@@ -724,17 +724,17 @@ msgstr ""
 msgid "Mleko adds %{c1} and %{c2},"
 msgstr ""
 
-#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:589
+#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:595
 #, elixir-autogen, elixir-format
 msgid "Mleko builds the rules from the roles an editor picks."
 msgstr ""
 
-#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:516
+#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:522
 #, elixir-autogen, elixir-format
 msgid "Mleko has no database of its own. All it remembers are values of the group marked as data, each in one collection, and the settings are one value in the collection `config`."
 msgstr ""
 
-#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:537
+#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:543
 #, elixir-autogen, elixir-format
 msgid "Mleko's settings are one value with rules for the collections %{c1}, %{c2} and %{c3}. Potok checks every write by those rules, and the links between values, such as %{c4}, exist only in the data and are kept by the app."
 msgstr ""
@@ -749,7 +749,7 @@ msgstr ""
 msgid "Nothing can be denied to Admin"
 msgstr ""
 
-#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:304
+#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:310
 #, elixir-autogen, elixir-format
 msgid "On another description"
 msgstr ""
@@ -792,22 +792,22 @@ msgstr ""
 
 #: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:16
 #: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:610
-#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:1122
+#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:1128
 #, elixir-autogen, elixir-format
 msgid "Potok"
 msgstr ""
 
-#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:595
+#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:601
 #, elixir-autogen, elixir-format
 msgid "Potok checks every write by the rule of its collection"
 msgstr ""
 
-#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:720
+#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:726
 #, elixir-autogen, elixir-format
 msgid "Potok reads the rules from the settings in the same transaction as the write, so an order after the collection closes does not get through. Links between values, such as `round: 812`, exist only in the data, so what depends on them (a round's deadline, one order per person) Mleko checks itself. The driver ticks what was picked up in a value of their own, so by the `edit_own` rule only they can. The names, numbers and settings are an example."
 msgstr ""
 
-#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:570
+#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:576
 #, elixir-autogen, elixir-format
 msgid "Potok reads them at every write"
 msgstr ""
@@ -829,7 +829,7 @@ msgid "Potok, processes and apps"
 msgstr ""
 
 #: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:36
-#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:1079
+#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:1085
 #, elixir-autogen, elixir-format
 msgid "Process"
 msgstr ""
@@ -918,7 +918,7 @@ msgstr ""
 msgid "Role assignment"
 msgstr ""
 
-#: lib/potok_ide_web/controllers/page_html/help_access.html.heex:1158
+#: lib/potok_ide_web/controllers/page_html/help_access.html.heex:1166
 #, elixir-autogen, elixir-format
 msgid "Roles also work outside these %{n} permissions"
 msgstr ""
@@ -929,7 +929,7 @@ msgstr ""
 msgid "Root"
 msgstr ""
 
-#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:459
+#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:465
 #, elixir-autogen, elixir-format
 msgid "Round 812 gets the order"
 msgstr ""
@@ -939,7 +939,7 @@ msgstr ""
 msgid "S and T took no part"
 msgstr ""
 
-#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:549
+#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:555
 #, elixir-autogen, elixir-format
 msgid "Settings"
 msgstr ""
@@ -984,7 +984,7 @@ msgstr ""
 msgid "The answer to a call from an app the viewer has closed in the meantime."
 msgstr ""
 
-#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:259
+#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:265
 #, elixir-autogen, elixir-format
 msgid "The app's code"
 msgstr ""
@@ -1024,17 +1024,17 @@ msgstr ""
 msgid "The group's Admin, only to its members, and only roles of the manifest in force, or a decision of a poll that says so, or, on a request, whoever manages requests where the role's rule lets them. Everyone is not assigned. The last Admin cannot be taken away, and a role inherited from the parent is taken away in the parent. Where the group elects its admins, Admin is given and taken only by a decision."
 msgstr ""
 
-#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:276
+#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:282
 #, elixir-autogen, elixir-format
 msgid "The group's LiveView"
 msgstr ""
 
-#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:266
+#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:272
 #, elixir-autogen, elixir-format
 msgid "The group's page"
 msgstr ""
 
-#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:233
+#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:239
 #, elixir-autogen, elixir-format
 msgid "The path of one write"
 msgstr ""
@@ -1043,8 +1043,8 @@ msgstr ""
 #: lib/potok_ide_web/controllers/page_html/help_access.html.heex:179
 #: lib/potok_ide_web/controllers/page_html/help_access.html.heex:404
 #: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:16
-#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:243
-#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:531
+#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:249
+#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:537
 #: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:59
 #: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:570
 #: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:882
@@ -1072,12 +1072,12 @@ msgstr ""
 msgid "The root and the local community have manifests of their own. Zgrada Cvetna 12 and Entrance A use the local community's manifest, and Entrance A also inherits the members of Zgrada 12. Zgrada Cvetna 14 has its own copy of the manifest, and its thread uses it and takes only the participants."
 msgstr ""
 
-#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:1150
+#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:1156
 #, elixir-autogen, elixir-format
 msgid "The rules are copied from the <a1>domain map</a1> and from the code."
 msgstr ""
 
-#: lib/potok_ide_web/controllers/page_html/help_access.html.heex:1170
+#: lib/potok_ide_web/controllers/page_html/help_access.html.heex:1178
 #, elixir-autogen, elixir-format
 msgid "The rules of an app's collections say which roles write, and which read everything."
 msgstr ""
@@ -1092,17 +1092,17 @@ msgstr ""
 msgid "The table is the manifest M1 of the example, which Zgrada Cvetna 12 uses from the local community. Pick a profile or set its roles yourself, then click a field in the table to change what a role does with a permission. The result is worked out by the same rules as in `Access`."
 msgstr ""
 
-#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:786
+#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:792
 #, elixir-autogen, elixir-format
 msgid "The template is the project `potok-vite`, and the example the project `potok-mleko`."
 msgstr ""
 
-#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:503
+#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:509
 #, elixir-autogen, elixir-format
 msgid "The write goes down through four checks. The hook lets through only the methods on its list, `AppApi` only the app that is on screen and only while it has tokens, `AppData` only what the collection's rule allows, and the database only the whole transaction, together with the processes that start on that value. After the write PubSub tells every open page of the group, the neighbor's own too, and each decides by itself what its viewer may see, without asking the database. An anonymous value reaches other eyes without its author."
 msgstr ""
 
-#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:249
+#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:255
 #, elixir-autogen, elixir-format
 msgid "The write of an order goes down through the app's code, the SDK, the hook on the page, the LiveView, the rules and the database. After the write PubSub tells every page of the group; the neighbor's page with the same app sends the change up into its frame, and a page on another description sends nothing."
 msgstr ""
@@ -1167,7 +1167,7 @@ msgstr ""
 msgid "What a right is made of"
 msgstr ""
 
-#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:730
+#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:736
 #, elixir-autogen, elixir-format
 msgid "What an app can ask for"
 msgstr ""
@@ -1182,7 +1182,7 @@ msgstr ""
 msgid "What waits for whom"
 msgstr ""
 
-#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:513
+#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:519
 #, elixir-autogen, elixir-format
 msgid "Where Mleko keeps its data"
 msgstr ""
@@ -1346,7 +1346,7 @@ msgstr ""
 msgid "a member: by the permission %{permission}"
 msgstr ""
 
-#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:279
+#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:285
 #, elixir-autogen, elixir-format
 msgid "a process per viewer"
 msgstr ""
@@ -1361,12 +1361,12 @@ msgstr ""
 msgid "a public group, and Everyone may react"
 msgstr ""
 
-#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:702
+#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:708
 #, elixir-autogen, elixir-format
 msgid "a round's deadline and one order per person (the earliest holds)"
 msgstr ""
 
-#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:356
+#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:362
 #, elixir-autogen, elixir-format
 msgid "a row in the table %{c1}"
 msgstr ""
@@ -1376,12 +1376,12 @@ msgstr ""
 msgid "a thread: only participants"
 msgstr ""
 
-#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:692
+#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:698
 #, elixir-autogen, elixir-format
 msgid "a value up to %{kb} KB, settings up to %{ckb} KB"
 msgstr ""
 
-#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:329
+#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:335
 #, elixir-autogen, elixir-format
 msgid "adds the %{c1} of the description on screen"
 msgstr ""
@@ -1412,7 +1412,7 @@ msgstr ""
 msgid "also adds the dependencies' licences"
 msgstr ""
 
-#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:739
+#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:745
 #, elixir-autogen, elixir-format
 msgid "also works for a guest of a public group"
 msgstr ""
@@ -1447,12 +1447,12 @@ msgstr ""
 msgid "and they are not blocked"
 msgstr ""
 
-#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:490
+#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:496
 #, elixir-autogen, elixir-format
 msgid "another app"
 msgstr ""
 
-#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:307
+#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:313
 #, elixir-autogen, elixir-format
 msgid "another app of the group"
 msgstr ""
@@ -1497,27 +1497,27 @@ msgstr ""
 msgid "at most one per group"
 msgstr ""
 
-#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:634
+#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:640
 #, elixir-autogen, elixir-format
 msgid "author: another neighbor"
 msgstr ""
 
-#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:641
+#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:647
 #, elixir-autogen, elixir-format
 msgid "author: the driver"
 msgstr ""
 
-#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:626
+#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:632
 #, elixir-autogen, elixir-format
 msgid "author: the neighbor"
 msgstr ""
 
-#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:614
+#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:620
 #, elixir-autogen, elixir-format
 msgid "author: the organizer"
 msgstr ""
 
-#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:270
+#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:276
 #, elixir-autogen, elixir-format
 msgid "browser"
 msgstr ""
@@ -1547,7 +1547,7 @@ msgstr ""
 msgid "calls from below: may"
 msgstr ""
 
-#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:708
+#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:714
 #, elixir-autogen, elixir-format
 msgid "cancelling is an empty order, as an author does not delete"
 msgstr ""
@@ -1557,7 +1557,7 @@ msgstr ""
 msgid "changes a field"
 msgstr ""
 
-#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:326
+#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:332
 #, elixir-autogen, elixir-format
 msgid "checks the source and the method"
 msgstr ""
@@ -1593,7 +1593,7 @@ msgstr ""
 msgid "does not have it"
 msgstr ""
 
-#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:492
+#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:498
 #, elixir-autogen, elixir-format
 msgid "does not hear this write"
 msgstr ""
@@ -1613,12 +1613,12 @@ msgstr ""
 msgid "does not touch group fields"
 msgstr ""
 
-#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:689
+#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:695
 #, elixir-autogen, elixir-format
 msgid "each changes only their own value (%{c1})"
 msgstr ""
 
-#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:555
+#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:561
 #, elixir-autogen, elixir-format
 msgid "editors change them; %{c1} keeps them from being overwritten"
 msgstr ""
@@ -1668,8 +1668,8 @@ msgstr ""
 msgid "group · profile · key"
 msgstr ""
 
-#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:737
-#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:751
+#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:743
+#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:757
 #, elixir-autogen, elixir-format
 msgid "guest"
 msgstr ""
@@ -1720,7 +1720,7 @@ msgstr ""
 msgid "in the building's description"
 msgstr ""
 
-#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:261
+#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:267
 #, elixir-autogen, elixir-format
 msgid "in the frame (%{c1})"
 msgstr ""
@@ -1822,7 +1822,7 @@ msgstr ""
 msgid "not a member: holds no role"
 msgstr ""
 
-#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:497
+#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:503
 #, elixir-autogen, elixir-format
 msgid "not its description: nothing"
 msgstr ""
@@ -1843,7 +1843,7 @@ msgid "of the group that grows at every change"
 msgstr ""
 
 #: lib/potok_ide_web/controllers/page_html/help_access.html.heex:448
-#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:434
+#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:440
 #, elixir-autogen, elixir-format
 msgid "on all servers"
 msgstr ""
@@ -1873,7 +1873,7 @@ msgstr ""
 msgid "only a signed-in profile writes"
 msgstr ""
 
-#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:586
+#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:592
 #, elixir-autogen, elixir-format
 msgid "only editors read it"
 msgstr ""
@@ -1888,7 +1888,7 @@ msgstr ""
 msgid "open chat"
 msgstr ""
 
-#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:604
+#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:610
 #, elixir-autogen, elixir-format
 msgid "orders; each their own"
 msgstr ""
@@ -1908,7 +1908,7 @@ msgstr ""
 msgid "parent, public, inherits members"
 msgstr ""
 
-#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:450
+#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:456
 #, elixir-autogen, elixir-format
 msgid "passes it into its frame"
 msgstr ""
@@ -1928,7 +1928,7 @@ msgstr ""
 msgid "public"
 msgstr ""
 
-#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:428
+#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:434
 #, elixir-autogen, elixir-format
 msgid "publishes"
 msgstr ""
@@ -1948,12 +1948,12 @@ msgstr ""
 msgid "roles:"
 msgstr ""
 
-#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:600
+#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:606
 #, elixir-autogen, elixir-format
 msgid "rounds; the organizer opens them"
 msgstr ""
 
-#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:283
+#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:289
 #, elixir-autogen, elixir-format
 msgid "rules, the write, processes"
 msgstr ""
@@ -1969,7 +1969,7 @@ msgstr ""
 msgid "sees only public groups and what they opened to guests"
 msgstr ""
 
-#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:273
+#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:279
 #, elixir-autogen, elixir-format
 msgid "server · %{c1}"
 msgstr ""
@@ -2006,7 +2006,7 @@ msgstr ""
 msgid "the HTML of the app Mleko"
 msgstr ""
 
-#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:455
+#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:461
 #, elixir-autogen, elixir-format
 msgid "the SDK calls the collection's listeners"
 msgstr ""
@@ -2031,7 +2031,7 @@ msgstr ""
 msgid "the content of %{c1} from %{c2}"
 msgstr ""
 
-#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:678
+#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:684
 #, elixir-autogen, elixir-format
 msgid "the database does not check that link."
 msgstr ""
@@ -2071,7 +2071,7 @@ msgstr ""
 msgid "the root has no parent"
 msgstr ""
 
-#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:300
+#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:306
 #, elixir-autogen, elixir-format
 msgid "the same app, another phone"
 msgstr ""
@@ -2111,12 +2111,12 @@ msgstr ""
 msgid "they are blocked"
 msgstr ""
 
-#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:445
+#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:451
 #, elixir-autogen, elixir-format
 msgid "this app? may they see it?"
 msgstr ""
 
-#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:438
+#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:444
 #, elixir-autogen, elixir-format
 msgid "to every page"
 msgstr ""
@@ -2141,7 +2141,7 @@ msgstr ""
 msgid "types, values"
 msgstr ""
 
-#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:733
+#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:739
 #, elixir-autogen, elixir-format
 msgid "used by Mleko"
 msgstr ""
@@ -2171,7 +2171,7 @@ msgstr ""
 msgid "waits for someone"
 msgstr ""
 
-#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:322
+#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:328
 #, elixir-autogen, elixir-format
 msgid "waits for the answer with the same %{c1}"
 msgstr ""
@@ -2186,7 +2186,7 @@ msgstr ""
 msgid "which description"
 msgstr ""
 
-#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:608
+#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:614
 #, elixir-autogen, elixir-format
 msgid "who drives and who picked up what"
 msgstr ""
@@ -2201,12 +2201,12 @@ msgstr ""
 msgid "who may do what; notices and push"
 msgstr ""
 
-#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:686
+#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:692
 #, elixir-autogen, elixir-format
 msgid "who may write: the roles in %{c1}"
 msgstr ""
 
-#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:711
+#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:717
 #, elixir-autogen, elixir-format
 msgid "whoever came forward first drives; only they tick what was picked up"
 msgstr ""
@@ -2294,7 +2294,7 @@ msgstr ""
 msgid "“Calling a repairer”"
 msgstr ""
 
-#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:312
+#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:318
 #, elixir-autogen, elixir-format
 msgid "“Save the order”"
 msgstr ""
@@ -2359,17 +2359,17 @@ msgstr ""
 msgid "HTML, %{c1} goes in"
 msgstr ""
 
-#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:334
+#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:340
 #, elixir-autogen, elixir-format
 msgid "same description? a write token (%{burst} / %{window} s)"
 msgstr ""
 
-#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:352
+#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:358
 #, elixir-autogen, elixir-format
 msgid "the write and its processes, together"
 msgstr ""
 
-#: lib/potok_ide_web/controllers/page_html/help_access.html.heex:1140
+#: lib/potok_ide_web/controllers/page_html/help_access.html.heex:1148
 #, elixir-autogen, elixir-format
 msgid "<b>A deleted account</b> leaves its profile as \"Deleted user\", a member of no group and with no role. A group never loses its last Admin, so the person first makes someone else Admin of each group they alone hold."
 msgstr ""
@@ -2399,7 +2399,7 @@ msgstr ""
 msgid "a group field stays here; a signal, if asked"
 msgstr ""
 
-#: lib/potok_ide_web/controllers/page_html/help_access.html.heex:1076
+#: lib/potok_ide_web/controllers/page_html/help_access.html.heex:1084
 #, elixir-autogen, elixir-format
 msgid "<b>A link to a form</b> in a message shows the form's title and subtitle only to those who may open it: its members, and everyone when a public group's form takes non-members. The others see the card a guest would get, or only the link."
 msgstr ""
@@ -2414,12 +2414,12 @@ msgstr ""
 msgid "Whoever may edit the group (`edit_group`), except in a direct conversation or a thread. The templates serve every group below it too, where whoever writes a description uses them but cannot change them."
 msgstr ""
 
-#: lib/potok_ide_web/controllers/page_html/help_access.html.heex:1036
+#: lib/potok_ide_web/controllers/page_html/help_access.html.heex:1044
 #, elixir-autogen, elixir-format
 msgid "<b>A decision of a poll</b> that gives or takes a role is put to every member who may vote, with a quorum and a deadline, and is carried out as the poll ends. The role it gave keeps the poll (`poll_id`). In a group run by its founders only an Admin raises one; a process raises one through its owner, an Admin, and holds no more than Everyone all the same."
 msgstr ""
 
-#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:1094
+#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:1100
 #, elixir-autogen, elixir-format
 msgid "It gives or takes no role itself. Its Poll step puts that to the group, saying how unique and shared profiles vote, and the decision does it as the poll ends; in a group run by its founders only while its owner is an Admin."
 msgstr ""
@@ -2434,12 +2434,12 @@ msgstr ""
 msgid "The group's Admin turns it on (`elects_admins`). From then on Admin comes and goes only by a decision of a poll, only so is an admin removed from the group, though they may leave of their own accord, and the admins it had stay for the time being, until a decision takes the role from them or an election puts its winner in the holders' place (`effect_replace`). Only a decision turns it off."
 msgstr ""
 
-#: lib/potok_ide_web/controllers/page_html/help_access.html.heex:1044
+#: lib/potok_ide_web/controllers/page_html/help_access.html.heex:1052
 #, elixir-autogen, elixir-format
 msgid "<b>A request</b> that goes to a vote raises a poll in the name of whoever asked, by the rule written down beforehand, and the poll's decision gives the role or, for admission, takes them in as it closes. An invitation still brings someone in at once, so a group that admits only by a vote gives nobody the right to invite."
 msgstr ""
 
-#: lib/potok_ide_web/controllers/page_html/help_access.html.heex:1052
+#: lib/potok_ide_web/controllers/page_html/help_access.html.heex:1060
 #, elixir-autogen, elixir-format
 msgid "<b>A shared profile</b> that one account holds votes as that person. Held by several, it votes as the poll says: once for all of them, each holder through it as themself, or not at all."
 msgstr ""
@@ -2464,12 +2464,12 @@ msgstr ""
 msgid "Writes how a role is had, and how the group admits"
 msgstr ""
 
-#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:1100
+#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:1106
 #, elixir-autogen, elixir-format
 msgid "It decides no request to join or for a role: that is for whoever manages requests, or for a vote."
 msgstr ""
 
-#: lib/potok_ide_web/controllers/page_html/help_access.html.heex:1068
+#: lib/potok_ide_web/controllers/page_html/help_access.html.heex:1076
 #, elixir-autogen, elixir-format
 msgid "<b>A preview of the group as others see it</b> is for its admins only, as an admin already sees whatever a role sees. In it nothing changes: every event that would write stops, an upload is refused, no read marker moves and the app of a description does not run."
 msgstr ""
@@ -2499,17 +2499,17 @@ msgstr ""
 msgid "Leaves the group"
 msgstr ""
 
-#: lib/potok_ide_web/controllers/page_html/help_access.html.heex:1100
+#: lib/potok_ide_web/controllers/page_html/help_access.html.heex:1108
 #, elixir-autogen, elixir-format
 msgid "<b>A profile's card</b> opens on a group's page for those the group already shows the profile to: a member to a member, the author of a message to whoever reads the chat, someone asking to join to whoever decides it, and someone blocked to whoever may remove members."
 msgstr ""
 
-#: lib/potok_ide_web/controllers/page_html/help_access.html.heex:1092
+#: lib/potok_ide_web/controllers/page_html/help_access.html.heex:1100
 #, elixir-autogen, elixir-format
 msgid "<b>A profile's details</b> each say who sees them: only the accounts that hold the profile, picked groups, all its groups or everyone signed in. A group counts when both are its members, leaving out the root, direct conversations, threads and an app's records. Whoever the profile invites into a group, and whoever decides its request to join one, sees it as a member of that group would."
 msgstr ""
 
-#: lib/potok_ide_web/controllers/page_html/help_access.html.heex:1108
+#: lib/potok_ide_web/controllers/page_html/help_access.html.heex:1116
 #, elixir-autogen, elixir-format
 msgid "<b>Finding a profile</b> follows what it chose: everyone, whoever knows its exact username or shares a group with it, or only whoever shares a group with it. A refusal looks like a name nobody has. The suggestions when inviting offer only people the inviter shares a group with and profiles open to everyone."
 msgstr ""
@@ -2529,7 +2529,7 @@ msgstr ""
 msgid "Reads what changed"
 msgstr ""
 
-#: lib/potok_ide_web/controllers/page_html/help_access.html.heex:1132
+#: lib/potok_ide_web/controllers/page_html/help_access.html.heex:1140
 #, elixir-autogen, elixir-format
 msgid "<b>What a profile did</b> over all its groups (`Activity`) is read by the accounts that hold it and by nobody else: being an Admin of a group opens no one's. Each thing is there by the rights the profile has today: a message if it reads the chat or may open the thread, a poll, an event and a group by their own rules, and a record or a run of an app if it sees the app's description. What is in a group it left is not there, and is again once it is back. Of a shared profile each holder reads all of it, but of the ballots given by holders as themselves only their own."
 msgstr ""
@@ -2559,12 +2559,12 @@ msgstr ""
 msgid "Whoever reads a chat reports a message someone else wrote, once, but not in a direct conversation (`ValueReports`). Those who hold Admin in its group handle it: for a thread, in the group it hangs from, and in a group without an admin, in the nearest one above that has. They delete the message, also in a thread where they hold no role, or dismiss the report."
 msgstr ""
 
-#: lib/potok_ide_web/controllers/page_html/help_access.html.heex:1084
+#: lib/potok_ide_web/controllers/page_html/help_access.html.heex:1092
 #, elixir-autogen, elixir-format
 msgid "<b>A link to a message</b> in a chat shows its author, text and first picture only to those who may read it: the members of its group, and everyone in an open chat, unless it announces an event that is not public. Those in the group a thread was opened in read the thread's messages too, but see their pictures only once they open the thread. The message is read anew for every reader and never copied: an edit shows, a deleted one leaves no card. The others see the card a guest would get, or only the link."
 msgstr ""
 
-#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:758
+#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:764
 #, elixir-autogen, elixir-format
 msgid "All of these are methods of the object `window.potok`. Each becomes one message to the page's frame, and the server checks it anew. For a guest the server lets through the marked reads, `getDescription`, what the public rules of a collection show to everyone, and a config that says it is public. The page answers `linkGroup`, `getLinkedGroup`, `openLogin` and `pickEmoji` by itself, without the server. `linkGroup` with `push` adds an entry to the browser's history: the page keeps its Back and Forward from LiveView and hands them to the app (`onLinkedGroupChange`), so a site's pages move like pages. The old API (`insertGroupValue`, `getGroupDataValues`) still works for apps written before the frame."
 msgstr ""
@@ -2589,7 +2589,7 @@ msgstr ""
 msgid "Its maker becomes its first Admin. A new group has no manifest of its own and uses an ancestor's, as a site's `.site` uses the site's. The exceptions are `.feed`, a site's sections in `.site` (`editorsOnly`) and an app's groups for files, which are made with a manifest of their own, where All members lose the permission to make sub-groups and in a section every role that may edit gets it, and a sub-group a process makes: its Admins are the people the process names. A site's draft inherits only the editors' roles, so they all see it, and it counts as unpublished until it opens to everyone."
 msgstr ""
 
-#: lib/potok_ide_web/controllers/page_html/help_access.html.heex:1124
+#: lib/potok_ide_web/controllers/page_html/help_access.html.heex:1132
 #, elixir-autogen, elixir-format
 msgid "<b>An event an app keeps</b> in the calendar is added in its viewer's name, with the viewer's right to add events, and changed or cancelled by its author or whoever may change everyone's (`AppEvents`). The app reaches no event a person added, and sets nobody's reminder but its viewer's."
 msgstr ""
@@ -2605,7 +2605,7 @@ msgstr ""
 msgid "Events one person's apps add, change or cancel with `saveEvent` and `cancelEvent`, in all groups together."
 msgstr ""
 
-#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:1069
+#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:1075
 #, elixir-autogen, elixir-format
 msgid "In the calendar it reaches only the events it keeps under keys of its own (`saveEvent`), with the rights its viewer has there. It announces none in the chat and sets nobody's reminder but the viewer's."
 msgstr ""
@@ -2630,7 +2630,7 @@ msgstr ""
 msgid "events, answers, reminders"
 msgstr ""
 
-#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:524
+#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:530
 #, elixir-autogen, elixir-format
 msgid "Its rounds also stand in the group's calendar, which Potok keeps: three events for each round, under keys made from the round's id (`saveEvent`), so the app keeps nothing more to find them again. A reminder an hour before is each person's own (`setEventReminders`), given as they order or offer to go."
 msgstr ""
@@ -2640,7 +2640,7 @@ msgstr ""
 msgid "Live room"
 msgstr ""
 
-#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:766
+#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:772
 #, elixir-autogen, elixir-format
 msgid "`joinLive` puts the page in the app's live room: the members who have the same app of the group open. `broadcast` sends a message to the others in the room at once, through PubSub and without the database, so nothing of it stays, and `onBroadcast` hears it with its sender, whom the server names. `onPresence` says who is in the room, by Presence, which works across all the servers. The room is only for members, and only on the group's page: a page leaves it when its tab, its app or its viewer's membership changes."
 msgstr ""
@@ -2650,12 +2650,12 @@ msgstr ""
 msgid "Besides what is stored, the members who have the same app open can send each other messages in its live room. They reach the others at once, through Potok, and nothing of them is stored. For them Potok checks only that the sender is a member, not the rules of a collection, and a process never sees them."
 msgstr ""
 
-#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:223
+#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:229
 #, elixir-autogen, elixir-format
 msgid "The frame may also fill the whole screen and lock the mouse pointer, which games need. In Potok's phone app the full screen is not available, so there you fold the bars away with the tab under the group's header."
 msgstr ""
 
-#: lib/potok_ide_web/controllers/page_html/help_access.html.heex:1148
+#: lib/potok_ide_web/controllers/page_html/help_access.html.heex:1156
 #, elixir-autogen, elixir-format
 msgid "<b>A system administrator</b> is in groups like anyone: no role gives them more, and a private group stays closed to them. They see one only through a report sent to them, as its name and the reported message, never who reported it, and only from there may they remove that message or that group."
 msgstr ""
@@ -2675,7 +2675,7 @@ msgstr ""
 msgid "trigger: a word, a pattern or a role · step: writes"
 msgstr ""
 
-#: lib/potok_ide_web/controllers/page_html/help_access.html.heex:1116
+#: lib/potok_ide_web/controllers/page_html/help_access.html.heex:1124
 #, elixir-autogen, elixir-format
 msgid "<b>An app works with the rights of whoever looks at it</b>, and the group's editors write its code. So a vote, a process's form and a decision in a process go through Potok's dialog, where that person confirms them. Of files the app gets only those sent with its own values."
 msgstr ""
@@ -2695,7 +2695,7 @@ msgstr ""
 msgid "Every arrow that enters the group goes through the check of permissions, on the app's side and on the processes' side. An app writes only into its own collections, keeps only its own events in the calendar and does not read the chat. A process writes as a member, under its own profile, and people answer it in Potok's dialogs and on the Processes tab. The yellow row is one flow through all three columns: an instance waits for a person, Potok counts that, and the app can show it and offer the outcomes, with no sight of the drawing. The viewer confirms the picked outcome in Potok's dialog. Each run leaves a trace of its steps, with who answered it, on the Processes tab."
 msgstr ""
 
-#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:1062
+#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:1068
 #, elixir-autogen, elixir-format
 msgid "It does not see the drawings of processes, does not vote, does not decide in anyone's name and does not change a poll."
 msgstr ""
@@ -2713,4 +2713,19 @@ msgstr ""
 #: lib/potok_ide_web/help_guides.ex:466
 #, elixir-autogen, elixir-format
 msgid "The most one value of an app holds, in a collection or outside one, and an app's settings."
+msgstr ""
+
+#: lib/potok_ide_web/controllers/page_html/help_access.html.heex:1036
+#, elixir-autogen, elixir-format
+msgid "<b>An app in the description</b> works with the rights of its viewer, but one that is not Potok's own gets less than the viewer sees: a closed group only when everyone who may edit the app's group sees it too. The viewer opens such a group as before."
+msgstr ""
+
+#: lib/potok_ide_web/controllers/page_html/help_processes_apps.html.heex:1062
+#, elixir-autogen, elixir-format
+msgid "It does not learn of every group its viewer sees: an app that is not Potok's own gets a closed group only when everyone who may edit the app sees it too."
+msgstr ""
+
+#: lib/potok_ide_web/controllers/page_html/help_app_architecture.html.heex:223
+#, elixir-autogen, elixir-format
+msgid "What Potok hands an app, the app can send on: its code is written by the group's editors, and the browser lets a frame reach other addresses too. So the server decides what an app gets at all. An app that is not Potok's own gets a closed group only when everyone with `edit_group` in the app's group sees it too (`AppViewer`); otherwise that group is in no list and no count. Potok's own apps, which `AppBuilds` knows by the fingerprint of their code, get what their viewer sees."
 msgstr ""

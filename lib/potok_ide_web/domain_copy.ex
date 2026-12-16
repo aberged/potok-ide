@@ -1984,7 +1984,11 @@ defmodule PotokIdeWeb.DomainCopy do
         ),
         dgettext(
           "domain_map",
-          "Below its group it sees only what the viewer sees, and no further than two levels under a direct sub-group."
+          "What Potok hands it, an app can send on: its code is written by whoever edits its group, and Potok does not check where it goes."
+        ),
+        dgettext(
+          "domain_map",
+          "Below its group it sees only what the viewer sees, and no further than two levels under a direct sub-group. An app that is not Potok's own gets a closed group there only when everyone who may edit the app sees it too."
         ),
         dgettext(
           "domain_map",

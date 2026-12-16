@@ -118,9 +118,7 @@ defmodule PotokIdeWeb.GroupLive.GuestApp do
       {reply, socket} =
         socket
         |> follow_polls(method)
-        |> then(
-          &AppApi.call(method, Map.get(params, "params") || %{}, Map.get(params, "app_id"), &1)
-        )
+        |> then(&AppApi.call(method, Map.get(params, "params") || %{}, AppApi.sender(params), &1))
 
       {:reply, reply, socket}
     else

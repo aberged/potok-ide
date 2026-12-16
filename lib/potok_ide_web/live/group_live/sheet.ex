@@ -188,7 +188,7 @@ defmodule PotokIdeWeb.GroupLive.Sheet do
   @impl true
   def handle_event("app_api", %{"method" => method} = params, socket) when is_binary(method) do
     {reply, socket} =
-      AppApi.call(method, Map.get(params, "params") || %{}, Map.get(params, "app_id"), socket)
+      AppApi.call(method, Map.get(params, "params") || %{}, AppApi.sender(params), socket)
 
     {:reply, reply, socket}
   end

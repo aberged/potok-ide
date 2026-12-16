@@ -43,6 +43,7 @@ defmodule PotokIde.Social.AppBuilds do
   @apps Map.keys(@files)
 
   @named ~r/<meta\s+name="potok-app"\s+content="([a-z0-9-]+)"/i
+  @plain_tag ~r/<meta\s+name="potok-app"\s+content="[a-z0-9-]+"\s*\/?>/i
 
   @apps_dir Path.expand("../../../priv/apps", __DIR__)
   @builds_file Path.join(@apps_dir, "builds.json")
@@ -104,6 +105,19 @@ defmodule PotokIde.Social.AppBuilds do
   end
 
   def identify(_html), do: nil
+
+  @doc """
+  Whether `html` is a build Potok shipped, down to the last character: whether
+  its code can be trusted with what its viewer sees (`AppViewer`). Never asks
+  `identify/1`, as anyone can write the tag. A fingerprint leaves the tag out
+  whatever else it holds, so here it may hold its name and nothing more.
+  """
+  def shipped?(html) when is_binary(html) do
+    not Fingerprint.tagged?(Regex.replace(@plain_tag, html, "")) and
+      is_map_key(@by_fingerprint, Fingerprint.of(html))
+  end
+
+  def shipped?(_html), do: false
 
   @doc """
   `{:current, app}` for the newest build, `{:outdated, app}` for another build

@@ -15,7 +15,7 @@ defmodule PotokIdeWeb.GroupLive.AppSectionsTest do
 
   alias PotokIde.Repo
   alias PotokIde.Social
-  alias PotokIde.Social.{Access, AppData, Group}
+  alias PotokIde.Social.{Access, AppBuilds, AppData, Group}
 
   setup do
     {owner_account, owner} = account_with_profile!("site-owner")
@@ -455,8 +455,14 @@ defmodule PotokIdeWeb.GroupLive.AppSectionsTest do
   end
 
   describe "drafts the editors share" do
+    # In Sajt itself: the admin does not see such a draft, so an app that is
+    # not Potok's would not get it (`app_hidden_groups_test.exs`).
     test "inheriting only the editors' role, a draft is seen by every editor and has no date",
          ctx do
+      ctx.site
+      |> Ecto.Changeset.change(description: AppBuilds.current_html("potok-sajt"))
+      |> Repo.update!()
+
       view = open_app(ctx.conn, ctx.owner_account, ctx.site)
       section = section!(view, "Vesti")
 
