@@ -140,6 +140,10 @@ from `help_shots/node_modules`, as [shots.mjs](help_shots/shots.mjs) does. The
   logs a `localStorage` error there: noise.
 - To call the App API as an app does, evaluate in the frame whose URL holds
   `srcdoc`: `frame.evaluate(() => window.potok...)`.
+- A field of an app's own form may carry no `type` attribute (`<input
+  class="pj-input" maxlength="200">`), and `input[type="text"]` matches none of
+  it, while `el.type` still says `text`: reach for the app's own class, or for
+  the field's place in the sheet.
 - The Quill editor loses the tail of text typed with zero delay. Type with
   `{delay: 120}`.
 - Long press goes through CDP `Input.dispatchTouchEvent` (start, 800 ms, end)
