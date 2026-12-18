@@ -206,9 +206,21 @@ defmodule PotokIde.Social.GroupPresetsTest do
                })
 
       refute group.uses_api
-      refute group.description
       assert group.home_page == :chat
       assert group.parent_id == ctx.parent.id
+    end
+
+    test "keeps a description of the viewer's own, but never as an app's code", ctx do
+      written = %{"description" => "<p>Rupa</p>", "description_format" => "html"}
+
+      assert {:ok, %{group: page}} = create(ctx, "page", Map.put(written, "uses_api", "true"))
+      assert page.description == "<p>Rupa</p>"
+      assert page.description_format == :html
+      refute page.uses_api
+
+      assert {:ok, %{group: map}} = create(ctx, "map", written)
+      assert map.uses_api
+      assert map.description == File.read!(@map_build)
     end
   end
 
