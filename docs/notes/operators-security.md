@@ -27,7 +27,8 @@ Limits on what anyone can repeat, how the client's IP is known behind Fly's prox
 - The floors in [mix.exs](/mix.exs) are security floors: `phoenix ~> 1.8.19` (CVE-2026-121807, socket message decoding), `phoenix_live_view ~> 1.1.36` (CVE-2026-134907,
   CVE-2026-144882), `plug ~> 1.20.6` (CVE-2026-120287), `mint ~> 1.12.1` (CVE-2026-144982, a skipped TLS hostname check, and CVE-2026-134902, CVE-2026-142018,
   CVE-2026-143856), `postgrex ~> 0.23.1` (CVE-2026-139965), `db_connection ~> 2.10.3` (CVE-2026-133555, code execution through a forged stream),
-  `html_sanitize_ex ~> 1.5.6` (its CSS scrubber had bypasses until 1.5.4). `mix potok.deps_audit` asks OSV for every package in `mix.lock` and fails on an advisory
+  `mail ~> 0.5.3` (CVE-2026-150248, a line break in a subject, an address or a header name adding a header of its own), `html_sanitize_ex ~> 1.5.6` (its CSS scrubber had bypasses until 1.5.4).
+  `mix potok.deps_audit` asks OSV for every package in `mix.lock` and fails on an advisory
   the lock does not answer; it runs in [security.yml](/.github/workflows/security.yml) on every push and every week, and [dependabot.yml](/.github/dependabot.yml)
   raises the pull requests. `mix precommit` stays offline and does not run the audit.
 - **Do not go back to `mix_audit`/`mix deps.audit`**: it reads `mirego/elixir-security-advisories`, archived in 2023, and reported Potok clean while `mint 1.11.0`

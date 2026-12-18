@@ -69,7 +69,9 @@ defmodule PotokIde.MixProject do
        app: false,
        compile: false,
        depth: 1},
-      {:mail, "~> 0.2"},
+      # Security floor: 0.5.3 fixed the email header injection in the RFC 2822
+      # renderer (CVE-2026-150248); the Gmail adapter renders through it.
+      {:mail, "~> 0.5.3"},
       {:swoosh, "~> 1.16"},
       {:req, "~> 0.7"},
       # Security floor: 1.12.0 fixed the TLS hostname check that the default
