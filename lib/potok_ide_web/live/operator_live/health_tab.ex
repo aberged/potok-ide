@@ -46,6 +46,10 @@ defmodule PotokIdeWeb.OperatorLive.HealthTab do
           <%= if node[:unreachable?] do %>
             <p class="font-semibold text-error">{gettext("Does not answer")}</p>
           <% else %>
+            <%!-- A machine still on the older code during a rolling deploy has
+                 no `version` in its answer; its rows stay as they were. --%>
+            <.row :if={node[:version]} label={gettext("Version")} value={node[:version]} />
+            <.row :if={node[:deploy]} label={gettext("Deployment")} value={node[:deploy]} />
             <.row label={gettext("Running for")} value={duration(node.uptime_seconds)} />
             <.row label={gettext("Memory")} value={bytes(node.memory.total)} />
             <.row label={gettext("Processes")} value={num(node.processes, @locale)} />

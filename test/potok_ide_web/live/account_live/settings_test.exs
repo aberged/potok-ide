@@ -58,6 +58,7 @@ defmodule PotokIdeWeb.AccountLive.SettingsTest do
       assert has_element?(lv, "#push-subscriptions-panel details")
       assert has_element?(lv, "#settings-preferences a[href='/locale/sr']")
       assert has_element?(lv, "#settings-preferences [data-phx-theme='system']")
+      assert has_element?(lv, "#settings-account #settings-version", PotokIde.Version.vsn())
     end
 
     test "renders stored push subscriptions for the logged in account", %{conn: conn} do

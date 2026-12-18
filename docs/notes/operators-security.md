@@ -56,6 +56,13 @@ Any other outbound request needs the same first step, `LinkPreviews.HTTP.public_
 - Trying a limit against production locks your own IP out of that action until the window ends (up to an hour for sign-in links).
 - Inviting by email used to open an account and send the mail before checking `invite_members`; `Social.invitation_refusal/2` now runs first. Keep refusals ahead of any side effect.
 
+## The version the pages show
+
+[version.ex](/lib/potok_ide/version.ex) reads the number from `mix.exs` (`Application.spec(:potok_ide, :vsn)`) and, on Fly, the deployment tag from `FLY_IMAGE_REF` (`deployment-01J…`, the same variable `rel/env.sh.eex` takes for `RELEASE_NODE`). The number is raised in the commit that ships — the patch number per deploy (`0.1.0` → `0.1.1`) — and shown in Settings → Account (`#settings-version`) and on `/nadzor` → Health, per machine (`Health.node_info/0`), where a rolling deploy puts old and new machines side by side.
+
+- **No commit in the image:** a deploy runs from a git worktree, where `.git` is a file pointing out of the directory sent to the build, and `.dockerignore` sends only `.git/HEAD` and `.git/refs` — the Phoenix template's trick does not work there. A commit would take a `GIT_SHA` build arg.
+- A machine still on older code during a rolling deploy answers without `version` and `deploy`; the health card skips those rows (`node[:version]`) instead of failing.
+
 ## Hosting costs
 
 [hosting_costs.ex](/lib/potok_ide/hosting_costs.ex) with `Sampler`, `Fly`, `Prices`, `CostHour` and `Invoice` in [hosting_costs/](/lib/potok_ide/hosting_costs/prices.ex); the page `/troskovi` ([hosting_cost_controller.ex](/lib/potok_ide_web/controllers/hosting_cost_controller.ex), `Layouts.guest`).

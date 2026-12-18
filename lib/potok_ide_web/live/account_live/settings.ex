@@ -10,6 +10,7 @@ defmodule PotokIdeWeb.AccountLive.Settings do
   alias PotokIde.Social.AppProfileStore
   alias PotokIde.PushNotifications
   alias PotokIde.RateLimit
+  alias PotokIde.Version
   alias PotokIdeWeb.NoticeComponents
   alias PotokIdeWeb.RateLimited
 
@@ -473,6 +474,10 @@ defmodule PotokIdeWeb.AccountLive.Settings do
               {gettext("Delete account")}
             </.button>
           </div>
+
+          <p id="settings-version" class="mt-3 text-xs text-base-content/60">
+            {gettext("Potok version: %{version}", version: Version.vsn())}
+          </p>
 
           <div :if={@deletion} id="delete-account-panel" class="mt-4 space-y-4">
             <PotokIdeWeb.AccountDeletionHTML.deletion_preview

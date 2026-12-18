@@ -13,7 +13,7 @@ defmodule PotokIde.Operators.Health do
   import Ecto.Query
 
   alias PotokIde.Accounts.PushSubscription
-  alias PotokIde.{Cache, HostingCosts, Metrics, Repo}
+  alias PotokIde.{Cache, HostingCosts, Metrics, Repo, Version}
   alias PotokIde.Social.ValueAttachment
 
   require Logger
@@ -55,6 +55,8 @@ defmodule PotokIde.Operators.Health do
 
     %{
       node: node(),
+      version: Version.vsn(),
+      deploy: Version.deploy(),
       uptime_seconds: div(uptime_ms, 1000),
       memory: Map.new([:total, :processes, :binary, :ets], &{&1, memory[&1]}),
       processes: :erlang.system_info(:process_count),

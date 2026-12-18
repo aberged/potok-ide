@@ -10,6 +10,11 @@ defmodule PotokIde.Operators.HealthTest do
     assert node == node()
     assert total > 0 and processes > 0
 
+    # Every machine says which version it runs, and on Fly which deployment.
+    assert [%{version: version, deploy: deploy} | _] = health.nodes
+    assert version == PotokIde.Version.vsn()
+    assert deploy == nil or is_binary(deploy)
+
     assert %{by_queue: by_queue} = health.jobs
     assert is_list(by_queue)
     assert is_integer(health.process_lag)

@@ -37,6 +37,10 @@ anything else changed since, run it again.
 
 ## 3. Push, then take a clean worktree
 
+The commit that ships raises `mix.exs`'s `version` by the patch number
+(`0.1.0` → `0.1.1`): it is what Settings → Account and `/nadzor` show
+(`PotokIde.Version.vsn/0`), and two releases must not carry the same number.
+
 ```sh
 git push origin dev                  # what is live is always on GitHub
 git -c core.autocrlf=false worktree add --detach <dir> <commit>
@@ -85,8 +89,10 @@ and production stays as it was. Then the machine is replaced and Fly waits for
 `fly releases` shows the new version complete, `fly status -a potok-ide` that
 version with checks passing. Then, as a guest, `https://potok.rs/health` and a
 string the change put in a page, the digested `app.js` or the CSS (best: one
-that failed before the deploy). Never write to production to test: it is real
-data. Last, `git worktree remove --force <dir>` (`git worktree prune` if a
+that failed before the deploy). The new `mix.exs` number is the string to look
+for first: it shows on `/nadzor` (Health, per machine) and in
+`/accounts/settings` under Account. Never write to production to test: it is
+real data. Last, `git worktree remove --force <dir>` (`git worktree prune` if a
 locked file stops it).
 
 ## Running something in the release

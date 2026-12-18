@@ -362,7 +362,7 @@ msgstr "Највише %{run} корака заредом без чекања, %
 msgid "B starts on the word “fault”"
 msgstr "Б се пали на реч „квар“"
 
-#: lib/potok_ide_web/controllers/page_html.ex:467
+#: lib/potok_ide_web/controllers/page_html.ex:476
 #, elixir-autogen, elixir-format
 msgid "Back to the help"
 msgstr "Назад на помоћ"
@@ -498,7 +498,7 @@ msgstr "Из процеса нико не сазнаје ко је написа�
 msgid "From code to the frame"
 msgstr "Од кода до оквира"
 
-#: lib/potok_ide_web/controllers/page_html.ex:494
+#: lib/potok_ide_web/controllers/page_html.ex:503
 #, elixir-autogen, elixir-format
 msgid "From the same series"
 msgstr "Из исте серије"
@@ -567,7 +567,7 @@ msgstr "Има?"
 msgid "House council"
 msgstr "Кућни савет"
 
-#: lib/potok_ide_web/controllers/page_html.ex:472
+#: lib/potok_ide_web/controllers/page_html.ex:481
 #, elixir-autogen, elixir-format
 msgid "How Potok works inside"
 msgstr "Како Поток ради изнутра"
@@ -876,7 +876,7 @@ msgstr "Реакције, дељење, линк"
 msgid "Reacts to the group"
 msgstr "Реагује на групу"
 
-#: lib/potok_ide_web/controllers/page_html.ex:506
+#: lib/potok_ide_web/controllers/page_html.ex:515
 #, elixir-autogen, elixir-format
 msgid "Read"
 msgstr "Прочитај"
@@ -1192,7 +1192,7 @@ msgstr "Где Млеко држи податке"
 msgid "Where each one stops"
 msgstr "Где који стаје"
 
-#: lib/potok_ide_web/controllers/page_html.ex:481
+#: lib/potok_ide_web/controllers/page_html.ex:490
 #, elixir-autogen, elixir-format
 msgid "Where this is in the code:"
 msgstr "Извори у коду:"

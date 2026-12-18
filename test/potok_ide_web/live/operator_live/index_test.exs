@@ -97,6 +97,7 @@ defmodule PotokIdeWeb.OperatorLive.IndexTest do
         assert has_element?(view, "#operator-health-#{card}")
       end
 
+      assert has_element?(view, "#operator-health-nodes", PotokIde.Version.vsn())
       assert has_element?(view, ~s|#operator-dashboard-link[href="/nadzor/dashboard"]|)
 
       # It reads itself again on its timer, and stops in another section.

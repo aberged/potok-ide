@@ -362,7 +362,7 @@ msgstr ""
 msgid "B starts on the word “fault”"
 msgstr ""
 
-#: lib/potok_ide_web/controllers/page_html.ex:467
+#: lib/potok_ide_web/controllers/page_html.ex:476
 #, elixir-autogen, elixir-format
 msgid "Back to the help"
 msgstr ""
@@ -498,7 +498,7 @@ msgstr ""
 msgid "From code to the frame"
 msgstr ""
 
-#: lib/potok_ide_web/controllers/page_html.ex:494
+#: lib/potok_ide_web/controllers/page_html.ex:503
 #, elixir-autogen, elixir-format
 msgid "From the same series"
 msgstr ""
@@ -567,7 +567,7 @@ msgstr ""
 msgid "House council"
 msgstr ""
 
-#: lib/potok_ide_web/controllers/page_html.ex:472
+#: lib/potok_ide_web/controllers/page_html.ex:481
 #, elixir-autogen, elixir-format
 msgid "How Potok works inside"
 msgstr ""
@@ -876,7 +876,7 @@ msgstr ""
 msgid "Reacts to the group"
 msgstr ""
 
-#: lib/potok_ide_web/controllers/page_html.ex:506
+#: lib/potok_ide_web/controllers/page_html.ex:515
 #, elixir-autogen, elixir-format
 msgid "Read"
 msgstr ""
@@ -1192,7 +1192,7 @@ msgstr ""
 msgid "Where each one stops"
 msgstr ""
 
-#: lib/potok_ide_web/controllers/page_html.ex:481
+#: lib/potok_ide_web/controllers/page_html.ex:490
 #, elixir-autogen, elixir-format
 msgid "Where this is in the code:"
 msgstr ""

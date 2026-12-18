@@ -16,7 +16,7 @@ msgstr ""
 msgid "(none)"
 msgstr ""
 
-#: lib/potok_ide_web/live/account_live/settings.ex:753
+#: lib/potok_ide_web/live/account_live/settings.ex:758
 #, elixir-autogen, elixir-format
 msgid "A link to confirm your email change has been sent to the new address."
 msgstr ""
@@ -28,7 +28,7 @@ msgstr ""
 msgid "Accept"
 msgstr ""
 
-#: lib/potok_ide_web/live/account_live/settings.ex:37
+#: lib/potok_ide_web/live/account_live/settings.ex:38
 #, elixir-autogen, elixir-format
 msgid "Account Settings"
 msgstr ""
@@ -66,7 +66,7 @@ msgstr ""
 msgid "Confirm and stay logged in"
 msgstr ""
 
-#: lib/potok_ide_web/live/account_live/settings.ex:105
+#: lib/potok_ide_web/live/account_live/settings.ex:106
 #, elixir-autogen, elixir-format
 msgid "Confirm new password"
 msgstr ""
@@ -137,7 +137,7 @@ msgstr ""
 #: lib/potok_ide_web/live/group_live/show.ex:3272
 #: lib/potok_ide_web/live/group_live/show.ex:7905
 #: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:1260
-#: lib/potok_ide_web/live/group_live/show/components.ex:1562
+#: lib/potok_ide_web/live/group_live/show/components.ex:1564
 #: lib/potok_ide_web/live/group_live/show/create_group_tab.ex:125
 #: lib/potok_ide_web/live/group_live/show/create_group_tab.ex:195
 #: lib/potok_ide_web/live/group_live/show/edit_group_tab.ex:421
@@ -157,18 +157,18 @@ msgstr ""
 #: lib/potok_ide_web/live/account_live/login.ex:106
 #: lib/potok_ide_web/live/account_live/password_login.ex:36
 #: lib/potok_ide_web/live/account_live/registration.ex:42
-#: lib/potok_ide_web/live/account_live/settings.ex:46
-#: lib/potok_ide_web/live/account_live/settings.ex:59
+#: lib/potok_ide_web/live/account_live/settings.ex:47
+#: lib/potok_ide_web/live/account_live/settings.ex:60
 #, elixir-autogen, elixir-format
 msgid "Email"
 msgstr ""
 
-#: lib/potok_ide_web/live/account_live/settings.ex:545
+#: lib/potok_ide_web/live/account_live/settings.ex:550
 #, elixir-autogen, elixir-format
 msgid "Email change link is invalid or it has expired."
 msgstr ""
 
-#: lib/potok_ide_web/live/account_live/settings.ex:533
+#: lib/potok_ide_web/live/account_live/settings.ex:538
 #, elixir-autogen, elixir-format
 msgid "Email changed successfully."
 msgstr ""
@@ -364,7 +364,7 @@ msgstr ""
 msgid "Magic link is invalid or it has expired."
 msgstr ""
 
-#: lib/potok_ide_web/live/account_live/settings.ex:39
+#: lib/potok_ide_web/live/account_live/settings.ex:40
 #, elixir-autogen, elixir-format
 msgid "Manage your account email address and password settings"
 msgstr ""
@@ -395,7 +395,7 @@ msgstr ""
 msgid "Name"
 msgstr ""
 
-#: lib/potok_ide_web/live/account_live/settings.ex:97
+#: lib/potok_ide_web/live/account_live/settings.ex:98
 #, elixir-autogen, elixir-format
 msgid "New password"
 msgstr ""
@@ -472,12 +472,12 @@ msgstr ""
 msgid "Reply to message (optional)"
 msgstr ""
 
-#: lib/potok_ide_web/live/account_live/settings.ex:111
+#: lib/potok_ide_web/live/account_live/settings.ex:112
 #, elixir-autogen, elixir-format
 msgid "Save Password"
 msgstr ""
 
-#: lib/potok_ide_web/live/account_live/settings.ex:110
+#: lib/potok_ide_web/live/account_live/settings.ex:111
 #: lib/potok_ide_web/live/group_live/show/edit_group_tab.ex:970
 #: lib/potok_ide_web/live/group_live/show/edit_group_tab.ex:1118
 #: lib/potok_ide_web/live/group_live/show/request_dialogs.ex:487
@@ -525,7 +525,7 @@ msgstr ""
 msgid "That profile is not available for this account."
 msgstr ""
 
-#: lib/potok_ide_web/controllers/account_deletion_controller.ex:146
+#: lib/potok_ide_web/controllers/account_deletion_controller.ex:152
 #: lib/potok_ide_web/controllers/account_session_controller.ex:44
 #, elixir-autogen, elixir-format
 msgid "The link is invalid or it has expired."
@@ -634,7 +634,7 @@ msgid "the mailbox page"
 msgstr ""
 
 #: lib/potok_ide_web/components/layouts/root.html.heex:224
-#: lib/potok_ide_web/live/account_live/settings.ex:509
+#: lib/potok_ide_web/live/account_live/settings.ex:514
 #: lib/potok_ide_web/live/group_live/show/app_decision.ex:216
 #: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:1336
 #: lib/potok_ide_web/live/group_live/show/create_group_tab.ex:171
@@ -680,12 +680,12 @@ msgstr ""
 msgid "Save changes"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/components.ex:2565
+#: lib/potok_ide_web/live/group_live/show/components.ex:2567
 #, elixir-autogen, elixir-format
 msgid "See less"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/components.ex:2564
+#: lib/potok_ide_web/live/group_live/show/components.ex:2566
 #, elixir-autogen, elixir-format
 msgid "See more"
 msgstr ""
@@ -711,7 +711,7 @@ msgid "Group picture URL"
 msgstr ""
 
 #: lib/potok_ide_web/components/layouts.ex:473
-#: lib/potok_ide_web/live/account_live/settings.ex:444
+#: lib/potok_ide_web/live/account_live/settings.ex:445
 #, elixir-autogen, elixir-format
 msgid "Account"
 msgstr ""
@@ -722,12 +722,12 @@ msgid "Navigation"
 msgstr ""
 
 #: lib/potok_ide_web/components/layouts.ex:500
-#: lib/potok_ide_web/live/account_live/settings.ex:358
+#: lib/potok_ide_web/live/account_live/settings.ex:359
 #, elixir-autogen, elixir-format
 msgid "Preferences"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/components.ex:2151
+#: lib/potok_ide_web/live/group_live/show/components.ex:2153
 #, elixir-autogen, elixir-format
 msgid "Are you sure you want to delete this message?"
 msgstr ""
@@ -737,8 +737,8 @@ msgstr ""
 msgid "Could not delete message."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/components.ex:2153
-#: lib/potok_ide_web/live/group_live/show/components.ex:2167
+#: lib/potok_ide_web/live/group_live/show/components.ex:2155
+#: lib/potok_ide_web/live/group_live/show/components.ex:2169
 #: lib/potok_ide_web/live/request_live/index.ex:424
 #, elixir-autogen, elixir-format
 msgid "Delete message"
@@ -772,7 +772,7 @@ msgstr ""
 msgid "Could not update message."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/components.ex:2101
+#: lib/potok_ide_web/live/group_live/show/components.ex:2103
 #, elixir-autogen, elixir-format
 msgid "Edit message"
 msgstr ""
@@ -814,7 +814,7 @@ msgstr ""
 msgid "An invitation email was sent to %{email}"
 msgstr ""
 
-#: lib/potok_ide_web/live/account_live/settings.ex:142
+#: lib/potok_ide_web/live/account_live/settings.ex:143
 #, elixir-autogen, elixir-format
 msgid "Checking browser support..."
 msgstr ""
@@ -834,12 +834,12 @@ msgstr ""
 msgid "Could not send shared profile invitation."
 msgstr ""
 
-#: lib/potok_ide_web/live/account_live/settings.ex:153
+#: lib/potok_ide_web/live/account_live/settings.ex:154
 #, elixir-autogen, elixir-format
 msgid "Disable"
 msgstr ""
 
-#: lib/potok_ide_web/live/account_live/settings.ex:147
+#: lib/potok_ide_web/live/account_live/settings.ex:148
 #, elixir-autogen, elixir-format
 msgid "Enable notifications"
 msgstr ""
@@ -882,7 +882,7 @@ msgid "No profile exists for that username."
 msgstr ""
 
 #: lib/potok_ide_web/live/group_live/show/components.ex:1022
-#: lib/potok_ide_web/live/group_live/show/components.ex:2391
+#: lib/potok_ide_web/live/group_live/show/components.ex:2393
 #, elixir-autogen, elixir-format
 msgid "Online"
 msgstr ""
@@ -907,7 +907,7 @@ msgstr ""
 msgid "Profile username"
 msgstr ""
 
-#: lib/potok_ide_web/live/account_live/settings.ex:129
+#: lib/potok_ide_web/live/account_live/settings.ex:130
 #, elixir-autogen, elixir-format
 msgid "Push Notifications"
 msgstr ""
@@ -932,7 +932,7 @@ msgstr ""
 msgid "Send invitation"
 msgstr ""
 
-#: lib/potok_ide_web/live/account_live/settings.ex:150
+#: lib/potok_ide_web/live/account_live/settings.ex:151
 #, elixir-autogen, elixir-format
 msgid "Send test notification"
 msgstr ""
@@ -1048,8 +1048,8 @@ msgstr ""
 msgid "Could not update access request."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:599
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:2583
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:644
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:2687
 #, elixir-autogen, elixir-format
 msgid "Could not update group description."
 msgstr ""
@@ -1087,7 +1087,7 @@ msgstr ""
 msgid "Edit group"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/components.ex:1690
+#: lib/potok_ide_web/live/group_live/show/components.ex:1692
 #, elixir-autogen, elixir-format
 msgid "Editor"
 msgstr ""
@@ -1102,7 +1102,7 @@ msgstr ""
 msgid "Group updated."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/components.ex:1775
+#: lib/potok_ide_web/live/group_live/show/components.ex:1777
 #, elixir-autogen, elixir-format
 msgid "Live preview"
 msgstr ""
@@ -1141,7 +1141,7 @@ msgstr ""
 msgid "Pending"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/components.ex:1704
+#: lib/potok_ide_web/live/group_live/show/components.ex:1706
 #, elixir-autogen, elixir-format
 msgid "Preview"
 msgstr ""
@@ -1222,12 +1222,12 @@ msgstr ""
 msgid "Root group members cannot be removed."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/components.ex:1697
+#: lib/potok_ide_web/live/group_live/show/components.ex:1699
 #, elixir-autogen, elixir-format
 msgid "Split"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/components.ex:1782
+#: lib/potok_ide_web/live/group_live/show/components.ex:1784
 #, elixir-autogen, elixir-format
 msgid "Start typing to preview the description."
 msgstr ""
@@ -1260,17 +1260,17 @@ msgstr ""
 msgid "You are already a group member."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:447
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:497
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:518
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:551
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:933
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:1832
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:492
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:542
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:563
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:596
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:973
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:1898
 #, elixir-autogen, elixir-format
 msgid "You must be a group member to access group data values."
 msgstr ""
 
-#: lib/potok_ide_web/live/account_live/settings.ex:206
+#: lib/potok_ide_web/live/account_live/settings.ex:207
 #, elixir-autogen, elixir-format
 msgid "All saved push subscription entities for this account."
 msgstr ""
@@ -1297,12 +1297,12 @@ msgstr ""
 msgid "Approved requests"
 msgstr ""
 
-#: lib/potok_ide_web/live/account_live/settings.ex:292
+#: lib/potok_ide_web/live/account_live/settings.ex:293
 #, elixir-autogen, elixir-format
 msgid "Auth"
 msgstr ""
 
-#: lib/potok_ide_web/live/account_live/settings.ex:158
+#: lib/potok_ide_web/live/account_live/settings.ex:159
 #, elixir-autogen, elixir-format
 msgid "Browser push requires an active service worker and HTTPS outside localhost. The installed Potok app uses native device permissions and Firebase Cloud Messaging."
 msgstr ""
@@ -1376,17 +1376,17 @@ msgid_plural "Deleted %{count} data values."
 msgstr[0] ""
 msgstr[1] ""
 
-#: lib/potok_ide_web/live/account_live/settings.ex:282
+#: lib/potok_ide_web/live/account_live/settings.ex:283
 #, elixir-autogen, elixir-format
 msgid "Device Token"
 msgstr ""
 
-#: lib/potok_ide_web/live/account_live/settings.ex:131
+#: lib/potok_ide_web/live/account_live/settings.ex:132
 #, elixir-autogen, elixir-format
 msgid "Enable notifications for this browser or for the installed Potok app on your device."
 msgstr ""
 
-#: lib/potok_ide_web/live/account_live/settings.ex:272
+#: lib/potok_ide_web/live/account_live/settings.ex:273
 #, elixir-autogen, elixir-format
 msgid "Endpoint"
 msgstr ""
@@ -1401,12 +1401,12 @@ msgstr ""
 msgid "Enter your email and password to sign in."
 msgstr ""
 
-#: lib/potok_ide_web/live/account_live/settings.ex:312
+#: lib/potok_ide_web/live/account_live/settings.ex:313
 #, elixir-autogen, elixir-format
 msgid "Expires At"
 msgstr ""
 
-#: lib/potok_ide_web/live/account_live/settings.ex:332
+#: lib/potok_ide_web/live/account_live/settings.ex:333
 #, elixir-autogen, elixir-format
 msgid "Failure Reason"
 msgstr ""
@@ -1427,7 +1427,7 @@ msgstr ""
 msgid "Home page"
 msgstr ""
 
-#: lib/potok_ide_web/live/account_live/settings.ex:254
+#: lib/potok_ide_web/live/account_live/settings.ex:255
 #, elixir-autogen, elixir-format
 msgid "ID"
 msgstr ""
@@ -1438,7 +1438,7 @@ msgstr ""
 msgid "Images are resized to fit within 200 x 200 and files over 5 MB are rejected."
 msgstr ""
 
-#: lib/potok_ide_web/live/account_live/settings.ex:247
+#: lib/potok_ide_web/live/account_live/settings.ex:248
 #, elixir-autogen, elixir-format
 msgid "Inserted"
 msgstr ""
@@ -1453,12 +1453,12 @@ msgstr ""
 msgid "Invitee username or email"
 msgstr ""
 
-#: lib/potok_ide_web/live/account_live/settings.ex:322
+#: lib/potok_ide_web/live/account_live/settings.ex:323
 #, elixir-autogen, elixir-format
 msgid "Last Failure"
 msgstr ""
 
-#: lib/potok_ide_web/live/account_live/settings.ex:262
+#: lib/potok_ide_web/live/account_live/settings.ex:263
 #, elixir-autogen, elixir-format
 msgid "Last Success"
 msgstr ""
@@ -1478,7 +1478,7 @@ msgstr ""
 msgid "Load more created requests"
 msgstr ""
 
-#: lib/potok_ide_web/live/account_live/settings.ex:797
+#: lib/potok_ide_web/live/account_live/settings.ex:802
 #, elixir-autogen, elixir-format
 msgid "Never"
 msgstr ""
@@ -1499,13 +1499,13 @@ msgstr ""
 msgid "No data values to delete."
 msgstr ""
 
-#: lib/potok_ide_web/live/account_live/settings.ex:785
+#: lib/potok_ide_web/live/account_live/settings.ex:790
 #, elixir-autogen, elixir-format
 msgid "No identifier"
 msgstr ""
 
-#: lib/potok_ide_web/live/account_live/settings.ex:740
-#: lib/potok_ide_web/live/account_live/settings.ex:764
+#: lib/potok_ide_web/live/account_live/settings.ex:745
+#: lib/potok_ide_web/live/account_live/settings.ex:769
 #, elixir-autogen, elixir-format
 msgid "We couldn't send the confirmation email right now. Please try again later."
 msgstr ""
@@ -1515,7 +1515,7 @@ msgstr ""
 msgid "We couldn't send the invitation email right now. Please try again later."
 msgstr ""
 
-#: lib/potok_ide_web/live/account_live/settings.ex:219
+#: lib/potok_ide_web/live/account_live/settings.ex:220
 #, elixir-autogen, elixir-format
 msgid "No push subscriptions have been stored for this account yet."
 msgstr ""
@@ -1525,20 +1525,20 @@ msgstr ""
 msgid "No sub-groups match your search."
 msgstr ""
 
-#: lib/potok_ide_web/live/account_live/settings.ex:790
 #: lib/potok_ide_web/live/account_live/settings.ex:795
+#: lib/potok_ide_web/live/account_live/settings.ex:800
 #: lib/potok_ide_web/live/group_live/show/roles_tab.ex:419
 #, elixir-autogen, elixir-format
 msgid "Not set"
 msgstr ""
 
-#: lib/potok_ide_web/live/account_live/settings.ex:302
+#: lib/potok_ide_web/live/account_live/settings.ex:303
 #, elixir-autogen, elixir-format
 msgid "P256DH"
 msgstr ""
 
 #: lib/potok_ide_web/live/account_live/password_login.ex:45
-#: lib/potok_ide_web/live/account_live/settings.ex:74
+#: lib/potok_ide_web/live/account_live/settings.ex:75
 #, elixir-autogen, elixir-format
 msgid "Password"
 msgstr ""
@@ -1588,18 +1588,18 @@ msgstr ""
 msgid "Load more sent invitations"
 msgstr ""
 
-#: lib/potok_ide_web/live/account_live/settings.ex:205
+#: lib/potok_ide_web/live/account_live/settings.ex:206
 #, elixir-autogen, elixir-format
 msgid "Stored Push Subscriptions"
 msgstr ""
 
-#: lib/potok_ide_web/live/account_live/settings.ex:779
-#: lib/potok_ide_web/live/operator_live/health_tab.ex:236
+#: lib/potok_ide_web/live/account_live/settings.ex:784
+#: lib/potok_ide_web/live/operator_live/health_tab.ex:240
 #, elixir-autogen, elixir-format
 msgid "Unknown"
 msgstr ""
 
-#: lib/potok_ide_web/live/account_live/settings.ex:245
+#: lib/potok_ide_web/live/account_live/settings.ex:246
 #, elixir-autogen, elixir-format
 msgid "Updated"
 msgstr ""
@@ -1626,7 +1626,7 @@ msgstr ""
 msgid "Use email and password instead"
 msgstr ""
 
-#: lib/potok_ide_web/live/account_live/settings.ex:342
+#: lib/potok_ide_web/live/account_live/settings.ex:343
 #, elixir-autogen, elixir-format
 msgid "User Agent"
 msgstr ""
@@ -1672,7 +1672,7 @@ msgstr ""
 msgid "Confirming your account and signing you in..."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/components.ex:1499
+#: lib/potok_ide_web/live/group_live/show/components.ex:1501
 #, elixir-autogen, elixir-format
 msgid "Group app"
 msgstr ""
@@ -1717,18 +1717,18 @@ msgstr ""
 msgid "Show password"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:1844
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:1944
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:1963
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:2450
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:2679
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:1910
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:2022
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:2041
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:2554
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:2790
 #, elixir-autogen, elixir-format
 msgid "Too many changes in a short time. Try again shortly."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/components.ex:1422
-#: lib/potok_ide_web/live/group_live/show/components.ex:1423
-#: lib/potok_ide_web/live/group_live/show/components.ex:2074
+#: lib/potok_ide_web/live/group_live/show/components.ex:1424
+#: lib/potok_ide_web/live/group_live/show/components.ex:1425
+#: lib/potok_ide_web/live/group_live/show/components.ex:2076
 #: lib/potok_ide_web/live/group_live/show/group_description_tab.ex:293
 #: lib/potok_ide_web/live/group_live/show/values_tab.ex:1302
 #, elixir-autogen, elixir-format
@@ -1925,12 +1925,12 @@ msgstr ""
 msgid "Could not open thread."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/components.ex:2052
+#: lib/potok_ide_web/live/group_live/show/components.ex:2054
 #, elixir-autogen, elixir-format
 msgid "Reply"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/components.ex:2062
+#: lib/potok_ide_web/live/group_live/show/components.ex:2064
 #, elixir-autogen, elixir-format
 msgid "Reply in thread"
 msgstr ""
@@ -1940,7 +1940,7 @@ msgstr ""
 msgid "Replying to %{username}"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/components.ex:2487
+#: lib/potok_ide_web/live/group_live/show/components.ex:2489
 #: lib/potok_ide_web/live/group_live/show/components.ex:3007
 #: lib/potok_ide_web/live/group_live/show/values_tab.ex:118
 #, elixir-autogen, elixir-format
@@ -1950,7 +1950,7 @@ msgstr ""
 #: lib/potok_ide_web/live/group_live/show.ex:1818
 #: lib/potok_ide_web/live/group_live/show/components.ex:1204
 #: lib/potok_ide_web/live/group_live/show/components.ex:1208
-#: lib/potok_ide_web/live/group_live/show/components.ex:2704
+#: lib/potok_ide_web/live/group_live/show/components.ex:2706
 #: lib/potok_ide_web/live/group_live/show/values_tab.ex:104
 #, elixir-autogen, elixir-format
 msgid "Thread"
@@ -2130,7 +2130,7 @@ msgstr ""
 msgid "Mention suggestions"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/components.ex:2442
+#: lib/potok_ide_web/live/group_live/show/components.ex:2444
 #, elixir-autogen, elixir-format
 msgid "Mentioned you"
 msgstr ""
@@ -2303,18 +2303,19 @@ msgid "Your roles in this group do not allow posting messages."
 msgstr ""
 
 #: lib/potok_ide_web/live/group_live/show.ex:7504
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:578
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:617
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:1187
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:1357
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:1456
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:1699
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:1829
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:1920
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:1933
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:1977
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:2296
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:2575
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:333
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:623
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:1235
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:1408
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:1507
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:1765
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:1895
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:1986
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:1998
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:2011
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:2055
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:2400
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:2679
 #: lib/potok_ide_web/live/group_live/show/group_deletion_dialog.ex:393
 #: lib/potok_ide_web/live/group_live/show/group_deletion_dialog.ex:524
 #: lib/potok_ide_web/live/group_live/show/request_dialogs.ex:574
@@ -2350,12 +2351,12 @@ msgstr ""
 msgid "Attach files to messages."
 msgstr ""
 
-#: lib/potok_ide/social/app_files.ex:116
+#: lib/potok_ide/social/app_files.ex:117
 #: lib/potok_ide_web/controllers/page_html.ex:228
 #: lib/potok_ide_web/live/group_live/show/access_catalog.ex:150
 #: lib/potok_ide_web/live/group_live/show/files_tab.ex:29
 #: lib/potok_ide_web/live/group_live/show/group_menu.ex:48
-#: lib/potok_ide_web/live/operator_live/health_tab.ex:150
+#: lib/potok_ide_web/live/operator_live/health_tab.ex:154
 #, elixir-autogen, elixir-format
 msgid "Files"
 msgstr ""
@@ -3734,12 +3735,12 @@ msgstr ""
 msgid "They get an email with a link that logs them in to Potok."
 msgstr ""
 
-#: lib/potok_ide_web/live/account_live/settings.ex:75
+#: lib/potok_ide_web/live/account_live/settings.ex:76
 #, elixir-autogen, elixir-format
 msgid "Set a password to log in without a link from your email."
 msgstr ""
 
-#: lib/potok_ide_web/live/account_live/settings.ex:47
+#: lib/potok_ide_web/live/account_live/settings.ex:48
 #, elixir-autogen, elixir-format
 msgid "The address you log in with."
 msgstr ""
@@ -3961,7 +3962,7 @@ msgstr ""
 #: lib/potok_ide_web/components/layouts.ex:783
 #: lib/potok_ide_web/controllers/page_html/privacy.html.heex:25
 #: lib/potok_ide_web/controllers/page_html/public_group_page.html.heex:117
-#: lib/potok_ide_web/live/account_live/settings.ex:463
+#: lib/potok_ide_web/live/account_live/settings.ex:464
 #, elixir-autogen, elixir-format
 msgid "Privacy policy"
 msgstr ""
@@ -4240,7 +4241,7 @@ msgstr ""
 msgid "Always with you"
 msgstr ""
 
-#: lib/potok_ide_web/controllers/page_html.ex:271
+#: lib/potok_ide_web/controllers/page_html.ex:280
 #, elixir-autogen, elixir-format
 msgid "An app for your phone, or an install straight from the browser."
 msgstr ""
@@ -4265,17 +4266,17 @@ msgstr ""
 msgid "Know someone who could use it? Send them an invitation by email."
 msgstr ""
 
-#: lib/potok_ide_web/controllers/page_html.ex:285
+#: lib/potok_ide_web/controllers/page_html.ex:294
 #, elixir-autogen, elixir-format
 msgid "Light and dark theme"
 msgstr ""
 
-#: lib/potok_ide_web/controllers/page_html.ex:261
+#: lib/potok_ide_web/controllers/page_html.ex:270
 #, elixir-autogen, elixir-format
 msgid "Notifications"
 msgstr ""
 
-#: lib/potok_ide_web/controllers/page_html.ex:270
+#: lib/potok_ide_web/controllers/page_html.ex:279
 #, elixir-autogen, elixir-format
 msgid "On your phone"
 msgstr ""
@@ -4285,12 +4286,12 @@ msgstr ""
 msgid "One-off, all-day and repeating events, the answers Going, Maybe or Not going, and reminders. My calendar gathers the events of all your groups, and you can export them to Google, Apple or Outlook. You give an event its place in words, as a group that stands on the map, or as a point, an area or a route you draw on the map, and one tap shows it on the map of groups. A group's app can put its own events in the calendar, as Ordering puts in each round's deadline, trip and handout, with a reminder for those they concern."
 msgstr ""
 
-#: lib/potok_ide_web/controllers/page_html.ex:286
+#: lib/potok_ide_web/controllers/page_html.ex:295
 #, elixir-autogen, elixir-format
 msgid "Or the way your system is set."
 msgstr ""
 
-#: lib/potok_ide_web/controllers/page_html.ex:278
+#: lib/potok_ide_web/controllers/page_html.ex:287
 #, elixir-autogen, elixir-format
 msgid "Personal and shared, say for a family or an association. Each tells as much about you as you like, and to whom you like. All you do with one is in one place."
 msgstr ""
@@ -4300,7 +4301,7 @@ msgstr ""
 msgid "Roles and permissions"
 msgstr ""
 
-#: lib/potok_ide_web/controllers/page_html.ex:276
+#: lib/potok_ide_web/controllers/page_html.ex:285
 #, elixir-autogen, elixir-format
 msgid "Several profiles"
 msgstr ""
@@ -4339,19 +4340,19 @@ msgstr ""
 msgid "For shared links, it can describe itself in a <meta name=\"description\" content=\"...\"> tag."
 msgstr ""
 
-#: lib/potok_ide_web/controllers/page_html.ex:291
+#: lib/potok_ide_web/controllers/page_html.ex:300
 #, elixir-autogen, elixir-format
 msgid "Latin and Cyrillic"
 msgstr ""
 
-#: lib/potok_ide_web/controllers/page_html.ex:292
+#: lib/potok_ide_web/controllers/page_html.ex:301
 #, elixir-autogen, elixir-format
 msgid "Serbian in both scripts, and English."
 msgstr ""
 
 #: lib/potok_ide_web/components/layouts.ex:709
-#: lib/potok_ide_web/controllers/page_html.ex:348
-#: lib/potok_ide_web/controllers/page_html.ex:443
+#: lib/potok_ide_web/controllers/page_html.ex:357
+#: lib/potok_ide_web/controllers/page_html.ex:452
 #: lib/potok_ide_web/controllers/page_html/privacy.html.heex:30
 #: lib/potok_ide_web/controllers/page_html/terms.html.heex:30
 #: lib/potok_ide_web/live/account_live/login.ex:69
@@ -4359,32 +4360,32 @@ msgstr ""
 msgid "Back to Potok"
 msgstr ""
 
-#: lib/potok_ide_web/live/account_live/settings.ex:814
+#: lib/potok_ide_web/live/account_live/settings.ex:819
 #, elixir-autogen, elixir-format
 msgid "Browser permission for notifications is blocked."
 msgstr ""
 
-#: lib/potok_ide_web/live/account_live/settings.ex:816
+#: lib/potok_ide_web/live/account_live/settings.ex:821
 #, elixir-autogen, elixir-format
 msgid "Device notification permission is blocked."
 msgstr ""
 
-#: lib/potok_ide_web/live/account_live/settings.ex:819
+#: lib/potok_ide_web/live/account_live/settings.ex:824
 #, elixir-autogen, elixir-format
 msgid "Enable notifications before sending a test push."
 msgstr ""
 
-#: lib/potok_ide_web/live/account_live/settings.ex:823
+#: lib/potok_ide_web/live/account_live/settings.ex:828
 #, elixir-autogen, elixir-format
 msgid "FCM is unavailable on this device right now. Ensure Google Play services are installed and updated, verify network access to Google services, then try again."
 msgstr ""
 
-#: lib/potok_ide_web/live/account_live/settings.ex:826
+#: lib/potok_ide_web/live/account_live/settings.ex:831
 #, elixir-autogen, elixir-format
 msgid "Finishing iPhone notification registration..."
 msgstr ""
 
-#: lib/potok_ide_web/live/account_live/settings.ex:832
+#: lib/potok_ide_web/live/account_live/settings.ex:837
 #, elixir-autogen, elixir-format
 msgid "Google Play services are missing or outdated on this device, so push registration cannot complete."
 msgstr ""
@@ -4404,7 +4405,7 @@ msgstr ""
 msgid "Missing push subscription payload."
 msgstr ""
 
-#: lib/potok_ide_web/live/account_live/settings.ex:828
+#: lib/potok_ide_web/live/account_live/settings.ex:833
 #, elixir-autogen, elixir-format
 msgid "Native push notifications are unavailable in this app session."
 msgstr ""
@@ -4414,37 +4415,37 @@ msgstr ""
 msgid "No saved push subscription was found for this account."
 msgstr ""
 
-#: lib/potok_ide_web/live/account_live/settings.ex:830
+#: lib/potok_ide_web/live/account_live/settings.ex:835
 #, elixir-autogen, elixir-format
 msgid "Notification permission was not granted."
 msgstr ""
 
-#: lib/potok_ide_web/live/account_live/settings.ex:840
+#: lib/potok_ide_web/live/account_live/settings.ex:845
 #, elixir-autogen, elixir-format
 msgid "Push notification request failed."
 msgstr ""
 
-#: lib/potok_ide_web/live/account_live/settings.ex:845
+#: lib/potok_ide_web/live/account_live/settings.ex:850
 #, elixir-autogen, elixir-format
 msgid "Push notifications are active on this device but Potok could not save the token."
 msgstr ""
 
-#: lib/potok_ide_web/live/account_live/settings.ex:817
+#: lib/potok_ide_web/live/account_live/settings.ex:822
 #, elixir-autogen, elixir-format
 msgid "Push notifications are disabled for this browser."
 msgstr ""
 
-#: lib/potok_ide_web/live/account_live/settings.ex:818
+#: lib/potok_ide_web/live/account_live/settings.ex:823
 #, elixir-autogen, elixir-format
 msgid "Push notifications are disabled for this device."
 msgstr ""
 
-#: lib/potok_ide_web/live/account_live/settings.ex:821
+#: lib/potok_ide_web/live/account_live/settings.ex:826
 #, elixir-autogen, elixir-format
 msgid "Push notifications are enabled."
 msgstr ""
 
-#: lib/potok_ide_web/live/account_live/settings.ex:829
+#: lib/potok_ide_web/live/account_live/settings.ex:834
 #, elixir-autogen, elixir-format
 msgid "Push notifications are not configured on this server yet."
 msgstr ""
@@ -4454,52 +4455,52 @@ msgstr ""
 msgid "Push notifications are not configured on this server."
 msgstr ""
 
-#: lib/potok_ide_web/live/account_live/settings.ex:815
+#: lib/potok_ide_web/live/account_live/settings.ex:820
 #, elixir-autogen, elixir-format
 msgid "Push notifications are unavailable in this browser session."
 msgstr ""
 
-#: lib/potok_ide_web/live/account_live/settings.ex:843
+#: lib/potok_ide_web/live/account_live/settings.ex:848
 #, elixir-autogen, elixir-format
 msgid "Push notifications require HTTPS or localhost."
 msgstr ""
 
-#: lib/potok_ide_web/live/account_live/settings.ex:835
+#: lib/potok_ide_web/live/account_live/settings.ex:840
 #, elixir-autogen, elixir-format
 msgid "Refreshing device notification token..."
 msgstr ""
 
-#: lib/potok_ide_web/live/account_live/settings.ex:839
+#: lib/potok_ide_web/live/account_live/settings.ex:844
 #, elixir-autogen, elixir-format
 msgid "Removing device notification token..."
 msgstr ""
 
-#: lib/potok_ide_web/live/account_live/settings.ex:838
+#: lib/potok_ide_web/live/account_live/settings.ex:843
 #, elixir-autogen, elixir-format
 msgid "Removing push subscription..."
 msgstr ""
 
-#: lib/potok_ide_web/live/account_live/settings.ex:841
+#: lib/potok_ide_web/live/account_live/settings.ex:846
 #, elixir-autogen, elixir-format
 msgid "Requesting device notification permission..."
 msgstr ""
 
-#: lib/potok_ide_web/live/account_live/settings.ex:842
+#: lib/potok_ide_web/live/account_live/settings.ex:847
 #, elixir-autogen, elixir-format
 msgid "Requesting notification permission..."
 msgstr ""
 
-#: lib/potok_ide_web/live/account_live/settings.ex:848
+#: lib/potok_ide_web/live/account_live/settings.ex:853
 #, elixir-autogen, elixir-format
 msgid "Sending test notification..."
 msgstr ""
 
-#: lib/potok_ide_web/live/account_live/settings.ex:851
+#: lib/potok_ide_web/live/account_live/settings.ex:856
 #, elixir-autogen, elixir-format
 msgid "Test notification sent. Background the app if Android suppresses foreground banners."
 msgstr ""
 
-#: lib/potok_ide_web/live/account_live/settings.ex:855
+#: lib/potok_ide_web/live/account_live/settings.ex:860
 #, elixir-autogen, elixir-format
 msgid "Test notification sent. Minimize the app if the browser suppresses foreground notifications."
 msgstr ""
@@ -4509,27 +4510,27 @@ msgstr ""
 msgid "The saved push subscription expired and has been removed."
 msgstr ""
 
-#: lib/potok_ide_web/live/account_live/settings.ex:858
+#: lib/potok_ide_web/live/account_live/settings.ex:863
 #, elixir-autogen, elixir-format
 msgid "This browser does not support Web Push notifications."
 msgstr ""
 
-#: lib/potok_ide_web/live/account_live/settings.ex:820
+#: lib/potok_ide_web/live/account_live/settings.ex:825
 #, elixir-autogen, elixir-format
 msgid "Unable to enable push notifications."
 msgstr ""
 
-#: lib/potok_ide_web/live/account_live/settings.ex:836
+#: lib/potok_ide_web/live/account_live/settings.ex:841
 #, elixir-autogen, elixir-format
 msgid "Unable to register this device for push notifications."
 msgstr ""
 
-#: lib/potok_ide_web/live/account_live/settings.ex:837
+#: lib/potok_ide_web/live/account_live/settings.ex:842
 #, elixir-autogen, elixir-format
 msgid "Unable to remove the push subscription."
 msgstr ""
 
-#: lib/potok_ide_web/live/account_live/settings.ex:849
+#: lib/potok_ide_web/live/account_live/settings.ex:854
 #, elixir-autogen, elixir-format
 msgid "Unable to send the test notification."
 msgstr ""
@@ -4572,8 +4573,8 @@ msgstr ""
 msgid "Copy"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:540
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:1890
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:585
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:1956
 #, elixir-autogen, elixir-format
 msgid "Could not save the data value."
 msgstr ""
@@ -4607,7 +4608,7 @@ msgid "Private group"
 msgstr ""
 
 #: lib/potok_ide_web/live/group_live/show/components.ex:990
-#: lib/potok_ide_web/live/group_live/show/components.ex:2396
+#: lib/potok_ide_web/live/group_live/show/components.ex:2398
 #, elixir-autogen, elixir-format
 msgid "Shared profile"
 msgstr ""
@@ -4618,7 +4619,7 @@ msgstr ""
 msgid "System theme"
 msgstr ""
 
-#: lib/potok_ide_web/live/account_live/settings.ex:359
+#: lib/potok_ide_web/live/account_live/settings.ex:360
 #, elixir-autogen, elixir-format
 msgid "The language and the look of the app."
 msgstr ""
@@ -4654,13 +4655,13 @@ msgstr ""
 msgid "Conversations, events, files, roles, notifications, groups, sub-groups and apps. On your computer and on your phone."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:1354
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:2011
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:2332
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:2373
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:2403
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:2438
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:2571
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:1405
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:2092
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:2436
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:2477
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:2507
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:2542
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:2675
 #, elixir-autogen, elixir-format
 msgid "Could not save the group."
 msgstr ""
@@ -4780,7 +4781,7 @@ msgstr ""
 msgid "This description was changed by hand, so it opens as text. The form would undo that change."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/components.ex:1648
+#: lib/potok_ide_web/live/group_live/show/components.ex:1650
 #, elixir-autogen, elixir-format
 msgid "Templates are for written descriptions. This description is an app."
 msgstr ""
@@ -4870,12 +4871,12 @@ msgstr ""
 msgid "No messages yet."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/components.ex:2111
+#: lib/potok_ide_web/live/group_live/show/components.ex:2113
 #, elixir-autogen, elixir-format
 msgid "Block %{username} in this group? A member is also removed from it."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/components.ex:2116
+#: lib/potok_ide_web/live/group_live/show/components.ex:2118
 #, elixir-autogen, elixir-format
 msgid "Block in this group"
 msgstr ""
@@ -4905,7 +4906,7 @@ msgstr ""
 msgid "Could not remove the block."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/components.ex:2514
+#: lib/potok_ide_web/live/group_live/show/components.ex:2516
 #: lib/potok_ide_web/live/group_live/show/components.ex:3448
 #, elixir-autogen, elixir-format
 msgid "Event for members only"
@@ -4980,52 +4981,52 @@ msgstr ""
 msgid "You cannot send pictures in this group."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:1862
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:1928
 #, elixir-autogen, elixir-format
 msgid "A file is missing or does not fit."
 msgstr ""
 
-#: lib/potok_ide/social/app_files.ex:118
+#: lib/potok_ide/social/app_files.ex:119
 #, elixir-autogen, elixir-format
 msgid "Files sent with %{name}. Every member of that group opens them."
 msgstr ""
 
-#: lib/potok_ide/social/app_files.ex:131
+#: lib/potok_ide/social/app_files.ex:132
 #, elixir-autogen, elixir-format
 msgid "Files sent with %{name}. Only members of this group open them."
 msgstr ""
 
-#: lib/potok_ide/social/app_files.ex:129
+#: lib/potok_ide/social/app_files.ex:130
 #, elixir-autogen, elixir-format
 msgid "Private files"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:1847
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:1913
 #, elixir-autogen, elixir-format
 msgid "That is too much to save."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:1868
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:1934
 #, elixir-autogen, elixir-format
 msgid "The group for private files is no longer closed."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:1865
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:1931
 #, elixir-autogen, elixir-format
 msgid "The group that keeps the files is gone."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:1841
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:1907
 #, elixir-autogen, elixir-format
 msgid "The scores are out, so the answer can no longer change."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:1835
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:1901
 #, elixir-autogen, elixir-format
 msgid "This no longer takes answers."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:1838
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:1904
 #, elixir-autogen, elixir-format
 msgid "You have already answered."
 msgstr ""
@@ -5042,7 +5043,7 @@ msgstr ""
 msgid "It opens on the Form app: you write the questions and choose who fills it in and who sees the answers."
 msgstr ""
 
-#: lib/potok_ide_web/controllers/page_html.ex:263
+#: lib/potok_ide_web/controllers/page_html.ex:272
 #, elixir-autogen, elixir-format
 msgid "On your phone and in the browser, for messages, mentions, events, polls, form responses and the notices of groups you follow."
 msgstr ""
@@ -5062,8 +5063,8 @@ msgstr ""
 msgid "Too many requests in a short time. Try again in %{minutes} min."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/guest_app.ex:179
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:2694
+#: lib/potok_ide_web/live/group_live/guest_app.ex:195
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:2805
 #, elixir-autogen, elixir-format
 msgid "Too many requests in a short time. Try again shortly."
 msgstr ""
@@ -6087,7 +6088,7 @@ msgstr ""
 msgid "Those who do not see this group see only the text of the place."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/components.ex:2345
+#: lib/potok_ide_web/live/group_live/show/components.ex:2347
 #, elixir-autogen, elixir-format
 msgid "1 new message"
 msgid_plural "%{count} new messages"
@@ -6196,12 +6197,12 @@ msgstr ""
 msgid "Following"
 msgstr ""
 
-#: lib/potok_ide_web/live/account_live/settings.ex:173
+#: lib/potok_ide_web/live/account_live/settings.ex:174
 #, elixir-autogen, elixir-format
 msgid "For the profile %{profile}. Each followed group also has its own switch, on the Notices page."
 msgstr ""
 
-#: lib/potok_ide_web/live/account_live/settings.ex:187
+#: lib/potok_ide_web/live/account_live/settings.ex:188
 #, elixir-autogen, elixir-format
 msgid "It holds for every device of every account that uses this profile."
 msgstr ""
@@ -6239,7 +6240,7 @@ msgstr ""
 msgid "Notices"
 msgstr ""
 
-#: lib/potok_ide_web/live/account_live/settings.ex:171
+#: lib/potok_ide_web/live/account_live/settings.ex:172
 #, elixir-autogen, elixir-format
 msgid "Notices of followed groups"
 msgstr ""
@@ -6256,12 +6257,12 @@ msgstr ""
 
 #: lib/potok_ide_web/live/group_live/show.ex:603
 #: lib/potok_ide_web/live/notice_live/index.ex:153
-#: lib/potok_ide_web/live/operator_live/health_tab.ex:102
+#: lib/potok_ide_web/live/operator_live/health_tab.ex:106
 #, elixir-autogen, elixir-format
 msgid "Push notifications"
 msgstr ""
 
-#: lib/potok_ide_web/live/account_live/settings.ex:182
+#: lib/potok_ide_web/live/account_live/settings.ex:183
 #, elixir-autogen, elixir-format
 msgid "Push notifications for notices"
 msgstr ""
@@ -6382,17 +6383,17 @@ msgid_plural "reached %{count} followers"
 msgstr[0] ""
 msgstr[1] ""
 
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:2398
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:2502
 #, elixir-autogen, elixir-format
 msgid "From 1 to %{count} groups at a time."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:1452
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:1503
 #, elixir-autogen, elixir-format
 msgid "Some of these groups were saved in between. Send them again."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:2557
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:2661
 #, elixir-autogen, elixir-format
 msgid "The map took too long. Zoom in and try again."
 msgstr ""
@@ -6402,14 +6403,14 @@ msgstr ""
 msgid "Warning"
 msgstr ""
 
-#: lib/potok_ide_web/controllers/page_html.ex:386
-#: lib/potok_ide_web/controllers/page_html.ex:513
+#: lib/potok_ide_web/controllers/page_html.ex:395
+#: lib/potok_ide_web/controllers/page_html.ex:522
 #, elixir-autogen, elixir-format
 msgid "Back to the top"
 msgstr ""
 
-#: lib/potok_ide_web/controllers/page_html.ex:355
-#: lib/potok_ide_web/controllers/page_html.ex:373
+#: lib/potok_ide_web/controllers/page_html.ex:364
+#: lib/potok_ide_web/controllers/page_html.ex:382
 #, elixir-autogen, elixir-format
 msgid "Contents"
 msgstr ""
@@ -6428,7 +6429,7 @@ msgstr ""
 msgid "How to use all this, step by step and with pictures"
 msgstr ""
 
-#: lib/potok_ide_web/controllers/page_html.ex:366
+#: lib/potok_ide_web/controllers/page_html.ex:375
 #, elixir-autogen, elixir-format
 msgid "The pictures show Potok in Serbian."
 msgstr ""
@@ -6564,7 +6565,7 @@ msgstr ""
 #: lib/potok_ide_web/live/group_live/show/history_tab.ex:214
 #: lib/potok_ide_web/live/group_live/show/members_tab.ex:486
 #: lib/potok_ide_web/live/group_live/show/processes_tab.ex:54
-#: lib/potok_ide_web/live/operator_live/health_tab.ex:51
+#: lib/potok_ide_web/live/operator_live/health_tab.ex:55
 #, elixir-autogen, elixir-format
 msgid "Processes"
 msgstr ""
@@ -6587,7 +6588,7 @@ msgstr ""
 msgid "owner %{username}"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/components.ex:2432
+#: lib/potok_ide_web/live/group_live/show/components.ex:2434
 #, elixir-autogen, elixir-format
 msgid "started by %{username}"
 msgstr ""
@@ -6730,7 +6731,7 @@ msgstr ""
 msgid "Could not record the decision."
 msgstr ""
 
-#: lib/potok_ide_web/live/account_live/settings.ex:407
+#: lib/potok_ide_web/live/account_live/settings.ex:408
 #: lib/potok_ide_web/live/group_live/show/process_editor.ex:134
 #: lib/potok_ide_web/live/group_live/show/processes_tab.ex:119
 #, elixir-autogen, elixir-format
@@ -6868,7 +6869,7 @@ msgstr ""
 msgid "A decision is still waiting."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2533
+#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2537
 #, elixir-autogen, elixir-format
 msgid "A drawing holds at most 100 steps."
 msgstr ""
@@ -6883,14 +6884,14 @@ msgstr ""
 msgid "A new value came in."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2886
+#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2887
 #, elixir-autogen, elixir-format
 msgid "A step cannot lead to itself."
 msgstr ""
 
 #: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2270
-#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2803
-#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2806
+#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2804
+#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2807
 #, elixir-autogen, elixir-format
 msgid "A value comes in"
 msgstr ""
@@ -6915,7 +6916,7 @@ msgstr ""
 msgid "Add an outcome"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2707
+#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2708
 #, elixir-autogen, elixir-format
 msgid "An outcome is empty or too long."
 msgstr ""
@@ -7130,12 +7131,12 @@ msgstr ""
 msgid "No collection yet"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2887
+#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2888
 #, elixir-autogen, elixir-format
 msgid "Nothing leads back to the start."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2888
+#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2889
 #, elixir-autogen, elixir-format
 msgid "Nothing leads on from an end."
 msgstr ""
@@ -7158,7 +7159,7 @@ msgid "Only the app's editors change this drawing."
 msgstr ""
 
 #: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:122
-#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2899
+#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2900
 #, elixir-autogen, elixir-format
 msgid "Only the app's editors draw processes."
 msgstr ""
@@ -7179,7 +7180,7 @@ msgstr ""
 msgid "Outcomes"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2898
+#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2899
 #, elixir-autogen, elixir-format
 msgid "Pick a collection of the app."
 msgstr ""
@@ -7234,7 +7235,7 @@ msgstr ""
 msgid "Someone else saved this process meanwhile."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2716
+#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2717
 #, elixir-autogen, elixir-format
 msgid "Something here is missing."
 msgstr ""
@@ -7278,7 +7279,7 @@ msgstr ""
 msgid "Text"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2900
+#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2901
 #: lib/potok_ide_web/live/group_live/show/process_form.ex:202
 #: lib/potok_ide_web/live/group_live/show/processes_state.ex:660
 #, elixir-autogen, elixir-format
@@ -7295,7 +7296,7 @@ msgstr ""
 msgid "The app draws this process and changes it in its own settings."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2710
+#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2711
 #, elixir-autogen, elixir-format
 msgid "The condition needs a field."
 msgstr ""
@@ -7311,27 +7312,27 @@ msgid "The drawing is not finished yet."
 msgstr ""
 
 #: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2527
-#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2776
+#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2777
 #, elixir-autogen, elixir-format
 msgid "The group has no such role."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2882
+#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2883
 #, elixir-autogen, elixir-format
 msgid "The last branch stays."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2881
+#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2882
 #, elixir-autogen, elixir-format
 msgid "The last end stays."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2686
+#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2687
 #, elixir-autogen, elixir-format
 msgid "The name is empty or too long."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2689
+#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2690
 #, elixir-autogen, elixir-format
 msgid "The name on the drawing is too long."
 msgstr ""
@@ -7363,7 +7364,7 @@ msgstr ""
 msgid "The process is saved. Switch it on when it is ready."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2890
+#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2891
 #, elixir-autogen, elixir-format
 msgid "The process needs a name of up to 60 characters."
 msgstr ""
@@ -7373,7 +7374,7 @@ msgstr ""
 msgid "The process's owner"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2880
+#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2881
 #, elixir-autogen, elixir-format
 msgid "The start stays."
 msgstr ""
@@ -7383,27 +7384,27 @@ msgstr ""
 msgid "The sub-group this message goes to is gone."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2683
+#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2684
 #, elixir-autogen, elixir-format
 msgid "The text is empty or too long."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2713
+#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2714
 #, elixir-autogen, elixir-format
 msgid "The time is from a minute to a year."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2668
+#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2669
 #, elixir-autogen, elixir-format
 msgid "The ways on from this step are not right."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2885
+#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2886
 #, elixir-autogen, elixir-format
 msgid "There are too many already."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2884
+#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2885
 #, elixir-autogen, elixir-format
 msgid "This way on is needed; send it elsewhere instead."
 msgstr ""
@@ -7414,7 +7415,7 @@ msgid "To the people of"
 msgstr ""
 
 #: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2528
-#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2889
+#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2890
 #, elixir-autogen, elixir-format
 msgid "Two outcomes have the same name."
 msgstr ""
@@ -7569,23 +7570,23 @@ msgstr ""
 msgid "Click + on an arrow to add a step. Drag the steps where you like them, and drag from the dot under a step to another step to draw an arrow. Click a step or an arrow to change it."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2822
+#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2823
 #, elixir-autogen, elixir-format
 msgid "A message for %{role}"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2816
+#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2817
 #, elixir-autogen, elixir-format
 msgid "A message with %{words} or for %{role}"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2819
+#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2820
 #, elixir-autogen, elixir-format
 msgid "A message with: %{words}"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2798
-#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2835
+#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2799
+#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2836
 #, elixir-autogen, elixir-format
 msgid "A new sub-group"
 msgstr ""
@@ -7595,7 +7596,7 @@ msgstr ""
 msgid "A new sub-group starts the process here."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2833
+#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2834
 #, elixir-autogen, elixir-format
 msgid "A new sub-group with a place"
 msgstr ""
@@ -7605,7 +7606,7 @@ msgstr ""
 msgid "A sub-group someone makes here starts it: by hand, from a preset, a place added on the map, or an app. Records, threads and what a process makes do not."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2760
+#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2761
 #, elixir-autogen, elixir-format
 msgid "At most 10 words."
 msgstr ""
@@ -7615,7 +7616,7 @@ msgstr ""
 msgid "Every day"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2854
+#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2855
 #, elixir-autogen, elixir-format
 msgid "Every day at %{time}"
 msgstr ""
@@ -7625,7 +7626,7 @@ msgstr ""
 msgid "Every month"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2867
+#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2868
 #, elixir-autogen, elixir-format
 msgid "Every month on day %{day} at %{time}"
 msgstr ""
@@ -7635,7 +7636,7 @@ msgstr ""
 msgid "Every week"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2857
+#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2858
 #, elixir-autogen, elixir-format
 msgid "Every week on %{days} at %{time}"
 msgstr ""
@@ -7670,7 +7671,7 @@ msgstr ""
 msgid "On day"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2864
+#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2865
 #, elixir-autogen, elixir-format
 msgid "On the last day of the month at %{time}"
 msgstr ""
@@ -7690,7 +7691,7 @@ msgstr ""
 msgid "Or a role the message mentions"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2774
+#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2775
 #, elixir-autogen, elixir-format
 msgid "Pick at least one day."
 msgstr ""
@@ -7706,7 +7707,7 @@ msgstr ""
 msgid "Start the process"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2839
+#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2840
 #, elixir-autogen, elixir-format
 msgid "Started by: %{roles}"
 msgstr ""
@@ -7726,7 +7727,7 @@ msgstr ""
 msgid "The text is at most 2000 characters."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2775
+#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2776
 #, elixir-autogen, elixir-format
 msgid "The time is written as 20:00."
 msgstr ""
@@ -7755,8 +7756,8 @@ msgid "What starts the process"
 msgstr ""
 
 #: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:1693
-#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2784
-#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2896
+#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2785
+#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2897
 #, elixir-autogen, elixir-format
 msgid "What starts the process is not set right."
 msgstr ""
@@ -7771,7 +7772,7 @@ msgstr ""
 msgid "Whoever starts it by hand starts here."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2763
+#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2764
 #, elixir-autogen, elixir-format
 msgid "Words go one by one, 2 to 40 letters or digits each."
 msgstr ""
@@ -7787,12 +7788,12 @@ msgstr ""
 msgid "You may not start this process."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2874
+#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2875
 #, elixir-autogen, elixir-format
 msgid "a sub-group is made"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2872
+#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2873
 #, elixir-autogen, elixir-format
 msgid "a value comes to an app"
 msgstr ""
@@ -7802,12 +7803,12 @@ msgstr ""
 msgid "leak, broken, power"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2876
+#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2877
 #, elixir-autogen, elixir-format
 msgid "someone starts it"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2873
+#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2874
 #, elixir-autogen, elixir-format
 msgid "someone writes a message"
 msgstr ""
@@ -7817,12 +7818,12 @@ msgstr ""
 msgid "the last"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2875
+#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2876
 #, elixir-autogen, elixir-format
 msgid "the set time comes"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2797
+#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2798
 #: lib/potok_ide_web/live/group_live/show/report_dialog.ex:70
 #: lib/potok_ide_web/live/operator_live/measure_dialog.ex:176
 #: lib/potok_ide_web/live/operator_live/reports_tab.ex:75
@@ -7831,12 +7832,12 @@ msgstr ""
 msgid "A message"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2799
+#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2800
 #, elixir-autogen, elixir-format
 msgid "On a schedule"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2800
+#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2801
 #, elixir-autogen, elixir-format
 msgid "Started by hand"
 msgstr ""
@@ -7846,7 +7847,7 @@ msgstr ""
 msgid "%{name} (off)"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2893
+#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2894
 #, elixir-autogen, elixir-format
 msgid "%{process} calls this process. Change that first."
 msgstr ""
@@ -7856,12 +7857,12 @@ msgstr ""
 msgid "A call from another process starts here."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2704
+#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2705
 #, elixir-autogen, elixir-format
 msgid "A field it hands over is too long."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2768
+#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2769
 #, elixir-autogen, elixir-format
 msgid "At most 10 fields."
 msgstr ""
@@ -7881,13 +7882,13 @@ msgstr ""
 msgid "Called by"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2801
-#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2845
+#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2802
+#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2846
 #, elixir-autogen, elixir-format
 msgid "Called by another process"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2842
+#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2843
 #, elixir-autogen, elixir-format
 msgid "Called with: %{fields}"
 msgstr ""
@@ -7897,7 +7898,7 @@ msgstr ""
 msgid "Deadline, then give up on it"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2772
+#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2773
 #, elixir-autogen, elixir-format
 msgid "Fields go one by one: letters, digits, - and _, up to 40 each."
 msgstr ""
@@ -7917,7 +7918,7 @@ msgstr ""
 msgid "Pick a process"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2692
+#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2693
 #, elixir-autogen, elixir-format
 msgid "Pick the process to call."
 msgstr ""
@@ -7932,12 +7933,12 @@ msgstr ""
 msgid "Starts another process of the group, and waits for how it ends."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2769
+#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2770
 #, elixir-autogen, elixir-format
 msgid "The names from and outcome are taken."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2542
+#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2546
 #, elixir-autogen, elixir-format
 msgid "The process called does not take this field."
 msgstr ""
@@ -7963,7 +7964,7 @@ msgstr ""
 msgid "a process"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2877
+#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2878
 #, elixir-autogen, elixir-format
 msgid "another process calls it"
 msgstr ""
@@ -8008,7 +8009,7 @@ msgstr ""
 msgid "Another process of the group starts it with the step Call a process, which fills in these fields. When it ends, the caller learns which end it reached."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2698
+#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2699
 #, elixir-autogen, elixir-format
 msgid "A field is named with up to 40 letters, digits, - or _."
 msgstr ""
@@ -8018,7 +8019,7 @@ msgstr ""
 msgid "Add to %{field}"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2544
+#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2548
 #, elixir-autogen, elixir-format
 msgid "Adding takes a number, or a field."
 msgstr ""
@@ -8085,7 +8086,7 @@ msgstr ""
 msgid "The field is deleted."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2701
+#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2702
 #, elixir-autogen, elixir-format
 msgid "The value is at most 1000 characters."
 msgstr ""
@@ -8107,7 +8108,7 @@ msgstr ""
 msgid "the group has 50 fields already"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2766
+#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2767
 #, elixir-autogen, elixir-format
 msgid "A signal is named in one word, 2 to 40 letters or digits."
 msgstr ""
@@ -8134,7 +8135,7 @@ msgstr ""
 msgid "Name of the field"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2802
+#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2803
 #, elixir-autogen, elixir-format
 msgid "On a signal"
 msgstr ""
@@ -8144,7 +8145,7 @@ msgstr ""
 msgid "On a signal from"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2848
+#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2849
 #, elixir-autogen, elixir-format
 msgid "On the signal %{name}"
 msgstr ""
@@ -8177,7 +8178,7 @@ msgstr ""
 msgid "Signal %{name}"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2695
+#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2696
 #, elixir-autogen, elixir-format
 msgid "Signals and their fields are named in one word: letters, digits, - or _."
 msgstr ""
@@ -8222,7 +8223,7 @@ msgstr ""
 msgid "What it holds"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2878
+#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2879
 #, elixir-autogen, elixir-format
 msgid "a signal is sent"
 msgstr ""
@@ -8533,37 +8534,37 @@ msgstr ""
 msgid "Goes this way when"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2662
+#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2663
 #, elixir-autogen, elixir-format
 msgid "Here goes %{expected}, and this is %{got}."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2667
+#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2668
 #, elixir-autogen, elixir-format
 msgid "That name is taken by the process itself."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2653
+#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2654
 #, elixir-autogen, elixir-format
 msgid "The function %{name} takes something else."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2644
+#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2645
 #, elixir-autogen, elixir-format
 msgid "The process has nothing named %{name}."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2647
+#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2648
 #, elixir-autogen, elixir-format
 msgid "There is no %{name} in that."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2650
+#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2651
 #, elixir-autogen, elixir-format
 msgid "There is no function %{name}."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2641
+#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2642
 #, elixir-autogen, elixir-format
 msgid "This cannot be read from its character %{at} on."
 msgstr ""
@@ -8573,27 +8574,27 @@ msgstr ""
 msgid "This drawing now reads what started it as %{example}, and its conditions are expressions. Look it over and save it."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2726
+#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2727
 #, elixir-autogen, elixir-format
 msgid "a choice"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2724
+#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2725
 #, elixir-autogen, elixir-format
 msgid "a date"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2725
+#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2726
 #, elixir-autogen, elixir-format
 msgid "a date and time"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2728
+#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2729
 #, elixir-autogen, elixir-format
 msgid "a list"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2721
+#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2722
 #, elixir-autogen, elixir-format
 msgid "a number"
 msgstr ""
@@ -8603,22 +8604,22 @@ msgstr ""
 msgid "a number grew too large"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2731
+#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2732
 #, elixir-autogen, elixir-format
 msgid "a set of fields"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2722
+#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2723
 #, elixir-autogen, elixir-format
 msgid "a text"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2723
+#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2724
 #, elixir-autogen, elixir-format
 msgid "a yes or no"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2727
+#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2728
 #, elixir-autogen, elixir-format
 msgid "an entity"
 msgstr ""
@@ -8649,12 +8650,12 @@ msgid "it took for a list what is none"
 msgstr ""
 
 #: lib/potok_ide_web/live/group_live/show/history_tab.ex:558
-#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2733
+#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2734
 #, elixir-autogen, elixir-format
 msgid "nothing"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2734
+#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2735
 #, elixir-autogen, elixir-format
 msgid "something else"
 msgstr ""
@@ -8664,17 +8665,17 @@ msgstr ""
 msgid "An expression that is true or false: compare with %{compare}, join with %{join}, and write a text between quotes."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2613
+#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2617
 #, elixir-autogen, elixir-format
 msgid "%{name} is no variable, so no step can set it."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2621
+#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2625
 #, elixir-autogen, elixir-format
 msgid "A choice lists what it may be, each once."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2635
+#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2535
 #, elixir-autogen, elixir-format
 msgid "A drawing keeps at most 30 variables."
 msgstr ""
@@ -8684,12 +8685,12 @@ msgstr ""
 msgid "A list"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2584
+#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2588
 #, elixir-autogen, elixir-format
 msgid "A step or another variable has that name already."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2610
+#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2614
 #, elixir-autogen, elixir-format
 msgid "A step sets a variable, or an attribute of one."
 msgstr ""
@@ -8699,12 +8700,12 @@ msgstr ""
 msgid "A text, which may hold names and expressions between %{open} and %{close}."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2618
+#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2622
 #, elixir-autogen, elixir-format
 msgid "A variable is named in one word: letters, digits and _, starting with a letter."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2630
+#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2634
 #, elixir-autogen, elixir-format
 msgid "A variable is not set right."
 msgstr ""
@@ -8745,12 +8746,12 @@ msgstr ""
 msgid "Pick a variable"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2624
+#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2628
 #, elixir-autogen, elixir-format
 msgid "Pick the entity the variable holds."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2674
+#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2675
 #, elixir-autogen, elixir-format
 msgid "Pick what the step sets: a variable, or an attribute of one."
 msgstr ""
@@ -8775,7 +8776,7 @@ msgstr ""
 msgid "Sets a variable of the process, or an attribute of one, to what an expression gives."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2587
+#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2591
 #, elixir-autogen, elixir-format
 msgid "The group no longer has that entity, or one it holds."
 msgstr ""
@@ -8815,7 +8816,7 @@ msgstr ""
 msgid "What its texts and conditions may name, and what each holds."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2627
+#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2631
 #, elixir-autogen, elixir-format
 msgid "What the variable starts with is too long."
 msgstr ""
@@ -8901,7 +8902,7 @@ msgstr ""
 msgid "An attribute is named with letters, digits and _, starting with a letter."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2566
+#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2570
 #, elixir-autogen, elixir-format
 msgid "An attribute that must be filled in is left empty."
 msgstr ""
@@ -8961,7 +8962,7 @@ msgstr ""
 msgid "Plain fields"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2779
+#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2780
 #, elixir-autogen, elixir-format
 msgid "The group no longer has the entity this process takes."
 msgstr ""
@@ -8971,7 +8972,7 @@ msgstr ""
 msgid "They get a Start button on the Processes tab, with a form that asks for the attributes of the entity."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2569
+#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2573
 #, elixir-autogen, elixir-format
 msgid "Those who wait for this signal expect it with another entity."
 msgstr ""
@@ -9041,17 +9042,17 @@ msgstr ""
 msgid "What this drawing was saved with has changed: an entity, a process it calls or a signal. Look it over and save it."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2883
+#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2884
 #, elixir-autogen, elixir-format
 msgid "A loop keeps at least one step of its own."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2551
+#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2555
 #, elixir-autogen, elixir-format
 msgid "A loop needs a step of its own."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2549
+#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2553
 #, elixir-autogen, elixir-format
 msgid "A loop needs one way into its own steps and one way on."
 msgstr ""
@@ -9061,7 +9062,7 @@ msgstr ""
 msgid "Adds an item to its end"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2561
+#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2565
 #, elixir-autogen, elixir-format
 msgid "An item is named in one word: letters, digits and _, starting with a letter."
 msgstr ""
@@ -9096,12 +9097,12 @@ msgstr ""
 msgid "Name of an item"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2557
+#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2561
 #, elixir-autogen, elixir-format
 msgid "Only the loop itself leads into its own steps."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2546
+#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2550
 #, elixir-autogen, elixir-format
 msgid "Say which list the loop goes through."
 msgstr ""
@@ -9111,7 +9112,7 @@ msgstr ""
 msgid "Sets the whole list"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2554
+#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2558
 #, elixir-autogen, elixir-format
 msgid "The steps of a loop lead back to the loop, not to an end."
 msgstr ""
@@ -9171,7 +9172,7 @@ msgstr ""
 msgid "Public process"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2537
+#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2541
 #, elixir-autogen, elixir-format
 msgid "The process this step calls is gone, or no longer public. Pick one that starts when another calls it."
 msgstr ""
@@ -9191,12 +9192,12 @@ msgstr ""
 msgid "It waits for the people of the role on the Processes tab, under Waiting for you."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2607
+#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2611
 #, elixir-autogen, elixir-format
 msgid "Nobody starts a process on a schedule, so its form asks the people of a role."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2589
+#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2593
 #, elixir-autogen, elixir-format
 msgid "Pick the entity the form asks for."
 msgstr ""
@@ -9314,12 +9315,12 @@ msgstr ""
 msgid "What it says first"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2677
+#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2678
 #, elixir-autogen, elixir-format
 msgid "What the form says first is at most 1000 characters."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2680
+#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2681
 #, elixir-autogen, elixir-format
 msgid "What the form starts with is at most 1000 characters."
 msgstr ""
@@ -9361,7 +9362,7 @@ msgctxt "requests tab"
 msgid "Processes"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/components.ex:2764
+#: lib/potok_ide_web/live/group_live/show/components.ex:2766
 #, elixir-autogen, elixir-format
 msgid "edited"
 msgstr ""
@@ -9478,7 +9479,7 @@ msgstr ""
 msgid "Only the end it reached"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2782
+#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2783
 #, elixir-autogen, elixir-format
 msgid "The group no longer has the entity this process hands back."
 msgstr ""
@@ -9513,17 +9514,17 @@ msgstr ""
 msgid "holds too many items"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:871
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:911
 #, elixir-autogen, elixir-format
 msgid "Only the group's members are asked by its processes."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:898
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:938
 #, elixir-autogen, elixir-format
 msgid "Only the group's members start its processes."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:2623
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:2734
 #, elixir-autogen, elixir-format
 msgid "Open the group's page to do that."
 msgstr ""
@@ -9658,7 +9659,7 @@ msgstr ""
 msgid "Pinned groups"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/components.ex:2344
+#: lib/potok_ide_web/live/group_live/show/components.ex:2346
 #, elixir-autogen, elixir-format
 msgid "99+ new messages"
 msgstr ""
@@ -9680,97 +9681,97 @@ msgstr ""
 msgid "With none picked, every member comes in. Whoever comes in brings all their roles, and leaves on losing the last of the picked ones."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/components.ex:1939
+#: lib/potok_ide_web/live/group_live/show/components.ex:1941
 #, elixir-autogen, elixir-format
 msgid "%{file} is in the description, %{size}. Save the changes to keep it."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/components.ex:1825
+#: lib/potok_ide_web/live/group_live/show/components.ex:1827
 #, elixir-autogen, elixir-format
 msgid "An app is always HTML."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/components.ex:1898
+#: lib/potok_ide_web/live/group_live/show/components.ex:1900
 #, elixir-autogen, elixir-format
 msgid "App, %{size}"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/components.ex:1988
+#: lib/potok_ide_web/live/group_live/show/components.ex:1990
 #, elixir-autogen, elixir-format
 msgid "Download ZIP"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/components.ex:1959
+#: lib/potok_ide_web/live/group_live/show/components.ex:1961
 #, elixir-autogen, elixir-format
 msgid "Download the ZIP in a browser: the phone app cannot save it."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/components.ex:1891
+#: lib/potok_ide_web/live/group_live/show/components.ex:1893
 #, elixir-autogen, elixir-format
 msgid "No app yet"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/components.ex:1955
+#: lib/potok_ide_web/live/group_live/show/components.ex:1957
 #, elixir-autogen, elixir-format
 msgid "The HTML file is not in UTF-8. Save it as UTF-8 and try again."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/components.ex:1956
+#: lib/potok_ide_web/live/group_live/show/components.ex:1958
 #, elixir-autogen, elixir-format
 msgid "The HTML file is too big for a description."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/components.ex:1950
+#: lib/potok_ide_web/live/group_live/show/components.ex:1952
 #, elixir-autogen, elixir-format
 msgid "The archive holds more than one HTML file. Leave only one in it."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/components.ex:1953
+#: lib/potok_ide_web/live/group_live/show/components.ex:1955
 #, elixir-autogen, elixir-format
 msgid "The archive is locked with a password or packed in a way the browser cannot open."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/components.ex:1960
+#: lib/potok_ide_web/live/group_live/show/components.ex:1962
 #, elixir-autogen, elixir-format
 msgid "The file could not be read."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/components.ex:1945
+#: lib/potok_ide_web/live/group_live/show/components.ex:1947
 #, elixir-autogen, elixir-format
 msgid "The other files in the archive are not used yet (%{count})."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/components.ex:1948
+#: lib/potok_ide_web/live/group_live/show/components.ex:1950
 #, elixir-autogen, elixir-format
 msgid "There is no HTML file in the archive."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/components.ex:1958
+#: lib/potok_ide_web/live/group_live/show/components.ex:1960
 #, elixir-autogen, elixir-format
 msgid "There is no app to download yet."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/components.ex:1957
+#: lib/potok_ide_web/live/group_live/show/components.ex:1959
 #, elixir-autogen, elixir-format
 msgid "This browser cannot open ZIP archives. Try a newer one."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/components.ex:1947
+#: lib/potok_ide_web/live/group_live/show/components.ex:1949
 #, elixir-autogen, elixir-format
 msgid "This is not a ZIP archive or an HTML file, or it is damaged."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/components.ex:1979
+#: lib/potok_ide_web/live/group_live/show/components.ex:1981
 #, elixir-autogen, elixir-format
 msgid "Upload ZIP"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/components.ex:1902
+#: lib/potok_ide_web/live/group_live/show/components.ex:1904
 #, elixir-autogen, elixir-format
 msgid "Upload a ZIP with one HTML file, or the HTML file itself. Download gives the app back as a ZIP with index.html. The file stays on your device: only the app's HTML goes into the description."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/components.ex:2012
+#: lib/potok_ide_web/live/group_live/show/components.ex:2014
 #, elixir-autogen, elixir-format
 msgid "app"
 msgstr ""
@@ -9780,7 +9781,7 @@ msgstr ""
 msgid "A group never loses its last admin, so the account can't be deleted until then."
 msgstr ""
 
-#: lib/potok_ide_web/live/account_live/settings.ex:724
+#: lib/potok_ide_web/live/account_live/settings.ex:729
 #, elixir-autogen, elixir-format
 msgid "A link that deletes the account is on its way to %{email}. It works for an hour."
 msgstr ""
@@ -9791,8 +9792,8 @@ msgstr ""
 msgid "Account deletion"
 msgstr ""
 
-#: lib/potok_ide_web/live/account_live/settings.ex:473
-#: lib/potok_ide_web/live/account_live/settings.ex:517
+#: lib/potok_ide_web/live/account_live/settings.ex:474
+#: lib/potok_ide_web/live/account_live/settings.ex:522
 #, elixir-autogen, elixir-format
 msgid "Delete account"
 msgstr ""
@@ -9827,12 +9828,12 @@ msgstr ""
 msgid "Deleting your Potok account"
 msgstr ""
 
-#: lib/potok_ide_web/live/account_live/settings.ex:514
+#: lib/potok_ide_web/live/account_live/settings.ex:519
 #, elixir-autogen, elixir-format
 msgid "Deleting..."
 msgstr ""
 
-#: lib/potok_ide_web/controllers/account_deletion_controller.ex:133
+#: lib/potok_ide_web/controllers/account_deletion_controller.ex:139
 #, elixir-autogen, elixir-format
 msgid "First hand over the groups where you are the only admin, then delete the account."
 msgstr ""
@@ -9857,7 +9858,7 @@ msgstr ""
 msgid "If someone invites this address again, a new account starts from nothing."
 msgstr ""
 
-#: lib/potok_ide_web/controllers/account_deletion_controller.ex:50
+#: lib/potok_ide_web/controllers/account_deletion_controller.ex:56
 #, elixir-autogen, elixir-format
 msgid "If this address has an account, a link to delete it is on its way. It works for an hour."
 msgstr ""
@@ -9877,7 +9878,7 @@ msgstr ""
 msgid "Keep the account"
 msgstr ""
 
-#: lib/potok_ide_web/controllers/account_deletion_controller.ex:104
+#: lib/potok_ide_web/controllers/account_deletion_controller.ex:110
 #, elixir-autogen, elixir-format
 msgid "Log in again, or ask for the link by email."
 msgstr ""
@@ -9903,7 +9904,7 @@ msgid "See and confirm"
 msgstr ""
 
 #: lib/potok_ide_web/controllers/account_deletion_html/new.html.heex:28
-#: lib/potok_ide_web/live/account_live/settings.ex:517
+#: lib/potok_ide_web/live/account_live/settings.ex:522
 #, elixir-autogen, elixir-format
 msgid "Send the link"
 msgstr ""
@@ -9918,7 +9919,7 @@ msgstr ""
 msgid "The account is deleted"
 msgstr ""
 
-#: lib/potok_ide_web/live/account_live/settings.ex:503
+#: lib/potok_ide_web/live/account_live/settings.ex:508
 #, elixir-autogen, elixir-format
 msgid "The account is deleted at once."
 msgstr ""
@@ -9928,7 +9929,7 @@ msgstr ""
 msgid "The account of %{email} is deleted, with its sign-ins and devices. What you wrote in groups stays there under \"Deleted user\", with no name, picture, description or details of yours."
 msgstr ""
 
-#: lib/potok_ide_web/controllers/account_deletion_controller.ex:99
+#: lib/potok_ide_web/controllers/account_deletion_controller.ex:105
 #, elixir-autogen, elixir-format
 msgid "The address you typed is not the one of this account."
 msgstr ""
@@ -9945,7 +9946,7 @@ msgstr[1] ""
 msgid "This address no longer has an account."
 msgstr ""
 
-#: lib/potok_ide_web/live/account_live/settings.ex:685
+#: lib/potok_ide_web/live/account_live/settings.ex:690
 #, elixir-autogen, elixir-format
 msgid "This is not the address of the account."
 msgstr ""
@@ -9965,12 +9966,12 @@ msgstr ""
 msgid "Type the address of the account. We'll send it a link that shows what goes and what stays; nothing is deleted until you confirm there."
 msgstr ""
 
-#: lib/potok_ide_web/live/account_live/settings.ex:496
+#: lib/potok_ide_web/live/account_live/settings.ex:501
 #, elixir-autogen, elixir-format
 msgid "Type your address to confirm"
 msgstr ""
 
-#: lib/potok_ide_web/live/account_live/settings.ex:505
+#: lib/potok_ide_web/live/account_live/settings.ex:510
 #, elixir-autogen, elixir-format
 msgid "We'll email you a link that deletes it, as you logged in a while ago."
 msgstr ""
@@ -9986,7 +9987,7 @@ msgstr ""
 msgid "Your Potok account is deleted"
 msgstr ""
 
-#: lib/potok_ide_web/controllers/page_html.ex:297
+#: lib/potok_ide_web/controllers/page_html.ex:306
 #, elixir-autogen, elixir-format
 msgid "Privacy"
 msgstr ""
@@ -9996,44 +9997,44 @@ msgstr ""
 msgid "What Potok keeps about you and who sees it, for the Potok apps for Android and iOS and the website."
 msgstr ""
 
-#: lib/potok_ide_web/live/account_live/settings.ex:408
+#: lib/potok_ide_web/live/account_live/settings.ex:409
 #, elixir-autogen, elixir-format
 msgid "%{count} key"
 msgid_plural "%{count} keys"
 msgstr[0] ""
 msgstr[1] ""
 
-#: lib/potok_ide_web/live/account_live/settings.ex:377
+#: lib/potok_ide_web/live/account_live/settings.ex:378
 #, elixir-autogen, elixir-format
 msgid "Apps and sites in groups keep this for the profile %{profile} alone, such as how far you read. Their editors do not see it."
 msgstr ""
 
-#: lib/potok_ide_web/live/account_live/settings.ex:436
+#: lib/potok_ide_web/live/account_live/settings.ex:437
 #, elixir-autogen, elixir-format
 msgid "Delete all"
 msgstr ""
 
-#: lib/potok_ide_web/live/account_live/settings.ex:420
+#: lib/potok_ide_web/live/account_live/settings.ex:421
 #, elixir-autogen, elixir-format
 msgid "Delete what %{app} remembers"
 msgstr ""
 
-#: lib/potok_ide_web/live/account_live/settings.ex:434
+#: lib/potok_ide_web/live/account_live/settings.ex:435
 #, elixir-autogen, elixir-format
 msgid "Delete what every app remembers for this profile?"
 msgstr ""
 
-#: lib/potok_ide_web/live/account_live/settings.ex:428
+#: lib/potok_ide_web/live/account_live/settings.ex:429
 #, elixir-autogen, elixir-format
 msgid "Every account that uses this profile sees this too."
 msgstr ""
 
-#: lib/potok_ide_web/live/account_live/settings.ex:389
+#: lib/potok_ide_web/live/account_live/settings.ex:390
 #, elixir-autogen, elixir-format
 msgid "No app remembers anything for this profile."
 msgstr ""
 
-#: lib/potok_ide_web/live/account_live/settings.ex:375
+#: lib/potok_ide_web/live/account_live/settings.ex:376
 #, elixir-autogen, elixir-format
 msgid "What apps remember for you"
 msgstr ""
@@ -10071,7 +10072,7 @@ msgstr ""
 msgid "A group has at most 50 fields."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2581
+#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2585
 #, elixir-autogen, elixir-format
 msgid "A wait that hears the groups around takes no same subject."
 msgstr ""
@@ -10106,7 +10107,7 @@ msgstr ""
 msgid "New field"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2575
+#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2579
 #, elixir-autogen, elixir-format
 msgid "Only a field that holds a number is added to."
 msgstr ""
@@ -10131,12 +10132,12 @@ msgstr ""
 msgid "The group already has a field of that name."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2572
+#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2576
 #, elixir-autogen, elixir-format
 msgid "The group has no field %{name}, and no room for another."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2578
+#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2582
 #, elixir-autogen, elixir-format
 msgid "The value is not of the field's type."
 msgstr ""
@@ -10414,22 +10415,22 @@ msgstr ""
 msgid "Could not refresh the app."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/components.ex:1848
+#: lib/potok_ide_web/live/group_live/show/components.ex:1850
 #, elixir-autogen, elixir-format
 msgid "FeedCreator in %{name} is refreshed too."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/components.ex:1915
+#: lib/potok_ide_web/live/group_live/show/components.ex:1917
 #, elixir-autogen, elixir-format
 msgid "Potok has a newer version of %{name}. The app's data stay."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/components.ex:1928
+#: lib/potok_ide_web/live/group_live/show/components.ex:1930
 #, elixir-autogen, elixir-format
 msgid "Refresh to the newest"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/components.ex:1843
+#: lib/potok_ide_web/live/group_live/show/components.ex:1845
 #, elixir-autogen, elixir-format
 msgid "Replace the app's code with the newest version? Its data stay. If someone changed its code by hand, download it first."
 msgstr ""
@@ -10449,7 +10450,7 @@ msgstr ""
 msgid "The %{name} app is the newest version now."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/components.ex:1893
+#: lib/potok_ide_web/live/group_live/show/components.ex:1895
 #, elixir-autogen, elixir-format
 msgid "The %{name} app, %{size}"
 msgstr ""
@@ -10496,7 +10497,7 @@ msgstr ""
 msgid "Sending the video..."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/components.ex:1639
+#: lib/potok_ide_web/live/group_live/show/components.ex:1641
 #, elixir-autogen, elixir-format
 msgid "The template this description was made with is gone, or this group cannot use it. The description stays as it is and opens as text."
 msgstr ""
@@ -10727,12 +10728,12 @@ msgstr ""
 msgid "with **bold**, *italics* and links"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:1649
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:1700
 #, elixir-autogen, elixir-format
 msgid "The fields must be an object."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:1632
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:1683
 #, elixir-autogen, elixir-format
 msgid "This group has no such template."
 msgstr ""
@@ -10827,12 +10828,12 @@ msgstr ""
 msgid "for now"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2592
+#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2596
 #, elixir-autogen, elixir-format
 msgid "A decision that changes a role is taken by a majority, not by the most votes."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2595
+#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2599
 #, elixir-autogen, elixir-format
 msgid "A decision that changes a role needs a quorum."
 msgstr ""
@@ -10883,7 +10884,7 @@ msgstr ""
 msgid "Nothing, it only asks"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2602
+#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2606
 #, elixir-autogen, elixir-format
 msgid "Only an admin may hand a decision on roles to the group, unless the group elects its admins."
 msgstr ""
@@ -11024,7 +11025,7 @@ msgstr ""
 msgid "Shared profiles"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2598
+#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2602
 #, elixir-autogen, elixir-format
 msgid "Somebody has to vote: unique or shared profiles."
 msgstr ""
@@ -12960,7 +12961,7 @@ msgstr ""
 msgid "You choose the profile you join with, and @%{username} sees it only once you accept."
 msgstr ""
 
-#: lib/potok_ide_web/live/account_live/settings.ex:539
+#: lib/potok_ide_web/live/account_live/settings.ex:544
 #, elixir-autogen, elixir-format
 msgid "That address has an account of its own, so this one stays on its old address."
 msgstr ""
@@ -14801,12 +14802,12 @@ msgstr ""
 msgid "Block"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/components.ex:2136
+#: lib/potok_ide_web/live/group_live/show/components.ex:2138
 #, elixir-autogen, elixir-format
 msgid "Block %{username}? Neither of you will write in this conversation any more."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/components.ex:2142
+#: lib/potok_ide_web/live/group_live/show/components.ex:2144
 #, elixir-autogen, elixir-format
 msgid "Block profile"
 msgstr ""
@@ -14874,7 +14875,7 @@ msgstr ""
 msgid "Report message"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/components.ex:2127
+#: lib/potok_ide_web/live/group_live/show/components.ex:2129
 #, elixir-autogen, elixir-format
 msgid "Report to admins"
 msgstr ""
@@ -14967,7 +14968,7 @@ msgctxt "requests tab"
 msgid "Reports"
 msgstr ""
 
-#: lib/potok_ide_web/live/account_live/settings.ex:446
+#: lib/potok_ide_web/live/account_live/settings.ex:447
 #, elixir-autogen, elixir-format
 msgid "The terms of use, what Potok keeps about you, and deleting the account."
 msgstr ""
@@ -14976,7 +14977,7 @@ msgstr ""
 #: lib/potok_ide_web/controllers/measure_html/index.html.heex:15
 #: lib/potok_ide_web/controllers/page_html/public_group_page.html.heex:110
 #: lib/potok_ide_web/controllers/page_html/terms.html.heex:25
-#: lib/potok_ide_web/live/account_live/settings.ex:456
+#: lib/potok_ide_web/live/account_live/settings.ex:457
 #, elixir-autogen, elixir-format
 msgid "Terms of use"
 msgstr ""
@@ -15027,7 +15028,7 @@ msgstr ""
 msgid "Link copied"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/components.ex:2092
+#: lib/potok_ide_web/live/group_live/show/components.ex:2094
 #, elixir-autogen, elixir-format
 msgid "Message link"
 msgstr ""
@@ -15038,7 +15039,7 @@ msgstr ""
 msgid "Share this page's link"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:2279
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:2383
 #, elixir-autogen, elixir-format
 msgid "Someone else saved this in the meantime."
 msgstr ""
@@ -15068,7 +15069,7 @@ msgstr ""
 msgid "%{actor} publishes the group at the time they set for it."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:2193
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:2297
 #, elixir-autogen, elixir-format
 msgid "Pick a time ahead, within a year."
 msgstr ""
@@ -15088,7 +15089,7 @@ msgstr ""
 msgid "The site is ready. Give it a name and a theme, and write its first article."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/components.ex:1655
+#: lib/potok_ide_web/live/group_live/show/components.ex:1657
 #, elixir-autogen, elixir-format
 msgid "This text was written on a site, in its editor, so templates are not offered for it. Change it on the site: a change made here stays, but the site then opens the text as HTML."
 msgstr ""
@@ -15283,13 +15284,13 @@ msgstr ""
 msgid "This group belongs to an app (it keeps its files, a feed's posts or a site's sections), so its kind stays."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:1980
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:1984
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:2058
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:2062
 #, elixir-autogen, elixir-format
 msgid "Could not save the event."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:1952
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:2030
 #, elixir-autogen, elixir-format
 msgid "Only the group's members use its calendar."
 msgstr ""
@@ -15299,18 +15300,18 @@ msgstr ""
 msgid "The group's app keeps this event and changes it when something changes there."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:629
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:645
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:669
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:685
 #, elixir-autogen, elixir-format
 msgid "Only the group's members join its apps' live rooms."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:652
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:692
 #, elixir-autogen, elixir-format
 msgid "Too many messages in a short time. Try again shortly."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:656
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:696
 #, elixir-autogen, elixir-format
 msgid "A message is a JSON object of at most 4 KB."
 msgstr ""
@@ -15360,37 +15361,37 @@ msgstr ""
 msgid "%{time} ago"
 msgstr ""
 
-#: lib/potok_ide_web/live/operator_live/health_tab.ex:179
+#: lib/potok_ide_web/live/operator_live/health_tab.ex:183
 #, elixir-autogen, elixir-format
 msgid "All costs"
 msgstr ""
 
-#: lib/potok_ide_web/live/operator_live/health_tab.ex:62
+#: lib/potok_ide_web/live/operator_live/health_tab.ex:66
 #, elixir-autogen, elixir-format
 msgid "Background work"
 msgstr ""
 
-#: lib/potok_ide_web/live/operator_live/health_tab.ex:235
+#: lib/potok_ide_web/live/operator_live/health_tab.ex:239
 #, elixir-autogen, elixir-format
 msgid "Browsers"
 msgstr ""
 
-#: lib/potok_ide_web/live/operator_live/health_tab.ex:158
+#: lib/potok_ide_web/live/operator_live/health_tab.ex:162
 #, elixir-autogen, elixir-format
 msgid "Costs this month"
 msgstr ""
 
-#: lib/potok_ide_web/live/operator_live/health_tab.ex:229
+#: lib/potok_ide_web/live/operator_live/health_tab.ex:233
 #, elixir-autogen, elixir-format
 msgid "Could not be read just now."
 msgstr ""
 
-#: lib/potok_ide_web/live/operator_live/health_tab.ex:152
+#: lib/potok_ide_web/live/operator_live/health_tab.ex:156
 #, elixir-autogen, elixir-format
 msgid "Database"
 msgstr ""
 
-#: lib/potok_ide_web/live/operator_live/health_tab.ex:104
+#: lib/potok_ide_web/live/operator_live/health_tab.ex:108
 #, elixir-autogen, elixir-format
 msgid "Devices"
 msgstr ""
@@ -15400,57 +15401,57 @@ msgstr ""
 msgid "Does not answer"
 msgstr ""
 
-#: lib/potok_ide_web/live/operator_live/health_tab.ex:131
+#: lib/potok_ide_web/live/operator_live/health_tab.ex:135
 #, elixir-autogen, elixir-format
 msgid "Emails"
 msgstr ""
 
-#: lib/potok_ide_web/live/operator_live/health_tab.ex:137
+#: lib/potok_ide_web/live/operator_live/health_tab.ex:141
 #, elixir-autogen, elixir-format
 msgid "Failed"
 msgstr ""
 
-#: lib/potok_ide_web/live/operator_live/health_tab.ex:112
+#: lib/potok_ide_web/live/operator_live/health_tab.ex:116
 #, elixir-autogen, elixir-format
 msgid "Failed in the last day"
 msgstr ""
 
-#: lib/potok_ide_web/live/operator_live/health_tab.ex:77
+#: lib/potok_ide_web/live/operator_live/health_tab.ex:81
 #, elixir-autogen, elixir-format
 msgid "Given up"
 msgstr ""
 
-#: lib/potok_ide_web/live/operator_live/health_tab.ex:165
+#: lib/potok_ide_web/live/operator_live/health_tab.ex:169
 #, elixir-autogen, elixir-format
 msgid "Heading for"
 msgstr ""
 
-#: lib/potok_ide_web/live/operator_live/health_tab.ex:143
+#: lib/potok_ide_web/live/operator_live/health_tab.ex:147
 #, elixir-autogen, elixir-format
 msgid "Last failure"
 msgstr ""
 
-#: lib/potok_ide_web/live/operator_live/health_tab.ex:123
+#: lib/potok_ide_web/live/operator_live/health_tab.ex:127
 #, elixir-autogen, elixir-format
 msgid "Last one arrived"
 msgstr ""
 
-#: lib/potok_ide_web/live/operator_live/health_tab.ex:50
+#: lib/potok_ide_web/live/operator_live/health_tab.ex:54
 #, elixir-autogen, elixir-format
 msgid "Memory"
 msgstr ""
 
-#: lib/potok_ide_web/live/operator_live/health_tab.ex:83
+#: lib/potok_ide_web/live/operator_live/health_tab.ex:87
 #, elixir-autogen, elixir-format
 msgid "No jobs in the last day."
 msgstr ""
 
-#: lib/potok_ide_web/live/operator_live/health_tab.ex:57
+#: lib/potok_ide_web/live/operator_live/health_tab.ex:61
 #, elixir-autogen, elixir-format
 msgid "On group pages now"
 msgstr ""
 
-#: lib/potok_ide_web/live/operator_live/health_tab.ex:169
+#: lib/potok_ide_web/live/operator_live/health_tab.ex:173
 #, elixir-autogen, elixir-format
 msgid "Potok does not estimate its costs on this server."
 msgstr ""
@@ -15460,22 +15461,22 @@ msgstr ""
 msgid "Read at %{time}, again every 10 seconds."
 msgstr ""
 
-#: lib/potok_ide_web/live/operator_live/health_tab.ex:53
+#: lib/potok_ide_web/live/operator_live/health_tab.ex:57
 #, elixir-autogen, elixir-format
 msgid "Run queue"
 msgstr ""
 
-#: lib/potok_ide_web/live/operator_live/health_tab.ex:70
+#: lib/potok_ide_web/live/operator_live/health_tab.ex:74
 #, elixir-autogen, elixir-format
 msgid "Running"
 msgstr ""
 
-#: lib/potok_ide_web/live/operator_live/health_tab.ex:49
+#: lib/potok_ide_web/live/operator_live/health_tab.ex:53
 #, elixir-autogen, elixir-format
 msgid "Running for"
 msgstr ""
 
-#: lib/potok_ide_web/live/operator_live/health_tab.ex:135
+#: lib/potok_ide_web/live/operator_live/health_tab.ex:139
 #, elixir-autogen, elixir-format
 msgid "Sent"
 msgstr ""
@@ -15485,42 +15486,42 @@ msgstr ""
 msgid "Servers"
 msgstr ""
 
-#: lib/potok_ide_web/live/operator_live/health_tab.ex:133
+#: lib/potok_ide_web/live/operator_live/health_tab.ex:137
 #, elixir-autogen, elixir-format
 msgid "Since each server started."
 msgstr ""
 
-#: lib/potok_ide_web/live/operator_live/health_tab.ex:161
+#: lib/potok_ide_web/live/operator_live/health_tab.ex:165
 #, elixir-autogen, elixir-format
 msgid "So far"
 msgstr ""
 
-#: lib/potok_ide_web/live/operator_live/health_tab.ex:96
+#: lib/potok_ide_web/live/operator_live/health_tab.ex:100
 #, elixir-autogen, elixir-format
 msgid "Steps of processes late by"
 msgstr ""
 
-#: lib/potok_ide_web/live/operator_live/health_tab.ex:148
+#: lib/potok_ide_web/live/operator_live/health_tab.ex:152
 #, elixir-autogen, elixir-format
 msgid "Storage"
 msgstr ""
 
-#: lib/potok_ide_web/live/operator_live/health_tab.ex:87
+#: lib/potok_ide_web/live/operator_live/health_tab.ex:91
 #, elixir-autogen, elixir-format
 msgid "The oldest waits for"
 msgstr ""
 
-#: lib/potok_ide_web/live/operator_live/health_tab.ex:151
+#: lib/potok_ide_web/live/operator_live/health_tab.ex:155
 #, elixir-autogen, elixir-format
 msgid "Their size"
 msgstr ""
 
-#: lib/potok_ide_web/live/operator_live/health_tab.ex:72
+#: lib/potok_ide_web/live/operator_live/health_tab.ex:76
 #, elixir-autogen, elixir-format
 msgid "To try again"
 msgstr ""
 
-#: lib/potok_ide_web/live/operator_live/health_tab.ex:67
+#: lib/potok_ide_web/live/operator_live/health_tab.ex:71
 #, elixir-autogen, elixir-format
 msgid "Waiting"
 msgstr ""
@@ -15530,7 +15531,7 @@ msgstr ""
 msgid "just now"
 msgstr ""
 
-#: lib/potok_ide_web/live/operator_live/health_tab.ex:118
+#: lib/potok_ide_web/live/operator_live/health_tab.ex:122
 #, elixir-autogen, elixir-format
 msgid "no reason given"
 msgstr ""
@@ -16127,27 +16128,27 @@ msgid_plural "with %{count} sub-groups below it, which go too"
 msgstr[0] ""
 msgstr[1] ""
 
-#: lib/potok_ide_web/controllers/page_html.ex:299
+#: lib/potok_ide_web/controllers/page_html.ex:308
 #, elixir-autogen, elixir-format
 msgid "No ads or tracking, photos lose their location before they are sent, and you delete your account whenever you like. You choose who finds you. You block whoever bothers you, and report a message that breaks the rules to the group's admins. What breaks the law you also send to the system administrators, and every measure they take is public."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2741
+#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2742
 #, elixir-autogen, elixir-format
 msgid "A pattern is at most %{count} characters."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2738
+#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2739
 #, elixir-autogen, elixir-format
 msgid "The pattern cannot be read from its character %{at} on."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2743
+#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2744
 #, elixir-autogen, elixir-format
 msgid "The pattern is empty."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2658
+#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2659
 #, elixir-autogen, elixir-format
 msgid "The pattern of %{name} is written between quotes, as a text."
 msgstr ""
@@ -16172,7 +16173,7 @@ msgstr ""
 msgid "A message as set below starts the process here."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2755
+#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2756
 #, elixir-autogen, elixir-format
 msgid "A pattern names at most 10 groups."
 msgstr ""
@@ -16187,7 +16188,7 @@ msgstr ""
 msgid "The pattern reads the message as written, in any letter case. A group such as %{group} becomes the field %{field} of the start."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2746
+#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2747
 #, elixir-autogen, elixir-format
 msgid "Type a word or a pattern, or pick a role a message mentions."
 msgstr ""
@@ -16207,7 +16208,7 @@ msgstr ""
 msgid "`start.number`"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2750
+#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2751
 #, elixir-autogen, elixir-format
 msgid "Name the pattern's groups with letters, digits and _; %{names} and the process's own words are taken."
 msgstr ""
@@ -16257,12 +16258,12 @@ msgstr ""
 msgid "the word %{word}"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2830
+#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2831
 #, elixir-autogen, elixir-format
 msgid "A new sub-group named %{pattern}"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2827
+#: lib/potok_ide_web/live/group_live/show/process_editor_state.ex:2828
 #, elixir-autogen, elixir-format
 msgid "A new sub-group with a place, named %{pattern}"
 msgstr ""
@@ -16390,7 +16391,7 @@ msgstr ""
 msgid "Use another address"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:1815
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:1881
 #, elixir-autogen, elixir-format
 msgid "Another decision is open already."
 msgstr ""
@@ -16400,7 +16401,7 @@ msgstr ""
 msgid "Confirm"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:837
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:877
 #, elixir-autogen, elixir-format
 msgid "Confirm the decision in the window that opened."
 msgstr ""
@@ -16425,7 +16426,7 @@ msgstr ""
 msgid "The decision was not confirmed."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/app_api.ex:1887
+#: lib/potok_ide_web/live/group_live/show/app_api.ex:1953
 #, elixir-autogen, elixir-format
 msgid "This took too long. Try narrowing it down."
 msgstr ""
@@ -16460,7 +16461,22 @@ msgstr ""
 msgid "Projects: a board of tasks"
 msgstr ""
 
-#: lib/potok_ide_web/controllers/page_html.ex:258
+#: lib/potok_ide_web/controllers/page_html.ex:257
 #, elixir-autogen, elixir-format
 msgid "You can start a group from a board of tasks too: columns, cards in them, with a due date, an assignee, a checklist and comments. You drag a card from one column to another, and once its date passes the task sits among the overdue ones. Every change of a task stays in its history. A task with a due date can also stand in the group's calendar, with a reminder a day before. Tasks add up to projects, and an editor chooses who writes and who sees every task; the rest see only their own."
+msgstr ""
+
+#: lib/potok_ide_web/live/operator_live/health_tab.ex:52
+#, elixir-autogen, elixir-format
+msgid "Deployment"
+msgstr ""
+
+#: lib/potok_ide_web/live/account_live/settings.ex:479
+#, elixir-autogen, elixir-format
+msgid "Potok version: %{version}"
+msgstr ""
+
+#: lib/potok_ide_web/live/operator_live/health_tab.ex:51
+#, elixir-autogen, elixir-format
+msgid "Version"
 msgstr ""
