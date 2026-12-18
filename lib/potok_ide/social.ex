@@ -658,7 +658,9 @@ defmodule PotokIde.Social do
 
   @doc """
   Creates a group from a preset of `GroupPresets` with all that goes with it,
-  or nothing at all. `choices` are what the viewer picked. Returns the group
+  or nothing at all. `choices` are what the viewer picked; a description of
+  its own (`description`, `description_format`) is kept for the kinds that are
+  not apps. Returns the group
   and, for a feed, the `.feed` below it, which is where its author writes,
   and for a site the `.site` its sections go into.
 

@@ -288,6 +288,75 @@ defmodule PotokIde.Social.AppFilesTest do
     assert Repo.get(ValueAttachment, attachment.id)
   end
 
+  test "a member who may make sub-groups sends a place's picture and video", ctx do
+    image = %{name: "h.png", size: 900, type: "image/png"}
+    video = %{name: "v.mp4", size: 50_000_000, type: "video/mp4"}
+
+    assert {:ok, upload} = AppFiles.prepare_image(ctx.member, ctx.group, nil, image, for: :place)
+    assert upload.file_group_id == ctx.files["public"]
+
+    assert {:ok, video_upload} =
+             AppFiles.prepare_media(ctx.member, ctx.group, nil, video, for: :place)
+
+    assert video_upload.file_group_id == ctx.files["public"]
+
+    assert {:error, :not_permitted} =
+             AppFiles.prepare_document(ctx.member, ctx.group, nil, %{
+               name: "h.pdf",
+               size: 900,
+               type: "application/pdf"
+             })
+  end
+
+  test "a member without create_subgroups sends no place media", ctx do
+    {:ok, _manifest} = Social.create_own_group_manifest(ctx.owner, ctx.group)
+
+    {:ok, _role} =
+      Social.set_group_role_permission(
+        ctx.owner,
+        ctx.group,
+        "everyone",
+        :create_subgroups,
+        :neutral
+      )
+
+    assert {:error, :not_permitted} =
+             AppFiles.prepare_image(
+               ctx.member,
+               ctx.group,
+               nil,
+               %{name: "h.png", size: 900, type: "image/png"},
+               for: :place
+             )
+  end
+
+  test "the first place picture makes the public group and the app's config", ctx do
+    map =
+      group_with_members!(ctx.owner, [ctx.member], %{
+        "uses_api" => true,
+        "description" => "<p>map</p>",
+        "description_format" => :html
+      })
+
+    assert AppData.get_config(map, nil) == nil
+
+    assert {:ok, upload} =
+             AppFiles.prepare_image(
+               ctx.member,
+               map,
+               nil,
+               %{name: "h.png", size: 900, type: "image/png"},
+               for: :place
+             )
+
+    public = Repo.get!(Group, upload.file_group_id)
+    assert public.parent_id == map.id
+    assert public.inherits_members
+
+    config = AppData.get_config(map, nil)
+    assert config.data["files"]["public"] == public.id
+  end
+
   test "a video of the app goes the same way, as big as any file", ctx do
     video = %{name: "v.mp4", size: 50_000_000, type: "video/mp4"}
 

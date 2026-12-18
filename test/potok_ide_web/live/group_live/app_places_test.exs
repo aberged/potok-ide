@@ -13,7 +13,17 @@ defmodule PotokIdeWeb.GroupLive.AppPlacesTest do
 
   alias PotokIde.Repo
   alias PotokIde.Social
-  alias PotokIde.Social.{Group, GroupAreas, GroupPins, GroupPresets, GroupRoutes}
+
+  alias PotokIde.Social.{
+    AppBuilds,
+    AppData,
+    Group,
+    GroupAreas,
+    GroupPins,
+    GroupPresets,
+    GroupRoutes,
+    GroupTemplates
+  }
 
   setup do
     {owner_account, owner} = account_with_profile!("map-owner")
@@ -105,6 +115,8 @@ defmodule PotokIdeWeb.GroupLive.AppPlacesTest do
       assert length(config.pins.icons) == length(GroupPins.icons())
       assert Enum.map(config.place_kinds, & &1.key) == GroupPresets.keys()
       assert config.can_create_places
+      assert config.can_describe_places
+      assert config.can_upload_place_media
       assert config.can_edit_view
     end
 
@@ -112,7 +124,27 @@ defmodule PotokIdeWeb.GroupLive.AppPlacesTest do
       view = open_map(build_conn(), ctx.visitor_account, ctx.map)
       call(view, "map_config")
 
-      assert_reply(view, %{ok: true, can_create_places: false, can_edit_view: false})
+      assert_reply(view, %{
+        ok: true,
+        can_create_places: false,
+        can_describe_places: false,
+        can_upload_place_media: false,
+        can_edit_view: false
+      })
+    end
+
+    test "a shipped map lets a place maker send pictures and videos", ctx do
+      {:ok, _map} =
+        Social.update_group(ctx.owner, ctx.map, %{
+          "description" => AppBuilds.current_html("potok-mapa"),
+          "description_format" => :html,
+          "uses_api" => true
+        })
+
+      view = open_map(build_conn(), ctx.member_account, ctx.map)
+      call(view, "map_config")
+
+      assert_reply(view, %{ok: true, can_create_places: true, can_upload_place_media: true})
     end
   end
 
@@ -327,9 +359,137 @@ defmodule PotokIdeWeb.GroupLive.AppPlacesTest do
       end
     end
 
+    test "starts the place with the description written from a template", ctx do
+      view = open_map(build_conn(), ctx.member_account, ctx.map)
+
+      description = ~s(<!--potok-post {"v":1,"template":"custom:1"}-->\n<h2>Rupa</h2>)
+
+      call(view, "create_place", %{
+        "name" => "Rupa u putu",
+        "kind" => "chat",
+        "lat" => 45.25,
+        "lng" => 19.84,
+        "description" => description,
+        "description_format" => "html"
+      })
+
+      assert_reply(view, %{ok: true, place: %{id: id}})
+      group = Repo.get!(Group, id)
+      assert group.description == description
+      assert group.description_format == :html
+    end
+
+    test "takes a markdown description when no format is given", ctx do
+      view = open_map(build_conn(), ctx.member_account, ctx.map)
+
+      call(view, "create_place", %{
+        "name" => "Rupa",
+        "kind" => "chat",
+        "lat" => 45.25,
+        "lng" => 19.84,
+        "description" => "**Rupa** u putu"
+      })
+
+      assert_reply(view, %{ok: true, place: %{id: id}})
+      group = Repo.get!(Group, id)
+      assert group.description == "**Rupa** u putu"
+      assert group.description_format == :markdown
+    end
+
+    test "refuses a description in a format it does not know, or for an app's kind", ctx do
+      view = open_map(build_conn(), ctx.owner_account, ctx.map)
+
+      for params <- [
+            %{
+              "name" => "x",
+              "kind" => "chat",
+              "lat" => 44,
+              "lng" => 20,
+              "description" => "opis",
+              "description_format" => "textile"
+            },
+            %{"name" => "x", "kind" => "chat", "lat" => 44, "lng" => 20, "description" => 7},
+            %{
+              "name" => "x",
+              "kind" => "feed",
+              "lat" => 44,
+              "lng" => 20,
+              "description" => "<p>opis</p>",
+              "description_format" => "html"
+            }
+          ] do
+        call(view, "create_place", params)
+        assert_reply(view, %{ok: false, error: "invalid_place"})
+      end
+
+      assert [] = Social.list_child_groups(ctx.map)
+    end
+
+    test "a member who may add a place reads the map's templates and renders one", ctx do
+      {:ok, template} =
+        GroupTemplates.create(ctx.owner, ctx.map, %{
+          "name" => "Rupa",
+          "fields" => [%{"label" => "Opis", "kind" => "textarea", "required" => true}],
+          "html" => "<p>{{opis|paragraphs}}</p>"
+        })
+
+      view = open_map(build_conn(), ctx.member_account, ctx.map)
+
+      call(view, "list_templates")
+      assert_reply(view, %{ok: true, templates: [%{id: id, name: "Rupa"}]})
+      assert id == "custom:#{template.id}"
+
+      call(view, "render_template", %{"id" => id, "fields" => %{"opis" => "Rupa u putu"}})
+      assert_reply(view, %{ok: true, description: description, missing: []})
+      assert description =~ "<p>Rupa u putu</p>"
+      assert description =~ ~s("template":"custom:#{template.id}")
+    end
+
     test "only whoever may make a sub-group here adds a place", ctx do
       view = open_map(build_conn(), ctx.visitor_account, ctx.map)
       call(view, "create_place", %{"name" => "x", "kind" => "chat", "lat" => 44, "lng" => 20})
+
+      assert_reply(view, %{ok: false, error: "forbidden"})
+    end
+  end
+
+  describe "media of a place" do
+    test "a place maker sends a picture before the place exists", ctx do
+      {:ok, _map} =
+        Social.update_group(ctx.owner, ctx.map, %{
+          "description" => AppBuilds.current_html("potok-mapa"),
+          "description_format" => :html,
+          "uses_api" => true
+        })
+
+      view = open_map(build_conn(), ctx.member_account, ctx.map)
+
+      call(view, "prepare_upload", %{
+        "image" => true,
+        "name" => "rupa.png",
+        "size" => 900,
+        "type" => "image/png"
+      })
+
+      assert_reply(view, %{ok: true, ref: ref})
+      assert is_binary(ref)
+
+      config = AppData.get_config(ctx.map, nil)
+      assert is_integer(config.data["files"]["public"])
+
+      public = Repo.get!(Group, config.data["files"]["public"])
+      assert public.parent_id == ctx.map.id
+    end
+
+    test "an app that is not Potok's map takes no place media from a member", ctx do
+      view = open_map(build_conn(), ctx.member_account, ctx.map)
+
+      call(view, "prepare_upload", %{
+        "image" => true,
+        "name" => "rupa.png",
+        "size" => 900,
+        "type" => "image/png"
+      })
 
       assert_reply(view, %{ok: false, error: "forbidden"})
     end

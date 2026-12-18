@@ -35,7 +35,7 @@ defmodule PotokIde.Social.GroupPresets do
   # its articles and pages under them (`PotokIde.Social.SiteContent`).
   @site_group ".site"
 
-  @chosen_by_viewer ~w(name is_public inherits_members inherit_role_keys)
+  @chosen_by_viewer ~w(name is_public inherits_members inherit_role_keys description description_format)
 
   def keys, do: @keys
 
@@ -96,10 +96,20 @@ defmodule PotokIde.Social.GroupPresets do
   @doc """
   The attributes of a group from `preset`, with what the viewer picked in
   `choices`. The group starts with its kind's picture (`picture/1`) unless
-  `picture: false`.
+  `picture: false`. `choices` may hold a description of its own
+  (`description`, `description_format`), as a map's new place does.
   """
   def attrs(preset, choices, opts \\ []) when preset in @keys do
-    attrs = Map.merge(kind_attrs(preset), Map.take(choices, @chosen_by_viewer))
+    # An app's kind keeps its own HTML as its description.
+    written = ~w(description description_format)
+
+    chosen =
+      Map.take(
+        choices,
+        if(preset in app_keys(), do: @chosen_by_viewer -- written, else: @chosen_by_viewer)
+      )
+
+    attrs = Map.merge(kind_attrs(preset), chosen)
 
     if Keyword.get(opts, :picture, true),
       do: Map.put(attrs, "group_picture_url", picture(preset)),

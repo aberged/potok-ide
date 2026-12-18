@@ -228,6 +228,23 @@ defmodule PotokIde.Social.AppData do
     end)
   end
 
+  @doc """
+  For `AppFiles`, inside a transaction of its own: records the groups that
+  keep an app's files, making the config if the app has none yet. A place's
+  first picture can arrive before any editor saved the app, so the config
+  starts with `files` alone; the editor's first save keeps it (`save_config/5`).
+  """
+  def ensure_files(%Profile{} = profile, %Group{} = group, alt, files) do
+    History.transaction([actor: profile], fn ->
+      lock_app(group, alt)
+
+      case locked_config(group, alt) do
+        nil -> insert_config(profile, group, alt, %{"files" => files})
+        config -> update_config(config, Map.put(config.data, "files", files))
+      end
+    end)
+  end
+
   defp files_of(%Value{data: %{"files" => files}}) when is_map(files), do: files
   defp files_of(_config), do: %{}
 

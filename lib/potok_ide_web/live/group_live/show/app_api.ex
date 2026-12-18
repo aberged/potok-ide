@@ -46,7 +46,10 @@ defmodule PotokIdeWeb.GroupLive.Show.AppApi do
   the borders and lines of the last two from `place_shapes`, and
   `create_place` adds a point there:
   a group from a preset, asked of whoever may make a sub-group by hand, as the
-  page's own menu asks. `show_group` opens a sub-group's description on the
+  page's own menu asks. It takes a description too (`description`,
+  `description_format`), written from one of the group's templates, so a new
+  place can be opened with its text already there; an app's kind keeps its own
+  HTML. `show_group` opens a sub-group's description on the
   page, over the app (`GroupSheet`), where its own apps run with that group's
   rights: an app never runs another app's code. `open_map` takes the viewer to
   the root's map at a point the app keeps, such as a farm, with the group's
@@ -67,7 +70,15 @@ defmodule PotokIdeWeb.GroupLive.Show.AppApi do
   The templates of a group's own (`list_templates`, `render_template`) are
   the group's and those of every group above it (`GroupTemplates`). Only the
   server renders them, so FeedCreator and Uredi grupu write the same HTML; a
-  built-in template the app renders itself.
+  built-in template the app renders itself. They are the editors' and also
+  whoever may make a sub-group here (a map's places), as `create_place` takes
+  a description.
+
+  A map's place takes pictures and videos before the place exists
+  (`prepare_upload` with `image` or `media`): a member who may make a
+  sub-group sends them, and Potok puts them in the app's public group of files,
+  made if the map has none yet. Only Potok's own builds of the map get that;
+  any other app keeps them to its editors.
 
   A guest, a visitor without an account at a group that opened its
   description to guests (`PotokIdeWeb.GroupLive.GuestApp`), has no profile.
@@ -1041,13 +1052,21 @@ defmodule PotokIdeWeb.GroupLive.Show.AppApi do
     %{current_profile: profile, group: group, active_alt_description: alt} = socket.assigns
 
     with {:ok, file} <- upload_params(params),
+         {:ok, upload_opts} <- place_media_opts(params, socket),
          {:ok, socket} <- take_write_token(socket) do
       prepared =
         cond do
-          params["image"] == true -> AppFiles.prepare_image(profile, group, alt, file)
-          params["media"] == true -> AppFiles.prepare_media(profile, group, alt, file)
-          params["document"] == true -> AppFiles.prepare_document(profile, group, alt, file)
-          true -> prepare_value_upload(profile, group, alt, params, file)
+          params["image"] == true ->
+            AppFiles.prepare_image(profile, group, alt, file, upload_opts)
+
+          params["media"] == true ->
+            AppFiles.prepare_media(profile, group, alt, file, upload_opts)
+
+          params["document"] == true ->
+            AppFiles.prepare_document(profile, group, alt, file)
+
+          true ->
+            prepare_value_upload(profile, group, alt, params, file)
         end
 
       case prepared do
@@ -1307,6 +1326,9 @@ defmodule PotokIdeWeb.GroupLive.Show.AppApi do
        place_kinds:
          Enum.map(GroupPresets.keys_for(group), &%{key: &1, title: PinIcons.kind_label(&1)}),
        can_create_places: places_maker?(access),
+       can_describe_places: places_maker?(access),
+       can_upload_place_media:
+         manages_children?(access) or (places_maker?(access) and map_app?(socket)),
        can_edit_view: manages_children?(access)
      }, socket}
   end
@@ -1588,7 +1610,7 @@ defmodule PotokIdeWeb.GroupLive.Show.AppApi do
   # built-in ones: the group's own, then those of each group above it, each
   # with its thumbnail drawn through the sanitizer.
   defp run("list_templates", _params, socket) do
-    case require_child_manager(socket) do
+    case require_template_user(socket) do
       :ok ->
         entries = GroupTemplates.catalog(socket.assigns.group, viewer(socket))
         {%{ok: true, templates: Enum.map(entries, &template_json/1)}, socket}
@@ -1604,7 +1626,7 @@ defmodule PotokIdeWeb.GroupLive.Show.AppApi do
   defp run("render_template", params, socket) do
     group = socket.assigns.group
 
-    with :ok <- require_child_manager(socket),
+    with :ok <- require_template_user(socket),
          {:ok, template} <- reachable_template(group, params["id"]),
          {:ok, fields} <- template_fields(template, params["fields"]),
          {:ok, socket} <- take_write_token(socket) do
@@ -1723,6 +1745,21 @@ defmodule PotokIdeWeb.GroupLive.Show.AppApi do
   end
 
   defp upload_params(_params), do: {:error, error("invalid_files", nil)}
+
+  # A member who may add a place on one of Potok's maps sends its pictures and
+  # videos too, as the description needs them before the place exists. The
+  # limit keeps a loop from filling the app's files.
+  defp place_media_opts(params, socket) do
+    %{access: access, current_profile: profile} = socket.assigns
+    media? = params["image"] == true or params["media"] == true
+
+    if ((media? and profile) && not ValueRules.manage?(access)) and places_maker?(access) and
+         map_app?(socket) do
+      with :ok <- limited(:app_place_media, profile.id), do: {:ok, [for: :place]}
+    else
+      {:ok, []}
+    end
+  end
 
   defp signed_in(%{assigns: %{current_profile: nil}}),
     do: {:error, error("forbidden", gettext("Your roles in this group do not allow that."))}
@@ -1950,6 +1987,18 @@ defmodule PotokIdeWeb.GroupLive.Show.AppApi do
     end
   end
 
+  # Who may read this group's templates and render one: its editors, and also
+  # whoever may make a sub-group here, as a map's places are written from them.
+  defp require_template_user(socket) do
+    access = socket.assigns.access
+
+    if manages_children?(access) or places_maker?(access) do
+      :ok
+    else
+      {:error, error("forbidden", gettext("Your roles in this group do not allow that."))}
+    end
+  end
+
   defp manages_children?(access), do: Access.can?(access, :edit_group)
 
   # Who may make a sub-group by hand on the page (`Social.create_group/3`).
@@ -2021,23 +2070,49 @@ defmodule PotokIdeWeb.GroupLive.Show.AppApi do
   defp event_field(field), do: Atom.to_string(field)
 
   # A place is a group from a preset, with what the page's menu lets one pick
-  # and its defaults, standing where the map was tapped.
+  # and its defaults, standing where the map was tapped. A description comes
+  # with it when it was written from a template; an app's kind keeps its own.
   defp place_params(params, group) do
     with preset when is_binary(preset) <- params["kind"],
          true <- GroupPresets.allowed?(preset, group),
          name when is_binary(name) <- optional_string(params["name"]),
          {:ok, lat} <- coordinate(params["lat"], 90),
          {:ok, lng} <- coordinate(params["lng"], 180),
-         {:ok, pin} <- place_pin(params["pin"]) do
+         {:ok, pin} <- place_pin(params["pin"]),
+         {:ok, description} <- place_description(params, preset) do
       choices =
         preset
         |> GroupPresets.defaults(group)
         |> Map.put("name", name)
         |> put_place_audience(params["is_public"])
+        |> Map.merge(description)
 
       {:ok, preset, choices, %{"latitude" => lat, "longitude" => lng, "pin_icon" => pin}}
     else
       _invalid -> {:error, error("invalid_place", gettext("Could not save the group."))}
+    end
+  end
+
+  # The description a new place starts with, as it was written from one of the
+  # group's templates. App kinds have their own HTML and take none.
+  defp place_description(params, preset) do
+    case params["description"] do
+      nil ->
+        {:ok, %{}}
+
+      text when is_binary(text) ->
+        if preset in GroupPresets.app_keys() do
+          :error
+        else
+          with {:ok, format} <- description_format(params["description_format"]) do
+            {:ok, %{"description" => text, "description_format" => to_string(format)}}
+          else
+            _invalid -> :error
+          end
+        end
+
+      _other ->
+        :error
     end
   end
 
@@ -2643,6 +2718,13 @@ defmodule PotokIdeWeb.GroupLive.Show.AppApi do
 
   defp description_source(%{active_alt_description: nil, group: group}), do: group
   defp description_source(%{active_alt_description: alt}), do: alt
+
+  # Whether the app on screen is one of Potok's builds of the map: only it
+  # takes pictures and videos for the places a member adds.
+  defp map_app?(socket) do
+    html = Map.get(description_source(socket.assigns), :description) || ""
+    AppBuilds.shipped?(html) and AppBuilds.identify(html) == "potok-mapa"
+  end
 
   # Potok's dialogs of a process stand on the group's page only, not in a
   # sheet over another page.

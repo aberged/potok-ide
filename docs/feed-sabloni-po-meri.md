@@ -36,7 +36,7 @@ Mali Mustache bez logike (`GroupTemplate.Syntax`):
 - `uploadMedia(fajl)` šalje sliku ili video aplikacije u njenu javnu grupu fajlova.
 - `openGroup(id, {tab: "templates"})` vodi na karticu Šabloni, i u samoj grupi aplikacije.
 
-Sva tri poziva traže `edit_group`, a `renderTemplate` se broji kao upis. Ugrađeni šabloni ostaju napisani dva puta, kao i pre ([feed-i-feedcreator.md](feed-i-feedcreator.md)).
+Sva tri poziva traže `edit_group` — osim `listTemplates` i `renderTemplate`, koji rade i za onoga ko sme da napravi podgrupu (tako mapa piše opis novog mesta), i `uploadImage`/`uploadMedia`, koji u Potokovoj mapi rade i za onoga ko dodaje mesto (javna grupa **Fajlovi** se napravi ako je nema). `renderTemplate` se broji kao upis. Ugrađeni šabloni ostaju napisani dva puta, kao i pre ([feed-i-feedcreator.md](feed-i-feedcreator.md)).
 
 ## Objave
 

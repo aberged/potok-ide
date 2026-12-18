@@ -883,13 +883,15 @@ const potok = {
       {file, onProgress: options.onProgress}
     ),
 
-  // A picture of the app itself, for its editors. Resolves with `file.url`,
-  // an address anyone who sees the app can open.
+  // A picture of the app itself, for its editors, and for a member adding a
+  // place on a map. Resolves with `file.url`, an address anyone who sees the
+  // app can open.
   uploadImage: (file, options = {}) =>
     call("upload_image", {}, {file, onProgress: options.onProgress}),
 
-  // A picture or a video of the app itself, for its editors: a video may be as
-  // big as any file. Resolves with `file.url`, as `uploadImage` does.
+  // A picture or a video of the app itself, for its editors, and for a member
+  // adding a place on a map: a video may be as big as any file. Resolves with
+  // `file.url`, as `uploadImage` does.
   uploadMedia: (file, options = {}) =>
     call("upload_media", {}, {file, onProgress: options.onProgress}),
 
@@ -1310,8 +1312,10 @@ const potok = {
   // `kinds` and `icons` with SVG `paths` and names in the viewer's language;
   // each kind's small `mark`, nil for "none", goes by `mark_transform` in the
   // top right corner of a pin the group picked, the lock of a closed group in
-  // the top left), `place_kinds` for `createPlace`, `can_create_places` and
-  // `can_edit_view`.
+  // the top left), `place_kinds` for `createPlace`, `can_create_places`,
+  // `can_describe_places` (whether `createPlace` takes a description),
+  // `can_upload_place_media` (whether a place's description may carry pictures
+  // and videos from the device) and `can_edit_view`.
   getMapConfig: () => call("map_config"),
 
   // The sub-groups right under this group that the viewer sees and that have a
@@ -1362,8 +1366,10 @@ const potok = {
 
   // Makes a sub-group standing at `lat`, `lng`, as the page's "Create
   // sub-group" menu does: `kind` is one of `place_kinds`, `isPublic` and `pin`
-  // may be left out. Needs `can_create_places`. Resolves to `{ok: true, place}`.
-  createPlace: ({name, kind, lat, lng, isPublic, pin} = {}) =>
+  // may be left out. `description` and `descriptionFormat` give it its text at
+  // once, written from one of the group's templates; an app's kind takes none.
+  // Needs `can_create_places`. Resolves to `{ok: true, place}`.
+  createPlace: ({name, kind, lat, lng, isPublic, pin, description, descriptionFormat} = {}) =>
     call("create_place", {
       name,
       kind,
@@ -1371,6 +1377,8 @@ const potok = {
       lng,
       ...(isPublic === undefined ? {} : {is_public: isPublic}),
       ...(pin === undefined ? {} : {pin}),
+      ...(description === undefined ? {} : {description}),
+      ...(descriptionFormat === undefined ? {} : {description_format: descriptionFormat}),
     }),
 
   // Opens a sub-group's description on Potok's page, over the app, with a

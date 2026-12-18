@@ -66,7 +66,7 @@ Tu se razgovara, glasa i zakazuje zbor. Dužu raspravu o jednoj poruci prebaci u
 1. U MZ Topolik dodirni **+** i izaberi **Mapa**. Mapa se nudi samo unutar grupe, ne na početnoj strani.
 2. Upiši „Mapa kraja“ i dodirni **Kreiraj**. Otvara se prazna mapa.
 3. Dodirni **Dodaj mesto**, pomeri mapu tako da pin stoji tačno na mestu problema i dodirni **Ovde**.
-4. Upiši naziv, na primer „Rupa u Ulici lipa“, ostavi vrstu **Chat** i dodirni **Napravi**. Mesto je nova grupa sa svojim razgovorom, a na mapi je njen pin.
+4. Upiši naziv, na primer „Rupa u Ulici lipa“, izaberi pin i dodirni **Dalje**, pa izaberi šablon opisa (na primer **Obaveštenje**) i popuni njegovu formu. Vrsta se ne bira: mesto je **Stranica** sa svojim opisom kao početnom stranom, a na mapi je njen pin.
 5. Ikonu pina menjaš u grupi mesta: **Uređivanje grupe**, **Lokacija**, **Pin na mapi**, na primer **Problem za prijavu**. Tu se ucrtava i staza ili šetnja, kao **Ruta**.
 
 Na isti način dodaj i Dom kulture, gde se zbor održava. Mesta može da dodaje svaki član koji sme da pravi podgrupe, a uloga Svi to sme dok je ne promeniš. Zato komšinica sama stavlja rupu na mapu.

@@ -10,7 +10,8 @@ defmodule PotokIde.Social.AppFiles do
     invited, as into any group.
   - **public** ("Fajlovi"): inherits the members of the app's group, so all of
     them open its files. An app's pictures go there, with a signed address
-    anyone who sees the app can open (`PostTemplates.Picture`).
+    anyone who sees the app can open (`PostTemplates.Picture`); a map's place
+    takes its pictures and videos there too, before it exists.
 
   Their ids are in the app's config under `files`, written by Potok alone. Both
   take `post_values`, `attach_files` and the like from `everyone`, as they only
@@ -200,91 +201,134 @@ defmodule PotokIde.Social.AppFiles do
     end
   end
 
-  @doc "As `prepare/6`, for a picture of the app itself: editors only, into the public group."
-  def prepare_image(%Profile{} = profile, %Group{} = group, alt, file) do
+  @doc """
+  As `prepare/6`, for a picture of the app itself: its editors, and with
+  `for: :place` a member who may make sub-groups here (a map's places). It
+  goes into the public group, which is made if missing.
+  """
+  def prepare_image(%Profile{} = profile, %Group{} = group, alt, file, opts \\ []) do
     config = AppData.get_config(group, alt)
     group = Repo.get!(Group, group.id)
     access = Access.for_profile(profile, group)
 
-    cond do
-      not ValueRules.manage?(access) ->
-        {:error, :not_permitted}
-
-      file.type not in @image_types or file.size > @max_image_bytes or file.size <= 0 ->
-        {:error, :invalid_files}
-
-      true ->
-        with :ok <- room_for(config, group, alt, file.size),
-             {:ok, file_group} <- file_group(groups(config), group, "public") do
-          {:ok,
-           %{
-             app_group_id: group.id,
-             alt_id: AppData.alt_id(alt),
-             file_group_id: file_group.id,
-             collection: nil,
-             slot: @image_slot,
-             name: file.name,
-             size: file.size,
-             type: file.type,
-             max_bytes: @max_image_bytes
-           }}
-        end
+    with :ok <- can_send(access, opts),
+         :ok <- image_fits(file),
+         {:ok, config, file_group} <- public_group(profile, group, alt, config),
+         :ok <- room_for(config, group, alt, file.size) do
+      {:ok,
+       %{
+         app_group_id: group.id,
+         alt_id: AppData.alt_id(alt),
+         file_group_id: file_group.id,
+         collection: nil,
+         slot: @image_slot,
+         name: file.name,
+         size: file.size,
+         type: file.type,
+         max_bytes: @max_image_bytes
+       }}
     end
   end
 
   @doc """
-  As `prepare_image/4`, for a picture or a video of the app itself: a picture
+  As `prepare_image/5`, for a picture or a video of the app itself: a picture
   up to #{div(@max_image_bytes, 1024 * 1024)} MB, a video as big as any file
   may be (`Storage.max_file_size/0`). Kept like a picture, with the same
   signed address.
   """
-  def prepare_media(%Profile{} = profile, %Group{} = group, alt, file) do
+  def prepare_media(%Profile{} = profile, %Group{} = group, alt, file, opts \\ []) do
     if file.type in @video_types,
-      do: prepare_kept(profile, group, alt, file, Storage.max_file_size()),
-      else: prepare_image(profile, group, alt, file)
+      do: prepare_kept(profile, group, alt, file, Storage.max_file_size(), opts),
+      else: prepare_image(profile, group, alt, file, opts)
   end
 
   @doc """
-  As `prepare_image/4`, for a document of the app itself (a PDF, a text of
+  As `prepare_image/5`, for a document of the app itself (a PDF, a text of
   Word or LibreOffice, a presentation: `ValueAttachment.document_types/0`) up
   to #{div(@max_document_bytes, 1024 * 1024)} MB. Kept like a picture, and its
   signed address downloads it (`PostTemplates.Picture`). The App API's
   `uploadDocument` sends one (a site's documents), and so does what Potok
-  imports (`SiteImport`).
+  imports (`SiteImport`). Editors only.
   """
   def prepare_document(%Profile{} = profile, %Group{} = group, alt, file) do
     if file.type in ValueAttachment.document_types(),
-      do: prepare_kept(profile, group, alt, file, @max_document_bytes),
+      do: prepare_kept(profile, group, alt, file, @max_document_bytes, []),
       else: {:error, :invalid_files}
   end
 
-  defp prepare_kept(profile, group, alt, file, max_bytes) do
+  defp prepare_kept(profile, group, alt, file, max_bytes, opts) do
     config = AppData.get_config(group, alt)
     group = Repo.get!(Group, group.id)
     access = Access.for_profile(profile, group)
 
-    cond do
-      not ValueRules.manage?(access) ->
-        {:error, :not_permitted}
+    with :ok <- can_send(access, opts),
+         :ok <- size_fits(file, max_bytes),
+         {:ok, config, file_group} <- public_group(profile, group, alt, config),
+         :ok <- room_for(config, group, alt, file.size) do
+      {:ok,
+       %{
+         app_group_id: group.id,
+         alt_id: AppData.alt_id(alt),
+         file_group_id: file_group.id,
+         collection: nil,
+         slot: @image_slot,
+         name: file.name,
+         size: file.size,
+         type: file.type,
+         max_bytes: max_bytes
+       }}
+    end
+  end
 
-      file.size > max_bytes or file.size <= 0 ->
-        {:error, :invalid_files}
+  # An app's own picture is for its editors; with `for: :place` also for a
+  # member who may make sub-groups here, as a map's places take pictures.
+  defp can_send(access, opts) do
+    allowed =
+      ValueRules.manage?(access) or
+        (Keyword.get(opts, :for) == :place and access.member? and
+           Access.can?(access, :create_subgroups))
 
-      true ->
-        with :ok <- room_for(config, group, alt, file.size),
-             {:ok, file_group} <- file_group(groups(config), group, "public") do
-          {:ok,
-           %{
-             app_group_id: group.id,
-             alt_id: AppData.alt_id(alt),
-             file_group_id: file_group.id,
-             collection: nil,
-             slot: @image_slot,
-             name: file.name,
-             size: file.size,
-             type: file.type,
-             max_bytes: max_bytes
-           }}
+    if allowed, do: :ok, else: {:error, :not_permitted}
+  end
+
+  defp image_fits(file) do
+    if file.type in @image_types and file.size > 0 and file.size <= @max_image_bytes,
+      do: :ok,
+      else: {:error, :invalid_files}
+  end
+
+  defp size_fits(file, max_bytes) do
+    if file.size > 0 and file.size <= max_bytes, do: :ok, else: {:error, :invalid_files}
+  end
+
+  # The public group of the app, made the first time a picture or a video
+  # arrives when there is none, as a place can be added before its map's
+  # editors saved anything. Its id goes into the config, which is made when
+  # the app has none yet.
+  defp public_group(profile, group, alt, config) do
+    files = groups(config)
+
+    case file_group(files, group, "public") do
+      {:ok, file_group} ->
+        {:ok, config, file_group}
+
+      {:error, _missing} ->
+        with {:ok, file_group} <-
+               Social.create_groups_quietly(
+                 profile,
+                 home(group, alt),
+                 [group_attrs("public", group)],
+                 @taken,
+                 fn [made] -> made end
+               ),
+             {:ok, config} <-
+               AppData.ensure_files(
+                 profile,
+                 group,
+                 alt,
+                 Map.put(files, "public", file_group.id)
+               ) do
+          {:ok, config, file_group}
         end
     end
   end

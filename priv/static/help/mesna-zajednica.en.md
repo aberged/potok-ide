@@ -65,7 +65,7 @@ This is where people talk, vote and schedule the assembly. Move a longer discuss
 1. In MZ Topolik, tap **+** and choose **Map**. A map is offered only inside a group, not on the home page.
 2. Type "Mapa kraja" (neighbourhood map) and tap **Create**. An empty map opens.
 3. Tap **Add a place**, move the map until the pin stands right on the problem's spot and tap **Here**.
-4. Type a name, say "Rupa u Ulici lipa" (a pothole in Lipa Street), leave the kind at **Chat** and tap **Create**. The place is a new group with its own chat, and its pin is on the map.
+4. Type a name, say "Rupa u Ulici lipa" (a pothole in Lipa Street), pick its pin and tap **Next**, then pick a description template (say **Notice**) and fill in its form. The kind is not picked: the place is a **Page** with its description as the home page, and its pin is on the map.
 5. You change the pin's icon in the place's group: **Edit group**, **Location**, **Pin on the map**, say **Problem to report**. A path or a walk is drawn there too, as a **Route**.
 
 Add the community hall, where the assembly meets, the same way. Every member who may create sub-groups can add places, and the role Everyone may until you change it. That is why a neighbour puts the pothole on the map herself.

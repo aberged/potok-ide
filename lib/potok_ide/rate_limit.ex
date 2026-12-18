@@ -59,6 +59,10 @@ defmodule PotokIde.RateLimit do
     app_file_url: {120, :timer.minutes(1)},
     # Places an app adds on a map (`createPlace`), per profile: each is a group.
     app_create_place: {20, :timer.hours(1)},
+    # Pictures and videos a member sends for the places they add on a map
+    # (`uploadImage`, `uploadMedia`), per profile: a gallery is up to 20, and a
+    # loop must not fill the app's files; its editors are not counted here.
+    app_place_media: {200, :timer.hours(1)},
     # Calls of `createChildren`, per profile, each up to 100 groups: a year of
     # an open dataset (some 35,000 rows) fits in a fraction of it, a runaway
     # loop does not fill the database.

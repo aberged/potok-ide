@@ -206,9 +206,7 @@ defmodule PotokIdeWeb.GroupLive.AppChildrenTest do
         {"create_child", %{"name" => "written by the app"}},
         {"update_child", %{"id" => ctx.story.id, "name" => "renamed by the app"}},
         {"withdraw_child", %{"id" => ctx.story.id}},
-        {"preview_description", %{"description" => "text"}},
-        {"list_templates", %{}},
-        {"render_template", %{"id" => "custom:1", "fields" => %{}}}
+        {"preview_description", %{"description" => "text"}}
       ]
 
       for account <- [ctx.member_account, ctx.visitor_account],
@@ -219,6 +217,13 @@ defmodule PotokIdeWeb.GroupLive.AppChildrenTest do
 
         assert_reply(view, %{ok: false, error: "forbidden"})
       end
+
+      view = open_app(ctx.conn, ctx.visitor_account, ctx.feed)
+      call(view, "list_templates")
+      assert_reply(view, %{ok: false, error: "forbidden"})
+
+      call(view, "render_template", %{"id" => "custom:1", "fields" => %{}})
+      assert_reply(view, %{ok: false, error: "forbidden"})
 
       story = Repo.get!(Group, ctx.story.id)
       assert story.name == "story"
@@ -802,6 +807,25 @@ defmodule PotokIdeWeb.GroupLive.AppChildrenTest do
 
       call(view, "render_template", %{"id" => id, "fields" => %{}})
       assert_reply(view, %{ok: true, name: "Utakmica", missing: ["Domaćin"]})
+    end
+
+    test "a member who may make sub-groups here reads and renders them too", ctx do
+      view = open_app(ctx.conn, ctx.member_account, ctx.feed)
+
+      call(view, "list_templates")
+      assert_reply(view, %{ok: true, templates: templates})
+      assert Enum.map(templates, & &1.name) == ["Kratko", "Utakmica"]
+
+      call(view, "render_template", %{
+        "id" => "custom:#{ctx.above.id}",
+        "fields" => %{"domacin" => "Partizan"}
+      })
+
+      assert_reply(view, %{ok: true, description: description})
+      assert description =~ "<h2>Partizan</h2>"
+
+      call(view, "update_child", %{"id" => ctx.own.id, "name" => "x"})
+      assert_reply(view, %{ok: false, error: "forbidden"})
     end
 
     test "knows no template of a group elsewhere", ctx do
