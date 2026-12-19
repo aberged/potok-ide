@@ -2,7 +2,7 @@ defmodule PotokIdeWeb.GroupLive.Show.GroupDescriptionTab do
   use PotokIdeWeb, :html
 
   alias PotokIde.Social
-  alias PotokIde.Social.{Group, GroupAreas}
+  alias PotokIde.Social.{Group, GroupAreas, GroupPlaces}
   alias PotokIdeWeb.AppFrameKey
   alias PotokIdeWeb.Distance
   alias PotokIdeWeb.GroupLive.Show.{AppApi, AppHost, Components}
@@ -11,22 +11,38 @@ defmodule PotokIdeWeb.GroupLive.Show.GroupDescriptionTab do
   @doc """
   Where a group with a place stands, for the strip over its description: the
   areas the viewer sees around its pin, smallest first, or for a route the
-  areas it passes through and its length; and a link to the root's map: for
-  an area narrowed to it, for a route showing it, for a point with its pin in
-  focus. Nil for a group without a place, or for a guest.
+  areas it passes through and its length; and a link to a map: the map of its
+  parent when that parent is a map app Potok ships in its newest build (opened
+  on the place), otherwise the root's map (for an area narrowed to it, for a
+  route showing it, for a point with its pin in focus). Nil for a group without
+  a place, or for a guest.
   """
   def location(nil, _group), do: nil
 
   def location(profile, %Group{} = group) do
     if Group.placed?(group) do
       kind = GroupAreas.place_kind(group)
-      root = Social.root_group_id()
 
-      {shape, map_path} =
+      shape =
         case kind do
-          {:area, _size} -> {:area, ~p"/groups/#{root}/map?#{[area: group.id]}"}
-          {:route, _meters} -> {:route, ~p"/groups/#{root}/map?#{[route: group.id]}"}
-          _point -> {:point, ~p"/groups/#{root}/map?#{[place: group.id]}"}
+          {:area, _size} -> :area
+          {:route, _meters} -> :route
+          _point -> :point
+        end
+
+      map_path =
+        case GroupPlaces.map_parent(profile, group) do
+          %Group{id: parent_id} ->
+            ~p"/groups/#{parent_id}?#{[place: group.id]}"
+
+          nil ->
+            root = Social.root_group_id()
+
+            case shape do
+              :area -> ~p"/groups/#{root}/map?#{[area: group.id]}"
+              :route -> ~p"/groups/#{root}/map?#{[route: group.id]}"
+              :point -> ~p"/groups/#{root}/map?#{[place: group.id]}"
+            end
         end
 
       %{

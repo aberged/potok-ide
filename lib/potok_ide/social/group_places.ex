@@ -13,7 +13,17 @@ defmodule PotokIde.Social.GroupPlaces do
   import Ecto.Query
 
   alias PotokIde.Repo
-  alias PotokIde.Social.{Group, GroupAreas, GroupRoutes, NameSearch, Profile, Visibility}
+  alias PotokIde.Social
+
+  alias PotokIde.Social.{
+    AppBuilds,
+    Group,
+    GroupAreas,
+    GroupRoutes,
+    NameSearch,
+    Profile,
+    Visibility
+  }
 
   @doc """
   What a group with a place is loaded with here: what its pin needs, the boxes
@@ -34,6 +44,39 @@ defmodule PotokIde.Social.GroupPlaces do
   end
 
   def get_visible(%Profile{}, _id), do: nil
+
+  @doc """
+  The parent of `group`, when the profile sees it and its description is the
+  newest build of Potok's map app (`AppBuilds`): a place under that group opens
+  on its map, not on the root's. Nil for any other parent.
+  """
+  def map_parent(%Profile{} = profile, %Group{parent_id: parent_id})
+      when is_integer(parent_id) do
+    with %Group{} = parent <- Social.get_visible_group(profile, parent_id),
+         true <- parent.uses_api == true,
+         {:current, "potok-mapa"} <- AppBuilds.status(parent.description) do
+      parent
+    else
+      _other -> nil
+    end
+  end
+
+  def map_parent(%Profile{}, _group), do: nil
+
+  @doc """
+  The direct sub-group `id` of `parent` that has a place and the profile sees,
+  as the map of `parent` shows it: threads and direct conversations do not
+  count, records do. Nil otherwise.
+  """
+  def child_with_place(%Profile{} = profile, %Group{id: parent_id}, id) when is_integer(id) do
+    profile
+    |> Visibility.plain_groups()
+    |> where([g], g.parent_id == ^parent_id and g.id == ^id and not is_nil(g.latitude))
+    |> select([g], struct(g, ^[:id | fields()]))
+    |> Repo.one()
+  end
+
+  def child_with_place(%Profile{}, _parent, _id), do: nil
 
   @doc """
   The groups with a place the profile may see whose name holds `term`

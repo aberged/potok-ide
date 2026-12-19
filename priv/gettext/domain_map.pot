@@ -2070,7 +2070,7 @@ msgstr ""
 
 #: lib/potok_ide_web/domain_copy.ex:2444
 #, elixir-autogen, elixir-format
-msgid "An <Event>event</Event>'s place is words, and it can also stand on the map: at the place of a <Group>group</Group> or at a place of its own, never both. A place of its own is a point, an area or a route, as a group's is, drawn the same way, and an area or a route keeps its pin. Only a group with a place that the author sees can be picked, and the event then stands where the group stands, even after the group moves. Whoever does not see that group sees only the words, and deleting the group leaves the words as well. A link from a group or from an event opens the root's map on its place, which stands out whatever the filters, and an event shows a card of its own there."
+msgid "An <Event>event</Event>'s place is words, and it can also stand on the map: at the place of a <Group>group</Group> or at a place of its own, never both. A place of its own is a point, an area or a route, as a group's is, drawn the same way, and an area or a route keeps its pin. Only a group with a place that the author sees can be picked, and the event then stands where the group stands, even after the group moves. Whoever does not see that group sees only the words, and deleting the group leaves the words as well. A link from a group opens the map of its group on its place when that group is a map, and otherwise the root's map; a link from an event opens the root's map on the event's place. The place stands out whatever the filters, and an event shows a card of its own there."
 msgstr ""
 
 #: lib/potok_ide_web/domain_copy.ex:2442

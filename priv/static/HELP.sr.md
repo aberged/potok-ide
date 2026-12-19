@@ -555,6 +555,8 @@ Mesto grupi daješ u Uredi grupu, pod Lokacija:
 
 Za pin biraš jednu od 33 ikone ili sliku grupe, a u uglu pina stoji vrsta grupe. Grupa sa mapom (Mapa) pokazuje svoje podgrupe kao pinove, a „Dodaj mesto“ pravi novu, sa pinom i opisom iz šablona; slike i video sa uređaja mogu i oni koji dodaju mesto. Aplikacija u opisu može da te odvede na Mapu grupa i do tačke koju sama čuva, recimo do proizvođača ili mesta podele: pin tada nosi sliku grupe, a kartica ime grupe i reči aplikacije. Mesto same grupe se time ne menja.
 
+Sa stranice grupe sa mestom, **Prikaži na mapi** otvara mapu njene grupe kad je ona mapa, uvećanu na to mesto i sa istaknutim pinom (opis se otvara dodirom na pin); ako grupa nema svoju mapu, otvara mapu grupa na tom mestu.
+
 ![Lokacija: područje mesne zajednice](lokacija-podrucje)
 
 ## Fajlovi i tagovi {:#fajlovi-i-tagovi}

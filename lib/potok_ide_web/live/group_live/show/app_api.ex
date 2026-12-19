@@ -1329,7 +1329,8 @@ defmodule PotokIdeWeb.GroupLive.Show.AppApi do
        can_describe_places: places_maker?(access),
        can_upload_place_media:
          manages_children?(access) or (places_maker?(access) and map_app?(socket)),
-       can_edit_view: manages_children?(access)
+       can_edit_view: manages_children?(access),
+       focus: Map.get(socket.assigns, :map_place_focus)
      }, socket}
   end
 

@@ -75,7 +75,11 @@ Measured on a dev database with ~4,200 placed groups: view at zoom 7 in 19 ms, c
 
 `?place=ID` (a group's place, pin with a pulsing ring `.potok-focus-ring`, static under reduced motion; an area or route outlined), `?event=ID` (an event's place plus a card `#root-map-focus`), `?point=LAT,LNG&group=ID&label=TEXT` (a point an app keeps, `open_map`). `event` beats `place`, `place` beats `point`. A group or event the viewer cannot see changes nothing; a cancelled event shows nothing. An event's own area or route is fetched once with `root_map_focus_shape`.
 
-Trap: the calendar also reads `?event=`, and Show's tab-change branch calls both `CalendarState.assign_params` and `RootMapState.assign_params`. The map reads its focus params only when `active_tab == "map"`; a test fails without that guard.
+A place's page links to its **parent's map** when that parent is a map app Potok ships in its newest build (`GroupPlaces.map_parent/2`: `AppBuilds.status(parent.description)` is `{:current, "potok-mapa"}` and the viewer sees the parent): `/groups/P?place=G` for a point, an area or a route alike; otherwise the root's links stay (`?area=`, `?route=`, `?place=`). An older map build ignores `focus`, so a group whose map is outdated keeps the root's link until an editor refreshes the app. `GroupDescriptionTab.location/2` decides both, and the sheet over a map shows the same link.
+
+On a map's own page `GroupLive.Show` reads `?place=ID` (`map_place_focus/2`): only a signed-in viewer, a current shipped map build, and a direct sub-group with a place the viewer sees (`GroupPlaces.child_with_place/3`, records included, threads and direct conversations out) give `{id, lat, lng, shape, bbox?}`; `map_config` returns it as `focus` and nil otherwise. No App API method or SDK listener was added: the existing `getMapConfig` carries it. The map app starts fitted to it and marks its pin (`.pm-focus-ring`, as on the root's map) without opening the sheet; a place gathered into a cluster opens that cluster's list instead.
+
+Trap: the calendar also reads `?event=`, and Show's tab-change branch calls both `CalendarState.assign_params` and `RootMapState.assign_params`. The root map reads its focus params only when `active_tab == "map"` and the group is the root; the map app's page reads `place` only for a map, so the two do not collide. The map app reads `focus` each time it loads, so returning to the description tab reloads it and focuses the place again while the address still holds `?place=`.
 
 ## Event places
 

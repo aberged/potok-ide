@@ -549,6 +549,8 @@ You give a group its place in Edit group, under Location:
 
 For the pin you choose one of 33 icons or the group's picture, and the pin's corner shows the group's kind. A group with a map (Map) shows its sub-groups as pins, and "Add a place" makes a new one, with its pin and a description from a template; pictures and videos from the device go in for whoever adds the place too. An app in a description can take you to the Group map at a point it keeps itself, such as a producer or where goods are handed out: the pin then carries the group's picture, and the card the group's name and the app's words. The group's own place does not change.
 
+From a group's page, **Show on the map** opens its group's map when that group is a map, zoomed to the place with its pin marked (a tap on the pin opens its description); when the group has no map of its own, it opens the map of groups on that place.
+
 ![Location: the local community's area](lokacija-podrucje)
 
 ## Files and tags {:#fajlovi-i-tagovi}

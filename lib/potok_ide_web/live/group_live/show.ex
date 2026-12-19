@@ -10,11 +10,13 @@ defmodule PotokIdeWeb.GroupLive.Show do
     Access,
     AccessHistory,
     AccessOverview,
+    AppBuilds,
     AppData,
     AppProcesses,
     Group,
     GroupAltDescription,
     GroupAreas,
+    GroupPlaces,
     GroupPresets,
     GroupRole,
     GroupRoutes,
@@ -1265,6 +1267,7 @@ defmodule PotokIdeWeb.GroupLive.Show do
          |> assign_tab_forms(active_tab)
          |> assign(:edit_group_form, edit_group_form(group, active_tab))
          |> assign(:group_location, nil)
+         |> assign(:map_place_focus, nil)
          |> reset_location_draft(false)
          |> assign(:link_card, link_card(group, active_tab))
          |> assign(:edit_group_section, opening_edit_section(params))
@@ -1315,8 +1318,62 @@ defmodule PotokIdeWeb.GroupLive.Show do
   def handle_params(params, uri, socket) do
     # A new tab or app puts the page in or out of an app's live room.
     {:noreply, socket} = handle_route(params, uri, socket)
-    {:noreply, AppLive.sync(socket)}
+
+    {:noreply,
+     socket
+     |> assign_map_place_focus(params)
+     |> AppLive.sync()}
   end
+
+  # A link from a place's page opens the map of its parent on it (`?place=`):
+  # the map app reads the place from `map_config`, frames it and marks its pin.
+  # Only a map of Potok's newest build reads it, for a viewer signed in who sees
+  # the place as a direct sub-group with a place; anything else leaves the map
+  # as it was.
+  defp assign_map_place_focus(socket, params) do
+    place_param = Map.get(params, "place")
+
+    if is_nil(place_param) and is_nil(socket.assigns[:map_place_focus]) do
+      socket
+    else
+      focus = map_place_focus(socket, place_param)
+
+      if focus == socket.assigns[:map_place_focus],
+        do: socket,
+        else: assign(socket, :map_place_focus, focus)
+    end
+  end
+
+  defp map_place_focus(%{assigns: assigns}, place_param) do
+    with %Group{} = group <- assigns.group,
+         true <- group.uses_api == true,
+         {:current, "potok-mapa"} <- AppBuilds.status(group.description),
+         %Profile{} = profile <- assigns.current_profile,
+         id when is_integer(id) <- parse_map_place_id(place_param),
+         %Group{} = child <- GroupPlaces.child_with_place(profile, group, id) do
+      shape = GroupPlaces.shape(child)
+
+      %{id: child.id, lat: child.latitude, lng: child.longitude, shape: place_shape(shape)}
+      |> Map.merge(place_bbox(child, shape))
+    else
+      _other -> nil
+    end
+  end
+
+  defp parse_map_place_id(param) do
+    case Integer.parse(to_string(param)) do
+      {id, ""} when id > 0 -> id
+      _invalid -> nil
+    end
+  end
+
+  defp place_shape(:point), do: "point"
+  defp place_shape(:area), do: "area"
+  defp place_shape(:route), do: "route"
+
+  defp place_bbox(%Group{} = group, :area), do: %{bbox: GroupAreas.bbox(group)}
+  defp place_bbox(%Group{} = group, :route), do: %{bbox: GroupRoutes.bbox(group)}
+  defp place_bbox(_group, :point), do: %{}
 
   defp handle_route(params, uri, socket) do
     asked = params["as"]
