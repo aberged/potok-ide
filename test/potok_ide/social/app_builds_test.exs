@@ -68,6 +68,7 @@ defmodule PotokIde.Social.AppBuildsTest do
   test "says which preset each app comes with" do
     assert AppBuilds.preset("potok-feed") == "feed"
     assert AppBuilds.preset("potok-mleko") == "orders"
+    assert AppBuilds.preset("potok-flajeri") == "flajeri"
     assert AppBuilds.preset("potok-feed-creator") == nil
   end
 end

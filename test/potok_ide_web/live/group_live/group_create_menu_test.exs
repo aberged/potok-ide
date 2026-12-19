@@ -67,7 +67,8 @@ defmodule PotokIdeWeb.GroupLive.GroupCreateMenuTest do
 
       assert has_element?(lv, "dialog#group-create-menu")
 
-      for preset <- ~w(chat folder feed polls questionnaire map orders budget site page projekti) do
+      for preset <-
+            ~w(chat folder feed polls questionnaire map orders budget site page projekti flajeri) do
         assert has_element?(lv, "#group-create-preset-#{preset}")
       end
 
@@ -375,6 +376,19 @@ defmodule PotokIdeWeb.GroupLive.GroupCreateMenuTest do
       assert path == ~p"/groups/#{group.id}"
       assert flash["info"]
       assert group.preset == :projekti
+      assert group.uses_api
+    end
+
+    test "flyers lead to their app, which asks for the streets first", ctx do
+      lv = ctx |> sub_groups() |> open_menu() |> pick("flajeri")
+
+      assert has_element?(lv, "#group-create-summary")
+
+      {path, flash, group} = create(lv, "Flajeri u kraju")
+
+      assert path == ~p"/groups/#{group.id}"
+      assert flash["info"]
+      assert group.preset == :flajeri
       assert group.uses_api
     end
 

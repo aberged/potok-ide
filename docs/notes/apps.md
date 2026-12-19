@@ -144,7 +144,7 @@ Traps:
 - `<.input field=...>` hides errors until the input is "used". A field removed in the template editor passes `errors` explicitly, so the error shows at once.
 - `mix potok.sr_cyrl` breaks an inflected kept word ("Markdownu"). Word the Serbian so the kept word stays whole.
 
-## Collections with rules: Forma, Naručivanje, Budžet and Projekti
+## Collections with rules: Forma, Naručivanje, Budžet, Projekti and Flajeri
 
 Rules, calls and limits are in the README ("Collections and rules") and [forma.md](/docs/forma.md); the code is [app_data.ex](/lib/potok_ide/social/app_data.ex) and [app_files.ex](/lib/potok_ide/social/app_files.ex). The server knows nothing about questions, orders or tasks. It knows who writes which collection, who reads it, how often and until when.
 
@@ -152,6 +152,7 @@ Rules, calls and limits are in the README ("Collections and rules") and [forma.m
 - What a rule cannot say, the app keeps itself. Naručivanje (`potok-mleko`, preset `orders`) has a deadline per round, one order per person and round (the earliest counts, editors delete extras), and cancelling as an empty order, because authors cannot delete their own values. Its driver's ticks live in the driver's own value (`edit_own`), so Potok lets only the driver tick.
 - Budžet (`potok-budzet`, preset `budget`, [budzet.md](/docs/budzet.md)) keeps one value per transaction and writes `month` and `year` into it, because `match` compares whole values and cannot ask for a range of dates. Its sums come from `aggregateValues`, which answers only someone who reads the whole collection and returns at most 50 buckets, so it groups by one month, category or account at a time. A viewer who may only write sees their own values and gets no overview.
 - Projekti (`potok-projekti`, preset `projekti`) keeps a board in `zadaci`, `projekti` and `komentari`, and its config holds the columns, what the board has (comments, checklists, due dates, points, the group's calendar, who is here) and who writes and reads, together with the rules it saves for those three collections: `write`, `read` and `edit_own`. Its default is everyone writing and everyone reading, and until an editor saves that config the board says it has no rules. Every change is a new value under the same `key` with `rev + 1`, carrying `by` and `byName`, so the board reads the newest revision while the ones before it are that task's history; a comment is a value of its own that names its task. A task with a due date can stand in the group's calendar (`saveEvent` on `zadatak:<key>`, with a reminder a day before).
+- Flajeri (`potok-flajeri`, preset `flajeri`) keeps each street whole, with its house numbers and mailboxes, in a value of `addresses` under the street's id; the newest value of an id is the one in force, so a street with a hundred numbers from one range fits in one save. Every handover is a value of `drops` (`a` address, `s` street, `n` whole, negative for a correction, `|n| ≤ 9999`), since values cannot be changed. Nothing is deleted: a street or a number is archived and stays in its street's and the total sums. The totals per address, per street and in all are counted in the app from the drops its viewer may read (`caps.history.read` says whether they hold the history role). An empty `history` collection with a `read` rule gives it that cap.
 - `AppData.save_config/5` normalizes what it gets (adds `files`, `rules`): compare with the config read back, not with what was sent.
 
 Traps:
@@ -186,4 +187,4 @@ Traps:
 
 ## App repositories
 
-The apps are projects of their own next to this one, all public: the template `potok-vite`, and `potok-feed`, `potok-feed-creator`, `potok-glasanje`, `potok-forme`, `potok-mapa`, `potok-mleko`, `potok-sajt`, `potok-budzet` and others. Potok deploys only the copies committed in `priv/apps`. A change to the App API changes the template's `potok.ts` and `potok-dev.ts` first, then the apps that use the call. FeedCreator's tests build reply types by hand, so a new field in a reply breaks its `tsc`.
+The apps are projects of their own next to this one, all public: the template `potok-vite`, and `potok-feed`, `potok-feed-creator`, `potok-glasanje`, `potok-forme`, `potok-mapa`, `potok-mleko`, `potok-sajt`, `potok-budzet`, `potok-projekti`, `potok-flajeri` and others. Potok deploys only the copies committed in `priv/apps`. A change to the App API changes the template's `potok.ts` and `potok-dev.ts` first, then the apps that use the call. FeedCreator's tests build reply types by hand, so a new field in a reply breaks its `tsc`.

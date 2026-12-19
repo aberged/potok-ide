@@ -2,7 +2,7 @@ defmodule Mix.Tasks.Potok.SyncApps do
   @moduledoc """
   Copies the builds of the apps that presets come with into `priv/apps`: those
   of a Feed group, of a group for polls, of a form, of a map, of ordering, of a
-  budget, of a site and of a board of projects.
+  budget, of a site, of a board of projects and of flyers.
 
   `PotokIde.Social.GroupPresets` reads them from there. The apps are projects
   of their own, next to this one, and the deploy does not reach them, so their
@@ -28,7 +28,8 @@ defmodule Mix.Tasks.Potok.SyncApps do
     {"../potok-mleko/dist/potok-build.html", "priv/apps/narucivanje.html"},
     {"../potok-budzet/dist/potok-build.html", "priv/apps/budzet.html"},
     {"../potok-sajt/dist/potok-build.html", "priv/apps/sajt.html"},
-    {"../potok-projekti/dist/potok-build.html", "priv/apps/projekti.html"}
+    {"../potok-projekti/dist/potok-build.html", "priv/apps/projekti.html"},
+    {"../potok-flajeri/dist/potok-build.html", "priv/apps/flajeri.html"}
   ]
 
   @impl Mix.Task

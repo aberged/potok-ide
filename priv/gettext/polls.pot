@@ -374,7 +374,7 @@ msgstr ""
 msgid "My groups"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show.ex:680
+#: lib/potok_ide_web/live/group_live/show.ex:682
 #: lib/potok_ide_web/live/group_live/show/polls_tab.ex:31
 #, elixir-autogen, elixir-format
 msgid "My polls"
@@ -520,9 +520,9 @@ msgstr ""
 msgid "Poll"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show.ex:681
+#: lib/potok_ide_web/live/group_live/show.ex:683
 #: lib/potok_ide_web/live/group_live/show/access_catalog.ex:152
-#: lib/potok_ide_web/live/group_live/show/create_menu.ex:273
+#: lib/potok_ide_web/live/group_live/show/create_menu.ex:279
 #: lib/potok_ide_web/live/group_live/show/group_menu.ex:57
 #: lib/potok_ide_web/live/group_live/show/history_snapshot.ex:336
 #: lib/potok_ide_web/live/group_live/show/polls_tab.ex:32
@@ -909,12 +909,12 @@ msgstr ""
 msgid "of %{count} who may vote"
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/create_menu.ex:276
+#: lib/potok_ide_web/live/group_live/show/create_menu.ex:282
 #, elixir-autogen, elixir-format
 msgid "It opens on the Polls app, a board of the group's polls, where members vote and start new ones."
 msgstr ""
 
-#: lib/potok_ide_web/live/group_live/show/create_menu.ex:274
+#: lib/potok_ide_web/live/group_live/show/create_menu.ex:280
 #, elixir-autogen, elixir-format
 msgid "Votes and decisions, in one place."
 msgstr ""

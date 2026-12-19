@@ -26,7 +26,8 @@ defmodule PotokIde.Social.Group do
     :budget,
     :site,
     :page,
-    :projekti
+    :projekti,
+    :flajeri
   ]
 
   @location_fields [:latitude, :longitude, :pin_icon]

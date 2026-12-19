@@ -272,6 +272,7 @@ Podgrupu praviš dugmetom + na kartici Podgrupe ili iz menija grupe. Prvo biraš
 - **Budžet**: prihodi i troškovi domaćinstva, udruženja, projekta, zgrade ili firme, sa planom.
 - **Sajt**: [sajt](#sajt) sa menijima, stranicama i člancima po rubrikama, u temi koju biraš.
 - **Projekti**: zadaci na tabli, po kolonama, sa rokovima, ček-listama i komentarima.
+- **Flajeri**: ulice, kućni brojevi i sandučići, i koliko je flajera ostavljeno na kojoj adresi.
 - **Stranica**: tekst koji se prvi vidi, napravljen iz šablona.
 
 U drugom koraku upišeš naziv i biraš da li je grupa javna i da li nasleđuje članove: sve ili samo one sa ulogama koje izabereš. „Podesi sve ručno“ otvara pun obrazac. Nova grupa dobija sliku svoje vrste, koju menjaš u Uredi grupu.

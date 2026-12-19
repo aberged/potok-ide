@@ -18,6 +18,7 @@ defmodule PotokIde.Social.GroupPresetsTest do
   @budget_build "priv/apps/budzet.html"
   @projects_build "priv/apps/projekti.html"
   @site_build "priv/apps/sajt.html"
+  @flyers_build "priv/apps/flajeri.html"
 
   setup do
     {_account, owner} = account_with_profile!("preset-owner")
@@ -193,6 +194,21 @@ defmodule PotokIde.Social.GroupPresetsTest do
       assert group.inherits_members
       refute group.is_public
       assert GroupPresets.shown(group) == :projekti
+      assert Social.list_child_groups(group) == []
+    end
+
+    test "flyers open on their app, closed, for the members of the parent", ctx do
+      assert {:ok, %{group: group, feed: nil}} = create(ctx, "flajeri")
+
+      assert group.uses_api
+      assert group.preset == :flajeri
+      assert group.home_page == :description
+      assert group.description_format == :html
+      assert group.description == File.read!(@flyers_build)
+      assert group.description =~ ~s(<meta name="potok-app" content="potok-flajeri">)
+      assert group.inherits_members
+      refute group.is_public
+      assert GroupPresets.shown(group) == :flajeri
       assert Social.list_child_groups(group) == []
     end
 

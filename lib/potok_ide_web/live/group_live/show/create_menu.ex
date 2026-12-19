@@ -226,6 +226,12 @@ defmodule PotokIdeWeb.GroupLive.Show.CreateMenu do
   defp created_message("projekti"),
     do: gettext("The board is ready. Add the columns you work with, then the first task.")
 
+  defp created_message("flajeri"),
+    do:
+      gettext(
+        "The flyers app is ready. Enter the streets and house numbers, then what was left at each address."
+      )
+
   defp created_message(_preset), do: gettext("Group created.")
 
   # Where the work goes on. An empty feed has nowhere to write from.
@@ -343,6 +349,17 @@ defmodule PotokIdeWeb.GroupLive.Show.CreateMenu do
         summary:
           gettext(
             "It opens on the Projects app: a board with a column per status, tasks with due dates, checklists and comments, and the projects they add up to."
+          )
+      },
+      %{
+        key: "flajeri",
+        icon: "hero-envelope-open",
+        mark: "hero-envelope-open-micro",
+        title: gettext("Flyers"),
+        hint: gettext("Who left how many flyers, per street and address."),
+        summary:
+          gettext(
+            "It opens on the Flyers app: you enter the streets and house numbers with their mailboxes, members write down how many flyers they left at each address, and the totals add up live per address, per street and in all."
           )
       },
       %{

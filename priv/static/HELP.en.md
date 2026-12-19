@@ -266,6 +266,7 @@ You create a sub-group with the + button on the Sub-groups tab or from the group
 - **Budget**: the income and expenses of a household, a club, a project, a building or a firm, with a plan.
 - **Site**: a [site](#sajt) with menus, pages and articles in sections, in a theme you pick.
 - **Projects**: tasks on a board, in columns, with due dates, checklists and comments.
+- **Flyers**: streets, house numbers and mailboxes, and how many flyers were left at each address.
 - **Page**: a text people see first, made from a template.
 
 In the second step you enter the name and choose whether the group is public and whether it inherits members: all of them, or only those with the roles you choose. "Set everything up yourself" opens the full form. A new group starts out with its kind's picture, which you change in Edit group.

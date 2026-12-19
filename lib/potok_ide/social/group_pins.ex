@@ -69,6 +69,7 @@ defmodule PotokIde.Social.GroupPins do
     {"budget", "wallet"},
     {"site", "window"},
     {"projekti", "clipboard-document-check"},
+    {"flajeri", "envelope-open"},
     {"app", "puzzle-piece"},
     {"none", "map-pin"}
   ]

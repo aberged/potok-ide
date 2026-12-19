@@ -11,7 +11,7 @@ blue='#0a5bc4'
 
 for pair in chat:chat-bubble-left-right folder:folder feed:newspaper polls:chart-bar \
   questionnaire:clipboard-document-list map:map orders:shopping-bag budget:wallet site:window \
-  projekti:clipboard-document-check page:document-text; do
+  projekti:clipboard-document-check flajeri:envelope-open page:document-text; do
   key=${pair%%:*}
   icon=${pair#*:}
   paths=$(tr '\n' ' ' < "$icons/$icon.svg" | sed -e 's/<svg[^>]*>//' -e 's#</svg>##')
