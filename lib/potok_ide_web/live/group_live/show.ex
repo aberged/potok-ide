@@ -5425,7 +5425,7 @@ defmodule PotokIdeWeb.GroupLive.Show do
   # a time, and like a picture a message in the chat with a signed address.
   defp allow_description_video_upload(socket) do
     opts = [
-      accept: ~w(video/mp4 video/webm video/quicktime),
+      accept: ValueAttachment.video_types(),
       max_entries: 1,
       max_file_size: Storage.max_file_size(),
       auto_upload: true,

@@ -885,13 +885,14 @@ const potok = {
 
   // A picture of the app itself, for its editors, and for a member adding a
   // place on a map. Resolves with `file.url`, an address anyone who sees the
-  // app can open.
+  // app can open, and `file.path` (`/pictures/i/<id>`), what a description
+  // stores so Potok signs it again when it draws it.
   uploadImage: (file, options = {}) =>
     call("upload_image", {}, {file, onProgress: options.onProgress}),
 
   // A picture or a video of the app itself, for its editors, and for a member
   // adding a place on a map: a video may be as big as any file. Resolves with
-  // `file.url`, as `uploadImage` does.
+  // `file.url` and `file.path`, as `uploadImage` does.
   uploadMedia: (file, options = {}) =>
     call("upload_media", {}, {file, onProgress: options.onProgress}),
 

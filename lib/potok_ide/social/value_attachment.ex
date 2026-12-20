@@ -108,6 +108,15 @@ defmodule PotokIde.Social.ValueAttachment do
   def image?(type) when is_binary(type), do: type in @image_types
   def image?(_), do: false
 
+  @doc "The picture types Potok shows in place."
+  def image_types, do: @image_types
+
+  @doc "The video types Potok plays in place."
+  def video_types, do: @video_types
+
+  @doc "The audio types Potok plays in place."
+  def audio_types, do: @audio_types
+
   @doc "How the app previews the file: `:image`, `:video`, `:audio`, or `nil` (download only)."
   def media_kind(%__MODULE__{content_type: type}), do: media_kind(type)
   def media_kind(type) when type in @image_types, do: :image

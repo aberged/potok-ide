@@ -127,6 +127,17 @@ defmodule PotokIdeWeb.PostTemplates.PostTest do
       end
     end
 
+    test "keeps a picture the form sent from the device, and signs it when it is shown" do
+      description = Post.encode("photo", %{"image" => "/pictures/i/7", "title" => "Jutro"})
+
+      assert description =~ ~s(<img src="/pictures/i/7")
+
+      shown = shown(description)
+      assert shown =~ "/pictures/"
+      refute shown =~ "/pictures/i/7"
+      assert shown =~ "Jutro"
+    end
+
     test "turns no field into markup" do
       hostile = "<img src=x onerror=alert(1)>"
 

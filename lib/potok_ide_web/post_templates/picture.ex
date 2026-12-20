@@ -34,11 +34,12 @@ defmodule PotokIdeWeb.PostTemplates.Picture do
   @link_salt "description picture link"
   @max_age 30 * 24 * 60 * 60
 
-  # `src`/`href` of a picture or a document, in either of the forms above:
-  # `/pictures/i/<id>` (what a description stores now) or `/pictures/<token>`,
-  # absolute (as `address/1` writes) or relative (as imported sites hold). A
-  # `Phoenix.Token` is base64url with a `.` between payload and signature.
-  @address_regex ~r{(src|href)="((?:https?://[^/"]+)?)/pictures/(?:i/)?([A-Za-z0-9_.-]+)"}
+  # `src`/`href` of a picture or a document, or `poster` of a video, in any of
+  # the forms above: `/pictures/i/<id>` (what a description stores now) or
+  # `/pictures/<token>`, absolute (as `address/1` writes) or relative (as
+  # imported sites hold). A `Phoenix.Token` is base64url with a `.` between
+  # payload and signature.
+  @address_regex ~r{(src|href|poster)="((?:https?://[^/"]+)?)/pictures/(?:i/)?([A-Za-z0-9_.-]+)"}
 
   @doc "How long a link a description is shown with works, in seconds."
   def max_age, do: @max_age

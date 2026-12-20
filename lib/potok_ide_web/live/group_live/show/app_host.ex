@@ -169,7 +169,10 @@ defmodule PotokIdeWeb.GroupLive.Show.AppHost do
   end
 
   # A picture of the app has an address anyone who sees the app can open; a
-  # file of a value is opened through `file_url`, by who may.
+  # file of a value is opened through `file_url`, by who may. `path` is the
+  # address a description stores for a picture or a video of an app (Potok
+  # signs it when it draws the description); a document's `path` would not
+  # open, so only the kept media carry it.
   defp app_file_payload(attachment, upload) do
     payload = %{
       file: attachment.id,
@@ -178,9 +181,19 @@ defmodule PotokIdeWeb.GroupLive.Show.AppHost do
       type: attachment.content_type
     }
 
-    if upload.collection,
-      do: payload,
-      else: Map.put(payload, :url, PostTemplates.Picture.address(attachment))
+    if upload.collection do
+      payload
+    else
+      payload =
+        Map.merge(payload, %{
+          url: PostTemplates.Picture.address(attachment),
+          path: PostTemplates.Picture.path(attachment)
+        })
+
+      if attachment.content_type in ValueAttachment.document_types(),
+        do: Map.delete(payload, :path),
+        else: payload
+    end
   end
 
   defp app_upload_done(%{assigns: %{app_upload: %{ref: ref}}} = socket, result) do

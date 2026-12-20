@@ -187,6 +187,17 @@ defmodule PotokIdeWeb.AttachmentControllerTest do
       assert get_resp_header(conn, "x-content-type-options") == ["nosniff"]
     end
 
+    test "?download=1 downloads a picture that is otherwise shown in place", %{
+      conn: conn,
+      image: image
+    } do
+      conn = get(conn, path(image) <> "?download=1")
+
+      assert response(conn, 200) == "png-bytes"
+      assert [disposition] = get_resp_header(conn, "content-disposition")
+      assert disposition =~ ~s(attachment; filename="photo.png")
+    end
+
     test "has a full address, which FeedCreator keeps", %{image: image} do
       assert "http" <> _rest = Picture.address(image)
     end

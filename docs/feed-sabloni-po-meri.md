@@ -46,7 +46,7 @@ Sva tri poziva traže `edit_group` — osim `listTemplates` i `renderTemplate`, 
 
 ## Slike i video
 
-Slika ili video sa uređaja u Uredi grupu ide u chat grupe kao poruka sa fajlom, a u FeedCreatoru u podgrupu Fajlovi aplikacije. Obe adrese su potpisane i otvaraju se bez prijave, i u privatnoj grupi. Video ide kakav jeste, do veličine bilo kog fajla; sanitizer pušta `<video>` sa `controls`, `playsinline`, `preload` (`none`, `metadata`) i `src`/`poster` samo preko `http` i `https`.
+Slika ili video sa uređaja u Uredi grupu ide u chat grupe kao poruka sa fajlom, a u FeedCreatoru u podgrupu Fajlovi aplikacije. Uredi grupu u polje upisuje `/pictures/i/<id>`, koji se potpisuje pri svakom prikazu opisa (link važi 30 dana od poslednjeg prikaza); aplikacije dobijaju potpisanu adresu iz `uploadImage`/`uploadMedia`, koja važi bez roka jer Potok ne crta ponovo kod aplikacije. Opis mesta ili objave koji Potok crta čuva `file.path` istog uploada (`/pictures/i/<id>`), pa se i te slike potpisuju pri svakom prikazu; ageless adresa `file.url` ostaje za ono što crta sama aplikacija (blokovi sajta, slike forme). Fajlovi koje aplikacija čuva („kept”) brišu se dan pošto ih nijedan opis ili podatak aplikacije više ne pominje. Alternativni opisi ne primaju sliku ni video sa uređaja (poruka u chatu bi videla cela grupa, a opis može biti samo za neke uloge). Obe adrese prolaze kroz istu proveru u šablonima (`safe_image`/`safe_video` i njihove kopije u aplikacijama). Video ide kakav jeste, do veličine bilo kog fajla; sanitizer pušta `<video>` sa `controls`, `playsinline`, `preload` (`none`, `metadata`) i `src`/`poster` samo preko `http` i `https`.
 
 ## Bezbednost
 

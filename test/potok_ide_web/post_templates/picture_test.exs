@@ -62,6 +62,13 @@ defmodule PotokIdeWeb.PostTemplates.PictureTest do
     assert {:ok, 7} = Picture.verify(token(url))
   end
 
+  test "signs a video's poster as well" do
+    html = Picture.sign_html(~s(<video src="/pictures/i/7" poster="/pictures/i/8"></video>))
+
+    [poster] = Regex.run(~r/poster="([^"]+)"/, html, capture: :all_but_first)
+    assert {:ok, 8} = Picture.verify(token(poster))
+  end
+
   test "refuses a token of another salt or none" do
     assert {:error, _reason} = Picture.verify("garbage")
     assert {:error, _reason} = Picture.verify(nil)

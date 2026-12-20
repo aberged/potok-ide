@@ -36,11 +36,10 @@ defmodule PotokIde.Social.AppFiles do
   alias PotokIde.Social
   alias PotokIde.Social.{Access, AppData, Group, Profile, Value, ValueAttachment, ValueRules}
   alias PotokIde.Storage
+  alias PotokIdeWeb.PostTemplates.Picture
 
   @files "files"
   @image_slot "_image"
-  @image_types ~w(image/png image/jpeg image/gif image/webp image/avif)
-  @video_types ~w(video/mp4 video/webm video/quicktime)
   @max_image_bytes 10 * 1024 * 1024
   @max_document_bytes 20 * 1024 * 1024
   @max_app_bytes 1024 * 1024 * 1024
@@ -237,7 +236,7 @@ defmodule PotokIde.Social.AppFiles do
   signed address.
   """
   def prepare_media(%Profile{} = profile, %Group{} = group, alt, file, opts \\ []) do
-    if file.type in @video_types,
+    if file.type in ValueAttachment.video_types(),
       do: prepare_kept(profile, group, alt, file, Storage.max_file_size(), opts),
       else: prepare_image(profile, group, alt, file, opts)
   end
@@ -292,9 +291,10 @@ defmodule PotokIde.Social.AppFiles do
   end
 
   defp image_fits(file) do
-    if file.type in @image_types and file.size > 0 and file.size <= @max_image_bytes,
-      do: :ok,
-      else: {:error, :invalid_files}
+    if file.type in ValueAttachment.image_types() and file.size > 0 and
+         file.size <= @max_image_bytes,
+       do: :ok,
+       else: {:error, :invalid_files}
   end
 
   defp size_fits(file, max_bytes) do
@@ -589,30 +589,132 @@ defmodule PotokIde.Social.AppFiles do
   end
 
   @doc """
-  Deletes files sent more than a day before `now` that no value claimed, and
-  files whose value is gone. Returns how many.
+  Deletes files sent more than a day before `now` that no value claimed, files
+  whose value is gone, and kept files (an app's own pictures, videos and
+  documents) that no saved description, article or config of the app names any
+  more. Returns how many files were deleted.
   """
   def sweep(%DateTime{} = now \\ DateTime.utc_now()) do
     since = DateTime.add(now, -@unclaimed_for_seconds, :second)
 
+    unclaimed_keys =
+      from(v in Value,
+        where:
+          v.collection == @files and
+            ((v.inserted_at < ^since and
+                fragment(
+                  "? ->> 'response' IS NULL AND COALESCE(? ->> 'kept', 'false') <> 'true'",
+                  v.data,
+                  v.data
+                )) or
+               fragment(
+                 "? ->> 'response' IS NOT NULL AND NOT EXISTS (SELECT 1 FROM \"values\" r WHERE r.id = (? ->> 'response')::bigint)",
+                 v.data,
+                 v.data
+               ))
+      )
+      |> delete_files()
+
+    kept_keys = sweep_kept(since)
+
+    keys = unclaimed_keys ++ kept_keys
+    Storage.delete_later(keys)
+    length(keys)
+  end
+
+  # A kept file survives while a saved description or app data of its app
+  # names it: by its id (`/pictures/i/<id>`, what descriptions store) or by
+  # its ageless token (`/pictures/<token>`, what an app's own code holds).
+  # Anything else has been abandoned (a place never saved, a picture taken
+  # out of a description, a deleted article) and goes after a day.
+  defp sweep_kept(since) do
+    kept =
+      from(v in Value,
+        where:
+          v.collection == @files and v.inserted_at < ^since and
+            fragment("? ->> 'kept' = 'true'", v.data),
+        select: %{id: v.id, app: fragment("(? ->> 'app')::bigint", v.data)}
+      )
+      |> Repo.all()
+      |> Enum.group_by(& &1.app)
+
+    kept_keys =
+      for {app_id, values} <- kept,
+          is_integer(app_id),
+          ids = app_reference_ids(app_id),
+          value <- values,
+          attachment =
+            Repo.one(
+              from a in ValueAttachment,
+                where: a.value_id == ^value.id,
+                select: %{id: a.id}
+            ),
+          is_map(attachment),
+          not MapSet.member?(ids, attachment.id),
+          do: value.id
+
+    delete_files(from v in Value, where: v.id in ^kept_keys)
+  end
+
+  @picture_code ~r{/pictures/(?:i/)?([A-Za-z0-9_.-]+)}
+
+  defp app_reference_ids(app_id) do
+    (group_descriptions(app_id) ++ app_data_texts(app_id))
+    |> Enum.reduce(MapSet.new(), &add_picture_ids/2)
+  end
+
+  # A description stores the file's id (`/pictures/i/<id>`, what descriptions
+  # store now), while an app's own code keeps a signed address
+  # (`/pictures/<token>`, which has no age). Both stand for the attachment.
+  defp add_picture_ids(text, ids) when is_binary(text) do
+    @picture_code
+    |> Regex.scan(text, capture: :all_but_first)
+    |> Enum.reduce(ids, fn [code], acc ->
+      case Integer.parse(code) do
+        {id, ""} when id > 0 -> MapSet.put(acc, id)
+        _token -> put_verified_id(acc, code)
+      end
+    end)
+  end
+
+  defp add_picture_ids(_text, ids), do: ids
+
+  defp put_verified_id(ids, code) do
+    case Picture.verify(code) do
+      {:ok, id} when is_integer(id) -> MapSet.put(ids, id)
+      _not_a_picture -> ids
+    end
+  end
+
+  # The descriptions of the app's group and every group below it, alternative
+  # descriptions included: a map keeps its places and a feed its posts there.
+  @subtree_descriptions_sql """
+  WITH RECURSIVE tree AS (
+    SELECT id, description FROM groups WHERE id = $1
+    UNION ALL
+    SELECT g.id, g.description FROM groups g JOIN tree t ON g.parent_id = t.id
+  )
+  SELECT description FROM tree WHERE description IS NOT NULL
+  UNION ALL
+  SELECT d.description FROM group_alt_descriptions d JOIN tree t ON d.group_id = t.id
+  WHERE d.description IS NOT NULL
+  """
+
+  defp group_descriptions(app_id) do
+    %{rows: rows} = Repo.query!(@subtree_descriptions_sql, [app_id])
+    Enum.map(rows, fn [text] -> text end)
+  end
+
+  # The app's data values (configs, including a site's blocks and a form's
+  # pictures), never the files themselves.
+  defp app_data_texts(app_id) do
     from(v in Value,
       where:
-        v.collection == @files and
-          ((v.inserted_at < ^since and
-              fragment(
-                "? ->> 'response' IS NULL AND COALESCE(? ->> 'kept', 'false') <> 'true'",
-                v.data,
-                v.data
-              )) or
-             fragment(
-               "? ->> 'response' IS NOT NULL AND NOT EXISTS (SELECT 1 FROM \"values\" r WHERE r.id = (? ->> 'response')::bigint)",
-               v.data,
-               v.data
-             ))
+        v.group_id == ^app_id and v.is_data == true and
+          fragment("? IS DISTINCT FROM ?", v.collection, @files),
+      select: fragment("?::text", v.data)
     )
-    |> delete_files()
-    |> tap(&Storage.delete_later/1)
-    |> length()
+    |> Repo.all()
   end
 
   # The rows go now and the keys come back, as the bytes may only go once the

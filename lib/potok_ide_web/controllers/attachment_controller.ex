@@ -25,13 +25,14 @@ defmodule PotokIdeWeb.AttachmentController do
 
   # A picture or a video used in a description, or a document an app keeps
   # (`AppFiles.prepare_document/4`). Holding its signed address is the whole
-  # check, and it only ever opens one of those: a picture or a video in place,
-  # a document as a download, like every file that is neither.
-  def picture(conn, %{"token" => token}) do
+  # check, and it only ever opens one of those: a picture or a video in place
+  # (or as a download with `?download=1`), a document as a download, like every
+  # file that is neither.
+  def picture(conn, %{"token" => token} = params) do
     with {:ok, id} <- Picture.verify(token),
          %ValueAttachment{} = attachment <- Social.get_attachment(id),
          true <- picture_access?(conn, attachment),
-         disposition when disposition != nil <- picture_disposition(attachment) do
+         disposition when disposition != nil <- picture_disposition(attachment, params) do
       serve(conn, attachment, disposition)
     else
       _ -> send_resp(conn, 404, "")
@@ -54,11 +55,16 @@ defmodule PotokIdeWeb.AttachmentController do
     end
   end
 
-  defp picture_disposition(attachment) do
+  defp picture_disposition(attachment, params) do
     cond do
-      ValueAttachment.media_kind(attachment) in [:image, :video] -> :inline
-      attachment.content_type in ValueAttachment.document_types() -> :attachment
-      true -> nil
+      ValueAttachment.media_kind(attachment) in [:image, :video] ->
+        if Map.has_key?(params, "download"), do: :attachment, else: :inline
+
+      attachment.content_type in ValueAttachment.document_types() ->
+        :attachment
+
+      true ->
+        nil
     end
   end
 

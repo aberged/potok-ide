@@ -824,8 +824,6 @@ defmodule PotokIdeWeb.GroupLive.Show.EditGroupTab do
                 roles={@roles}
                 format_options={@format_options}
                 template_list_open={@template_list == "alt-description"}
-                picture_upload={@picture_upload}
-                video_upload={@video_upload}
                 catalog={@template_catalog}
                 class="basis-full"
               />
@@ -840,8 +838,6 @@ defmodule PotokIdeWeb.GroupLive.Show.EditGroupTab do
             roles={@roles}
             format_options={@format_options}
             template_list_open={@template_list == "alt-description"}
-            picture_upload={@picture_upload}
-            video_upload={@video_upload}
             catalog={@template_catalog}
             class="mt-4"
           />
@@ -991,11 +987,12 @@ defmodule PotokIdeWeb.GroupLive.Show.EditGroupTab do
   attr :roles, :list, required: true
   attr :format_options, :list, required: true
   attr :template_list_open, :boolean, default: false
-  attr :picture_upload, :any, default: nil
-  attr :video_upload, :any, default: nil
   attr :catalog, :list, default: []
   attr :class, :any, default: nil
 
+  # No picture from the device in an alternative description: it would go to
+  # the group's chat, seen by everyone in the group, while the description may
+  # be meant for certain roles alone. A link works for any audience.
   defp alt_description_form(assigns) do
     assigns =
       assign(
@@ -1084,8 +1081,6 @@ defmodule PotokIdeWeb.GroupLive.Show.EditGroupTab do
         format_options={@format_options}
         templates
         template_list_open={@template_list_open}
-        picture_upload={@picture_upload}
-        video_upload={@video_upload}
         catalog={@catalog}
         archive_name={alt_archive_name(@group, @form)}
         refresh={@editing && @editing.id && to_string(@editing.id)}
@@ -1214,7 +1209,9 @@ defmodule PotokIdeWeb.GroupLive.Show.EditGroupTab do
           this.el.addEventListener("potok:pick-picture", event => {
             this.target = event.detail.target
             this.video = Boolean(event.detail.video)
-            this.fileInput.accept = this.video ? "video/mp4,video/webm,video/quicktime" : "image/*"
+            this.fileInput.accept = this.video
+              ? "video/mp4,video/webm,video/ogg,video/quicktime"
+              : "image/*"
             this.fileInput.multiple = !this.video && Boolean(event.detail.multiple)
             this.fileInput.click()
           })

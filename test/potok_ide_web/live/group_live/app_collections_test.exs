@@ -331,6 +331,41 @@ defmodule PotokIdeWeb.GroupLive.AppCollectionsTest do
              })
   end
 
+  test "an editor sends a picture of the app, with a signed address and the path a description stores",
+       ctx do
+    {:ok, _config} = AppData.save_config(ctx.owner, ctx.group, nil, %{"rules" => %{}}, 0)
+
+    owner = open_app(ctx.owner_account, ctx.group)
+    assert %{ok: true, files: %{"public" => public_id}} = call(owner, "ensure_file_groups")
+
+    assert %{ok: true, ref: ref} =
+             call(owner, "prepare_upload", %{
+               image: true,
+               name: "h.png",
+               size: 9,
+               type: "image/png"
+             })
+
+    owner
+    |> file_input("#group-app-upload-form", :app_file, [
+      %{name: "h.png", content: "png-bytes", type: "image/png"}
+    ])
+    |> render_upload("h.png")
+
+    assert_push_event owner, "app_upload_done", %{
+      ref: ^ref,
+      ok: true,
+      file: %{
+        file: file_id,
+        url: "http" <> _,
+        path: "/pictures/i/" <> path_id
+      }
+    }
+
+    assert path_id == Integer.to_string(file_id)
+    assert Repo.get!(ValueAttachment, file_id).group_id == public_id
+  end
+
   describe "file_url opens the files of its own app alone" do
     defp chat_file!(profile, group) do
       {:ok, value} =

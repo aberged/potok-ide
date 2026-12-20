@@ -34,6 +34,11 @@ defmodule PotokIdeWeb.PostTemplates.Markup do
   defp with_lowercase_scheme(address),
     do: Regex.replace(~r/\A[a-z]+:/i, address, &String.downcase/1)
 
+  # A picture or a video a description stores for its own file
+  # (`PostTemplates.Picture.path/1`): signed when the description is drawn, so a
+  # template's form keeps it as it is.
+  @description_media ~r/\A\/pictures\/i\/[1-9]\d*\z/
+
   @doc "A link's address: one without a scheme gets https. `\"\"` when it is no link at all."
   def safe_href(value) do
     address = trim(value)
@@ -53,22 +58,25 @@ defmodule PotokIdeWeb.PostTemplates.Markup do
     end
   end
 
-  @doc "A video's address: on the web only."
+  @doc "A video's address: on the web, or a video of a description here."
   def safe_video(value) do
     address = trim(value)
 
-    if String.match?(address, ~r/\Ahttps?:\/\/\S+\z/iu),
-      do: with_lowercase_scheme(address),
-      else: ""
+    cond do
+      String.match?(address, ~r/\Ahttps?:\/\/\S+\z/iu) -> with_lowercase_scheme(address)
+      String.match?(address, @description_media) -> address
+      true -> ""
+    end
   end
 
-  @doc "A picture's address: on the web, or the picture of a group here."
+  @doc "A picture's address: on the web, the picture of a group here, or a picture of a description here."
   def safe_image(value) do
     address = trim(value)
 
     cond do
       String.match?(address, ~r/\Ahttps?:\/\/\S+\z/iu) -> with_lowercase_scheme(address)
       String.match?(address, ~r/\A\/avatar\/group\/\d+(\?\w+=\w+)?\z/) -> address
+      String.match?(address, @description_media) -> address
       true -> ""
     end
   end

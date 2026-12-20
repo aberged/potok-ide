@@ -7928,8 +7928,8 @@ defmodule PotokIde.Social do
 
   @doc """
   An attachment a logged-in viewer may open as a picture in a description: a
-  file they may download, or one in a public group whose description guests
-  see. A signed address without a session keeps its own proof.
+  file they may download, or one in a public group. A signed address without a
+  session keeps its own proof.
   """
   def get_attachment_for_picture(%Profile{} = profile, attachment_id)
       when is_integer(attachment_id) do

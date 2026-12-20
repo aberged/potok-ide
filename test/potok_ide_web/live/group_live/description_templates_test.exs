@@ -497,6 +497,35 @@ defmodule PotokIdeWeb.GroupLive.DescriptionTemplatesTest do
       assert response(conn, 200) == "jpeg-bytes"
     end
 
+    test "stays in the description, signed when it is shown", ctx do
+      lv = ctx |> open() |> pick_article()
+
+      send_picture(lv)
+      assert_push_event(lv, "description_picture_ready", %{url: url})
+      assert {[%{id: id}], false} = Social.list_group_attachments(ctx.group)
+      assert url == "/pictures/i/#{id}"
+
+      template = %{
+        "id" => "article",
+        "fields" => %{"title" => "Jutro", "image" => url}
+      }
+
+      change(lv, "#group-edit-form", template)
+      assert has_element?(lv, ".group-description-pane-preview img")
+
+      submit(lv, "#group-edit-form", template)
+
+      saved = Social.get_group!(ctx.group.id)
+      assert saved.description =~ ~s(<img src="/pictures/i/#{id}")
+
+      assert Post.decode(saved.description) ==
+               {:post, %{template: "article", fields: %{"title" => "Jutro", "image" => url}}}
+
+      shown = PotokIdeWeb.GroupLive.Show.Components.description_html(saved)
+      assert shown =~ "/pictures/"
+      refute shown =~ "/pictures/i/#{id}"
+    end
+
     # The hook writes the address into the field, and a debounce would leave it
     # there to be cleared by the next update of the page. Only a browser sees it.
     test "reaches a field that does not wait", ctx do
@@ -587,6 +616,17 @@ defmodule PotokIdeWeb.GroupLive.DescriptionTemplatesTest do
       assert has_element?(lv, "#group-description-template-field-image")
       refute has_element?(lv, "#group-description-template-field-image-device")
       refute has_element?(lv, "#description-picture")
+    end
+
+    test "alternative descriptions take no picture from the device", ctx do
+      lv = open(ctx)
+
+      lv |> element("#alt-description-new") |> render_click()
+      change(lv, "#alt-description-form", %{"pick" => "article"})
+
+      assert has_element?(lv, "#alt-description-template-field-image")
+      refute has_element?(lv, "#alt-description-template-field-image-device")
+      refute has_element?(lv, "#alt-description-template-field-image-box img")
     end
   end
 

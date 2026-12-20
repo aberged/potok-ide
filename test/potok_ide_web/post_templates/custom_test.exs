@@ -61,6 +61,31 @@ defmodule PotokIdeWeb.PostTemplates.CustomTest do
              ~s(<a href="https://example.com/a">l</a><img src=""><video src="https://a.test/v.mp4"></video>)
   end
 
+  test "takes a picture or a video a form sent from the device" do
+    t =
+      template(
+        ~s(<img src="{{slika|image}}"><video src="{{video|video}}"></video>) <>
+          ~s({{#slike}}<img src="{{picture|image}}">{{/slike}}),
+        [field("slika", "image"), field("video", "video"), field("slike", "pictures")]
+      )
+
+    assert Custom.render(t, %{
+             "slika" => "/pictures/i/42",
+             "video" => "/pictures/i/43",
+             "slike" => ["/pictures/i/44"],
+             "slike_captions" => [""]
+           }) ==
+             ~s(<img src="/pictures/i/42"><video src="/pictures/i/43"></video><img src="/pictures/i/44">)
+  end
+
+  test "refuses a picture address that is not a stored description picture" do
+    t = template(~s(<img src="{{slika|image}}">), [field("slika", "image")])
+
+    for bad <- ["/pictures/i/0", "/pictures/i/../1", "/pictures/abc", "/pictures/i/1/x"] do
+      assert Custom.render(t, %{"slika" => bad}) == ~s(<img src="">)
+    end
+  end
+
   test "repeats a list's section per row, and shows the empty one when it is" do
     t =
       template(

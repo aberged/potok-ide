@@ -259,7 +259,8 @@ defmodule PotokIde.Social.AppFilesTest do
              AppFiles.prepare(ctx.member, ctx.group, nil, "responses", "cv", file())
   end
 
-  test "a picture of the app goes to the public group and is kept", ctx do
+  test "a picture of the app goes to the public group, and the sweep takes it once nothing names it",
+       ctx do
     {:ok, upload} =
       AppFiles.prepare_image(ctx.owner, ctx.group, nil, %{
         name: "h.png",
@@ -284,7 +285,84 @@ defmodule PotokIde.Social.AppFilesTest do
         byte_size: 900
       })
 
+    assert AppFiles.sweep(DateTime.add(DateTime.utc_now(), 2, :day)) == 1
+    refute Repo.get(ValueAttachment, attachment.id)
+  end
+
+  defp kept_picture!(ctx) do
+    {:ok, upload} =
+      AppFiles.prepare_image(ctx.owner, ctx.group, nil, file(%{type: "image/png"}))
+
+    {:ok, attachment} =
+      AppFiles.store(ctx.owner, upload, %{
+        storage_key: "g#{upload.file_group_id}/#{Ecto.UUID.generate()}",
+        filename: "h.png",
+        content_type: "image/png",
+        byte_size: 900
+      })
+
+    attachment
+  end
+
+  defp child_with_description!(ctx, description) do
+    {:ok, child} =
+      Social.create_group(ctx.owner, ctx.group, %{
+        "name" => "mesto-#{unique()}",
+        "description" => description,
+        "description_format" => :html
+      })
+
+    child
+  end
+
+  test "a kept picture stays while a description of the app names it, and goes when it stops",
+       ctx do
+    attachment = kept_picture!(ctx)
+    path = "/pictures/i/#{attachment.id}"
+    child = child_with_description!(ctx, ~s(<img src="#{path}">))
+    later = fn -> DateTime.add(DateTime.utc_now(), 2, :day) end
+
+    assert AppFiles.sweep(later.()) == 0
+    assert Repo.get(ValueAttachment, attachment.id)
+
+    {:ok, _updated} =
+      Social.update_group(ctx.owner, child, %{"description" => "<p>bez slike</p>"})
+
+    assert AppFiles.sweep(later.()) == 1
+    refute Repo.get(ValueAttachment, attachment.id)
+  end
+
+  test "a kept picture stays when named by its ageless address, as an app's own code writes it",
+       ctx do
+    attachment = kept_picture!(ctx)
+    address = PotokIdeWeb.PostTemplates.Picture.address(attachment)
+    child_with_description!(ctx, ~s(<img src="#{address}">))
+
     assert AppFiles.sweep(DateTime.add(DateTime.utc_now(), 2, :day)) == 0
+    assert Repo.get(ValueAttachment, attachment.id)
+  end
+
+  test "a kept picture stays while the app's data names it", ctx do
+    attachment = kept_picture!(ctx)
+    url = PotokIdeWeb.PostTemplates.Picture.address(attachment)
+
+    {:ok, _config} =
+      AppData.save_config(
+        ctx.owner,
+        ctx.group,
+        nil,
+        %{"hero" => url},
+        AppData.get_config(ctx.group, nil).lock_version
+      )
+
+    assert AppFiles.sweep(DateTime.add(DateTime.utc_now(), 2, :day)) == 0
+    assert Repo.get(ValueAttachment, attachment.id)
+  end
+
+  test "a kept picture is not swept before a day has passed", ctx do
+    attachment = kept_picture!(ctx)
+
+    assert AppFiles.sweep(DateTime.add(DateTime.utc_now(), 2, :hour)) == 0
     assert Repo.get(ValueAttachment, attachment.id)
   end
 
@@ -387,7 +465,8 @@ defmodule PotokIde.Social.AppFilesTest do
     assert {:error, :not_permitted} = AppFiles.prepare_media(ctx.member, ctx.group, nil, video)
   end
 
-  test "a document of the app goes to the public group too, and is kept", ctx do
+  test "a document of the app goes to the public group too, and the sweep takes it once nothing names it",
+       ctx do
     pdf = %{name: "zapisnik.pdf", size: 900, type: "application/pdf"}
 
     assert {:ok, upload} = AppFiles.prepare_document(ctx.owner, ctx.group, nil, pdf)
@@ -416,7 +495,7 @@ defmodule PotokIde.Social.AppFilesTest do
         byte_size: 900
       })
 
-    assert AppFiles.sweep(DateTime.add(DateTime.utc_now(), 2, :day)) == 0
-    assert Repo.get(ValueAttachment, attachment.id)
+    assert AppFiles.sweep(DateTime.add(DateTime.utc_now(), 2, :day)) == 1
+    refute Repo.get(ValueAttachment, attachment.id)
   end
 end
