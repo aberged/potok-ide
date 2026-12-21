@@ -96,10 +96,16 @@ for (const shot of shots) {
 await browser.close()
 process.exit(failed ? 1 : 0)
 
+// Chrome's device emulation divides a cross-site frame's viewport by the emulated
+// pixel ratio when that ratio is not the display's (chromium 590532657): an
+// app's sandboxed frame, or a site inside it, would show in a corner of its box
+// with scrollbars. Started at the device's own ratio, the two agree.
 async function launch() {
+  const scale = `--force-device-scale-factor=${screen.deviceScaleFactor}`
+
   for (const channel of ["chrome", "msedge"]) {
     try {
-      return await chromium.launch({ channel, args: ["--lang=sr-Latn-RS"] })
+      return await chromium.launch({ channel, args: ["--lang=sr-Latn-RS", scale] })
     } catch {}
   }
 

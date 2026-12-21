@@ -127,6 +127,12 @@ from `help_shots/node_modules`, as [shots.mjs](help_shots/shots.mjs) does. The
 
 - Whatever touches the app's frame, windows or messages is checked in Firefox and
   WebKit too: they differ there more than anywhere else.
+- Device emulation (`isMobile`/`hasTouch`) with a `deviceScaleFactor` other than
+  the display's draws cross-site frames — the app frame, a site inside an app —
+  at 1/ratio in the corner of their box in Chrome 159, with scrollbars; the page
+  around them is fine ([chromium 590532657](https://issues.chromium.org/issues/590532657),
+  [apps.md](/docs/notes/apps.md)). Use `deviceScaleFactor: 1`, or start Chrome
+  with `--force-device-scale-factor` set to the emulated ratio.
 - `playwright-core` with the installed Chrome (`channel: "chrome"`). In a fresh
   folder write a `package.json` before `npm install playwright-core@1`, or npm
   installs into a parent folder without a word.

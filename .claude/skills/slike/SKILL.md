@@ -111,6 +111,15 @@ before? This is the only check there is.
   path: `MSYS_NO_PATHCONV=1` (`System.cmd` from `make.exs` is not affected).
 - Chrome's `--disable-spell-checking` does nothing. Set `el.spellcheck = false`
   before typing. Date inputs follow the OS locale, not the page's.
+- On a display at 100% (a pixel ratio of 1), Chrome 159's device emulation draws
+  every cross-site frame at 1/ratio in the corner of its box: the pictures of an
+  app come out with the app squeezed into a quarter, with scrollbars, and the
+  rest of the frame empty ([chromium 590532657](https://issues.chromium.org/issues/590532657)).
+  The app frame is one (a sandboxed `srcdoc` frame, see
+  [apps.md](/docs/notes/apps.md)). `shots.mjs` starts Chrome with
+  `--force-device-scale-factor` set to the device's own ratio, so the emulated
+  ratio equals the display's; a picture that still shows an app in a corner
+  means that flag did not reach the browser.
 - In the roles list the last entry is always "Svi": select a role by its text
   (`li:has-text('savet')`), not by `:last-child`. Reminder chips are sr-only
   checkboxes: click the label.
