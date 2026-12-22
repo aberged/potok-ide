@@ -1,7 +1,5 @@
 <!DOCTYPE html>
-<html lang={
-  PotokIdeWeb.Locale.html_lang(assigns[:current_locale] || PotokIdeWeb.Locale.default_locale())
-}>
+<html lang={PotokIdeWeb.Locale.html_lang(page_locale(assigns))}>
   <head>
     <meta charset="utf-8" />
     <meta
@@ -20,8 +18,8 @@
       description={assigns[:page_description]}
       image={assigns[:page_image]}
       url={assigns[:page_url] || PotokIdeWeb.Endpoint.url() <> @conn.request_path}
-      locale={assigns[:current_locale] || PotokIdeWeb.Locale.default_locale()}
-      noindex={assigns[:page_noindex] || false}
+      locale={page_locale(assigns)}
+      noindex={assigns[:page_noindex] || error_status?(assigns[:status])}
       site_name={assigns[:page_site_name]}
     />
     <.live_title default="Potok" suffix=" · ide">{assigns[:page_title]}</.live_title>

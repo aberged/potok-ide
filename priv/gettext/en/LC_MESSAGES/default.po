@@ -39,8 +39,8 @@ msgid "Account confirmed successfully."
 msgstr ""
 
 #: lib/potok_ide_web/components/core_components.ex:805
-#: lib/potok_ide_web/components/layouts.ex:1115
-#: lib/potok_ide_web/components/layouts.ex:1121
+#: lib/potok_ide_web/components/layouts.ex:1124
+#: lib/potok_ide_web/components/layouts.ex:1130
 #, elixir-autogen, elixir-format
 msgid "Actions"
 msgstr ""
@@ -50,8 +50,8 @@ msgstr ""
 msgid "An invitation is already pending."
 msgstr ""
 
-#: lib/potok_ide_web/components/layouts.ex:977
-#: lib/potok_ide_web/components/layouts.ex:992
+#: lib/potok_ide_web/components/layouts.ex:986
+#: lib/potok_ide_web/components/layouts.ex:1001
 #, elixir-autogen, elixir-format
 msgid "Attempting to reconnect"
 msgstr ""
@@ -187,6 +187,7 @@ msgstr ""
 #: lib/potok_ide_web/components/layouts.ex:113
 #: lib/potok_ide_web/components/layouts.ex:114
 #: lib/potok_ide_web/components/layouts.ex:372
+#: lib/potok_ide_web/controllers/error_html.ex:121
 #: lib/potok_ide_web/live/group_live/show.ex:410
 #: lib/potok_ide_web/live/group_live/show.ex:411
 #: lib/potok_ide_web/live/group_live/show.ex:8105
@@ -312,7 +313,7 @@ msgstr ""
 msgid "Keep me logged in on this device"
 msgstr ""
 
-#: lib/potok_ide_web/components/layouts.ex:1067
+#: lib/potok_ide_web/components/layouts.ex:1076
 #, elixir-autogen, elixir-format
 msgid "Language selector"
 msgstr ""
@@ -633,7 +634,7 @@ msgstr ""
 msgid "the mailbox page"
 msgstr ""
 
-#: lib/potok_ide_web/components/layouts/root.html.heex:224
+#: lib/potok_ide_web/components/layouts/root.html.heex:222
 #: lib/potok_ide_web/live/account_live/settings.ex:514
 #: lib/potok_ide_web/live/group_live/show/app_decision.ex:216
 #: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:1336
@@ -1163,8 +1164,8 @@ msgstr ""
 msgid "Public group"
 msgstr ""
 
-#: lib/potok_ide_web/components/layouts.ex:969
-#: lib/potok_ide_web/components/layouts.ex:984
+#: lib/potok_ide_web/components/layouts.ex:978
+#: lib/potok_ide_web/components/layouts.ex:993
 #, elixir-autogen, elixir-format
 msgid "Reconnecting"
 msgstr ""
@@ -1652,7 +1653,7 @@ msgstr ""
 msgid "https://example.com/group.png or data:image/..."
 msgstr ""
 
-#: lib/potok_ide_web/components/layouts/root.html.heex:155
+#: lib/potok_ide_web/components/layouts/root.html.heex:153
 #, elixir-autogen, elixir-format
 msgid "A new version of Potok is ready."
 msgstr ""
@@ -1706,7 +1707,7 @@ msgstr ""
 msgid "Open menu"
 msgstr ""
 
-#: lib/potok_ide_web/components/layouts/root.html.heex:157
+#: lib/potok_ide_web/components/layouts/root.html.heex:155
 #, elixir-autogen, elixir-format
 msgid "Refresh"
 msgstr ""
@@ -2506,7 +2507,7 @@ msgstr ""
 msgid "Sub-groups of %{name}"
 msgstr ""
 
-#: lib/potok_ide_web/components/layouts/root.html.heex:197
+#: lib/potok_ide_web/components/layouts/root.html.heex:195
 #: lib/potok_ide_web/components/profile_card.ex:268
 #: lib/potok_ide_web/components/tag_components.ex:174
 #: lib/potok_ide_web/controllers/page_html/public_group_page.html.heex:65
@@ -3854,28 +3855,28 @@ msgstr ""
 msgid "Public events of this group."
 msgstr ""
 
-#: lib/potok_ide_web/components/layouts/root.html.heex:208
+#: lib/potok_ide_web/components/layouts/root.html.heex:206
 #, elixir-autogen, elixir-format
 msgid "Copy link"
 msgstr ""
 
-#: lib/potok_ide_web/components/layouts/root.html.heex:187
+#: lib/potok_ide_web/components/layouts/root.html.heex:185
 #: lib/potok_ide_web/live/group_live/show/templates_card.ex:466
 #, elixir-autogen, elixir-format
 msgid "Link"
 msgstr ""
 
-#: lib/potok_ide_web/components/layouts/root.html.heex:207
+#: lib/potok_ide_web/components/layouts/root.html.heex:205
 #, elixir-autogen, elixir-format
 msgid "Open in browser"
 msgstr ""
 
-#: lib/potok_ide_web/components/layouts/root.html.heex:206
+#: lib/potok_ide_web/components/layouts/root.html.heex:204
 #, elixir-autogen, elixir-format
 msgid "Open link"
 msgstr ""
 
-#: lib/potok_ide_web/components/layouts/root.html.heex:209
+#: lib/potok_ide_web/components/layouts/root.html.heex:207
 #: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:770
 #: lib/potok_ide_web/live/group_live/show/group_menu.ex:126
 #, elixir-autogen, elixir-format
@@ -4590,14 +4591,14 @@ msgstr ""
 msgid "Conversations"
 msgstr ""
 
-#: lib/potok_ide_web/components/layouts.ex:1045
-#: lib/potok_ide_web/components/layouts.ex:1046
+#: lib/potok_ide_web/components/layouts.ex:1054
+#: lib/potok_ide_web/components/layouts.ex:1055
 #, elixir-autogen, elixir-format
 msgid "Dark theme"
 msgstr ""
 
-#: lib/potok_ide_web/components/layouts.ex:1036
-#: lib/potok_ide_web/components/layouts.ex:1037
+#: lib/potok_ide_web/components/layouts.ex:1045
+#: lib/potok_ide_web/components/layouts.ex:1046
 #, elixir-autogen, elixir-format
 msgid "Light theme"
 msgstr ""
@@ -4613,8 +4614,8 @@ msgstr ""
 msgid "Shared profile"
 msgstr ""
 
-#: lib/potok_ide_web/components/layouts.ex:1027
-#: lib/potok_ide_web/components/layouts.ex:1028
+#: lib/potok_ide_web/components/layouts.ex:1036
+#: lib/potok_ide_web/components/layouts.ex:1037
 #, elixir-autogen, elixir-format
 msgid "System theme"
 msgstr ""
@@ -6417,6 +6418,7 @@ msgstr ""
 
 #: lib/potok_ide_web/components/layouts.ex:437
 #: lib/potok_ide_web/components/layouts.ex:769
+#: lib/potok_ide_web/controllers/error_html.ex:105
 #: lib/potok_ide_web/controllers/page_controller.ex:125
 #: lib/potok_ide_web/controllers/page_html/help.html.heex:11
 #: lib/potok_ide_web/controllers/page_html/public_group_page.html.heex:107
@@ -15023,7 +15025,7 @@ msgstr ""
 msgid "Add emoji"
 msgstr ""
 
-#: lib/potok_ide_web/components/layouts/root.html.heex:242
+#: lib/potok_ide_web/components/layouts/root.html.heex:240
 #, elixir-autogen, elixir-format
 msgid "Link copied"
 msgstr ""
@@ -16499,4 +16501,29 @@ msgstr ""
 #: lib/potok_ide_web/live/group_live/show/create_menu.ex:359
 #, elixir-autogen, elixir-format
 msgid "Who left how many flyers, per street and address."
+msgstr ""
+
+#: lib/potok_ide_web/controllers/error_html.ex:122
+#, elixir-autogen, elixir-format
+msgid "Home"
+msgstr ""
+
+#: lib/potok_ide_web/controllers/error_html.ex:119
+#, elixir-autogen, elixir-format
+msgid "Something broke on our side. Try again in a moment."
+msgstr ""
+
+#: lib/potok_ide_web/controllers/error_html.ex:114
+#, elixir-autogen, elixir-format
+msgid "Something went wrong."
+msgstr ""
+
+#: lib/potok_ide_web/controllers/error_html.ex:117
+#, elixir-autogen, elixir-format
+msgid "The link may be old, or the group may be deleted or closed to you."
+msgstr ""
+
+#: lib/potok_ide_web/controllers/error_html.ex:113
+#, elixir-autogen, elixir-format
+msgid "This page does not exist."
 msgstr ""

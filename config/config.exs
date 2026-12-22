@@ -66,9 +66,13 @@ config :potok_ide, :ios_app_links,
 config :potok_ide, PotokIdeWeb.Endpoint,
   url: [host: "localhost"],
   adapter: Bandit.PhoenixAdapter,
+  # The 404 and 500 pages (`PotokIdeWeb.ErrorHTML`) are Potok own pages inside
+  # the root layout, so they get the styles and the script of every other page;
+  # `Phoenix.Controller.root_layout/2` gives that layout to html alone.
   render_errors: [
     formats: [html: PotokIdeWeb.ErrorHTML, json: PotokIdeWeb.ErrorJSON],
-    layout: false
+    layout: false,
+    root_layout: {PotokIdeWeb.Layouts, :root}
   ],
   pubsub_server: PotokIde.PubSub,
   # A page hibernates (its heap shrinks to its live data) after 2 s with no

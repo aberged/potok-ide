@@ -30,7 +30,7 @@ defmodule PotokIdeWeb.Locale do
 
   def put_locale(conn, _opts) do
     conn = fetch_query_params(conn)
-    locale = resolve_locale(conn)
+    locale = from_conn(conn)
 
     Gettext.put_locale(PotokIdeWeb.Gettext, locale)
 
@@ -65,12 +65,43 @@ defmodule PotokIdeWeb.Locale do
 
   def normalize_locale(_), do: nil
 
-  defp resolve_locale(conn) do
+  @doc """
+  The locale a request asks for: the one in its address, the one it chose
+  before, the languages its browser offers, then the default.
+
+  `PotokIdeWeb.ErrorHTML` reads it too: a path that matches no route never
+  reached `put_locale/2`, so the page draws itself from the conn alone.
+  """
+  def from_conn(%Plug.Conn{} = conn) do
+    conn = conn |> fetch_session_if_needed() |> fetch_query_params()
+
     normalize_locale(conn.params["locale"]) ||
-      normalize_locale(get_session(conn, :locale)) ||
+      normalize_locale(session_locale(conn)) ||
       locale_from_accept_language(get_req_header(conn, "accept-language")) ||
       @default_locale
   end
+
+  # The root layout of a page drawn without a request has no language to ask
+  # for: it takes the default.
+  def from_conn(_no_conn), do: @default_locale
+
+  # `Plug.Session` reads the cookie lazily: a request that failed before the
+  # `:browser` pipeline never fetched the session. A cookie the store cannot
+  # read costs the error page its language, not the page itself.
+  defp fetch_session_if_needed(%Plug.Conn{private: %{plug_session_fetch: fetch}} = conn)
+       when is_function(fetch, 1) do
+    fetch_session(conn)
+  rescue
+    _ -> conn
+  end
+
+  defp fetch_session_if_needed(conn), do: conn
+
+  # A request without a session at all has no language in it.
+  defp session_locale(%Plug.Conn{private: %{plug_session_fetch: :done}} = conn),
+    do: get_session(conn, :locale)
+
+  defp session_locale(_conn), do: nil
 
   defp locale_from_accept_language([header | _]) do
     header

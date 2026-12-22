@@ -947,6 +947,15 @@ defmodule PotokIdeWeb.Layouts do
   defp signed_in?(%{account: %{}}), do: true
   defp signed_in?(_current_scope), do: false
 
+  # The error pages (`Phoenix.Endpoint.RenderErrors`) come with their status in
+  # the assigns: a search engine keeps none of them.
+  defp error_status?(status), do: is_integer(status) and status >= 400
+
+  # The error pages never ran the locale plug: their language is the one
+  # `PotokIdeWeb.ErrorHTML` put into Gettext.
+  defp page_locale(assigns),
+    do: assigns[:current_locale] || Gettext.get_locale(PotokIdeWeb.Gettext)
+
   @doc """
   Shows the flash group with standard titles and content.
 

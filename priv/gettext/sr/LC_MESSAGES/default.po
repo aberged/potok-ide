@@ -31,8 +31,8 @@ msgid "Account confirmed successfully."
 msgstr "Nalog je uspešno potvrđen."
 
 #: lib/potok_ide_web/components/core_components.ex:805
-#: lib/potok_ide_web/components/layouts.ex:1115
-#: lib/potok_ide_web/components/layouts.ex:1121
+#: lib/potok_ide_web/components/layouts.ex:1124
+#: lib/potok_ide_web/components/layouts.ex:1130
 #, elixir-autogen, elixir-format
 msgid "Actions"
 msgstr "Radnje"
@@ -42,8 +42,8 @@ msgstr "Radnje"
 msgid "An invitation is already pending."
 msgstr "Pozivnica je već na čekanju."
 
-#: lib/potok_ide_web/components/layouts.ex:977
-#: lib/potok_ide_web/components/layouts.ex:992
+#: lib/potok_ide_web/components/layouts.ex:986
+#: lib/potok_ide_web/components/layouts.ex:1001
 #, elixir-autogen, elixir-format
 msgid "Attempting to reconnect"
 msgstr "Pokušavam ponovno povezivanje"
@@ -179,6 +179,7 @@ msgstr "Grupa je kreirana."
 #: lib/potok_ide_web/components/layouts.ex:113
 #: lib/potok_ide_web/components/layouts.ex:114
 #: lib/potok_ide_web/components/layouts.ex:372
+#: lib/potok_ide_web/controllers/error_html.ex:121
 #: lib/potok_ide_web/live/group_live/show.ex:410
 #: lib/potok_ide_web/live/group_live/show.ex:411
 #: lib/potok_ide_web/live/group_live/show.ex:8105
@@ -304,7 +305,7 @@ msgstr "Slanje pozivnice..."
 msgid "Keep me logged in on this device"
 msgstr "Ostavi me prijavljenim na ovom uređaju"
 
-#: lib/potok_ide_web/components/layouts.ex:1067
+#: lib/potok_ide_web/components/layouts.ex:1076
 #, elixir-autogen, elixir-format
 msgid "Language selector"
 msgstr "Izbor jezika"
@@ -625,7 +626,7 @@ msgstr "zatvori"
 msgid "the mailbox page"
 msgstr "stranicu poštanskog sandučeta"
 
-#: lib/potok_ide_web/components/layouts/root.html.heex:224
+#: lib/potok_ide_web/components/layouts/root.html.heex:222
 #: lib/potok_ide_web/live/account_live/settings.ex:514
 #: lib/potok_ide_web/live/group_live/show/app_decision.ex:216
 #: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:1336
@@ -1155,8 +1156,8 @@ msgstr "Profil nije pronađen."
 msgid "Public group"
 msgstr "Javna grupa"
 
-#: lib/potok_ide_web/components/layouts.ex:969
-#: lib/potok_ide_web/components/layouts.ex:984
+#: lib/potok_ide_web/components/layouts.ex:978
+#: lib/potok_ide_web/components/layouts.ex:993
 #, elixir-autogen, elixir-format
 msgid "Reconnecting"
 msgstr "Ponovno povezivanje"
@@ -1645,7 +1646,7 @@ msgstr "https://example.com/avatar.png ili data:image/..."
 msgid "https://example.com/group.png or data:image/..."
 msgstr "https://example.com/group.png ili data:image/..."
 
-#: lib/potok_ide_web/components/layouts/root.html.heex:155
+#: lib/potok_ide_web/components/layouts/root.html.heex:153
 #, elixir-autogen, elixir-format
 msgid "A new version of Potok is ready."
 msgstr "Nova verzija Potoka je spremna."
@@ -1699,7 +1700,7 @@ msgstr "Nema kreiranih zahteva koji odgovaraju pretrazi."
 msgid "Open menu"
 msgstr "Otvori meni"
 
-#: lib/potok_ide_web/components/layouts/root.html.heex:157
+#: lib/potok_ide_web/components/layouts/root.html.heex:155
 #, elixir-autogen, elixir-format
 msgid "Refresh"
 msgstr "Osveži"
@@ -2502,7 +2503,7 @@ msgstr "Prikazan je samo deo rezultata. Suzi pretragu ili otvori podgrupu da pre
 msgid "Sub-groups of %{name}"
 msgstr "Podgrupe grupe %{name}"
 
-#: lib/potok_ide_web/components/layouts/root.html.heex:197
+#: lib/potok_ide_web/components/layouts/root.html.heex:195
 #: lib/potok_ide_web/components/profile_card.ex:268
 #: lib/potok_ide_web/components/tag_components.ex:174
 #: lib/potok_ide_web/controllers/page_html/public_group_page.html.heex:65
@@ -3851,28 +3852,28 @@ msgstr "Uključi filter iznad da vidiš događaje."
 msgid "Public events of this group."
 msgstr "Javni događaji ove grupe."
 
-#: lib/potok_ide_web/components/layouts/root.html.heex:208
+#: lib/potok_ide_web/components/layouts/root.html.heex:206
 #, elixir-autogen, elixir-format
 msgid "Copy link"
 msgstr "Kopiraj link"
 
-#: lib/potok_ide_web/components/layouts/root.html.heex:187
+#: lib/potok_ide_web/components/layouts/root.html.heex:185
 #: lib/potok_ide_web/live/group_live/show/templates_card.ex:466
 #, elixir-autogen, elixir-format
 msgid "Link"
 msgstr "Link"
 
-#: lib/potok_ide_web/components/layouts/root.html.heex:207
+#: lib/potok_ide_web/components/layouts/root.html.heex:205
 #, elixir-autogen, elixir-format
 msgid "Open in browser"
 msgstr "Otvori u pregledaču"
 
-#: lib/potok_ide_web/components/layouts/root.html.heex:206
+#: lib/potok_ide_web/components/layouts/root.html.heex:204
 #, elixir-autogen, elixir-format
 msgid "Open link"
 msgstr "Otvori link"
 
-#: lib/potok_ide_web/components/layouts/root.html.heex:209
+#: lib/potok_ide_web/components/layouts/root.html.heex:207
 #: lib/potok_ide_web/live/group_live/show/calendar_tab.ex:770
 #: lib/potok_ide_web/live/group_live/show/group_menu.ex:126
 #, elixir-autogen, elixir-format
@@ -4589,14 +4590,14 @@ msgstr "Dodaj opis"
 msgid "Conversations"
 msgstr "Razgovori"
 
-#: lib/potok_ide_web/components/layouts.ex:1045
-#: lib/potok_ide_web/components/layouts.ex:1046
+#: lib/potok_ide_web/components/layouts.ex:1054
+#: lib/potok_ide_web/components/layouts.ex:1055
 #, elixir-autogen, elixir-format
 msgid "Dark theme"
 msgstr "Tamna tema"
 
-#: lib/potok_ide_web/components/layouts.ex:1036
-#: lib/potok_ide_web/components/layouts.ex:1037
+#: lib/potok_ide_web/components/layouts.ex:1045
+#: lib/potok_ide_web/components/layouts.ex:1046
 #, elixir-autogen, elixir-format
 msgid "Light theme"
 msgstr "Svetla tema"
@@ -4612,8 +4613,8 @@ msgstr "Privatna grupa"
 msgid "Shared profile"
 msgstr "Deljeni profil"
 
-#: lib/potok_ide_web/components/layouts.ex:1027
-#: lib/potok_ide_web/components/layouts.ex:1028
+#: lib/potok_ide_web/components/layouts.ex:1036
+#: lib/potok_ide_web/components/layouts.ex:1037
 #, elixir-autogen, elixir-format
 msgid "System theme"
 msgstr "Sistemska tema"
@@ -6426,6 +6427,7 @@ msgstr "Sadržaj"
 
 #: lib/potok_ide_web/components/layouts.ex:437
 #: lib/potok_ide_web/components/layouts.ex:769
+#: lib/potok_ide_web/controllers/error_html.ex:105
 #: lib/potok_ide_web/controllers/page_controller.ex:125
 #: lib/potok_ide_web/controllers/page_html/help.html.heex:11
 #: lib/potok_ide_web/controllers/page_html/public_group_page.html.heex:107
@@ -15057,7 +15059,7 @@ msgstr "Kreiranjem profila prihvataš"
 msgid "Add emoji"
 msgstr "Dodaj emodži"
 
-#: lib/potok_ide_web/components/layouts/root.html.heex:242
+#: lib/potok_ide_web/components/layouts/root.html.heex:240
 #, elixir-autogen, elixir-format
 msgid "Link copied"
 msgstr "Link je kopiran"
@@ -16552,3 +16554,28 @@ msgstr "Aplikacija Flajeri je spremna. Upiši ulice i kućne brojeve, pa koliko 
 #, elixir-autogen, elixir-format
 msgid "Who left how many flyers, per street and address."
 msgstr "Ko je koliko flajera ostavio, po ulici i adresi."
+
+#: lib/potok_ide_web/controllers/error_html.ex:122
+#, elixir-autogen, elixir-format
+msgid "Home"
+msgstr "Početna"
+
+#: lib/potok_ide_web/controllers/error_html.ex:119
+#, elixir-autogen, elixir-format
+msgid "Something broke on our side. Try again in a moment."
+msgstr "Nešto je puklo na našoj strani. Pokušaj ponovo za koji trenutak."
+
+#: lib/potok_ide_web/controllers/error_html.ex:114
+#, elixir-autogen, elixir-format
+msgid "Something went wrong."
+msgstr "Nešto je pošlo naopako."
+
+#: lib/potok_ide_web/controllers/error_html.ex:117
+#, elixir-autogen, elixir-format
+msgid "The link may be old, or the group may be deleted or closed to you."
+msgstr "Link je možda star, ili je grupa obrisana ili ti nije dostupna."
+
+#: lib/potok_ide_web/controllers/error_html.ex:113
+#, elixir-autogen, elixir-format
+msgid "This page does not exist."
+msgstr "Ove stranice nema."
