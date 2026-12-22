@@ -54,7 +54,7 @@ What runs outside the BEAM or talks to the outside world is bounded ([applicatio
 - `PotokIde.Renderers` (one child): ImageMagick drawings (link cards, PNG avatars) one at a time. Its memory, up to 150 MB for a big card, is not the VM's to count or limit. Results are files in `PotokIde.RenderCache` (tmp disk, a week; `dir: false` in test).
 - `PotokIde.LinkPreviews.Fetchers` (max 3): a preview reads up to 1 MB of a page; when full, the value goes without its card rather than wait.
 - `PotokIde.PushNotifications.Fanout` (max 8): who gets a push is worked out off the caller; when full, the caller runs it, which slows a burst instead of piling it up. Sending is the Oban queue `push` (10 at once): jobs of up to 500 accounts (`DeliverWorker`), which outlive a deploy. Oban runs `testing: :inline` in test. See [native push](native-push.md).
-- Request limits: `Plug.Parsers` `length: 100_000` (multipart 8 MB), websocket `max_frame_size: 4_000_000`.
+- Request limits: `Plug.Parsers` `length: 100_000` (multipart: headers and in-memory parts 100 kB, each file 8 MB), websocket `max_frame_size: 4_000_000`.
 - Passwords: [password.ex](/lib/potok_ide/accounts/password.ex) hashes with `:crypto.pbkdf2_hmac` in the same `$pbkdf2-sha512$` format as pbkdf2_elixir. The library ran every round as an Elixir call, 0.6–1.3 s of CPU per log-in against ~135 ms natively: on a 1/16-core quota, ~20 s against ~2 s.
 - The socket falls back to long polling after 10 s (`longPollFallbackMs`) and reconnects with jitter (`reconnectAfterMs`), so a restart does not bring everyone back in the same instant.
 - Drawn processes run due steps 4 at a time and park a rate-limited one until it may go (`wake_at`) instead of retrying; see [processes](processes.md).

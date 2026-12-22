@@ -43,9 +43,10 @@ defmodule PotokIde.MixProject do
       {:pbkdf2_elixir, "~> 2.0"},
       {:phoenix, "~> 1.8.19"},
       {:phoenix_ecto, "~> 4.5"},
-      # The floor is a security floor: 1.20.4 fixed the multipart length
-      # accounting (CVE-2026-120287), 1.18.3 and 1.19.3 fixed nested params.
-      {:plug, "~> 1.20.6"},
+      # The floor is a security floor: 1.21.0 fixed the upload directory that
+      # every local user could read (CVE-2026-155471), 1.20.4 the multipart
+      # length accounting (CVE-2026-120287), 1.18.3 and 1.19.3 nested params.
+      {:plug, "~> 1.21"},
       {:ecto_sql, "~> 3.14"},
       # Security floors: 0.23.1 fixed the CPU cost of a large decimal exponent
       # (CVE-2026-139965), 2.10.3 the code execution through a forged stream

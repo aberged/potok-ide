@@ -87,9 +87,12 @@ defmodule PotokIdeWeb.Endpoint do
   # Bodies are parsed before any route checks who sent them, so they are kept
   # small: the forms (log-in, password) and the JSON (push subscriptions) are
   # a few hundred bytes. The default 8 MB of JSON decodes into ~100 MB of
-  # terms. Only /share-target posts files, as multipart, which goes to disk.
+  # terms. Only /share-target posts files, as multipart, which goes to disk:
+  # since Plug 1.21 `:length` bounds the headers and the parts kept in memory,
+  # and `:file_length` each file written there (with only `:length`, the file
+  # limit falls back to it and Plug warns).
   plug Plug.Parsers,
-    parsers: [:urlencoded, {:multipart, length: 8_000_000}, :json],
+    parsers: [:urlencoded, {:multipart, length: 100_000, file_length: 8_000_000}, :json],
     pass: ["*/*"],
     length: 100_000,
     json_decoder: Phoenix.json_library()
