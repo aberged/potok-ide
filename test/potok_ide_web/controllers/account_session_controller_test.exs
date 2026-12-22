@@ -66,14 +66,32 @@ defmodule PotokIdeWeb.AccountSessionControllerTest do
       assert Phoenix.Flash.get(conn.assigns.flash, :info) =~ "Welcome back!"
     end
 
+    test "logs the account in when the email is typed in capitals", %{
+      conn: conn,
+      account: account
+    } do
+      account = set_password(account)
+
+      conn =
+        post(conn, ~p"/accounts/log-in", %{
+          "account" => %{
+            "email" => String.upcase(account.email),
+            "password" => valid_account_password()
+          }
+        })
+
+      assert get_session(conn, :account_token)
+      assert redirected_to(conn) == ~p"/profiles"
+    end
+
     test "redirects to login page with invalid credentials", %{conn: conn, account: account} do
       conn =
-        post(conn, ~p"/accounts/log-in?mode=password", %{
+        post(conn, ~p"/accounts/log-in", %{
           "account" => %{"email" => account.email, "password" => "invalid_password"}
         })
 
       assert Phoenix.Flash.get(conn.assigns.flash, :error) == "Invalid email or password"
-      assert redirected_to(conn) == ~p"/accounts/log-in"
+      assert redirected_to(conn) == ~p"/accounts/log-in/password"
     end
 
     test "redirects to home when account is already authenticated", %{
@@ -251,7 +269,7 @@ defmodule PotokIdeWeb.AccountSessionControllerTest do
       refute get_session(conn, :account_token)
       assert Phoenix.Flash.get(conn.assigns.flash, :error) =~ "Too many requests"
       assert Phoenix.Flash.get(conn.assigns.flash, :email) == account.email
-      assert redirected_to(conn) == ~p"/accounts/log-in"
+      assert redirected_to(conn) == ~p"/accounts/log-in/password"
     end
 
     test "a successful log-in is not a failure", %{conn: conn, account: account} do
@@ -330,7 +348,7 @@ defmodule PotokIdeWeb.AccountSessionControllerTest do
 
       conn = post(conn, ~p"/accounts/log-in/magic-link", magic_link_params(account.email))
 
-      assert redirected_to(conn) == ~p"/accounts/log-in/magic-link"
+      assert redirected_to(conn) == ~p"/accounts/log-in"
       assert Phoenix.Flash.get(conn.assigns.flash, :magic_link_sent) == account.email
       refute Phoenix.Flash.get(conn.assigns.flash, :info)
       assert login_tokens(account) == before + 1
@@ -340,8 +358,25 @@ defmodule PotokIdeWeb.AccountSessionControllerTest do
       conn =
         post(conn, ~p"/accounts/log-in/magic-link", magic_link_params("idonotexist@example.com"))
 
-      assert redirected_to(conn) == ~p"/accounts/log-in/magic-link"
+      assert redirected_to(conn) == ~p"/accounts/log-in"
       assert Phoenix.Flash.get(conn.assigns.flash, :magic_link_sent) == "idonotexist@example.com"
+    end
+
+    test "sends the link when the address is typed in capitals and with spaces", %{
+      conn: conn,
+      account: account
+    } do
+      before = login_tokens(account)
+
+      conn =
+        post(
+          conn,
+          ~p"/accounts/log-in/magic-link",
+          magic_link_params(" #{String.upcase(account.email)} ")
+        )
+
+      assert redirected_to(conn) == ~p"/accounts/log-in"
+      assert login_tokens(account) == before + 1
     end
 
     test "refuses an address after its requests, whether it has an account or not", %{
@@ -361,7 +396,7 @@ defmodule PotokIdeWeb.AccountSessionControllerTest do
         conn =
           post(conn, ~p"/accounts/log-in/magic-link", magic_link_params(String.upcase(email)))
 
-        assert redirected_to(conn) == ~p"/accounts/log-in/magic-link"
+        assert redirected_to(conn) == ~p"/accounts/log-in"
         assert Phoenix.Flash.get(conn.assigns.flash, :error) =~ "Too many requests"
         refute Phoenix.Flash.get(conn.assigns.flash, :magic_link_sent)
       end
@@ -406,7 +441,7 @@ defmodule PotokIdeWeb.AccountSessionControllerTest do
       conn = post(conn, ~p"/accounts/log-in", password_params(account.email))
 
       refute get_session(conn, :account_token)
-      assert redirected_to(conn) == ~p"/accounts/log-in"
+      assert redirected_to(conn) == ~p"/accounts/log-in/password"
 
       assert Phoenix.Flash.get(conn.assigns.flash, :error) =~
                PotokIdeWeb.OperatorRules.until(until)

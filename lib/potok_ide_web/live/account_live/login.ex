@@ -72,7 +72,7 @@ defmodule PotokIdeWeb.AccountLive.Login do
             <.link
               :if={!@current_scope}
               id="login-magic-another-address"
-              href={~p"/accounts/log-in/magic-link"}
+              href={~p"/accounts/log-in"}
               phx-click="edit_address"
               class="lp-link"
             >
@@ -119,7 +119,7 @@ defmodule PotokIdeWeb.AccountLive.Login do
         </.form>
 
         <p :if={!@sent_to} class="mt-6 text-center text-sm">
-          <.link navigate={~p"/accounts/log-in"} class="lp-link">
+          <.link navigate={~p"/accounts/log-in/password"} class="lp-link">
             {gettext("Use email and password instead")}
           </.link>
         </p>

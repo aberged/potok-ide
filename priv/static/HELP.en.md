@@ -16,11 +16,11 @@ For now, you join Potok by invitation. Someone who is already here enters your e
 
 ![The window an invitation's link opens: username, picture and the group you join](dobrodoslica)
 
-From then on the account is yours: set a password in the settings, or log in each time with a magic link that comes to your email and is valid for fifteen minutes. When you ask for one, the page tells you to check your email: open the message and follow the link.
+From then on the account is yours. The easiest way is to log in each time with a magic link: enter your email and a message arrives with a link that is valid for fifteen minutes. If you prefer a password, set one in the settings and log in with your email and password.
 
-On the log-in page you enter your email and password. If you turn on "Keep me logged in on this device", Potok remembers you for two weeks. By logging in you accept the [terms of use](/terms) and the [privacy policy](/privacy-policy): what is not allowed on Potok, how reports work and what Potok keeps about you.
+On the log-in page you enter your email and send the request: the page tells you to check your email, where you open the message and follow the link. If you prefer a password, the link below is "Use email and password instead"; on the password page you can turn on "Keep me logged in on this device" and Potok remembers you for two weeks. By logging in you accept the [terms of use](/terms) and the [privacy policy](/privacy-policy): what is not allowed on Potok, how reports work and what Potok keeps about you.
 
-![Logging in with a password; the link below it logs in with a magic link](prijava)
+![Logging in with a magic link; the link below it logs in with a password](prijava)
 
 ### On your phone and your computer {:#telefon}
 
@@ -40,7 +40,7 @@ Potok is made of a few simple parts that fit inside one another. Once you know t
 
 ### Account and profiles {:#nalog-i-profili}
 
-Your account is you: the email and password you log in with. In groups, others see you as a profile, with a name and a picture. One account can have several profiles, say a personal one and one for an association, and you choose which one you are using.
+Your account is you: the email your sign-in link comes to and, if you set one, a password. In groups, others see you as a profile, with a name and a picture. One account can have several profiles, say a personal one and one for an association, and you choose which one you are using.
 
 A profile is unique or shared. A shared profile is used by several accounts together, so a building's council or a family speaks with one voice, while everyone logs in with their own account. In a poll one account gives one vote, and the poll says [how shared profiles vote](#ko-glasa).
 

@@ -16,6 +16,16 @@ defmodule PotokIde.AccountsTest do
       %{id: id} = account = account_fixture()
       assert %Account{id: ^id} = Accounts.get_account_by_email(account.email)
     end
+
+    test "finds the account whatever the case and spaces of the typed email" do
+      %{id: id} = account = account_fixture()
+
+      assert %Account{id: ^id} = Accounts.get_account_by_email(String.upcase(account.email))
+      assert %Account{id: ^id} = Accounts.get_account_by_email("  #{account.email} ")
+
+      assert %Account{id: ^id} =
+               Accounts.get_account_by_email(" #{String.upcase(account.email)} ")
+    end
   end
 
   describe "get_account_by_email_and_password/2" do
@@ -33,6 +43,16 @@ defmodule PotokIde.AccountsTest do
 
       assert %Account{id: ^id} =
                Accounts.get_account_by_email_and_password(account.email, valid_account_password())
+    end
+
+    test "finds the account when the email is typed in capitals and with spaces" do
+      %{id: id} = account = account_fixture() |> set_password()
+
+      assert %Account{id: ^id} =
+               Accounts.get_account_by_email_and_password(
+                 " #{String.upcase(account.email)} ",
+                 valid_account_password()
+               )
     end
   end
 
@@ -622,7 +642,8 @@ defmodule PotokIde.AccountsTest do
       assert email.subject == "Your invitation to Potok"
       assert email.html_body =~ ~s(href="https://example.com/accounts/log-in/)
       assert email.html_body =~ "/images/email/mark.png"
-      assert email.html_body =~ "/accounts/log-in/magic-link"
+      assert email.html_body =~ ~s(/accounts/log-in")
+      refute email.html_body =~ "/accounts/log-in/magic-link"
       assert email.text_body =~ "7 days"
       assert email.text_body =~ account.email
     end

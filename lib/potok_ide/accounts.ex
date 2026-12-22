@@ -22,6 +22,9 @@ defmodule PotokIde.Accounts do
   @doc """
   Gets a account by email.
 
+  The typed address is trimmed and, when no account has it exactly, looked up
+  without regard to case: people type their address by hand.
+
   ## Examples
 
       iex> get_account_by_email("foo@example.com")
@@ -32,11 +35,19 @@ defmodule PotokIde.Accounts do
 
   """
   def get_account_by_email(email) when is_binary(email) do
-    Repo.get_by(Account, email: email)
+    trimmed = String.trim(email)
+
+    Repo.get_by(Account, email: trimmed) ||
+      Repo.one(
+        from a in Account,
+          where: fragment("lower(?)", a.email) == ^String.downcase(trimmed)
+      )
   end
 
   @doc """
   Gets a account by email and password.
+
+  The address is looked up as `get_account_by_email/1` does.
 
   ## Examples
 
@@ -49,7 +60,7 @@ defmodule PotokIde.Accounts do
   """
   def get_account_by_email_and_password(email, password)
       when is_binary(email) and is_binary(password) do
-    account = Repo.get_by(Account, email: email)
+    account = get_account_by_email(email)
     if Account.valid_password?(account, password), do: account
   end
 

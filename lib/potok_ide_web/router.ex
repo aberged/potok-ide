@@ -318,7 +318,9 @@ defmodule PotokIdeWeb.Router do
         {PotokIdeWeb.Locale, :mount_locale},
         {PotokIdeWeb.AccountAuth, :redirect_if_authenticated}
       ] do
-      live "/accounts/log-in", AccountLive.PasswordLogin, :new
+      # The sign-in link is the default way in; email and password are the
+      # alternative. Old links and emails point to `/accounts/log-in/magic-link`.
+      live "/accounts/log-in", AccountLive.Login, :new
       live "/accounts/log-in/password", AccountLive.PasswordLogin, :new
       live "/accounts/log-in/magic-link", AccountLive.Login, :new
       live "/accounts/log-in/:token", AccountLive.Confirmation, :new

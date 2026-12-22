@@ -6,15 +6,23 @@ defmodule PotokIdeWeb.AccountLive.LoginTest do
 
   describe "login page" do
     test "renders login page", %{conn: conn} do
-      {:ok, _lv, html} = live(conn, ~p"/accounts/log-in/magic-link")
+      {:ok, lv, html} = live(conn, ~p"/accounts/log-in")
 
       assert html =~ "Log in"
       assert html =~ "Log in with email"
-      assert html =~ ~p"/accounts/log-in"
+      assert has_element?(lv, "#login-magic-card #login_form_magic_email")
+      assert has_element?(lv, "#login-magic-card a[href='/accounts/log-in/password']")
+    end
+
+    test "keeps the old address of the page", %{conn: conn} do
+      {:ok, lv, html} = live(conn, ~p"/accounts/log-in/magic-link")
+
+      assert html =~ "Log in with email"
+      assert has_element?(lv, "#login-magic-card #login_form_magic")
     end
 
     test "uses the landing page's look, with the way back to it", %{conn: conn} do
-      {:ok, lv, _html} = live(conn, ~p"/accounts/log-in/magic-link")
+      {:ok, lv, _html} = live(conn, ~p"/accounts/log-in")
 
       assert has_element?(lv, "#guest-header #guest-about-link[href='/']")
       assert has_element?(lv, "#guest-footer")
@@ -25,7 +33,7 @@ defmodule PotokIdeWeb.AccountLive.LoginTest do
     end
 
     test "renders PWA metadata in the shared root layout", %{conn: conn} do
-      {:ok, _lv, html} = live(conn, ~p"/accounts/log-in/magic-link")
+      {:ok, _lv, html} = live(conn, ~p"/accounts/log-in")
 
       assert html =~ ~s(rel="manifest")
       assert html =~ "/manifest.webmanifest"
@@ -40,7 +48,7 @@ defmodule PotokIdeWeb.AccountLive.LoginTest do
       {:ok, _lv, html} =
         conn
         |> init_test_session(%{locale: "sr_Cyrl"})
-        |> live(~p"/accounts/log-in/magic-link")
+        |> live(~p"/accounts/log-in")
 
       assert html =~ "Пријави се"
       assert html =~ "Пријави се имејлом"
@@ -51,7 +59,7 @@ defmodule PotokIdeWeb.AccountLive.LoginTest do
     # Sending is `AccountSessionControllerTest`'s: the form is a plain POST, so
     # the rate limit can see the IP.
     test "the form posts to the controller that sends the link", %{conn: conn} do
-      {:ok, lv, _html} = live(conn, ~p"/accounts/log-in/magic-link")
+      {:ok, lv, _html} = live(conn, ~p"/accounts/log-in")
 
       assert has_element?(
                lv,
@@ -98,7 +106,7 @@ defmodule PotokIdeWeb.AccountLive.LoginTest do
           "account" => %{"email" => "someone@example.com"}
         })
 
-      {:ok, _lv, html} = live(recycle(conn), ~p"/accounts/log-in/magic-link")
+      {:ok, _lv, html} = live(recycle(conn), ~p"/accounts/log-in")
 
       assert html =~ "Провери свој имејл"
       assert html =~ "Отвори свој имејл и прати линк"
@@ -112,7 +120,7 @@ defmodule PotokIdeWeb.AccountLive.LoginTest do
     end
 
     test "redirects to home with flash message", %{conn: conn} do
-      assert {:error, {:redirect, %{to: "/"}}} = live(conn, ~p"/accounts/log-in/magic-link")
+      assert {:error, {:redirect, %{to: "/"}}} = live(conn, ~p"/accounts/log-in")
     end
   end
 
@@ -124,7 +132,7 @@ defmodule PotokIdeWeb.AccountLive.LoginTest do
         "account" => %{"email" => email}
       })
 
-    assert redirected_to(conn) == ~p"/accounts/log-in/magic-link"
-    live(recycle(conn), ~p"/accounts/log-in/magic-link")
+    assert redirected_to(conn) == ~p"/accounts/log-in"
+    live(recycle(conn), ~p"/accounts/log-in")
   end
 end

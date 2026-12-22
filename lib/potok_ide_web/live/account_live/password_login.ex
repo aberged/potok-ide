@@ -62,7 +62,7 @@ defmodule PotokIdeWeb.AccountLive.PasswordLogin do
         </.form>
 
         <p class="mt-6 text-center text-sm">
-          <.link navigate={~p"/accounts/log-in/magic-link"} class="lp-link">
+          <.link navigate={~p"/accounts/log-in"} class="lp-link">
             {gettext("Use a magic link instead")}
           </.link>
         </p>

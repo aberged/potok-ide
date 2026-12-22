@@ -76,9 +76,11 @@ Trap: dot hook names are per module, and `.ProfilePicturePicker` is defined in `
 
 ### Asking for a sign-in link
 
-The log-in page ([login.ex](/lib/potok_ide_web/live/account_live/login.ex)) posts the address as a plain form to `AccountSessionController.magic_link/2`: a LiveView event carries no client IP, and `magic_link_ip` and `magic_link_email` count it ([rate_limit.ex](/lib/potok_ide/rate_limit.ex)).
+The sign-in link is the default way in: the page at `/accounts/log-in` ([login.ex](/lib/potok_ide_web/live/account_live/login.ex)) posts the address as a plain form to `AccountSessionController.magic_link/2`: a LiveView event carries no client IP, and `magic_link_ip` and `magic_link_email` count it ([rate_limit.ex](/lib/potok_ide/rate_limit.ex)).
 
+- Email and password are the alternative, at `/accounts/log-in/password` ([password_login.ex](/lib/potok_ide_web/live/account_live/password_login.ex)); a failed or refused password log in goes back there with the address in the flash. The old `/accounts/log-in/magic-link` stays as an alias of the sign-in link page, for emails already sent.
 - The answer is the same for every address, with or without an account.
+- The typed address is trimmed and, when no account has it exactly, looked up without regard to case (`Accounts.get_account_by_email/1`); the password log in finds the account the same way. People type their address by hand, and an address typed in another case used to send nothing.
 - The state after sending rides in the flash `:magic_link_sent` (the address), not in the URL: `mount` reads it and shows the "check your email" card instead of the form. `Layouts.flash_group` draws only `:info` and `:error`, so this key is no toast.
 - "Send me another link" posts the same form again; "Use another address" is a `phx-click` that puts the address back into the form, and its `href` reloads the page when scripts do not run.
 

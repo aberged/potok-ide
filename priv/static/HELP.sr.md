@@ -22,11 +22,11 @@ Za sada se u Potok ulazi uz pozivnicu. Neko ko je već tu upiše tvoj imejl, a t
 
 ![Prozor sa linka iz pozivnice: korisničko ime, slika i grupa u koju ulaziš](dobrodoslica)
 
-Od tada je nalog tvoj: postavi lozinku u podešavanjima ili se svaki put prijavljuj magičnim linkom koji ti stiže na imejl i važi petnaest minuta. Kad ga zatražiš, stranica te uputi na imejl: otvori poruku i prati link.
+Od tada je nalog tvoj. Najlakše je da se svaki put prijavljuješ magičnim linkom: upišeš imejl i stigne ti poruka sa linkom koji važi petnaest minuta. Ako više voliš lozinku, postavi je u podešavanjima i prijavljuj se imejlom i lozinkom.
 
-Na stranici za prijavu upišeš imejl i lozinku. Ako uključiš „Ostavi me prijavljenim na ovom uređaju“, Potok te pamti dve nedelje. Prijavom prihvataš [uslove korišćenja](/terms) i [politiku privatnosti](/privacy-policy): šta na Potoku ne sme, kako idu prijave i šta Potok čuva o tebi.
+Na stranici za prijavu upišeš imejl i pošalješ zahtev: stranica te uputi na imejl, gde otvoriš poruku i pratiš link. Ako više voliš lozinku, ispod je link „Umesto toga koristi imejl i lozinku“; na stranici sa lozinkom možeš da uključiš „Ostavi me prijavljenim na ovom uređaju“ i Potok te pamti dve nedelje. Prijavom prihvataš [uslove korišćenja](/terms) i [politiku privatnosti](/privacy-policy): šta na Potoku ne sme, kako idu prijave i šta Potok čuva o tebi.
 
-![Prijava lozinkom; ispod je link za prijavu magičnim linkom](prijava)
+![Prijava magičnim linkom; ispod je link za prijavu lozinkom](prijava)
 
 ### Na telefonu i na računaru {:#telefon}
 
@@ -46,7 +46,7 @@ Potok je napravljen od nekoliko jednostavnih delova koji se slažu jedan u drugi
 
 ### Nalog i profili {:#nalog-i-profili}
 
-Nalog si ti: imejl i lozinka kojima se prijavljuješ. U grupama te drugi vide kao profil, sa imenom i slikom. Jedan nalog može imati više profila, na primer lični i profil udruženja, i biraš kojim se trenutno služiš.
+Nalog si ti: imejl na koji ti stiže link za prijavu i, ako je postaviš, lozinka. U grupama te drugi vide kao profil, sa imenom i slikom. Jedan nalog može imati više profila, na primer lični i profil udruženja, i biraš kojim se trenutno služiš.
 
 Profil je jedinstven ili deljen. Deljeni profil koristi više naloga zajedno, pa kućni savet ili porodica govore jednim glasom, a svako se prijavljuje svojim nalogom. U glasanju jedan nalog daje jedan glas, a glasanje kaže [kako glasaju deljeni profili](#ko-glasa).
 

@@ -135,7 +135,7 @@ defmodule PotokIdeWeb.AccountEmails do
         ),
       expired_before: expired_before,
       expired_after: expired_after,
-      sign_in_url: url(~p"/accounts/log-in/magic-link"),
+      sign_in_url: url(~p"/accounts/log-in"),
       sign_in_label: gettext("the sign-in page"),
       unexpected:
         gettext(

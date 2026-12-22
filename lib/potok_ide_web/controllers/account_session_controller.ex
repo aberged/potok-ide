@@ -62,7 +62,7 @@ defmodule PotokIdeWeb.AccountSessionController do
         conn
         |> put_flash(:error, RateLimited.message(retry_after))
         |> put_flash(:email, String.slice(email, 0, 160))
-        |> redirect(to: ~p"/accounts/log-in")
+        |> redirect(to: ~p"/accounts/log-in/password")
     end
   end
 
@@ -80,22 +80,22 @@ defmodule PotokIdeWeb.AccountSessionController do
         Accounts.deliver_login_instructions(account, &url(~p"/accounts/log-in/#{&1}"))
       end
 
-      # The log-in page reads this key in `mount` and shows the "check your
+      # The sign-in page reads this key in `mount` and shows the "check your
       # email" state instead of the form. It is not a notice the layout draws,
       # and the address stays out of the URL.
       conn
       |> put_flash(:magic_link_sent, String.slice(email, 0, 160))
-      |> redirect(to: ~p"/accounts/log-in/magic-link")
+      |> redirect(to: ~p"/accounts/log-in")
     else
       {:error, :rate_limited, retry_after} ->
         conn
         |> put_flash(:error, RateLimited.message(retry_after))
         |> put_flash(:email, String.slice(email, 0, 160))
-        |> redirect(to: ~p"/accounts/log-in/magic-link")
+        |> redirect(to: ~p"/accounts/log-in")
     end
   end
 
-  def magic_link(conn, _params), do: redirect(conn, to: ~p"/accounts/log-in/magic-link")
+  def magic_link(conn, _params), do: redirect(conn, to: ~p"/accounts/log-in")
 
   def update_password(conn, %{"account" => account_params}) do
     account = conn.assigns.current_scope.account
@@ -146,7 +146,7 @@ defmodule PotokIdeWeb.AccountSessionController do
         conn
         |> put_flash(:error, OperatorRules.suspended_message(account))
         |> put_flash(:email, String.slice(email, 0, 160))
-        |> redirect(to: ~p"/accounts/log-in")
+        |> redirect(to: ~p"/accounts/log-in/password")
 
       account ->
         conn
@@ -160,7 +160,7 @@ defmodule PotokIdeWeb.AccountSessionController do
         conn
         |> put_flash(:error, gettext("Invalid email or password"))
         |> put_flash(:email, String.slice(email, 0, 160))
-        |> redirect(to: ~p"/accounts/log-in")
+        |> redirect(to: ~p"/accounts/log-in/password")
     end
   end
 end
