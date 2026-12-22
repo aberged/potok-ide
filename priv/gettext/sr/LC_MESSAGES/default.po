@@ -1985,7 +1985,7 @@ msgstr "Dodavanje emoji reakcija na poruke i na grupu. Kod uloge Svi važi i za 
 msgid "Add role"
 msgstr "Dodaj ulogu"
 
-#: lib/potok_ide/social/group_requests.ex:555
+#: lib/potok_ide/social/group_requests.ex:565
 #: lib/potok_ide_web/live/group_live/show/access_tab.ex:725
 #: lib/potok_ide_web/live/group_live/show/access_tab.ex:769
 #: lib/potok_ide_web/live/group_live/show/roles_tab.ex:450
@@ -11217,12 +11217,12 @@ msgstr "više od polovine onih koji imaju pravo glasa"
 msgid "two thirds of the votes"
 msgstr "dve trećine glasova"
 
-#: lib/potok_ide/social/group_requests.ex:550
+#: lib/potok_ide/social/group_requests.ex:560
 #, elixir-autogen, elixir-format
 msgid "Do we admit @%{name} to the group?"
 msgstr "Da li primamo @%{name} u grupu?"
 
-#: lib/potok_ide/social/group_requests.ex:553
+#: lib/potok_ide/social/group_requests.ex:563
 #, elixir-autogen, elixir-format
 msgid "Does @%{name} get the role %{role}?"
 msgstr "Da li @%{name} dobija ulogu %{role}?"

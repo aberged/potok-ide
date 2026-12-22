@@ -3878,6 +3878,28 @@ defmodule PotokIde.Social do
     end)
   end
 
+  @doc """
+  Sends `payload_for` (`Social.Notifications`) to the devices of the accounts
+  of `profile_ids`, one push per account: the recipients are read in one query
+  and go out in one job, however many deciders a group has.
+  """
+  def notify_profiles(profile_ids, payload_for, context) when is_list(profile_ids) do
+    run_notification(fn ->
+      profile_ids
+      |> accounts_of_profiles_query()
+      |> Dispatch.subscriptions_by_account()
+      |> Dispatch.deliver_localized(context, nil, payload_for)
+    end)
+  end
+
+  defp accounts_of_profiles_query(profile_ids) do
+    from(ap in AccountProfile,
+      where: ap.profile_id in ^profile_ids,
+      select: ap.account_id,
+      distinct: true
+    )
+  end
+
   @doc "Refuses the request to join `group` with `request_id`, with nothing said."
   def reject_group_join_request(%Profile{} = actor, %Group{} = group, request_id)
       when is_integer(request_id) do

@@ -387,6 +387,39 @@ defmodule PotokIde.Social.Notifications do
   end
 
   @doc """
+  A request in `group` that waits for a decision, for whoever decides it:
+  `kind` is `:join` (asking to enter the group) or `:roles` (a member asking
+  for `roles`), `roles` are the roles it asks for, and `note` is what the one
+  who asked said. One tag per group, so the newest request replaces the one
+  before.
+  """
+  def request_received(%Group{} = group, %Profile{} = requester, kind, roles, note)
+      when kind in [:join, :roles] do
+    base = request_base(group, "/requests", "group-#{group.id}-request-asked")
+    name = Profile.display_name(requester)
+
+    localized(fn ->
+      lines =
+        [
+          case kind do
+            :join -> dgettext("notifications", "%{name} asks to join.", name: name)
+            :roles -> dgettext("notifications", "%{name} asks for roles.", name: name)
+          end,
+          roles not in [nil, []] &&
+            dgettext("notifications", "Roles: %{roles}.", roles: role_names(roles)),
+          note not in [nil, ""] && "„#{note_excerpt(note)}“"
+        ]
+        |> Enum.filter(&is_binary/1)
+
+      Map.merge(base, %{
+        title: group.name,
+        body: Enum.join(lines, " "),
+        label: dgettext("notifications", "Request")
+      })
+    end)
+  end
+
+  @doc """
   For the admins of `group`: someone reported a message (`ValueReports`). It
   says why and what the message says, never who reported it; the Requests
   page lists it.
@@ -449,16 +482,26 @@ defmodule PotokIde.Social.Notifications do
     end)
   end
 
-  defp request_base(%Group{} = group, url) do
+  defp request_base(%Group{} = group, url, tag \\ nil) do
     %{
       kind: "request",
-      tag: "group-#{group.id}-request",
+      tag: tag || "group-#{group.id}-request",
       url: url,
       group_id: group.id,
       icon: Avatars.group_badge_url(group),
       timestamp: now_ms(),
       expires_at: expires_at(:week)
     }
+  end
+
+  # A note is what one wrote in a field, not markdown: its lines become one,
+  # and a long one stops at the excerpt length.
+  defp note_excerpt(note) when is_binary(note) do
+    text = note |> String.split(~r/\s+/u, trim: true) |> Enum.join(" ")
+
+    if String.length(text) > @excerpt_length,
+      do: String.slice(text, 0, @excerpt_length - 1) <> "…",
+      else: text
   end
 
   defp roles_line(_kind, empty) when empty in [nil, []], do: nil

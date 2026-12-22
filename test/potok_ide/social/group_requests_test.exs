@@ -8,6 +8,7 @@ defmodule PotokIde.Social.GroupRequestsTest do
 
   import PotokIde.EventsFixtures
   import PotokIde.PollsFixtures
+  import PotokIde.PushFixtures
 
   alias PotokIde.Polls
   alias PotokIde.Polls.{Deadlines, Poll}
@@ -94,6 +95,14 @@ defmodule PotokIde.Social.GroupRequestsTest do
       select: {d.role_key, d.decision}
     )
     |> Repo.all()
+  end
+
+  defp sent_messages(acc \\ []) do
+    receive do
+      {:firebase_send_request, request} -> sent_messages([request[:json].message | acc])
+    after
+      0 -> Enum.reverse(acc)
+    end
   end
 
   describe "asking to join" do
@@ -470,6 +479,127 @@ defmodule PotokIde.Social.GroupRequestsTest do
 
       {:ok, _role} = Social.delete_group_role(ctx.owner, ctx.group, ctx.treasurer.key)
       refute GroupRequests.roles_request_of(ctx.group, ctx.member)
+    end
+  end
+
+  describe "the push to whoever decides" do
+    test "a request to join that waits tells the deciders, not the asker or a plain member",
+         ctx do
+      configure_firebase()
+      device!(ctx.owner_account, "sr")
+      device!(ctx.member_account, "sr")
+      device!(ctx.asker_account, "sr")
+
+      assert {:ok, _request} =
+               GroupRequests.request_access(ctx.asker, ctx.group, %{
+                 "note" => "Živim u ulazu A."
+               })
+
+      message = sent_message()
+      assert message.data["kind"] == "request"
+      assert message.data["title"] == ctx.group.name
+      assert message.data["body"] == "#{ctx.asker.username} traži pristup. „Živim u ulazu A.“"
+      assert message.data["tag"] == "group-#{ctx.group.id}-request-asked"
+      assert message.data["url"] == "/requests"
+      assert message.data["android_channel_id"] == "potok-invitations"
+
+      refute_receive {:firebase_send_request, _request}
+    end
+
+    test "a member with the permission to manage requests is told too", ctx do
+      configure_firebase()
+      device!(ctx.member_account, "en")
+
+      {:ok, _role} =
+        Social.set_group_role_permission(
+          ctx.owner,
+          ctx.group,
+          ctx.neighbour.key,
+          :manage_join_requests,
+          :allow
+        )
+
+      {:ok, _member_role} =
+        Social.assign_group_member_role(ctx.owner, ctx.group, ctx.member.id, ctx.neighbour.key)
+
+      assert {:ok, _request} = GroupRequests.request_access(ctx.asker, ctx.group, %{})
+
+      message = sent_message()
+      assert message.data["kind"] == "request"
+      assert message.data["body"] == "#{ctx.asker.username} asks to join."
+      refute_receive {:firebase_send_request, _request}
+    end
+
+    test "an admin asking for a role in her own group is not told of her own request", ctx do
+      configure_firebase()
+      device!(ctx.owner_account, "sr")
+
+      assert {:ok, %{waiting: [_neighbour]}} =
+               GroupRequests.request_roles(ctx.owner, ctx.group, %{
+                 "role_keys" => [ctx.neighbour.key]
+               })
+
+      refute_receive {:firebase_send_request, _request}
+    end
+
+    test "a role request lists only the roles that wait for a decision", ctx do
+      configure_firebase()
+      device!(ctx.owner_account, "sr")
+
+      assert {:ok, %{voted: [_council], waiting: [_treasurer]}} =
+               GroupRequests.request_roles(ctx.member, ctx.group, %{
+                 "role_keys" => [ctx.treasurer.key, ctx.council.key]
+               })
+
+      requests = Enum.filter(sent_messages(), &(&1.data["kind"] == "request"))
+      assert [%{data: %{"body" => body}}] = requests
+      assert body == "#{ctx.member.username} traži uloge. Uloge: #{ctx.treasurer.name}."
+    end
+
+    test "a group that votes on admission sends no push of its own, only the poll", ctx do
+      configure_firebase()
+      device!(ctx.owner_account, "sr")
+
+      {:ok, group} =
+        Social.set_join_rule(ctx.owner, ctx.group, %{"join_mode" => "vote", "join_poll" => @rule})
+
+      assert {:ok, _request} = GroupRequests.request_access(ctx.asker, group, %{})
+
+      messages = sent_messages()
+      refute Enum.any?(messages, &(&1.data["kind"] == "request"))
+      assert Enum.any?(messages, &(&1.data["kind"] == "poll"))
+    end
+
+    test "a decider who muted the group still gets the request", ctx do
+      configure_firebase()
+      device!(ctx.owner_account, "sr")
+      {:ok, _until} = Social.set_group_mute(ctx.owner, ctx.group, "week")
+
+      assert {:ok, _request} = GroupRequests.request_access(ctx.asker, ctx.group, %{})
+
+      assert sent_message().data["kind"] == "request"
+    end
+
+    test "an account holding two deciders is told once", ctx do
+      {:ok, second} =
+        Social.create_profile_for_account(ctx.owner_account, %{
+          username: "gr-second#{System.unique_integer([:positive])}",
+          profile_picture_url: nil,
+          description: "",
+          description_format: :markdown,
+          sharing: :unique
+        })
+
+      add_member!(ctx.owner, ctx.group, second)
+      {:ok, _admin} = Social.assign_group_member_role(ctx.owner, ctx.group, second.id, "admin")
+
+      configure_firebase()
+      device!(ctx.owner_account, "sr")
+
+      assert {:ok, _request} = GroupRequests.request_access(ctx.asker, ctx.group, %{})
+
+      assert sent_message().data["kind"] == "request"
+      refute_receive {:firebase_send_request, _request}
     end
   end
 

@@ -2,11 +2,12 @@ defmodule PotokIde.Social.NotificationsTest do
   use PotokIde.DataCase, async: false
 
   import PotokIde.AccountsFixtures
+  import PotokIde.PushFixtures
 
   alias PotokIde.Accounts
   alias PotokIde.PushNotifications
   alias PotokIde.Social
-  alias PotokIde.Social.{Group, Notifications, Profile, Value}
+  alias PotokIde.Social.{Group, GroupRole, Notifications, Profile, Value}
 
   @ana %Profile{id: 1, username: "ana"}
   @group %Group{id: 2, name: "Hall"}
@@ -110,6 +111,64 @@ defmodule PotokIde.Social.NotificationsTest do
       assert PushNotifications.payload_for(reaction, "en").body == "ana: 👍 to “Bring chairs”"
       assert PushNotifications.payload_for(reaction, "sr").body == "ana: 👍 na „Bring chairs“"
     end
+
+    test "of a request that waits say who asks, for what and why, to whoever decides" do
+      join =
+        Notifications.request_received(
+          @group,
+          @ana,
+          :join,
+          [],
+          "Živim u ulazu A.\r\nLift ne radi."
+        )
+
+      en = PushNotifications.payload_for(join, "en")
+      assert en.title == "Hall"
+      assert en.body == "ana asks to join. „Živim u ulazu A. Lift ne radi.“"
+      assert en.kind == "request"
+      assert en.tag == "group-2-request-asked"
+      assert en.url == "/requests"
+      assert en.group_id == 2
+      assert en.label == "Request"
+      assert en.icon == PotokIdeWeb.Avatars.group_badge_url(@group)
+      assert is_integer(en.timestamp) and is_integer(en.expires_at)
+
+      assert PushNotifications.payload_for(join, "sr").body ==
+               "ana traži pristup. „Živim u ulazu A. Lift ne radi.“"
+
+      # What one wrote stays in its own letters; the sentence around it is Cyrillic.
+      assert PushNotifications.payload_for(join, "sr_Cyrl").body ==
+               "ana тражи приступ. „Živim u ulazu A. Lift ne radi.“"
+
+      roles = [
+        %GroupRole{key: "komsija", name: "komsija"},
+        %GroupRole{key: "admin", name: "Admin"}
+      ]
+
+      ask = Notifications.request_received(@group, @ana, :roles, roles, nil)
+
+      assert PushNotifications.payload_for(ask, "en").body ==
+               "ana asks for roles. Roles: komsija, Admin."
+
+      assert PushNotifications.payload_for(ask, "sr").body ==
+               "ana traži uloge. Uloge: komsija, Administrator."
+
+      assert PushNotifications.payload_for(ask, "sr_Cyrl").body ==
+               "ana тражи улоге. Улоге: komsija, Администратор."
+
+      # A join with roles asked and nothing said.
+      joined = Notifications.request_received(@group, @ana, :join, roles, nil)
+
+      assert PushNotifications.payload_for(joined, "sr").body ==
+               "ana traži pristup. Uloge: komsija, Administrator."
+
+      # A long note stops at the excerpt length, in quotes.
+      long =
+        Notifications.request_received(@group, @ana, :join, [], String.duplicate("a", 300))
+
+      assert PushNotifications.payload_for(long, "en").body ==
+               "ana asks to join. „#{String.duplicate("a", 119)}…“"
+    end
   end
 
   describe "a thread" do
@@ -130,9 +189,7 @@ defmodule PotokIde.Social.NotificationsTest do
 
   describe "delivery" do
     setup do
-      original_config = Application.get_env(:potok_ide, PushNotifications, [])
-      on_exit(fn -> Application.put_env(:potok_ide, PushNotifications, original_config) end)
-      configure_firebase(self())
+      configure_firebase()
       :ok
     end
 
@@ -206,28 +263,38 @@ defmodule PotokIde.Social.NotificationsTest do
       assert {:ok, _result} = Accounts.send_test_push_notification(account)
       assert sent_titles(1) == ["Potok obaveštenja su uključena"]
     end
+
+    test "a request that waits goes to the decider's device in its language, not the asker's" do
+      owner_account = account_fixture()
+      owner = profile!("request-owner", owner_account)
+      asker_account = account_fixture()
+      asker = profile!("request-asker", asker_account)
+
+      {:ok, group} =
+        Social.create_group(owner, Social.get_root_group!(), %{
+          "name" => "request-group",
+          "description" => "",
+          "description_format" => :markdown,
+          "is_public" => true
+        })
+
+      device!(owner_account, "en")
+      device!(asker_account, "en")
+
+      assert {:ok, _request} = Social.request_group_access(asker, group)
+
+      message = sent_message()
+      assert message.data["kind"] == "request"
+      assert message.data["title"] == "request-group"
+      assert message.data["body"] == "request-asker asks to join."
+      assert message.data["android_channel_id"] == "potok-invitations"
+
+      refute_receive {:firebase_send_request, _request}
+    end
   end
 
   defp sent_titles(count) do
     for _request <- 1..count, do: sent_message().data["title"]
-  end
-
-  defp sent_message do
-    assert_receive {:firebase_send_request, request}
-    request[:json].message
-  end
-
-  defp device!(account, locale, platform \\ :android) do
-    {:ok, subscription} =
-      Accounts.upsert_push_subscription(account, %{
-        subscription_type: :fcm,
-        device_platform: platform,
-        device_token: "fcm-notif-#{System.unique_integer([:positive])}",
-        user_agent: "ExUnit",
-        locale: locale
-      })
-
-    subscription
   end
 
   defp profile!(username, account \\ account_fixture()) do
@@ -258,33 +325,5 @@ defmodule PotokIde.Social.NotificationsTest do
     {:ok, invitation} = Social.invite_profile_to_group(owner, group, profile)
     {:ok, _accepted} = Social.accept_group_invitation(invitation, profile)
     :ok
-  end
-
-  defp configure_firebase(request_pid) do
-    Application.put_env(
-      :potok_ide,
-      PushNotifications,
-      firebase_project_id: "potok-test",
-      firebase_client_email: "notif-test@potok-test.iam.gserviceaccount.com",
-      firebase_private_key: test_private_key(),
-      request_fun: fn options ->
-        case options[:url] do
-          "https://oauth2.googleapis.com/token" ->
-            {:ok, %Req.Response{status: 200, body: %{"access_token" => "test-access-token"}}}
-
-          "https://fcm.googleapis.com/v1/projects/potok-test/messages:send" ->
-            send(request_pid, {:firebase_send_request, options})
-            {:ok, %Req.Response{status: 200, body: %{"name" => "projects/potok-test/messages/1"}}}
-        end
-      end
-    )
-  end
-
-  defp test_private_key do
-    {:rsa, 2048, 65_537}
-    |> :public_key.generate_key()
-    |> then(&[:public_key.pem_entry_encode(:RSAPrivateKey, &1)])
-    |> :public_key.pem_encode()
-    |> IO.iodata_to_binary()
   end
 end

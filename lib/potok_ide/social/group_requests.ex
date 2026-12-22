@@ -213,6 +213,12 @@ defmodule PotokIde.Social.GroupRequests do
         {:ok, {request, announcements}} ->
           run(announcements)
           Social.broadcast_requests_changed(group, requester)
+
+          # A request the rule votes on at once raises its poll, whose message
+          # already reaches the group; one that waits is told to whoever decides.
+          if group.join_mode != :vote,
+            do: announce_request_received(group, requester, :join, roles, request.note)
+
           {:ok, request}
 
         {:error, reason} ->
@@ -255,6 +261,10 @@ defmodule PotokIde.Social.GroupRequests do
         {:ok, announcements} ->
           run(announcements)
           Social.broadcast_requests_changed(group, profile)
+
+          if to_decide != [],
+            do: announce_request_received(group, profile, :roles, to_decide, note)
+
           {:ok, %{voted: to_vote, waiting: to_decide}}
 
         {:error, reason} ->
@@ -904,6 +914,24 @@ defmodule PotokIde.Social.GroupRequests do
   defp ok_or_rollback({:error, reason}), do: Repo.rollback(reason)
 
   defp run(announcements), do: Enum.each(announcements, & &1.())
+
+  # Whoever may decide (`Access.profile_ids_with_permission/2`, the same set
+  # `Social.broadcast_group_join_request_updates_for_group/1` tells) hears of a
+  # request that waits for them; the one who asked is never told of their own.
+  defp announce_request_received(group, requester, kind, roles, note) do
+    deciders =
+      group
+      |> Access.profile_ids_with_permission(:manage_join_requests)
+      |> Enum.reject(&(&1 == requester.id))
+
+    if deciders != [] do
+      Social.notify_profiles(
+        deciders,
+        Notifications.request_received(group, requester, kind, roles, note),
+        "request received"
+      )
+    end
+  end
 
   defp tell(profile, group, parts, reason),
     do:
