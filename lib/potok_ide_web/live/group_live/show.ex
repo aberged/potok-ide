@@ -2133,13 +2133,30 @@ defmodule PotokIdeWeb.GroupLive.Show do
 
   def handle_event("toggle_public_sub_groups", _params, socket), do: {:noreply, socket}
 
+  # The switch stands in the root's header on every tab; on one that does not
+  # list the sub-groups it opens the list of the kind picked.
   def handle_event("switch_sub_groups_kind", %{"kind" => kind}, socket) do
-    next_kind = normalize_sub_groups_kind(kind, socket.assigns.group)
+    group = socket.assigns.group
+    next_kind = normalize_sub_groups_kind(kind, group)
 
-    if next_kind == socket.assigns.sub_groups_kind do
-      {:noreply, socket}
-    else
-      {:noreply, push_patch(socket, to: children_path(socket, sub_groups_kind: next_kind))}
+    cond do
+      not needs_children?(group, socket.assigns.active_tab) ->
+        {:noreply,
+         push_patch(
+           socket,
+           to:
+             group_tab_path(group, "sub_groups",
+               sub_groups_kind: next_kind,
+               sub_groups_view: socket.assigns.sub_groups_view,
+               relation: socket.assigns.children_relation
+             )
+         )}
+
+      next_kind == socket.assigns.sub_groups_kind ->
+        {:noreply, socket}
+
+      true ->
+        {:noreply, push_patch(socket, to: children_path(socket, sub_groups_kind: next_kind))}
     end
   end
 

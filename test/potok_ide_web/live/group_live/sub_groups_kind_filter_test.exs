@@ -18,6 +18,7 @@ defmodule PotokIdeWeb.GroupLive.SubGroupsKindFilterTest do
 
     %{
       conn: log_in_account(conn, account),
+      profile: profile,
       group: group,
       chat: chat,
       folder: folder,
@@ -125,6 +126,37 @@ defmodule PotokIdeWeb.GroupLive.SubGroupsKindFilterTest do
     assert_patch(lv, ~p"/groups/#{root_group.id}/sub_groups?sub_groups_kind=other")
 
     assert has_element?(lv, "#group-children-preset-toggle")
+  end
+
+  test "the kind switch opens the list from another tab of the root", ctx do
+    root_group = Social.get_root_group!()
+    {_other_account, other_profile} = account_with_profile!("kind-other")
+    {:ok, _direct_group} = Social.get_or_create_direct_group(ctx.profile, other_profile)
+
+    for tab <- ~w(calendar map polls) do
+      {:ok, lv, _html} = live(ctx.conn, ~p"/groups/#{root_group.id}/#{tab}")
+
+      assert has_element?(lv, "#group-sub-groups-kind-direct")
+      assert has_element?(lv, "#group-sub-groups-kind-other")
+
+      lv |> element("#group-sub-groups-kind-direct") |> render_click()
+
+      assert_patch(lv, ~p"/groups/#{root_group.id}/sub_groups?sub_groups_kind=direct")
+      assert has_element?(lv, "#group-children-list", other_profile.username)
+      refute has_element?(lv, "#group-children-list", ctx.group.name)
+
+      lv |> element("#group-sub-groups-kind-other") |> render_click()
+
+      assert_patch(lv, ~p"/groups/#{root_group.id}/sub_groups?sub_groups_kind=other")
+      assert has_element?(lv, "#group-children-list", ctx.group.name)
+      refute has_element?(lv, "#group-children-list", other_profile.username)
+    end
+
+    # The kind the page already has still opens the list when another tab is on screen.
+    {:ok, lv, _html} = live(ctx.conn, ~p"/groups/#{root_group.id}/calendar")
+    lv |> element("#group-sub-groups-kind-other") |> render_click()
+    assert_patch(lv, ~p"/groups/#{root_group.id}/sub_groups?sub_groups_kind=other")
+    assert has_element?(lv, "#group-children-list", ctx.group.name)
   end
 
   defp account_with_profile!(username) do
